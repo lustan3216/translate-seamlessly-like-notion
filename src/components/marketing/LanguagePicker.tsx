@@ -9,7 +9,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { useLocation } from "react-router-dom";
 import { localesForPath } from "@/lib/site-config.mjs";
 
-export default function LanguagePicker({ full = false }: { full?: boolean }) {
+export default function LanguagePicker({ full = false, inFooter = false }: { full?: boolean; inFooter?: boolean }) {
   const { t, languages, currentLanguage, setLanguage } = useLanguage();
   const { pathname } = useLocation();
   const available = localesForPath(pathname);
@@ -24,7 +24,7 @@ export default function LanguagePicker({ full = false }: { full?: boolean }) {
           }
           aria-label={`${t("landing.language")}: ${currentLanguage.nativeName}`}
           data-testid={
-            full ? "language-picker-mobile" : "language-picker-header"
+            inFooter ? "language-picker-footer" : full ? "language-picker-mobile" : "language-picker-header"
           }
         >
           <HugeIcon name="language-square" />
@@ -33,7 +33,8 @@ export default function LanguagePicker({ full = false }: { full?: boolean }) {
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        align="end"
+        align={inFooter ? "start" : "end"}
+        side={inFooter ? "top" : "bottom"}
         sideOffset={8}
         collisionPadding={16}
         className="mk-language-menu"
