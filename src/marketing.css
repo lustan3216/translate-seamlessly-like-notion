@@ -59,6 +59,10 @@ html[data-theme] body {
   letter-spacing: -0.045em;
   text-wrap: balance;
 }
+.marketing-site :is(h1, h2, h3):is(:lang(zh), :lang(ja), :lang(ko)) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
 .marketing-site h1 {
   font-size: clamp(42px, 5.7vw, 82px);
 }
@@ -290,6 +294,7 @@ html[data-theme] body {
   display: none;
   border: 1px solid var(--mk-line);
   border-radius: 50%;
+  min-width: 44px;
   width: 44px;
   height: 44px;
   background: transparent;
@@ -798,14 +803,54 @@ html[data-theme] body {
 .mk-footer-grid > .mk-brand {
   align-self: start;
 }
+.mk-footer-settings,
+.mk-footer-bottom {
+  font-size: 13px;
+  color: var(--mk-muted);
+}
+.mk-footer-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 64px;
+}
+.mk-footer-settings > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 100%;
+  height: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--mk-line);
+  border-radius: var(--mk-radius-pill);
+  background: transparent;
+}
+.mk-footer-settings > button:hover,
+.mk-footer-settings > button[data-state="open"] {
+  background: var(--mk-surface);
+}
 .mk-footer-bottom {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
   padding-top: 24px;
-  margin-top: 64px;
-  font-size: 13px;
-  color: var(--mk-muted);
+}
+.mk-footer-bottom > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  white-space: nowrap;
+}
+.mk-footer-bottom > a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 .mk-page-intro {
   text-align: center;
@@ -1494,8 +1539,9 @@ html[data-theme] body {
   .mk-header {
     height: 72px;
   }
+  .mk-nav,
   .mk-nav-end {
-    gap: 12px;
+    gap: 8px;
   }
   .mk-brand {
     font-size: 18px;
@@ -1506,25 +1552,19 @@ html[data-theme] body {
     height: 30px;
     border-radius: 8px;
   }
+  .mk-nav .mk-brand {
+    min-width: 44px;
+  }
   .mk-nav-action {
-    padding: 10px 14px;
-    min-height: 44px;
+    padding-inline: 14px;
     font-size: 13px;
+    white-space: nowrap;
   }
-  .mk-nav-action .mk-arrow {
-    display: none;
-  }
+  .mk-nav .mk-brand > span,
+  .mk-nav-action .mk-arrow,
+  .mk-nav-end > .mk-theme-toggle,
   .mk-language {
     display: none;
-  }
-  .mk-nav-with-sign-in .mk-language {
-    display: flex;
-  }
-  .mk-nav-with-sign-in .mk-nav-end {
-    gap: 4px;
-  }
-  .mk-nav-with-sign-in .mk-nav-action {
-    padding: 6px;
   }
   .mk-mobile-menu {
     inset: 72px 0 0;
@@ -1704,10 +1744,13 @@ html[data-theme] body {
     grid-column: 1 / -1;
     grid-row: auto;
   }
+  .mk-footer-settings {
+    margin-top: 40px;
+  }
   .mk-footer-bottom {
     flex-direction: column;
+    align-items: flex-start;
     gap: 12px;
-    margin-top: 40px;
   }
   .mk-footer-grid > div a {
     min-height: 44px;
@@ -1938,19 +1981,6 @@ html[data-theme] body {
     width: calc(50% - 12px);
     max-width: 180px;
   }
-  .mk-nav {
-    gap: 8px;
-  }
-  .mk-nav-end {
-    gap: 8px;
-  }
-  .mk-menu-toggle {
-    width: 40px;
-    height: 44px;
-  }
-  .mk-nav-action {
-    padding-inline: 12px;
-  }
   .mk-demo-tabs button {
     min-height: 44px;
   }
@@ -2032,6 +2062,9 @@ html[data-theme] body {
   margin-bottom: 24px;
 }
 @media (min-width: 768px) {
+  .mk-nav-mobile-only {
+    display: none;
+  }
   .mk-price-card > .mk-card-top {
     min-height: 42px;
   }
@@ -2058,15 +2091,6 @@ html[data-theme] body {
 }
 .mk-footer-grid > div a {
   min-height: 44px;
-}
-.mk-menu-toggle {
-  min-width: 44px;
-  width: 44px;
-}
-@media (max-width: 380px) {
-  .mk-nav .mk-brand > span {
-    display: none;
-  }
 }
 .mk-brand {
   min-height: 44px;
@@ -2436,12 +2460,6 @@ html[data-theme] body {
   height: auto;
 }
 
-@media (max-width: 480px) {
-  .mk-header .mk-brand > span {
-    display: none;
-  }
-}
-
 /* Give the two scan workflows equal space and keep complete card rows. */
 @media (min-width: 724px) {
   .mk-feature-grid[data-count="2"] {
@@ -2467,10 +2485,6 @@ html[data-theme] body {
   max-width: 800px;
   width: 100%;
   margin-inline: auto;
-}
-html[lang^="zh"] .mk-page-intro h1 {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
 }
 .mk-feature-explainer-copy > p + .mk-text-link {
   margin-block-start: 24px;

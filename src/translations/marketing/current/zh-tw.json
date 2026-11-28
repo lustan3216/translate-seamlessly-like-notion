@@ -993,6 +993,54 @@
     "freeAccess": "免費體驗"
   },
   "extras": {
+    "hardLanguages": {
+      "eyebrow": "語言深度",
+      "title": "文法再難的語言，\n也翻得自然。",
+      "body": "俄語的格、韓語的敬語、阿拉伯語的雙數、芬蘭語的格變化。AnyTranslator 不是把字一個一個換過去，而是照那個語言本來的說法，重新說一遍。",
+      "sourceLabel": "原文",
+      "literalLabel": "逐字直譯",
+      "naturalLabel": "AnyTranslator",
+      "whyLabel": "難在哪",
+      "note": "例句是 AnyTranslator 文字翻譯的實際輸出（2026 年 11 月測試）。",
+      "examples": [
+        {
+          "id": "ru", "lang": "ru", "dir": "ltr",
+          "language": "俄語", "topic": "格與動詞的體",
+          "source": "我現在沒有時間，五分鐘後回電給你。",
+          "literal": "Я сейчас не имею время, после пять минута звоню тебе.",
+          "natural": "У меня сейчас нет времени, перезвоню тебе через пять минут.",
+          "highlights": ["нет времени", "перезвоню", "пять минут"],
+          "why": "「沒有」後面的名詞要變屬格，數字 5 後面要用複數屬格，「回電」用完成體的一個動詞就說完。"
+        },
+        {
+          "id": "ko", "lang": "ko", "dir": "ltr",
+          "language": "韓語", "topic": "敬語",
+          "source": "奶奶，您吃過飯了嗎？",
+          "literal": "할머니, 당신은 밥을 먹었어요?",
+          "natural": "할머니, 식사하셨어요?",
+          "highlights": ["식사하셨어요"],
+          "why": "對長輩不說「당신」，「吃飯」要換成敬語說法，動詞再加上表示尊敬的語尾。"
+        },
+        {
+          "id": "ar", "lang": "ar", "dir": "rtl",
+          "language": "阿拉伯語", "topic": "雙數與陰陽性",
+          "source": "我有兩個女兒，她們都是醫生。",
+          "literal": "عندي اثنان بنات، هم كلهم أطباء.",
+          "natural": "لدي ابنتان، وكلتاهما طبيبتان.",
+          "highlights": ["ابنتان", "كلتاهما", "طبيبتان"],
+          "why": "「兩個」不用數字，名詞本身變成雙數；「她們都」和「醫生」也要跟著變成陰性雙數。"
+        },
+        {
+          "id": "fi", "lang": "fi", "dir": "ltr",
+          "language": "芬蘭語", "topic": "格變化",
+          "source": "我把鑰匙忘在車裡了。",
+          "literal": "Minä unohdin avaimet autossa.",
+          "natural": "Unohdin avaimet autoon.",
+          "highlights": ["autoon"],
+          "why": "芬蘭語說東西「忘在哪裡」，用的是表示「進到裡面」的格，不是「在裡面」的格；主詞「我」也已經藏在動詞裡。"
+        }
+      ]
+    },
     "homeScenarios": [
       {
         "id": "travel-and-dining",

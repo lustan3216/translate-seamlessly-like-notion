@@ -209,12 +209,13 @@ export function MarketingNavigation({ liveMarketing = false, accountSession }: {
           <ThemeToggle />
           <LanguagePicker />
           {accountAction()}
-          {!webPlans && (
-            <Link className="mk-button mk-nav-action" to={href("/download")}>
-              {m("nav.download")}
-              <Arrow />
-            </Link>
-          )}
+          <Link
+            className={`mk-button mk-nav-action${webPlans ? " mk-nav-mobile-only" : ""}`}
+            to={href("/download")}
+          >
+            {m("nav.download")}
+            <Arrow />
+          </Link>
           <button
             id="mk-menu-toggle"
             className="mk-menu-toggle"
@@ -311,28 +312,26 @@ export function MarketingFooter() {
                   {key.startsWith("landing.") ? t(key) : m(key)}
                 </Link>
               ))}
-              {title === "footer.resources" && (
-                <>
-                  {!sharedAccountEnabled && (
-                    <a href={accountHref}>
-                      {creemCopy[currentLanguage.code].manageSubscription}
-                    </a>
-                  )}
-                  <a href="mailto:support@anytranslator.app">
-                    <span style={{ overflowWrap: "anywhere" }}>
-                      support@anytranslator.app
-                    </span>
-                  </a>
-                </>
+              {title === "footer.resources" && !sharedAccountEnabled && (
+                <a href={accountHref}>
+                  {creemCopy[currentLanguage.code].manageSubscription}
+                </a>
               )}
             </div>
           ))}
+        </div>
+        <div className="mk-footer-settings">
+          <LanguagePicker full inFooter />
+          <ThemeToggle labelled />
         </div>
         <div className="mk-footer-bottom">
           <span>
             © {new Date().getFullYear()} AnyTranslator. {m("footer.rights")}
           </span>
           <span>Shiny Technology Co., Ltd.</span>
+          <a href="mailto:support@anytranslator.app" dir="ltr">
+            support@anytranslator.app
+          </a>
         </div>
         <FooterMediaCredits language={currentLanguage.code} />
       </div>

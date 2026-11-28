@@ -993,6 +993,78 @@
     "freeAccess": "Kostenlos testen"
   },
   "extras": {
+    "hardLanguages": {
+      "eyebrow": "Sprachliche Feinheiten",
+      "title": "Komplexe Grammatik.\nNatürlich übersetzt.",
+      "body": "Russische Fälle, koreanische Höflichkeitsformen, der arabische Dual und die finnische Kasusbeugung. AnyTranslator gibt den Sinn so wieder, wie man ihn in der Zielsprache natürlich ausdrücken würde.",
+      "sourceLabel": "Originaltext",
+      "literalLabel": "Wortwörtliche Übersetzung",
+      "naturalLabel": "AnyTranslator",
+      "whyLabel": "Was ist daran schwierig?",
+      "note": "Die Beispiele stammen aus der Textübersetzung von AnyTranslator (getestet im November 2026).",
+      "examples": [
+        {
+          "id": "ru",
+          "lang": "ru",
+          "dir": "ltr",
+          "language": "Russisch",
+          "topic": "Kasus und Verbaspekt",
+          "source": "Ich habe jetzt keine Zeit, ich rufe dich in fünf Minuten zurück.",
+          "literal": "Я сейчас не имею время, после пять минута звоню тебе.",
+          "natural": "У меня сейчас нет времени, я перезвоню тебе через пять минут.",
+          "highlights": [
+            "нет времени",
+            "перезвоню",
+            "пять минут"
+          ],
+          "why": "Nach „нет“ steht das Nomen im Genitiv, nach der Zahl fünf im Genitiv Plural. Für „zurückrufen“ genügt ein einziges Verb im perfektiven Aspekt."
+        },
+        {
+          "id": "ko",
+          "lang": "ko",
+          "dir": "ltr",
+          "language": "Koreanisch",
+          "topic": "Höflichkeitsformen",
+          "source": "Oma, hast du schon gegessen?",
+          "literal": "할머니, 당신은 밥을 먹었어요?",
+          "natural": "할머니, 식사하셨어요?",
+          "highlights": [
+            "식사하셨어요"
+          ],
+          "why": "Gegenüber Älteren vermeidet man „당신“. Für „essen“ verwendet man die respektvolle Form „식사“ und fügt dem Verb die Endung „-시-“ als Zeichen des Respekts hinzu."
+        },
+        {
+          "id": "ar",
+          "lang": "ar",
+          "dir": "rtl",
+          "language": "Arabisch",
+          "topic": "Dual und grammatisches Geschlecht",
+          "source": "Ich habe zwei Töchter, sie sind beide Ärztinnen.",
+          "literal": "عندي اثنان بنات، هم كلهم أطباء.",
+          "natural": "لدي ابنتان، كلتاهما طبيبتان.",
+          "highlights": [
+            "ابنتان",
+            "كلتاهما",
+            "طبيبتان"
+          ],
+          "why": "Der Dual am Nomen drückt „zwei“ ohne Zahlwort aus. „Sie beide“ und „Ärztinnen“ stehen ebenfalls im Dual und sind feminin."
+        },
+        {
+          "id": "fi",
+          "lang": "fi",
+          "dir": "ltr",
+          "language": "Finnisch",
+          "topic": "Kasusbeugung",
+          "source": "Ich habe meinen Schlüssel im Auto vergessen.",
+          "literal": "Minä unohdin avaimet autossa.",
+          "natural": "Unohdin avaimeni autoon.",
+          "highlights": [
+            "autoon"
+          ],
+          "why": "Wenn man im Finnischen sagt, wo man etwas vergessen hat, steht der Ort in der Form autoon, die sonst „ins Auto“ bedeutet. Autossa bedeutet „im Auto“."
+        }
+      ]
+    },
     "homeScenarios": [
       {
         "id": "travel-and-dining",

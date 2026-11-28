@@ -20,7 +20,7 @@ export function MarketingThemeProvider({ children, forcedTheme }: { children: Re
   );
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ labelled = false }: { labelled?: boolean }) {
   const { currentLanguage } = useLanguage();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -28,17 +28,19 @@ export default function ThemeToggle() {
 
   const copy = getCurrentMainCopy(currentLanguage.code).extras.theme;
   const dark = mounted && resolvedTheme === "dark";
+  const action = dark ? copy.lightAction : copy.darkAction;
   return (
     <button
       type="button"
       className="mk-theme-toggle"
-      data-testid="theme-toggle"
-      aria-label={copy.darkMode}
-      aria-pressed={mounted ? dark : undefined}
-      title={dark ? copy.lightAction : copy.darkAction}
+      data-testid={labelled ? "theme-toggle-footer" : "theme-toggle"}
+      aria-label={labelled ? undefined : copy.darkMode}
+      aria-pressed={!labelled && mounted ? dark : undefined}
+      title={action}
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
-      <HugeIcon name="moon" className="mk-theme-icon" />
+      <HugeIcon name="moon" className={labelled ? undefined : "mk-theme-icon"} />
+      {labelled && <span>{action}</span>}
     </button>
   );
 }

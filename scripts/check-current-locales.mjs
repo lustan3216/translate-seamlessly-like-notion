@@ -21,8 +21,10 @@ function compare(value, reference, label) {
     if (label.endsWith(".id")) assert.equal(value, reference, `Changed stable ID: ${label}`);
   } else if (Array.isArray(reference)) {
     assert.ok(Array.isArray(value), `Expected array: ${label}`);
-    assert.equal(value.length, reference.length, `Missing list items: ${label}`);
-    reference.forEach((item, index) => compare(value[index], item, `${label}.${index}`));
+    const highlights = /\.extras\.hardLanguages\.examples\.\d+\.highlights$/.test(label);
+    if (highlights) assert.ok(value.length > 0, `Missing highlights: ${label}`);
+    else assert.equal(value.length, reference.length, `Missing list items: ${label}`);
+    value.forEach((item, index) => compare(item, reference[highlights ? 0 : index], `${label}.${index}`));
   } else {
     const keys = Object.keys(reference).sort();
     assert.deepEqual(Object.keys(value).sort(), keys, `Translation key coverage: ${label}`);
@@ -33,7 +35,11 @@ assert.deepEqual(Object.keys(returnCopy).sort(), SITE_LOCALES.map(({ code }) => 
 for (const [locale, copy] of Object.entries(returnCopy)) compare(copy, returnCopy.en, `${locale}.billingReturn`);
 const packs = Object.fromEntries(SITE_LOCALES.map(({ code }) => {
   const copy = readJson(`src/translations/marketing/current/${code}.json`);
-  compare(copy, source, code);
+  const reference = ["fi", "ko", "ru"].includes(code) ? structuredClone(source) : source;
+  if (reference !== source) {
+    reference.extras.hardLanguages.examples.find(({ id }) => id === code).id = "pl";
+  }
+  compare(copy, reference, code);
   return [code, copy];
 }));
 const legalPacks = Object.fromEntries(SITE_LOCALES.map(({ code }) => {

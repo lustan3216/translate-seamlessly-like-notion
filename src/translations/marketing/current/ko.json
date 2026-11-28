@@ -993,6 +993,79 @@
     "freeAccess": "무료 체험"
   },
   "extras": {
+    "hardLanguages": {
+      "eyebrow": "언어의 깊이",
+      "title": "문법이 까다로워도,\n번역은 자연스럽게.",
+      "body": "러시아어의 격, 폴란드어의 수사, 아랍어의 쌍수, 핀란드어의 격 변화. AnyTranslator는 각 언어에서 실제로 쓰는 자연스러운 표현으로 문장의 뜻을 전합니다.",
+      "sourceLabel": "원문",
+      "literalLabel": "단어별 직역",
+      "naturalLabel": "AnyTranslator",
+      "whyLabel": "어디가 어려울까요?",
+      "note": "예문은 AnyTranslator 텍스트 번역이 실제로 생성한 결과입니다(2026년 11월 테스트).",
+      "examples": [
+        {
+          "id": "ru",
+          "lang": "ru",
+          "dir": "ltr",
+          "language": "러시아어",
+          "topic": "격과 동사의 상",
+          "source": "지금은 시간이 없으니 5분 뒤에 다시 전화할게.",
+          "literal": "Я сейчас не имею время, после пять минута звоню тебе.",
+          "natural": "Сейчас нет времени, поэтому перезвоню через 5 минут.",
+          "highlights": [
+            "нет времени",
+            "перезвоню",
+            "5 минут"
+          ],
+          "why": "‘없다’를 뜻하는 нет 다음에 오는 명사는 속격, 숫자 5 다음에 오는 명사는 복수 속격이 됩니다. ‘다시 전화하다’는 완료상 동사 하나로 표현합니다."
+        },
+        {
+          "id": "pl",
+          "lang": "pl",
+          "dir": "ltr",
+          "language": "폴란드어",
+          "topic": "수사와 부정",
+          "source": "나는 오빠가 두 명 있고, 여자 형제는 없어.",
+          "literal": "Ja mam dwa starszy brat, nie mam siostra.",
+          "natural": "Mam dwóch starszych braci i nie mam sióstr.",
+          "highlights": [
+            "dwóch starszych braci",
+            "sióstr"
+          ],
+          "why": "이 문장에서는 남성을 가리키는 명사를 셀 때 두 명을 뜻하는 수사가 dwóch 형태가 되고, 뒤따르는 명사는 속격(braci)이 됩니다. ‘없다’라는 부정 표현 뒤에서도 속격(sióstr)을 씁니다."
+        },
+        {
+          "id": "ar",
+          "lang": "ar",
+          "dir": "rtl",
+          "language": "아랍어",
+          "topic": "쌍수와 문법적 성",
+          "source": "나는 딸이 둘 있는데, 둘 다 의사야.",
+          "literal": "عندي اثنان بنات، هم كلهم أطباء.",
+          "natural": "لدي ابنتان، وكلتاهما طبيبتان.",
+          "highlights": [
+            "ابنتان",
+            "كلتاهما",
+            "طبيبتان"
+          ],
+          "why": "명사를 쌍수형으로 바꾸면 ‘두 명’이라는 뜻이 담깁니다. ‘두 사람 모두’와 ‘의사’에 해당하는 표현도 여성 쌍수형을 씁니다."
+        },
+        {
+          "id": "fi",
+          "lang": "fi",
+          "dir": "ltr",
+          "language": "핀란드어",
+          "topic": "격 변화",
+          "source": "차에 열쇠를 두고 왔어요.",
+          "literal": "Minä unohdin avaimet autossa.",
+          "natural": "Jätin avaimet autoon.",
+          "highlights": [
+            "autoon"
+          ],
+          "why": "핀란드어에서 물건을 잊고 왔거나 두고 온 장소는 ‘안으로’를 나타내는 격(autoon)으로 표현합니다. ‘안에’를 나타내는 형태는 autossa입니다."
+        }
+      ]
+    },
     "homeScenarios": [
       {
         "id": "travel-and-dining",

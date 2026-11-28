@@ -24,6 +24,7 @@ import { localeForCode } from "@/lib/site-config.mjs";
 import currentPricing from "@/data/main-pricing.json";
 import screenTranslationExample from "@/data/screen-translation-example.json";
 import { ProductStoryPanels } from "@/components/marketing/ProductStoryPanels";
+import { HardLanguages } from "@/components/marketing/HardLanguages";
 import MacDownloadArt from "@/components/marketing/MacDownloadArt";
 import { CustomerRecommendations, AskAiPanel } from "@/components/marketing/CustomerRecommendations";
 import "@/home-scenarios.css";
@@ -337,6 +338,7 @@ export function HomePage() {
           )}
         </div>
       </section>
+      <HardLanguages />
         <>
           <ProductStoryPanels panel="menu" />
           {homeScenarioGroups.map((group) => (
