@@ -920,6 +920,78 @@
     "freeAccess": "Essai gratuit"
   },
   "extras": {
+    "hardLanguages": {
+      "eyebrow": "Nuances des langues",
+      "title": "Même avec une grammaire complexe,\nla traduction reste naturelle.",
+      "body": "Les cas du russe, les formes honorifiques du coréen, le duel de l’arabe et les déclinaisons du finnois. AnyTranslator reformule le message comme on le dirait dans chaque langue.",
+      "sourceLabel": "Texte original",
+      "literalLabel": "Mot à mot",
+      "naturalLabel": "AnyTranslator",
+      "whyLabel": "Où est la difficulté ?",
+      "note": "Ces exemples ont été obtenus avec la fonction de traduction de texte d’AnyTranslator (tests de novembre 2026).",
+      "examples": [
+        {
+          "id": "ru",
+          "lang": "ru",
+          "dir": "ltr",
+          "language": "Russe",
+          "topic": "Cas et aspect verbal",
+          "source": "Je n'ai pas le temps maintenant, je te rappelle dans cinq minutes.",
+          "literal": "Я сейчас не имею время, после пять минута звоню тебе.",
+          "natural": "У меня сейчас нет времени, я перезвоню тебе через пять минут.",
+          "highlights": [
+            "нет времени",
+            "перезвоню",
+            "пять минут"
+          ],
+          "why": "Après нет (« ne pas avoir »), le nom se met au génitif. Après 5, il se met au génitif pluriel. Un seul verbe à l’aspect perfectif suffit pour dire « rappeler »."
+        },
+        {
+          "id": "ko",
+          "lang": "ko",
+          "dir": "ltr",
+          "language": "Coréen",
+          "topic": "Formes honorifiques",
+          "source": "Grand-mère, as-tu mangé ?",
+          "literal": "할머니, 당신은 밥을 먹었어요?",
+          "natural": "할머니, 식사하셨어요?",
+          "highlights": [
+            "식사하셨어요"
+          ],
+          "why": "On évite 당신 quand on s’adresse à une personne plus âgée. Pour dire « manger » avec respect, on emploie une expression avec 식사 et on ajoute au verbe le suffixe honorifique -시-."
+        },
+        {
+          "id": "ar",
+          "lang": "ar",
+          "dir": "rtl",
+          "language": "Arabe",
+          "topic": "Duel et genre",
+          "source": "J'ai deux filles, elles sont toutes les deux médecins.",
+          "literal": "عندي اثنان بنات، هم كلهم أطباء.",
+          "natural": "لدي ابنتان، كلتاهما طبيبتان.",
+          "highlights": [
+            "ابنتان",
+            "كلتاهما",
+            "طبيبتان"
+          ],
+          "why": "Le nom « filles » prend la forme du duel, qui exprime à elle seule le nombre deux. « Toutes les deux » et « médecins » se mettent aussi au duel féminin."
+        },
+        {
+          "id": "fi",
+          "lang": "fi",
+          "dir": "ltr",
+          "language": "Finnois",
+          "topic": "Déclinaisons",
+          "source": "J'ai oublié mes clés dans la voiture.",
+          "literal": "Minä unohdin avaimet autossa.",
+          "natural": "Unohdin avaimeni autoon.",
+          "highlights": [
+            "autoon"
+          ],
+          "why": "Pour dire où l’on a oublié un objet, le finnois emploie le cas qui indique un mouvement vers l’intérieur (autoon). Autossa indique qu’une chose se trouve à l’intérieur."
+        }
+      ]
+    },
     "homeScenarios": [
       {
         "id": "travel-and-dining",

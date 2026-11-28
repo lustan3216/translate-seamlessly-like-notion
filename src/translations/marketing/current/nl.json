@@ -920,6 +920,78 @@
     "freeAccess": "Gratis proberen"
   },
   "extras": {
+    "hardLanguages": {
+      "eyebrow": "Taal in detail",
+      "title": "Moeilijke grammatica.\nNatuurlijke vertalingen.",
+      "body": "Russische naamvallen, Koreaanse beleefdheidsvormen, het Arabische tweevoud en de Finse naamvalsuitgangen. AnyTranslator geeft de betekenis weer zoals je die in de doeltaal van nature zou uitdrukken.",
+      "sourceLabel": "Originele tekst",
+      "literalLabel": "Woord voor woord",
+      "naturalLabel": "AnyTranslator",
+      "whyLabel": "Wat maakt dit lastig?",
+      "note": "De voorbeelden komen rechtstreeks uit de tekstvertaling van AnyTranslator (getest in november 2026).",
+      "examples": [
+        {
+          "id": "ru",
+          "lang": "ru",
+          "dir": "ltr",
+          "language": "Russisch",
+          "topic": "Naamvallen en verbaal aspect",
+          "source": "Ik heb nu geen tijd, ik bel je over vijf minuten terug.",
+          "literal": "Я сейчас не имею время, после пять минута звоню тебе.",
+          "natural": "У меня сейчас нет времени, я перезвоню тебе через пять минут.",
+          "highlights": [
+            "нет времени",
+            "перезвоню",
+            "пять минут"
+          ],
+          "why": "Na «нет» krijgt het zelfstandig naamwoord de genitief, na het telwoord vijf de genitief meervoud. Voor ‘terugbellen’ volstaat één werkwoord met perfectief aspect."
+        },
+        {
+          "id": "ko",
+          "lang": "ko",
+          "dir": "ltr",
+          "language": "Koreaans",
+          "topic": "Beleefdheidsvormen",
+          "source": "Oma, heeft u al gegeten?",
+          "literal": "할머니, 당신은 밥을 먹었어요?",
+          "natural": "할머니, 식사하셨어요?",
+          "highlights": [
+            "식사하셨어요"
+          ],
+          "why": "Tegen ouderen gebruik je «당신» niet als aanspreekvorm. Voor ‘eten’ gebruik je de beleefde vorm «식사» en voeg je «-시-» aan het werkwoord toe om respect te tonen."
+        },
+        {
+          "id": "ar",
+          "lang": "ar",
+          "dir": "rtl",
+          "language": "Arabisch",
+          "topic": "Tweevoud en grammaticaal geslacht",
+          "source": "Ik heb twee dochters, zij zijn allebei arts.",
+          "literal": "عندي اثنان بنات، هم كلهم أطباء.",
+          "natural": "لدي ابنتان، كلتاهما طبيبتان.",
+          "highlights": [
+            "ابنتان",
+            "كلتاهما",
+            "طبيبتان"
+          ],
+          "why": "De tweevoudsvorm van het zelfstandig naamwoord drukt ‘twee’ uit zonder telwoord. Ook ‘zij allebei’ en ‘artsen’ krijgen een vrouwelijke tweevoudsvorm."
+        },
+        {
+          "id": "fi",
+          "lang": "fi",
+          "dir": "ltr",
+          "language": "Fins",
+          "topic": "Naamvalsuitgangen",
+          "source": "Ik ben mijn sleutels in de auto vergeten.",
+          "literal": "Minä unohdin avaimet autossa.",
+          "natural": "Unohdin avaimeni autoon.",
+          "highlights": [
+            "autoon"
+          ],
+          "why": "Als je in het Fins zegt waar je iets bent vergeten, gebruik je autoon, met de naamval voor ‘de auto in’. Autossa is de vorm voor ‘in de auto’."
+        }
+      ]
+    },
     "homeScenarios": [
       {
         "id": "travel-and-dining",
