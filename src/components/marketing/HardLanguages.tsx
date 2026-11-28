@@ -237,15 +237,13 @@ function LanguageStage({ copy, language }: { copy: HardLanguagesCopy; language: 
   const { examples } = copy;
   const stageRef = useRef<HTMLDivElement>(null);
   const tabsRef = useRef<HTMLDivElement>(null);
-  const tabsViewportRef = useRef<HTMLDivElement>(null);
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const buttonsRef = useRef<(HTMLButtonElement | null)[]>([]);
   const motion = useStageMotion(stageRef);
-  const [autoplay, setAutoplay] = useState(true);
   const [selection, setSelection] = useState({
-    index: 0, previous: -1, revision: 0, animated: false, previousAnimated: false, manual: false,
+    index: 0, previous: -1, revision: 0, animated: false, previousAnimated: false,
   });
-  const { index, previous, revision, animated, previousAnimated, manual } = selection;
+  const { index, previous, revision, animated, previousAnimated } = selection;
   const selected = examples[index];
 
   useEffect(() => {
@@ -256,41 +254,32 @@ function LanguageStage({ copy, language }: { copy: HardLanguagesCopy; language: 
 
   useEffect(() => {
     const tabs = tabsRef.current;
-    const viewport = tabsViewportRef.current;
     const indicator = indicatorRef.current;
     const button = buttonsRef.current[index];
-    if (!tabs || !viewport || !indicator || !button) return;
+    if (!tabs || !indicator || !button) return;
 
     const positionIndicator = () => {
-      indicator.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px) scaleX(${button.offsetWidth / 80})`;
+      indicator.style.transform = `translate(${button.offsetLeft}px, ${button.offsetTop}px)`;
+      indicator.style.width = `${button.offsetWidth}px`;
       indicator.style.height = `${button.offsetHeight}px`;
       tabs.dataset.indicator = "ready";
-
-      const selectedBounds = button.getBoundingClientRect();
-      const visibleBounds = viewport.getBoundingClientRect();
-      const left = Math.min(0, selectedBounds.left - visibleBounds.left - 5);
-      const right = Math.max(0, selectedBounds.right - visibleBounds.right + 5);
-      if (left || right) viewport.scrollBy({ left: left || right, behavior: "instant" });
     };
     positionIndicator();
 
     if (typeof ResizeObserver === "undefined") return;
     const observer = new ResizeObserver(positionIndicator);
     observer.observe(tabs);
-    observer.observe(viewport);
     for (const tab of buttonsRef.current) if (tab) observer.observe(tab);
     return () => observer.disconnect();
   }, [index]);
 
-  function selectLanguage(next: number, byUser: boolean) {
-    if (byUser) setAutoplay(false);
+  function selectLanguage(next: number) {
     setSelection((current) => current.index === next ? current : {
       index: next,
       previous: motion.enabled ? current.index : -1,
       revision: current.revision + 1,
       animated: motion.enabled,
       previousAnimated: current.animated,
-      manual: byUser,
     });
   }
 
@@ -309,8 +298,8 @@ function LanguageStage({ copy, language }: { copy: HardLanguagesCopy; language: 
       default: return;
     }
     event.preventDefault();
-    buttonsRef.current[next]?.focus({ preventScroll: true });
-    selectLanguage(next, true);
+    buttonsRef.current[next]?.focus();
+    selectLanguage(next);
   }
 
   return (
@@ -328,7 +317,7 @@ function LanguageStage({ copy, language }: { copy: HardLanguagesCopy; language: 
           <p className="mk-eyebrow mk-hard-entry" style={withDelay(0)}>{copy.eyebrow}</p>
           <h2 id="mk-hard-title" className="mk-hard-entry" style={withDelay(70)}>{copy.title}</h2>
           <p className="mk-hard-entry" style={withDelay(140)}>{copy.body}</p>
-          <div className="mk-hard-tabs-viewport mk-hard-entry" ref={tabsViewportRef} style={withDelay(210)}>
+          <div className="mk-hard-tabs-viewport mk-hard-entry" style={withDelay(210)}>
             <div className="mk-demo-tabs mk-hard-tabs" ref={tabsRef} role="tablist" aria-label={copy.eyebrow}>
               <span className="mk-hard-indicator" ref={indicatorRef} aria-hidden="true" />
               {examples.map(({ id, language: label }, tabIndex) => (
@@ -341,17 +330,10 @@ function LanguageStage({ copy, language }: { copy: HardLanguagesCopy; language: 
                   tabIndex={index === tabIndex ? 0 : -1}
                   aria-selected={index === tabIndex}
                   aria-controls="mk-hard-example"
-                  onClick={() => selectLanguage(tabIndex, true)}
+                  onClick={() => selectLanguage(tabIndex)}
                   onKeyDown={(event) => handleTabKey(event, tabIndex)}
                 >
                   {label}
-                  {index === tabIndex && autoplay && motion.enabled && (
-                    <span
-                      className="mk-hard-progress"
-                      aria-hidden="true"
-                      onAnimationEnd={() => selectLanguage((index + 1) % examples.length, false)}
-                    />
-                  )}
                 </button>
               ))}
             </div>
@@ -367,7 +349,7 @@ function LanguageStage({ copy, language }: { copy: HardLanguagesCopy; language: 
             role="tabpanel"
             tabIndex={0}
             aria-labelledby={`mk-hard-tab-${selected.id}`}
-            aria-live={manual ? "polite" : "off"}
+            aria-live="polite"
             aria-atomic="true"
           >
             {examples.map((example, exampleIndex) => {

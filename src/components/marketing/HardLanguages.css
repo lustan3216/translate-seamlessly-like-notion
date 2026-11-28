@@ -72,13 +72,18 @@
 
 .mk-hard-tabs-viewport {
   margin-inline: -6px;
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
 }
 
-.mk-hard-tabs-viewport::-webkit-scrollbar {
-  display: none;
+@media (min-width: 768px) {
+  .mk-hard-tabs-viewport {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .mk-hard-tabs-viewport::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .mk-hard .mk-hard-tabs {
@@ -94,8 +99,31 @@
   position: relative;
   flex: none;
   min-height: 44px;
-  color: var(--mk-ink);
+  color: var(--mk-muted);
   white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mk-hard .mk-hard-tabs button,
+.mk-hard .mk-hard-tabs button:hover {
+  border-color: transparent;
+}
+
+.mk-hard .mk-hard-tabs button[aria-selected="false"]:hover {
+  color: var(--mk-ink);
+}
+
+.mk-hard .mk-hard-tabs button:focus-visible {
+  outline: 2px solid var(--mk-focus);
+  outline-offset: 2px;
+}
+
+.mk-hard .mk-hard-tabs button:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.mk-hard .mk-hard-tabs button:active:not(:disabled) {
+  transform: none;
 }
 
 .mk-hard .mk-hard-tabs button[aria-selected="true"] {
@@ -112,32 +140,13 @@
   display: none;
   inset-block-start: 0;
   left: 0;
-  inline-size: 80px;
   border-radius: var(--mk-radius-pill);
   background: var(--mk-ink);
   pointer-events: none;
-  transform-origin: left center;
 }
 
 .mk-hard-tabs[data-indicator="ready"] .mk-hard-indicator {
   display: block;
-}
-
-.mk-hard-progress {
-  position: absolute;
-  inset-inline: 12px;
-  inset-block-end: 5px;
-  block-size: 1px;
-  border-radius: var(--mk-radius-pill);
-  background: currentColor;
-  opacity: 0.65;
-  transform: scaleX(0);
-  transform-origin: left center;
-  pointer-events: none;
-}
-
-.mk-hard-progress:dir(rtl) {
-  transform-origin: right center;
 }
 
 .mk-hard-focus {
@@ -162,7 +171,7 @@
   overflow-wrap: anywhere;
 }
 
-/* Inactive cards reserve the tallest card's height at the current width. */
+/* On desktop, inactive cards reserve the tallest card's height at the current width. */
 .mk-hard-example:not([data-layer="current"]) {
   visibility: hidden;
   pointer-events: none;
@@ -363,10 +372,6 @@
   to { transform: translateX(-50%); }
 }
 
-@keyframes mk-hard-progress {
-  to { transform: scaleX(1); }
-}
-
 @keyframes mk-hard-out {
   to { opacity: 0; transform: translateY(-3px); }
 }
@@ -417,7 +422,7 @@
   }
 
   .mk-hard-indicator {
-    transition: transform calc(320ms * var(--mk-hard-speed)) ease-out;
+    transition: transform 320ms ease-out, width 320ms ease-out;
   }
 
   .mk-hard-band-choices span {
@@ -429,14 +434,6 @@
     transition: opacity 500ms ease;
   }
 
-  .mk-hard-progress {
-    animation: mk-hard-progress 6s linear both paused;
-  }
-
-  .mk-hard-stage[data-running="true"]:not(:focus-within) .mk-hard-progress {
-    animation-play-state: running;
-  }
-
   .mk-hard-band .mk-hard-drift {
     animation: mk-hard-drift var(--mk-hard-drift-duration) linear infinite
       var(--mk-hard-drift-direction) paused;
@@ -445,12 +442,6 @@
   .mk-hard-stage[data-running="true"] .mk-hard-band .mk-hard-drift {
     animation-play-state: running;
     will-change: transform;
-  }
-
-  @media (any-hover: hover) {
-    .mk-hard-stage[data-running="true"]:hover .mk-hard-progress {
-      animation-play-state: paused;
-    }
   }
 
   @media (min-width: 768px) {
@@ -562,6 +553,33 @@
 @media (max-width: 767px) {
   .mk-hard {
     --mk-hard-speed: 0.7;
+  }
+
+  .mk-hard .mk-hard-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+    inline-size: auto;
+  }
+
+  .mk-hard .mk-hard-tabs button {
+    max-inline-size: 100%;
+    white-space: normal;
+  }
+
+  .mk-hard-focus {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .mk-hard-example[data-layer="hidden"] {
+    display: none;
+  }
+
+  .mk-hard-example[data-layer="exit"] {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
   }
 }
 
