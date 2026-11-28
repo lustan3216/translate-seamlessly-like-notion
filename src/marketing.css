@@ -36,10 +36,13 @@ html[data-theme] body {
     "Segoe UI",
     sans-serif;
   isolation: isolate;
-  overflow-x: clip;
   overflow-wrap: anywhere;
   font-size: 16px;
   line-height: 1.6;
+}
+/* Clip sideways overflow at the root: an overflow-x: clip ancestor makes iOS Safari jitter the sticky header while scrolling. */
+html:has(.marketing-site) {
+  overflow-x: clip;
 }
 .marketing-site * {
   box-sizing: border-box;
