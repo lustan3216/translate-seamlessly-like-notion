@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
 import type { CurrentCopy } from "@/data/current-copy";
 import { useMarketing } from "./MarketingShell";
 import "./HardLanguages.css";
@@ -6,96 +6,108 @@ import "./HardLanguages.css";
 type HardLanguagesCopy = CurrentCopy["extras"]["hardLanguages"];
 type Example = HardLanguagesCopy["examples"][number];
 
-// The last columns place each phrase in the backdrop.
-const backgroundWords = [
-  ["ru", "Привет · Спасибо · Добро пожаловать", "choice"],
-  ["ar", "مرحبا · شكرًا · أهلًا وسهلًا", "choice"],
-  ["hi", "नमस्ते · धन्यवाद · स्वागत है", "mid", { x: 85, y: 5, size: 74 }],
-  ["th", "สวัสดี · ขอบคุณ · ยินดีต้อนรับ", "far", { x: 51, y: 80, size: 16 }],
-  ["ko", "안녕하세요 · 감사합니다 · 환영합니다", "choice"],
-  ["ja", "こんにちは · ありがとう · ようこそ", "top"],
-  ["he", "שלום · תודה · ברוכים הבאים", "mid", { x: 89, y: 31, size: 60 }],
-  ["ka", "გამარჯობა · მადლობა", "bottom"],
-  ["el", "Γεια σου · Ευχαριστώ", "far", { x: 75, y: 11, size: 14 }],
-  ["tr", "Merhaba · Teşekkürler · Hoş geldiniz", "mid", { x: 72, y: 89, size: 48 }],
-  ["vi", "Xin chào · Cảm ơn", "far", { x: 64, y: 48, size: 17 }],
-  ["fi", "Hei · Kiitos · Tervetuloa", "choice"],
-  ["hu", "Szia · Köszönöm", "far", { x: 25, y: 91, size: 16 }],
-  ["pl", "Cześć · Dziękuję · Witamy", "mid", { x: -2, y: 71, size: 50 }],
-  ["hy", "Բարև · Շնորհակալություն", "mid", { x: 90, y: 54, size: 68 }],
-  ["bn", "নমস্কার · ধন্যবাদ", "mid", { x: 0, y: -4, size: 56 }],
-  ["ta", "வணக்கம் · நன்றி", "mid", { x: -2, y: 37, size: 54 }],
-  ["zh-Hant", "你好 · 謝謝 · 歡迎", "mid", { x: 82, y: 73, size: 78 }],
-] as const;
+type WordSlots = Partial<Record<"desktop" | "tablet" | "mobile", [inset: string, size: number]>>;
+const backgroundWords: [lang: string, text: string, slots: WordSlots][] = [
+  ["ru", "Привет", { desktop: ["23px auto auto 4%", 34], tablet: ["12px auto auto 5%", 18], mobile: ["12px auto auto max(28px, 9%)", 18] }],
+  ["ar", "مرحبا", { desktop: ["auto auto 32px 21%", 38], tablet: ["auto auto 12px 42%", 19], mobile: ["auto auto 12px 43%", 19] }],
+  ["ko", "안녕하세요", { desktop: ["61px auto auto 23%", 22], tablet: ["12px 8% auto auto", 19], mobile: ["12px max(28px, 9%) auto auto", 17] }],
+  ["fi", "Hei · Kiitos", { desktop: ["auto auto 66px 5%", 19], tablet: ["auto auto 12px 6%", 18], mobile: ["auto auto 12px max(28px, 9%)", 16] }],
+  ["pl", "Cześć", { desktop: ["auto 5% 64px auto", 20], tablet: ["auto auto 12px 24%", 18], mobile: ["auto max(28px, 9%) 12px auto", 15] }],
+  ["ja", "ありがとう", { desktop: ["12px auto auto 43%", 64], tablet: ["12px auto auto 40%", 19], mobile: ["12px auto auto 37%", 18] }],
+  ["ka", "გამარჯობა", { desktop: ["auto auto 12px 40%", 64] }],
+  ["hi", "नमस्ते", { desktop: ["68px 5% auto auto", 18], tablet: ["15px auto auto 23%", 14] }],
+  ["he", "שלום", { desktop: ["17px 6% auto auto", 34], tablet: ["auto 8% 12px auto", 19] }],
+  ["zh-Hant", "你好", { desktop: ["44% 2.3% auto auto", 28], mobile: ["auto 25% 12px auto", 16] }],
+  ["hy", "Բարև", { desktop: ["auto 2% 31% auto", 20], mobile: ["12px auto auto 26%", 14] }],
+  ["el", "Γεια σου", { desktop: ["15% auto auto 34%", 14] }],
+  ["tr", "Merhaba", { desktop: ["auto 7% 16px auto", 32] }],
+  ["vi", "Xin chào", { desktop: ["auto 19% 62px auto", 16] }],
+  ["bn", "নমস্কার", { desktop: ["auto auto 15px 5%", 30] }],
+  ["th", "สวัสดี", { tablet: ["15px 29% auto auto", 14] }],
+  ["ta", "நன்றி", { tablet: ["auto 24% 12px auto", 17] }],
+  ["hu", "Szia", { tablet: ["auto auto 13px 60%", 17] }],
+];
 
-type BackdropWord = (typeof backgroundWords)[number];
-
-function LanguageWord({ word, active }: { word: BackdropWord; active?: boolean }) {
-  const [lang, text] = word;
-  return <span lang={lang} dir={lang === "ar" || lang === "he" ? "rtl" : "ltr"} data-active={active || undefined}>{text}</span>;
-}
-
-function DriftLine({ word, duration, reverse }: { word: BackdropWord; duration: number; reverse?: boolean }) {
-  return (
-    <div className="mk-hard-drift" style={{
-      "--mk-hard-drift-duration": `${duration}s`,
-      "--mk-hard-drift-direction": reverse ? "reverse" : "normal",
-    } as CSSProperties}>
-      <LanguageWord word={word} />
-      <LanguageWord word={word} />
-    </div>
-  );
-}
-
-function LanguageBands({ examples, activeLanguage }: { examples: Example[]; activeLanguage: string }) {
-  const split = Math.ceil(examples.length / 2);
+function StaticLanguageWords({ activeLanguage }: { activeLanguage: string }) {
   return (
     <div className="mk-hard-words" aria-hidden="true">
-      {(["top", "bottom"] as const).map((edge) => {
-        const bandWord = backgroundWords.find((word) => word[2] === edge)!;
-        const choices = edge === "top" ? examples.slice(0, split) : examples.slice(split);
+      {backgroundWords.map(([lang, text, slots]) => {
+        const style: Record<string, string> = {};
+        for (const [width, [inset, size]] of Object.entries(slots)) {
+          style[`--mk-hard-${width}-inset`] = inset;
+          style[`--mk-hard-${width}-size`] = `${size}px`;
+        }
         return (
-          <div className={`mk-hard-band mk-hard-band--${edge}`} key={edge}>
-            <div className="mk-hard-band-large">
-              <div className="mk-hard-near">
-                <DriftLine word={bandWord} duration={edge === "top" ? 112 : 136} reverse={edge === "bottom"} />
-              </div>
-            </div>
-            <div className="mk-hard-band-choices">
-              {choices.map(({ id, lang }) => {
-                const word = backgroundWords.find(([code]) => code === lang);
-                return word && <LanguageWord key={id} word={word} active={lang === activeLanguage} />;
-              })}
-            </div>
-          </div>
+          <span
+            className="mk-hard-word"
+            key={lang}
+            lang={lang}
+            dir={lang === "ar" || lang === "he" ? "rtl" : "ltr"}
+            data-widths={Object.keys(slots).join(" ")}
+            data-active={lang === activeLanguage || undefined}
+            style={style as CSSProperties}
+          >
+            {text}
+          </span>
         );
       })}
     </div>
   );
 }
 
-function LanguageBackdrop({ depth }: { depth: "far" | "mid" }) {
-  return (
-    <div className="mk-hard-words" aria-hidden="true">
-      <div className={`mk-hard-field mk-hard-field--${depth}`}>
-        {backgroundWords.filter((word) => word[2] === depth).map((word, index) => {
-          const [, , , position] = word;
-          const { x, y, size } = position!;
-          return (
-            <div className="mk-hard-field-line" key={word[0]} style={{
-              left: `${x}%`,
-              top: `${y}%`,
-              "--mk-hard-field-size": `${size}px`,
-            } as CSSProperties}>
-              {depth === "mid" && x >= 80
-                ? <DriftLine word={word} duration={92 + index * 6} reverse={index % 4 < 2} />
-                : <LanguageWord word={word} />}
-            </div>
-          );
-        })}
-      </div>
-    </div>
-  );
+const useBrowserLayoutEffect = typeof window === "undefined" ? useEffect : useLayoutEffect;
+
+function overlaps(a: DOMRect, b: DOMRect, gap = 0, verticalGap = gap) {
+  return a.left < b.right + gap && a.right > b.left - gap
+    && a.top < b.bottom + verticalGap && a.bottom > b.top - verticalGap;
+}
+
+function useFitStageWords(stageRef: RefObject<HTMLDivElement>, copy: HardLanguagesCopy) {
+  useBrowserLayoutEffect(() => {
+    const stage = stageRef.current;
+    const backdrop = stage?.querySelector<HTMLElement>(".mk-hard-words");
+    if (!stage || !backdrop) return;
+    const foreground = Array.from(stage.querySelectorAll(".mk-hard-intro > *, .mk-hard-focus"));
+    const words = Array.from(backdrop.children);
+
+    const fitWords = () => {
+      const bounds = stage.getBoundingClientRect();
+      const foregroundRects = foreground.map((element) => element.getBoundingClientRect());
+      const wordRects = words.map((word) => word.getBoundingClientRect());
+      const placed: DOMRect[] = [];
+      const hidden = wordRects.map((rect) => {
+        const { top, right, bottom, left, width, height } = rect;
+        const edge = 12;
+        const corner = edge + 16;
+        const nearVerticalEdge = top < bounds.top + corner || bottom > bounds.bottom - corner;
+        const nearSide = left < bounds.left + corner || right > bounds.right - corner;
+        if (!width || !height || (nearVerticalEdge && nearSide)
+          || left < bounds.left + edge || right > bounds.right - edge
+          || top < bounds.top + edge || bottom > bounds.bottom - edge) return true;
+
+        // Reserve the 8px gap throughout the foreground's 12px entry translation.
+        if (foregroundRects.some((foregroundRect) => overlaps(rect, foregroundRect, 8, 8 + 12))
+          || placed.some((placedRect) => overlaps(rect, placedRect))) return true;
+        placed.push(rect);
+        return false;
+      });
+
+      words.forEach((word, index) => word.toggleAttribute("data-hidden", hidden[index]));
+      backdrop.toggleAttribute("data-fitted", true);
+    };
+
+    fitWords();
+    const observer = typeof ResizeObserver !== "undefined" ? new ResizeObserver(fitWords) : undefined;
+    for (const element of [stage, ...foreground, ...words]) observer?.observe(element);
+    if (!observer) window.addEventListener("resize", fitWords);
+    let disposed = false;
+    void document.fonts?.ready.then(() => { if (!disposed) fitWords(); });
+    return () => {
+      disposed = true;
+      observer?.disconnect();
+      if (!observer) window.removeEventListener("resize", fitWords);
+    };
+  }, [stageRef, copy]);
 }
 
 function withDelay(ms: number): CSSProperties {
@@ -177,8 +189,6 @@ function LanguageExample({ example, copy, layer, animated, onExit }: {
 
 function useStageMotion(stageRef: RefObject<HTMLDivElement>) {
   const [enabled, setEnabled] = useState(false);
-  const [pageVisible, setPageVisible] = useState(false);
-  const [inView, setInView] = useState(false);
   const [entry, setEntry] = useState<"waiting" | "entering">();
 
   useEffect(() => {
@@ -186,7 +196,6 @@ function useStageMotion(stageRef: RefObject<HTMLDivElement>) {
     if (!stage) return;
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let entryObserver: IntersectionObserver | undefined;
-    const syncVisibility = () => setPageVisible(!document.hidden);
     const syncMotion = () => {
       setEnabled(!preference.matches);
       if (preference.matches) {
@@ -194,43 +203,34 @@ function useStageMotion(stageRef: RefObject<HTMLDivElement>) {
         setEntry(undefined);
       }
     };
-    syncVisibility();
     syncMotion();
-    document.addEventListener("visibilitychange", syncVisibility);
     preference.addEventListener("change", syncMotion);
 
-    let viewObserver: IntersectionObserver | undefined;
-    if (typeof IntersectionObserver !== "undefined") {
-      viewObserver = new IntersectionObserver(([record]) => setInView(record.intersectionRatio > 0), { threshold: [0, 0.001] });
-      viewObserver.observe(stage);
-
-      if (!preference.matches && stage.getBoundingClientRect().top >= window.innerHeight) {
-        setEntry("waiting");
-        entryObserver = new IntersectionObserver(([record], observer) => {
-          if (stage.contains(document.activeElement)) {
-            setEntry(undefined);
-          } else if (record.intersectionRatio >= 0.25) {
-            setEntry("entering");
-          } else if (record.isIntersecting && record.boundingClientRect.top < 0) {
-            setEntry(undefined);
-          } else {
-            return;
-          }
-          observer.disconnect();
-        }, { threshold: [0, 0.25] });
-        entryObserver.observe(stage);
-      }
+    if (typeof IntersectionObserver !== "undefined" && !preference.matches
+      && stage.getBoundingClientRect().top >= window.innerHeight) {
+      setEntry("waiting");
+      entryObserver = new IntersectionObserver(([record], observer) => {
+        if (stage.contains(document.activeElement)) {
+          setEntry(undefined);
+        } else if (record.intersectionRatio >= 0.25) {
+          setEntry("entering");
+        } else if (record.isIntersecting && record.boundingClientRect.top < 0) {
+          setEntry(undefined);
+        } else {
+          return;
+        }
+        observer.disconnect();
+      }, { threshold: [0, 0.25] });
+      entryObserver.observe(stage);
     }
 
     return () => {
-      viewObserver?.disconnect();
       entryObserver?.disconnect();
-      document.removeEventListener("visibilitychange", syncVisibility);
       preference.removeEventListener("change", syncMotion);
     };
   }, [stageRef]);
 
-  return { enabled, running: enabled && pageVisible && inView, entry };
+  return { enabled, entry };
 }
 
 function LanguageStage({ copy, language }: { copy: HardLanguagesCopy; language: string }) {
@@ -240,6 +240,7 @@ function LanguageStage({ copy, language }: { copy: HardLanguagesCopy; language: 
   const indicatorRef = useRef<HTMLSpanElement>(null);
   const buttonsRef = useRef<(HTMLButtonElement | null)[]>([]);
   const motion = useStageMotion(stageRef);
+  useFitStageWords(stageRef, copy);
   const [selection, setSelection] = useState({
     index: 0, previous: -1, revision: 0, animated: false, previousAnimated: false,
   });
@@ -307,13 +308,10 @@ function LanguageStage({ copy, language }: { copy: HardLanguagesCopy; language: 
       <div
         className="mk-hard-stage mk-photo-stage"
         ref={stageRef}
-        data-running={motion.running || undefined}
         data-entry={motion.entry}
-        data-switched={revision > 0 || undefined}
       >
-        <LanguageBands examples={examples} activeLanguage={selected.lang} />
+        <StaticLanguageWords activeLanguage={selected.lang} />
         <div className="mk-hard-intro">
-          <LanguageBackdrop depth="far" />
           <p className="mk-eyebrow mk-hard-entry" style={withDelay(0)}>{copy.eyebrow}</p>
           <h2 id="mk-hard-title" className="mk-hard-entry" style={withDelay(70)}>{copy.title}</h2>
           <p className="mk-hard-entry" style={withDelay(140)}>{copy.body}</p>
@@ -341,7 +339,6 @@ function LanguageStage({ copy, language }: { copy: HardLanguagesCopy; language: 
           <p className="mk-hard-note mk-small mk-hard-entry" style={withDelay(280)}>{copy.note}</p>
         </div>
         <div className="mk-hard-card-area">
-          <LanguageBackdrop depth="mid" />
           <div
             id="mk-hard-example"
             className="mk-hard-focus mk-hard-entry"
