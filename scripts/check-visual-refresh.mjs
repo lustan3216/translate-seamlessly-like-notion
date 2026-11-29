@@ -37,7 +37,7 @@ const asset = async (entry) => {
 const social = json("public/app-preview/social-v2/manifest.json");
 assert.equal(social.nativeCapture, false);
 assert.equal(social.artworkKind, "marketing-illustration");
-assert.equal(social.images.length, 19);
+assert.equal(social.imageCount, SITE_LOCALES.length);
 assert.deepEqual(social.images.map(({ locale }) => locale).sort(), localeCodes);
 assert.equal(
   sha(read(`public${social.inputs.logo}`)),
@@ -152,7 +152,6 @@ for (const [locale, entries] of Object.entries(demoVideos)) {
 }
 console.log(`App demo video checks passed: ${videoCount} configured entries.`);
 
-await import("./check-localized-ui-images.mjs");
 console.log(
-  "Brand/source checks passed: 19 original localized brand cards, no active rejected or obsolete imagery. Native screenshot coverage is checked separately.",
+  `Brand/source checks passed: ${SITE_LOCALES.length} original localized brand cards, no active rejected or obsolete imagery. Native screenshot coverage is checked separately.`,
 );

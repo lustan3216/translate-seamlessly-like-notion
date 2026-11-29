@@ -1,13 +1,10 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { createServer } from 'vite';
+import { createPrerenderServer } from './create-prerender-server.mjs';
 import { SITE_ROUTES, localizedPath, outputPath, localesForPath } from '../src/lib/site-config.mjs';
 
-// Vite's build-time module loader emits jsxDEV, so use its matching React runtime.
-process.env.NODE_ENV = 'development';
-
 const template = await fs.readFile('dist/index.html', 'utf8');
-const server = await createServer({ mode: 'production', server: { middlewareMode: true }, appType: 'custom', optimizeDeps: { noDiscovery: true, include: [] }, ssr: { noExternal: ['react-helmet-async'] } });
+const server = await createPrerenderServer();
 const manifest = [];
 try {
   const { render } = await server.ssrLoadModule('/src/entry-server.tsx');

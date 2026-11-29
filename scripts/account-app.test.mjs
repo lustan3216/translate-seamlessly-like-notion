@@ -51,9 +51,9 @@ test("matches every App interface locale across case and separators, with an Eng
     fr: ["fr_FR", "fr_CA"], de: ["de_DE", "de_AT", "de_CH"], es: ["es_ES", "es_419"],
     it: ["it"], "pt-br": ["pt_BR", "pt_PT"], fi: ["fi"], da: ["da"], nl: ["nl_NL", "nl_BE"],
     no: ["nb"], sv: ["sv"], "zh-cn": ["zh_CN"], "zh-tw": ["zh_TW", "zh_HK"],
-    id: ["id"], vi: ["vi"], th: ["th"], ru: ["ru"],
+    id: ["id"], vi: ["vi"], th: ["th"], ru: ["ru"], uk: ["uk"],
   };
-  const fallback = "hi ar ar_EG bn ur fa pa sw tr fil ms ta pl uk ro si ne km el hu kk zu cs sr he bg hy sk ka lt lv et af sq az eu be bs ca hr gl gu kn mk ml mr sl te".split(" ");
+  const fallback = "hi ar ar_EG bn ur fa pa sw tr fil ms ta pl ro si ne km el hu kk zu cs sr he bg hy sk ka lt lv et af sq az eu be bs ca hr gl gu kn mk ml mr sl te".split(" ");
   assert.deepEqual(Object.keys(mapped).sort(), SITE_LOCALES.map(({ code }) => code).sort());
   assert.equal(new Set([...Object.values(mapped).flat(), ...fallback]).size, 76);
 

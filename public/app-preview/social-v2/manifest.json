@@ -14,7 +14,7 @@
       "/app-preview/icons/book.svg"
     ]
   },
-  "imageCount": 19,
+  "imageCount": 20,
   "images": [
     {
       "locale": "en",
@@ -462,6 +462,30 @@
       "bytes": 41401,
       "sha256": "5c91e0e103e48ab29c9973599709e07dcc1b13d220f4409e6c95b1bda998d4d8",
       "sourceSHA256": "ceb099caf46b2676a5788208f74d565ac986da4f227fe95ce6acf137a99135bb",
+      "copyKeys": [
+        "hero.eyebrow",
+        "hero.title",
+        "hero.accent",
+        "feature.voice",
+        "feature.photos",
+        "feature.chat",
+        "feature.widget"
+      ]
+    },
+    {
+      "locale": "uk",
+      "languageTag": "uk-UA",
+      "artworkKind": "marketing-illustration",
+      "nativeCapture": false,
+      "src": "/app-preview/social-v2/uk.jpg",
+      "source": "/app-preview/social-v2/uk.svg",
+      "width": 1200,
+      "height": 630,
+      "fontFamily": "Arial",
+      "headlineSize": 70,
+      "bytes": 39683,
+      "sha256": "1163af694ae2dc87ce0b9d2830a273efd52f790df8fbe1ab3938d94499676e28",
+      "sourceSHA256": "bf9926b6a84d0242eef076a727642670bbdc09d14c8ad347a3627f8a0bb2a622",
       "copyKeys": [
         "hero.eyebrow",
         "hero.title",

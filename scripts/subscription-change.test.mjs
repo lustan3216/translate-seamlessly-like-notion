@@ -64,7 +64,7 @@ test("the App hides the next charge when renewal has stopped or the date or quot
   }
 });
 
-test("all 19 account subscription translations preserve date, amount, plan and quota placeholders", () => {
+test("all account subscription translations preserve date, amount, plan and quota placeholders", () => {
   const extract = (value) => [...value.matchAll(/\{\w+\}/g)].map(([match]) => match).sort();
   function compare(actual, english, label) {
     if (typeof english === "string") {

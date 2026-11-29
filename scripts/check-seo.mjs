@@ -37,7 +37,7 @@ const faqInBody = (body) => {
   }));
 };
 
-assert.equal(SITE_LOCALES.length, 19);
+assert.equal(new Set(SITE_LOCALES.map(({ code }) => code)).size, SITE_LOCALES.length);
 assert.equal(
   languageFromSearch(""),
   "en",
