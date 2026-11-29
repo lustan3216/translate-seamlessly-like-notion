@@ -1,0 +1,162 @@
+{
+  "/": {
+    "title": "Käännössovellus iPhonelle ja iPadille | AnyTranslator",
+    "description": "Käännä tekstiä, kuvia ja keskusteluja AnyTranslatorilla. Lue tekstityksiä muissa sovelluksissa ja harjoittele puhumista tekoälyavustajan kanssa."
+  },
+  "/features": {
+    "title": "Käännössovelluksen ominaisuudet | AnyTranslator",
+    "description": "Tutustu AnyTranslatorin tapoihin kääntää tekstiä, kuvia, puhetta ja näytön sisältöä. Valitse sopiva työkalu lyhyille viesteille ja monisivuisille asiakirjoille."
+  },
+  "/features/text": {
+    "title": "Tekstikääntäjä kuudella sävyllä | AnyTranslator",
+    "description": "Käännä viestejä, sähköposteja ja pidempiä tekstejä AnyTranslatorilla. Valitse kuudesta sävystä ja pyydä selitys kieliopista tai sanavalinnoista."
+  },
+  "/features/photos": {
+    "title": "Käännä kuvasta iPhonen kameralla | AnyTranslator",
+    "description": "Suuntaa kamera kylttiin tai avaa aiemmin otettu kuva. AnyTranslator näyttää käännöksen kuvan päällä, joten voit lukea sen alkuperäisessä yhteydessä."
+  },
+  "/features/voice": {
+    "title": "Puhekääntäjä keskusteluihin | AnyTranslator",
+    "description": "Seuraa keskustelun molempia osapuolia kaksikielisistä tekstityksistä. Kokeile neljää puhetilaa ja anna tekoälyäänen sanoa valitsemasi vastaus."
+  },
+  "/features/menu": {
+    "title": "Käännä ruokalista ja kokoa tilaus | AnyTranslator",
+    "description": "Skannaa ruokalista AnyTranslatorilla ja lue annokset, lisukkeet ja hinnat. Kokoa tilaus ja näytä se ravintolassa ruokalistan alkuperäisillä nimillä."
+  },
+  "/features/document": {
+    "title": "Skannaa ja käännä asiakirjoja | AnyTranslator",
+    "description": "Kuvaa asiakirjan sivut oikeassa järjestyksessä. Lue käännetyt kappaleet, luettelot ja taulukot ja vertaa niitä alkuperäisiin kuviin AnyTranslatorissa."
+  },
+  "/features/keyboard": {
+    "title": "Käännä kirjoittaessa iPhonella | AnyTranslator",
+    "description": "Kirjoita tai sanele tuetussa iOS-tekstikentässä. Käännä AnyTranslatorin näppäimistöllä, valitse viestin sävy ja lähetä viesti itse, kun olet tarkistanut sen."
+  },
+  "/features/chat": {
+    "title": "Tekoälykääntäjä ja puheharjoittelu | AnyTranslator",
+    "description": "Kysy AnyTranslatorin tekoälyavustajalta kuvasta tai ilmauksesta, käytä sitä tulkkina tai harjoittele sanomaan oma asiasi toisella kielellä."
+  },
+  "/features/helper": {
+    "title": "Apua kielioppiin ja käännöksiin | AnyTranslator",
+    "description": "Pyydä AnyTranslatorin Helperiltä selitys kieliopista, taivutuksesta tai sanavalinnoista. Tallenna omat ohjeesi seuraavaa käännöstä varten."
+  },
+  "/features/widget": {
+    "title": "Opi kieltä iPhonen widgetillä | AnyTranslator",
+    "description": "Harjoittele lauseita iPhonen Koti-näytöllä AnyTranslatorin widgetillä. Kuuntele ääntämistä ja merkitse, mitä osaat tai haluat kerrata myöhemmin."
+  },
+  "/use-cases": {
+    "title": "Milloin käännössovellusta tarvitaan? | AnyTranslator",
+    "description": "Katso, miten AnyTranslator auttaa hotellissa, ravintolassa, asiakirjan lukemisessa tai viestiin vastaamisessa, kun yhteinen kieli puuttuu."
+  },
+  "/use-cases/travel": {
+    "title": "Käännössovellus matkalle | AnyTranslator",
+    "description": "Käännä kyltit ja ilmoitukset AnyTranslatorilla iPhonessa tai iPadissa. Seuraa keskustelua hotellin vastaanotossa ja esitä seuraava kysymyksesi."
+  },
+  "/use-cases/work": {
+    "title": "Käännä työviestit ja sähköpostit | AnyTranslator",
+    "description": "Lue vieraskielinen työviesti ja valmistele vastaanottajalle sopiva vastaus. Tarkista, mitä viesti tarkoittaa, ja valitse sävy AnyTranslatorilla."
+  },
+  "/use-cases/dining": {
+    "title": "Lue ruokalista ulkomailla | AnyTranslator",
+    "description": "Skannaa ruokalista, kun syöt ulkomailla. Tarkista annokset, lisukkeet ja hinnat ja näytä tilauksesi henkilökunnalle ruokalistan omilla sanoilla."
+  },
+  "/use-cases/study": {
+    "title": "Harjoittele puhumista tekoälyn kanssa | AnyTranslator",
+    "description": "Valitse tavoite keskusteluun matkalla, töissä tai arjessa. Puhu AnyTranslatorin tekoälyavustajan kanssa, lue palaute ja kokeile uudelleen."
+  },
+  "/use-cases/messages": {
+    "title": "Käännä viestejä ja chat-vastauksia | AnyTranslator",
+    "description": "Lue viesti omalla kielelläsi ja kirjoita vastaanottajalle sopiva vastaus. Tarkista käännös ja sävy, ennen kuin lähetät viestin itse."
+  },
+  "/use-cases/reading": {
+    "title": "Lue asiakirja alkuperäisen rinnalla | AnyTranslator",
+    "description": "Lue käännetty asiakirja alkuperäisen kuvan rinnalla. Tarkista luettelon tai taulukon tiedot ja pyydä AnyTranslatorilta selitys vieraille sanoille."
+  },
+  "/pricing": {
+    "title": "Käännössovelluksen hinnat ja tilaukset | AnyTranslator",
+    "description": "Vertaa AnyTranslatorin maksutonta käyttöä Pro- ja Voice-tilauksiin. Katso, mitä käännöstoimintoja ja käyttörajoja kuhunkin tilaukseen sisältyy."
+  },
+  "/download": {
+    "title": "Lataa AnyTranslator-sovellus",
+    "description": "Löydä AnyTranslator iPhonelle ja iPadille App Storesta. Jos haluat käyttää sovellusta Macilla, tarkista tuetut mallit ja järjestelmäversiot."
+  },
+  "/about": {
+    "title": "Tietoa AnyTranslator-sovelluksesta",
+    "description": "Lue, miksi AnyTranslator kokoaa käännökset, selitykset ja puheharjoittelun samaan sovellukseen eri kielillä eläville, opiskeleville ja työskenteleville."
+  },
+  "/affiliate": {
+    "title": "Käännössovelluksen kumppaniohjelma | AnyTranslator",
+    "description": "Jaa AnyTranslator omalla suosittelulinkilläsi. Katso, miten seuraat ohjelman piiriin kuuluvia verkkotilauksia ja pyydät palkkion maksamista."
+  },
+  "/contact": {
+    "title": "Ota yhteyttä AnyTranslatoriin",
+    "description": "Kysy käännössovelluksesta, anna palautetta tai ehdota yhteistyötä. Valitse aihe, niin voit avata luonnoksen omassa sähköpostisovelluksessasi."
+  },
+  "/blog": {
+    "title": "Käännössovelluksen oppaat ja vinkit | AnyTranslator",
+    "description": "Lue AnyTranslatorin ohjeita ruokalistan, asiakirjan ja tekstitysten kääntämiseen, vieraskielisten viestien kirjoittamiseen ja keskusteluun."
+  },
+  "/blog/scan-and-read-documents": {
+    "title": "Näin skannaat ja käännät asiakirjan | AnyTranslator",
+    "description": "Kuvaa asiakirja sivu kerrallaan AnyTranslatorilla. Opi lukemaan käännöksen kappaleet, luettelot ja taulukot ja vertaamaan niitä alkuperäiseen."
+  },
+  "/blog/voice-translation-and-dictation": {
+    "title": "Puheen kääntäminen, sanelu ja tekstitys | AnyTranslator",
+    "description": "Katso, milloin AnyTranslatorissa kannattaa valita keskustelun puhekäännös, iOS-sanelu, puheharjoittelu tekoälyllä tai muiden sovellusten tekstitys."
+  },
+  "/blog/read-a-menu": {
+    "title": "Näin käännät ravintolan ruokalistan | AnyTranslator",
+    "description": "Ota selkeät kuvat ruokalistasta ja lue käännetyt annokset ja hinnat. Opi kokoamaan tilaus, jossa käytät ruokalistasta löytyviä alkuperäisiä nimiä."
+  },
+  "/blog/write-across-languages": {
+    "title": "Käännä ja kirjoita venäjäksi tai saksaksi | AnyTranslator",
+    "description": "Pyydä selitys venäjän sijamuodoille tai saksan päätteille. Valitse käännöksen sävy ja pyydä AnyTranslatorin tekoälyavustajaa oikolukemaan tekstisi."
+  },
+  "/blog/learn-from-translations": {
+    "title": "Opi kieltä käännetyistä lauseista | AnyTranslator",
+    "description": "Valitse keskustelulle tavoite ja harjoittele ilmauksia, joita oikeasti tarvitset. Puhu AnyTranslatorin tekoälyavustajan kanssa ja hyödynnä palaute."
+  },
+  "/blog/anytranslator-on-mac": {
+    "title": "AnyTranslatorin käyttö Macilla",
+    "description": "Lue, miten käännät tekstiä ja kysyt neuvoa tekoälyavustajalta Macilla. Tarkista tuetut mallit ja järjestelmävaatimukset App Storesta."
+  },
+  "/blog/ios-translation-keyboard": {
+    "title": "iOS-käännösnäppäimistön käyttöönotto | AnyTranslator",
+    "description": "Lisää AnyTranslatorin näppäimistö ja salli täysi käyttö verkkokäännöksiä varten. Opi kääntämään viesti suoraan tuetussa iOS-tekstikentässä."
+  },
+  "/manifesto": {
+    "title": "AnyTranslatorin manifesti",
+    "description": "Lue AnyTranslatorin taustasta ja siitä, miten ymmärtäminen, itseilmaisu ja harjoittelu voivat helpottaa arkea useiden kielten keskellä."
+  },
+  "/features/screen-translation": {
+    "title": "Näytön tekstin ja tekstitysten kääntäjä | AnyTranslator",
+    "description": "Lue käännetyt tekstitykset tai näytön teksti kuva kuvassa -näkymässä AnyTranslatorilla. Palaa hyödyllisiin riveihin myöhemmin historiasta."
+  },
+  "/features/table": {
+    "title": "Käännä taulukot ja hinnastot | AnyTranslator",
+    "description": "Lue käännetyt aikataulut ja hinnastot samoissa riveissä ja sarakkeissa. Vieritä leveitä taulukoita sivulle ja tarkista ajat, hinnat ja yksiköt."
+  },
+  "/use-cases/media": {
+    "title": "Käännä, kun katsot videota tai luet | AnyTranslator",
+    "description": "Pidä käännetty tekstitys tai näytön teksti näkyvissä samalla kun katsot tai luet. Vertaa alkuperäiseen ja pyydä tekoälyavustajalta selitys."
+  },
+  "/blog/chat-language-practice": {
+    "title": "Harjoittele keskustelua tekoälychatissa | AnyTranslator",
+    "description": "Käytä AnyTranslatorin tekoälyavustajaa kuvan ymmärtämiseen, keskustelun tulkkaamiseen tai puheen harjoitteluun ennen matkaa tai työtilannetta."
+  },
+  "/blog/translate-other-apps": {
+    "title": "Käännä muiden sovellusten tekstitykset | AnyTranslator",
+    "description": "Valitse puheesta muodostetut tekstitykset tai käännä näytöllä näkyvä teksti. Opi vertaamaan käännöstä alkuperäiseen kuva kuvassa -näkymässä."
+  },
+  "/support": {
+    "title": "AnyTranslatorin tuki",
+    "description": "Tarvitsetko apua AnyTranslatorin kanssa? Löydä chat ja sähköpostiosoite, kun sinulla on kysyttävää käännössovelluksesta, ongelmasta tai tilauksesta."
+  },
+  "/terms-of-service": {
+    "title": "AnyTranslatorin käyttöehdot",
+    "description": "Lue AnyTranslatorin sovelluksen ja verkkosivuston käyttöehdot, mukaan lukien ostoksiin, tilauksiin ja tilausten uusimiseen liittyvät ehdot."
+  },
+  "/privacy-policy": {
+    "title": "AnyTranslatorin tietosuojakäytäntö",
+    "description": "Katso, miten AnyTranslatorin sovellus ja verkkosivusto keräävät, käyttävät, säilyttävät ja poistavat tietoja, myös verkkotilausten yhteydessä."
+  }
+}

@@ -1,0 +1,162 @@
+{
+  "/": {
+    "title": "AI 翻譯 App | AnyTranslator",
+    "description": "用 AnyTranslator 在 iPhone 上翻譯文字、照片和對話。看不懂菜單可以拍照，回訊息可用翻譯鍵盤，追外語影片還能對照字幕。"
+  },
+  "/features": {
+    "title": "翻譯 App 功能總覽 | AnyTranslator",
+    "description": "從文字和語音翻譯，到拍照看菜單、掃描文件和用鍵盤回訊息，看看 AnyTranslator 的各項功能如何幫你閱讀、寫作和練習對話。"
+  },
+  "/features/text": {
+    "title": "AI 文字翻譯與語氣 | AnyTranslator",
+    "description": "用 AnyTranslator 翻譯文字，理解長句和不同語序。準備聊天或郵件回覆時，可以選擇合適的語氣，遇到不懂的文法再請 AI 說明。"
+  },
+  "/features/photos": {
+    "title": "拍照翻譯與圖片翻譯 | AnyTranslator",
+    "description": "用 iPhone 相機對準路牌、商品標籤或公告，也可以選取現有圖片。AnyTranslator 將譯文疊在原圖文字上，方便查看位置和上下文。"
+  },
+  "/features/voice": {
+    "title": "即時語音與對話翻譯 | AnyTranslator",
+    "description": "面對面交談時，用 AnyTranslator 看雙語字幕、聽對方說話，或請 AI 朗讀譯文。依場合選擇對話模式，說完還能回看逐字稿。"
+  },
+  "/features/menu": {
+    "title": "菜單拍照翻譯與點餐 | AnyTranslator",
+    "description": "看不懂外語菜單時，拍照整理菜名、價格與加料選項。用 AnyTranslator 選好份數及備註，再把保留菜單原文的點餐清單給店員看。"
+  },
+  "/features/document": {
+    "title": "文件掃描與翻譯 | AnyTranslator",
+    "description": "依頁面順序拍攝外語文件或加入照片，將段落、清單和表格整理成便於閱讀的結果，和原圖對照細節，也能從 AnyTranslator 的歷史找回。"
+  },
+  "/features/keyboard": {
+    "title": "iPhone 翻譯鍵盤 | AnyTranslator",
+    "description": "用 AnyTranslator 的 iPhone 翻譯鍵盤，在支援的聊天或郵件欄位打字或聽寫、切換語言與語氣，確認好譯文後再自行送出。"
+  },
+  "/features/chat": {
+    "title": "AI 翻譯與對話助理 | AnyTranslator",
+    "description": "用 AnyTranslator 的 AI 助理看懂照片、練習開口，或在現場對話時協助口譯。選擇想練習的情境，也可以請助理說明不懂的用法。"
+  },
+  "/features/helper": {
+    "title": "翻譯文法與用法解說 | AnyTranslator",
+    "description": "翻完俄文、德文等句子後，請 AnyTranslator 解說格位、字尾和用法。存下你習慣的解說指示，下次遇到另一句也能沿用同樣的解說方式。"
+  },
+  "/features/widget": {
+    "title": "單字複習小工具 | AnyTranslator",
+    "description": "把 AnyTranslator 的語言學習小工具加到 iPhone 主畫面，查看單字和實用句子、聽發音，並標記已記住或留待下次再複習。"
+  },
+  "/use-cases": {
+    "title": "跨語翻譯應用情境 | AnyTranslator",
+    "description": "想知道什麼時候可以用翻譯 App？從旅遊問路、工作回信、餐廳點餐到語言練習，看看 AnyTranslator 在不同情境可以怎麼用。"
+  },
+  "/use-cases/travel": {
+    "title": "旅遊翻譯與問路 | AnyTranslator",
+    "description": "出國時看不懂車站標示，或不知道飯店入住怎麼問？用 AnyTranslator 拍照翻譯現場文字，也能用語音對話翻譯釐清下一步。"
+  },
+  "/use-cases/work": {
+    "title": "工作翻譯與跨語回信 | AnyTranslator",
+    "description": "先用 AnyTranslator 看懂外語訊息或工作郵件，再依對象選擇語氣、準備回覆。遇到段落和表格，也可以將文件分頁掃描來對照閱讀。"
+  },
+  "/use-cases/dining": {
+    "title": "餐廳菜單翻譯與點餐 | AnyTranslator",
+    "description": "出國用餐時，用 AnyTranslator 拍下菜單、查看菜名、價格和加料，確認份數後將保留菜單原文的清單出示給店員，減少點餐時的來回確認。"
+  },
+  "/use-cases/study": {
+    "title": "用 AI 練習外語口說 | AnyTranslator",
+    "description": "用 AnyTranslator 設定旅行、工作或日常對話目標，和 AI 練習開口。看過回饋後再試一次，把練習過的句子用到真正的對話裡。"
+  },
+  "/use-cases/messages": {
+    "title": "聊天訊息與回覆翻譯 | AnyTranslator",
+    "description": "看懂朋友或家人的外語訊息，再按對方和聊天情境選用自然的語氣。透過 AnyTranslator 的翻譯鍵盤，在支援的欄位先核對譯文再送出。"
+  },
+  "/use-cases/reading": {
+    "title": "外語文件與段落閱讀 | AnyTranslator",
+    "description": "用 AnyTranslator 掃描外語文件，按頁閱讀段落、清單或表格，把譯文和原圖放在一起看。遇到看不懂的片語，再請 AI 補充背景和用法。"
+  },
+  "/pricing": {
+    "title": "翻譯 App 方案比較 | AnyTranslator",
+    "description": "查看 AnyTranslator 的免費用量與付費方案說明，按你平時翻譯文字、掃描文件或用語音對話的頻率，比較方案功能與使用額度。"
+  },
+  "/download": {
+    "title": "下載翻譯 App | AnyTranslator",
+    "description": "從 App Store 取得 AnyTranslator，在 iPhone 或 iPad 上翻譯文字、照片和語音。也可查看 Mac 的下載選項與相容性說明。"
+  },
+  "/about": {
+    "title": "關於翻譯 App 與品牌 | AnyTranslator",
+    "description": "認識 AnyTranslator 的設計理念，以及文字、語音、拍照翻譯和語言練習工具如何串起外語日常。也能找到產品功能與聯絡方式。"
+  },
+  "/affiliate": {
+    "title": "翻譯 App 推薦合作 | AnyTranslator",
+    "description": "了解 AnyTranslator 推薦合作計畫、申請方式與常見問題。若你會向讀者分享翻譯 App，可查看專屬連結如何追蹤官網訂閱推薦。"
+  },
+  "/contact": {
+    "title": "聯絡翻譯 App 團隊 | AnyTranslator",
+    "description": "有 AnyTranslator 使用問題、想分享功能建議或洽談合作？選擇合適的主題就能準備電子郵件草稿，再自行從郵件程式寄出。"
+  },
+  "/blog": {
+    "title": "翻譯 App 使用指南 | AnyTranslator",
+    "description": "查閱 AnyTranslator 的翻譯教學，從拍照看菜單、掃描文件、用鍵盤回覆，到語音對話和外語練習，找出適合當前情境的操作方式。"
+  },
+  "/blog/scan-and-read-documents": {
+    "title": "多頁文件掃描翻譯指南 | AnyTranslator",
+    "description": "在 AnyTranslator 的照片功能選擇整理文件，依順序加入公告、傳單或文件照片。看整理後的段落、清單和表格，也能回頭核對原圖。"
+  },
+  "/blog/voice-translation-and-dictation": {
+    "title": "語音翻譯與聽寫指南 | AnyTranslator",
+    "description": "比較 AnyTranslator 的語音翻譯、AI 助理語音和 iOS 聽寫。依照你是要面對面溝通、練習發音、輸入文字或看影片字幕選擇功能。"
+  },
+  "/blog/read-a-menu": {
+    "title": "拍照翻譯菜單教學 | AnyTranslator",
+    "description": "在 AnyTranslator 的照片功能選擇整理菜單，完整拍下菜名、食材和價目。按份數加入要點的菜，再用保留原文的清單向店員確認。"
+  },
+  "/blog/write-across-languages": {
+    "title": "外語寫作與文法翻譯 | AnyTranslator",
+    "description": "先翻譯俄文或德文掌握意思，再選擇回覆的語氣。透過 AnyTranslator 解說格位與字尾，需要檢查原句時也可請 AI 助理校閱。"
+  },
+  "/blog/learn-from-translations": {
+    "title": "用 AI 翻譯練習外語 | AnyTranslator",
+    "description": "把 AnyTranslator 翻過的句子用在下一次外語對話。先選擇想練習的情境與目標，和 AI 開口練習，再依回饋重複練習有用的說法。"
+  },
+  "/blog/anytranslator-on-mac": {
+    "title": "Mac 翻譯 App 教學 | AnyTranslator",
+    "description": "了解在相容的 Mac 上如何用 AnyTranslator 翻譯文字和向 AI 提問。下載前可在 App Store 查看支援的裝置、系統版本和相容條件。"
+  },
+  "/blog/ios-translation-keyboard": {
+    "title": "iPhone 翻譯鍵盤設定 | AnyTranslator",
+    "description": "跟著指南在 iOS 加入 AnyTranslator 鍵盤並開啟完整取用，以使用線上翻譯。可在支援的欄位打字或使用系統聽寫，再調整語氣並確認譯文。"
+  },
+  "/manifesto": {
+    "title": "翻譯 App 設計理念 | AnyTranslator",
+    "description": "閱讀 AnyTranslator 的產品理念，了解我們如何把理解、表達和練習串在一起，讓生活在國外、旅行或學外語的人能繼續原本想做的事。"
+  },
+  "/features/screen-translation": {
+    "title": "螢幕翻譯與影片字幕 | AnyTranslator",
+    "description": "用 AnyTranslator 的子母畫面閱讀影片的雙語字幕，或對照網頁和 App 裡看得到的文字。重要句子可以稍後回到翻譯歷史查看。"
+  },
+  "/features/table": {
+    "title": "表格翻譯與價目閱讀 | AnyTranslator",
+    "description": "翻譯時保留時間、金額和單位所在的欄列。用 AnyTranslator 看懂外語時刻表與價目表，遇到較寬的表格可左右滑動，再對照原文。"
+  },
+  "/use-cases/media": {
+    "title": "外語影片與網頁翻譯 | AnyTranslator",
+    "description": "看外語影片或讀網頁時，用 AnyTranslator 的子母畫面對照字幕和螢幕文字。遇到沒看懂的句子，還能請 AI 助理解說意思與用法。"
+  },
+  "/blog/chat-language-practice": {
+    "title": "用 AI 助理練習對話 | AnyTranslator",
+    "description": "看看如何用 AnyTranslator 的 AI 助理問照片內容、協助現場口譯，或預演旅遊和工作對話。先選一個情境，就能開始練習有用的句子。"
+  },
+  "/blog/translate-other-apps": {
+    "title": "跨 App 翻譯操作指南 | AnyTranslator",
+    "description": "用 AnyTranslator 在其他 App 看外語影片或網站時，以影片字幕翻譯聲音，或用螢幕文字翻譯讀得見的內容，再透過子母畫面對照。"
+  },
+  "/support": {
+    "title": "翻譯 App 使用支援 | AnyTranslator",
+    "description": "需要 AnyTranslator 使用說明，或想回報拍照、語音和鍵盤翻譯遇到的問題？從支援頁選擇聯絡方式，讓我們知道你的問題與使用情況。"
+  },
+  "/terms-of-service": {
+    "title": "AnyTranslator 使用條款",
+    "description": "閱讀 AnyTranslator 翻譯 App 與官網的使用條款，了解服務提供的條件、各通路訂閱和付款的適用規則，以及使用服務時的相關權利與責任。"
+  },
+  "/privacy-policy": {
+    "title": "AnyTranslator 隱私權政策",
+    "description": "閱讀 AnyTranslator 的隱私權政策，了解翻譯 App 與官網如何蒐集、使用和保存資料，以及你可以如何管理、刪除資料或聯絡我們。"
+  }
+}

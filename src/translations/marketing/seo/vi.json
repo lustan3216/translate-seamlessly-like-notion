@@ -1,0 +1,162 @@
+{
+  "/": {
+    "title": "Ứng dụng dịch AI cho iPhone | AnyTranslator",
+    "description": "AnyTranslator là ứng dụng dịch AI cho iPhone. Dịch ảnh và văn bản, theo dõi hội thoại bằng giọng nói và dùng bàn phím dịch để soạn tin nhắn."
+  },
+  "/features": {
+    "title": "Các tính năng của ứng dụng dịch | AnyTranslator",
+    "description": "Xem các tính năng dịch văn bản, dịch ảnh và dịch giọng nói của AnyTranslator. Tìm hiểu cách quét tài liệu, dùng bàn phím dịch và luyện nói với AI."
+  },
+  "/features/text": {
+    "title": "Dịch văn bản bằng AI và chọn giọng văn | AnyTranslator",
+    "description": "Dịch các câu có cấu trúc hoặc trật tự từ khác nhau. Chọn giọng văn khi soạn tin nhắn hay email và nhờ AI giải thích cách dùng từ hoặc ngữ pháp."
+  },
+  "/features/photos": {
+    "title": "Dịch ảnh và dịch bằng camera iPhone | AnyTranslator",
+    "description": "Hướng camera iPhone vào biển chỉ dẫn, nhãn hàng hoặc chọn ảnh đã chụp. Bản dịch hiện ngay trên vị trí chữ trong ảnh để bạn dễ đối chiếu."
+  },
+  "/features/voice": {
+    "title": "Dịch giọng nói và hội thoại trực tiếp | AnyTranslator",
+    "description": "Dùng dịch giọng nói khi trò chuyện trực tiếp. Chọn chế độ phù hợp để đọc phụ đề song ngữ, nghe người đối thoại hoặc phát bản dịch bằng giọng AI."
+  },
+  "/features/menu": {
+    "title": "Dịch ảnh thực đơn và gọi món | AnyTranslator",
+    "description": "Chụp thực đơn để xem tên món, giá và các lựa chọn thêm. Chọn số phần rồi đưa nhân viên xem danh sách gọi món có giữ nguyên tên trên thực đơn."
+  },
+  "/features/document": {
+    "title": "Quét và dịch tài liệu theo trang | AnyTranslator",
+    "description": "Thêm ảnh tài liệu theo thứ tự các trang. Đọc nội dung được sắp xếp thành đoạn văn, danh sách và bảng, rồi đối chiếu bản dịch với ảnh gốc."
+  },
+  "/features/keyboard": {
+    "title": "Bàn phím dịch thuật cho iPhone | AnyTranslator",
+    "description": "Gõ hoặc dùng tính năng đọc chính tả của iOS trong ô nhập được hỗ trợ. Chọn giọng văn, kiểm tra bản dịch trên bàn phím rồi tự gửi tin nhắn."
+  },
+  "/features/chat": {
+    "title": "Trợ lý AI dịch và luyện hội thoại | AnyTranslator",
+    "description": "Hỏi trợ lý AI về nội dung ảnh hoặc luyện các cuộc trò chuyện khi đi du lịch, đi làm. Bạn cũng có thể dùng trợ lý để hỗ trợ phiên dịch trực tiếp."
+  },
+  "/features/helper": {
+    "title": "Giải thích ngữ pháp từ bản dịch | AnyTranslator",
+    "description": "Sau khi dịch, tìm hiểu cách dùng các cách trong tiếng Nga hoặc đuôi từ tiếng Đức. Lưu hướng dẫn giải thích để tiếp tục áp dụng cho các câu sau."
+  },
+  "/features/widget": {
+    "title": "Tiện ích ôn từ vựng trên iPhone | AnyTranslator",
+    "description": "Thêm tiện ích học vào màn hình chính của iPhone. Nghe cách đọc từ và câu ngắn rồi đánh dấu những mục đã nhớ hoặc muốn ôn lại sau."
+  },
+  "/use-cases": {
+    "title": "Cách dùng ứng dụng dịch theo tình huống | AnyTranslator",
+    "description": "Tìm cách dùng AnyTranslator khi hỏi đường, đọc thực đơn, trả lời email, nhắn tin hoặc luyện nói ngoại ngữ. Chọn hướng dẫn phù hợp với tình huống của bạn."
+  },
+  "/use-cases/travel": {
+    "title": "Dịch khi đi du lịch và hỏi đường | AnyTranslator",
+    "description": "Dùng camera để dịch biển báo hoặc bảng chỉ dẫn ở ga khi đi du lịch. Dùng dịch giọng nói để hỏi đường hoặc tìm hiểu thủ tục nhận phòng khách sạn."
+  },
+  "/use-cases/work": {
+    "title": "Dịch email và tin nhắn công việc | AnyTranslator",
+    "description": "Dịch nội dung email và chọn giọng văn phù hợp để trả lời đồng nghiệp hay khách hàng. Bạn cũng có thể quét tài liệu để đối chiếu đoạn văn và bảng."
+  },
+  "/use-cases/dining": {
+    "title": "Dịch thực đơn khi ăn ở nước ngoài | AnyTranslator",
+    "description": "Chụp thực đơn để đọc tên món, giá và các lựa chọn thêm khi đi ăn ở nước ngoài. Chọn số phần rồi đưa nhân viên xem danh sách vẫn giữ tên món gốc."
+  },
+  "/use-cases/study": {
+    "title": "Luyện nói ngoại ngữ với AI | AnyTranslator",
+    "description": "Chọn mục tiêu cho chuyến đi, công việc hoặc cuộc sống hằng ngày. Luyện nói với AI, đọc phản hồi và lặp lại những cách nói muốn dùng trong thực tế."
+  },
+  "/use-cases/messages": {
+    "title": "Dịch tin nhắn và soạn câu trả lời | AnyTranslator",
+    "description": "Đọc tin nhắn bằng ngoại ngữ của bạn bè và người thân. Chọn giọng văn phù hợp, kiểm tra bản dịch trong ô nhập tương thích rồi tự gửi câu trả lời."
+  },
+  "/use-cases/reading": {
+    "title": "Đọc và dịch tài liệu ngoại ngữ | AnyTranslator",
+    "description": "Quét tài liệu tiếng nước ngoài rồi so sánh bản dịch của từng đoạn hoặc bảng với ảnh gốc. Hỏi AI khi cần hiểu thêm về ngữ cảnh hay cách diễn đạt."
+  },
+  "/pricing": {
+    "title": "Gói và hạn mức của ứng dụng dịch | AnyTranslator",
+    "description": "Xem hạn mức miễn phí và các gói trả phí của AnyTranslator. So sánh mức sử dụng cho dịch văn bản, quét tài liệu hoặc trò chuyện bằng giọng nói."
+  },
+  "/download": {
+    "title": "Tải ứng dụng dịch cho iPhone | AnyTranslator",
+    "description": "Tải AnyTranslator từ App Store để dịch văn bản, ảnh và giọng nói trên iPhone hoặc iPad. Xem thêm lựa chọn tải và thông tin tương thích dành cho Mac."
+  },
+  "/about": {
+    "title": "Giới thiệu ứng dụng dịch AnyTranslator",
+    "description": "Tìm hiểu cách AnyTranslator kết hợp dịch văn bản, ảnh, giọng nói và luyện hội thoại trong một ứng dụng. Xem các tính năng và cách liên hệ với đội ngũ."
+  },
+  "/affiliate": {
+    "title": "Chương trình đối tác của ứng dụng dịch | AnyTranslator",
+    "description": "Tìm hiểu cách tham gia chương trình giới thiệu AnyTranslator cho người đọc hoặc người theo dõi. Xem cách liên kết giới thiệu ghi nhận đăng ký trên trang web."
+  },
+  "/contact": {
+    "title": "Liên hệ đội ngũ ứng dụng dịch | AnyTranslator",
+    "description": "Bạn cần trợ giúp, muốn góp ý hoặc trao đổi về cơ hội hợp tác? Chọn chủ đề để soạn email gửi AnyTranslator rồi tự gửi từ ứng dụng email của bạn."
+  },
+  "/blog": {
+    "title": "Hướng dẫn sử dụng ứng dụng dịch | AnyTranslator",
+    "description": "Xem cách dịch thực đơn bằng ảnh, quét tài liệu và trả lời qua bàn phím dịch. Khám phá hướng dẫn dịch giọng nói và luyện hội thoại bằng ngoại ngữ."
+  },
+  "/blog/scan-and-read-documents": {
+    "title": "Cách quét và dịch tài liệu nhiều trang | AnyTranslator",
+    "description": "Chọn sắp xếp tài liệu trong chế độ ảnh rồi thêm ảnh thông báo, tờ rơi hoặc giấy tờ theo thứ tự. Đối chiếu các đoạn văn, danh sách và bảng với ảnh gốc."
+  },
+  "/blog/voice-translation-and-dictation": {
+    "title": "Hướng dẫn dịch giọng nói và đọc chính tả | AnyTranslator",
+    "description": "Dùng dịch giọng nói để trò chuyện, trợ lý AI để luyện nói hoặc tính năng đọc chính tả của iOS để nhập văn bản. Xem lúc nào nên chọn từng tính năng."
+  },
+  "/blog/read-a-menu": {
+    "title": "Cách dịch thực đơn từ ảnh chụp | AnyTranslator",
+    "description": "Chụp sao cho thấy rõ tên món, nguyên liệu và giá. Xem cách sắp xếp thông tin, chọn phần ăn và trình bày danh sách gọi món bằng tên trên thực đơn."
+  },
+  "/blog/write-across-languages": {
+    "title": "Viết và dịch tiếng Nga hoặc tiếng Đức | AnyTranslator",
+    "description": "Dịch văn bản tiếng Nga hoặc tiếng Đức rồi chọn giọng văn để trả lời. Đọc giải thích về cách và đuôi từ hoặc nhờ trợ lý AI rà lại câu gốc."
+  },
+  "/blog/learn-from-translations": {
+    "title": "Luyện hội thoại từ những câu đã dịch | AnyTranslator",
+    "description": "Dùng các câu đã dịch trong cuộc trò chuyện thật. Chọn bối cảnh và mục tiêu, luyện nói với trợ lý AI rồi đọc phản hồi để tập lại các câu hữu ích."
+  },
+  "/blog/anytranslator-on-mac": {
+    "title": "Cách dùng ứng dụng dịch trên Mac | AnyTranslator",
+    "description": "Tìm hiểu cách dịch văn bản và hỏi trợ lý AI trên máy Mac tương thích. Kiểm tra mẫu máy và phiên bản hệ điều hành được hỗ trợ trong App Store."
+  },
+  "/blog/ios-translation-keyboard": {
+    "title": "Cài đặt bàn phím dịch thuật trên iOS | AnyTranslator",
+    "description": "Thêm bàn phím AnyTranslator rồi bật Cho phép truy cập đầy đủ để dịch trực tuyến. Gõ hoặc đọc chính tả trong ô nhập hỗ trợ, sau đó kiểm tra bản dịch."
+  },
+  "/manifesto": {
+    "title": "Ý tưởng phát triển ứng dụng dịch | AnyTranslator",
+    "description": "Tìm hiểu vì sao AnyTranslator kết hợp công cụ dịch với luyện hội thoại để người dùng hiểu và diễn đạt bằng ngoại ngữ khi đi xa hoặc học tập."
+  },
+  "/features/screen-translation": {
+    "title": "Dịch màn hình và phụ đề video | AnyTranslator",
+    "description": "Đọc phụ đề song ngữ cho video hoặc dịch chữ đang hiển thị trên trang web. So sánh bản dịch với nội dung gốc trong cửa sổ Hình trong hình."
+  },
+  "/features/table": {
+    "title": "Dịch bảng giờ và bảng giá | AnyTranslator",
+    "description": "Dịch bảng giờ hoặc bảng giá mà vẫn đọc theo hàng và cột. Vuốt ngang các bảng rộng để kiểm tra giờ, số tiền và đơn vị dựa trên vị trí gốc."
+  },
+  "/use-cases/media": {
+    "title": "Dịch khi xem video và đọc trang web | AnyTranslator",
+    "description": "Vừa xem video hay đọc web, vừa theo dõi phụ đề hoặc bản dịch chữ trong cửa sổ nhỏ. Hỏi trợ lý AI về câu chưa hiểu mà bạn muốn xem lại."
+  },
+  "/blog/chat-language-practice": {
+    "title": "Cách luyện hội thoại với trợ lý AI | AnyTranslator",
+    "description": "Tìm hiểu cách hỏi trợ lý AI về nội dung ảnh, hỗ trợ phiên dịch trực tiếp hoặc luyện trước các cuộc trò chuyện cho chuyến đi và công việc."
+  },
+  "/blog/translate-other-apps": {
+    "title": "Hướng dẫn dịch nội dung trong ứng dụng khác | AnyTranslator",
+    "description": "Dùng phụ đề để dịch tiếng trong video và dịch màn hình để đọc chữ hiện trên ứng dụng khác. So sánh bản dịch và nội dung gốc trong cửa sổ nổi."
+  },
+  "/support": {
+    "title": "Hỗ trợ sử dụng ứng dụng dịch | AnyTranslator",
+    "description": "Bạn cần trợ giúp với dịch ảnh, dịch giọng nói hoặc bàn phím dịch thuật? Chọn cách liên hệ với nhóm hỗ trợ và mô tả tình huống bạn gặp phải."
+  },
+  "/terms-of-service": {
+    "title": "Điều khoản sử dụng ứng dụng | AnyTranslator",
+    "description": "Đọc các điều khoản sử dụng ứng dụng và trang web AnyTranslator, gồm điều kiện cung cấp dịch vụ, quy định đăng ký, thanh toán và trách nhiệm của người dùng."
+  },
+  "/privacy-policy": {
+    "title": "Quyền riêng tư và dữ liệu | AnyTranslator",
+    "description": "Đọc cách AnyTranslator thu thập, sử dụng và lưu trữ dữ liệu. Chính sách cũng hướng dẫn cách quản lý hoặc xóa dữ liệu và liên hệ về quyền riêng tư."
+  }
+}

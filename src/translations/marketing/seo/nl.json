@@ -1,0 +1,162 @@
+{
+  "/": {
+    "title": "AI-vertaalapp voor iPhone en iPad | AnyTranslator",
+    "description": "Vertaal tekst, foto’s en gesprekken met AnyTranslator. Lees ondertitels in andere apps en oefen zelf met spreken met de AI-assistent."
+  },
+  "/features": {
+    "title": "Functies van de vertaalapp | AnyTranslator",
+    "description": "Bekijk hoe je met de vertaalapp AnyTranslator tekst, foto’s, spraak en schermtekst vertaalt. Kies de functie die past bij wat je wilt doen."
+  },
+  "/features/text": {
+    "title": "Tekst vertalen in zes schrijfstijlen | AnyTranslator",
+    "description": "Vertaal berichten, e-mails en langere teksten met AnyTranslator. Kies uit zes toonopties en vraag uitleg over grammatica of woordgebruik."
+  },
+  "/features/photos": {
+    "title": "Foto vertalen met je iPhone-camera | AnyTranslator",
+    "description": "Richt je camera op een bord of bekijk een opgeslagen foto. AnyTranslator zet de vertaling over het beeld heen, zodat je de tekst in context leest."
+  },
+  "/features/voice": {
+    "title": "Spraak vertalen in gesprekken | AnyTranslator",
+    "description": "Volg beide kanten van een gesprek met tweetalige ondertiteling. Ontdek vier spraakmodi en laat AI je antwoord uitspreken als dat handig is."
+  },
+  "/features/menu": {
+    "title": "Menukaart vertalen en bestellen | AnyTranslator",
+    "description": "Scan een menukaart met AnyTranslator en lees de gerechten, opties en prijzen. Maak een bestelling in de originele woorden van de menukaart."
+  },
+  "/features/document": {
+    "title": "Documenten scannen en vertalen | AnyTranslator",
+    "description": "Fotografeer de pagina’s van een document op volgorde. Lees vertaalde alinea’s, lijsten en tabellen en vergelijk ze met de originele foto’s."
+  },
+  "/features/keyboard": {
+    "title": "Vertaaltoetsenbord voor iPhone en iPad | AnyTranslator",
+    "description": "Typ of dicteer in ondersteunde iOS-velden en vertaal met het AnyTranslator-toetsenbord. Pas de toon aan en verstuur zelf na je controle."
+  },
+  "/features/chat": {
+    "title": "AI-vertaler met chat en spreekoefeningen | AnyTranslator",
+    "description": "Vraag de AI-assistent van AnyTranslator om uitleg bij foto’s of tekst, laat hem tolken in een gesprek of oefen wat je zelf wilt zeggen."
+  },
+  "/features/helper": {
+    "title": "Hulp bij grammatica en vertalingen | AnyTranslator",
+    "description": "Gebruik Helper in AnyTranslator voor uitleg over grammatica, woordvormen en gebruik. Bewaar je eigen instructies voor volgende vertalingen."
+  },
+  "/features/widget": {
+    "title": "Taal leren met een iPhone-widget | AnyTranslator",
+    "description": "Oefen zinnen op het beginscherm van je iPhone met de AnyTranslator-widget. Luister naar de uitspraak en markeer wat je later wilt herhalen."
+  },
+  "/use-cases": {
+    "title": "Wanneer gebruik je een vertaalapp? | AnyTranslator",
+    "description": "Ontdek hoe je AnyTranslator gebruikt bij het inchecken in een hotel, het bestellen in een restaurant, het lezen van een document of een bericht schrijven."
+  },
+  "/use-cases/travel": {
+    "title": "Vertaalapp voor op reis | AnyTranslator",
+    "description": "Vertaal borden en mededelingen met AnyTranslator op je iPhone of iPad. Volg het gesprek bij het inchecken en stel de vraag die je nodig hebt."
+  },
+  "/use-cases/work": {
+    "title": "Vertalen op het werk en in e-mail | AnyTranslator",
+    "description": "Lees berichten van collega’s in een andere taal en stel een passend antwoord op. Controleer de betekenis en kies je toon met AnyTranslator."
+  },
+  "/use-cases/dining": {
+    "title": "Een menukaart lezen in het buitenland | AnyTranslator",
+    "description": "Scan de menukaart als je in het buitenland uit eten gaat. Bekijk gerechten, opties en prijzen en toon je bestelling in de originele bewoording."
+  },
+  "/use-cases/study": {
+    "title": "Een taal leren spreken met AI | AnyTranslator",
+    "description": "Oefen een gesprek voor werk, reizen of het dagelijks leven. Kies een doel met de AI-assistent van AnyTranslator, spreek en bekijk de feedback."
+  },
+  "/use-cases/messages": {
+    "title": "Berichten en chatantwoorden vertalen | AnyTranslator",
+    "description": "Lees inkomende berichten in jouw taal en schrijf een passend antwoord terug. Controleer de vertaling en toon voordat je het bericht zelf verstuurt."
+  },
+  "/use-cases/reading": {
+    "title": "Vertaalde documenten in context lezen | AnyTranslator",
+    "description": "Lees een vertaald document naast de originele foto. Controleer details in lijsten of tabellen en vraag uitleg bij woorden die je niet kent."
+  },
+  "/pricing": {
+    "title": "Abonnementen en prijzen van de vertaalapp | AnyTranslator",
+    "description": "Vergelijk het gratis gebruik en de Pro- en Voice-abonnementen van AnyTranslator. Bekijk welke vertaalfuncties en gebruikslimieten erbij horen."
+  },
+  "/download": {
+    "title": "Download de AnyTranslator-app",
+    "description": "Vind AnyTranslator in de App Store voor iPhone en iPad. Bekijk daar ook welke Mac-modellen en systeemversies volgens de appvermelding geschikt zijn."
+  },
+  "/about": {
+    "title": "Over de AnyTranslator-app",
+    "description": "Lees waarom AnyTranslator vertaling, uitleg en spreekoefeningen samenbrengt voor mensen die in verschillende talen leven, leren of werken."
+  },
+  "/affiliate": {
+    "title": "Partnerprogramma voor de vertaalapp | AnyTranslator",
+    "description": "Deel AnyTranslator via je eigen verwijzingslink. Bekijk hoe je in aanmerking komende webabonnementen volgt en een uitbetaling aanvraagt."
+  },
+  "/contact": {
+    "title": "Contact opnemen met AnyTranslator",
+    "description": "Stel een vraag over de vertaalapp, geef feedback of bespreek een samenwerking. Kies een onderwerp om een concept in je e-mailapp te openen."
+  },
+  "/blog": {
+    "title": "Handleidingen voor de vertaalapp | AnyTranslator",
+    "description": "Lees praktische handleidingen voor AnyTranslator over menu’s, documenten en ondertitels vertalen, berichten schrijven en gesprekken oefenen."
+  },
+  "/blog/scan-and-read-documents": {
+    "title": "Zo scan en vertaal je documenten | AnyTranslator",
+    "description": "Leer in AnyTranslator een document pagina voor pagina te fotograferen. Lees de vertaling per alinea, lijst of tabel en vergelijk met het origineel."
+  },
+  "/blog/voice-translation-and-dictation": {
+    "title": "Spraak vertalen, dicteren of ondertitelen | AnyTranslator",
+    "description": "Bekijk wanneer je in AnyTranslator kiest voor live spraakvertaling, iOS-dicteren, spreken oefenen met AI of ondertiteling in andere apps."
+  },
+  "/blog/read-a-menu": {
+    "title": "Zo vertaal je een menukaart | AnyTranslator",
+    "description": "Fotografeer de menukaart en lees de vertaalde gerechten en prijzen. Leer hoe je een bestelling samenstelt met de oorspronkelijke namen."
+  },
+  "/blog/write-across-languages": {
+    "title": "Russisch of Duits vertalen en schrijven | AnyTranslator",
+    "description": "Controleer Russische naamvallen of Duitse uitgangen. Kies de toon van de vertaling en vraag de AI-assistent je eigen tekst na te kijken."
+  },
+  "/blog/learn-from-translations": {
+    "title": "Talen leren met vertaalde zinnen | AnyTranslator",
+    "description": "Kies een gespreksdoel en oefen zinnen die je echt wilt gebruiken. Spreek met de AI-assistent van AnyTranslator en gebruik de feedback om te herhalen."
+  },
+  "/blog/anytranslator-on-mac": {
+    "title": "AnyTranslator op de Mac gebruiken",
+    "description": "Lees hoe je op de Mac tekst vertaalt en vragen stelt aan de AI-assistent. Controleer in de App Store of je Mac-model en systeem geschikt zijn."
+  },
+  "/blog/ios-translation-keyboard": {
+    "title": "Het iOS-vertaaltoetsenbord instellen | AnyTranslator",
+    "description": "Voeg het AnyTranslator-toetsenbord toe en geef volledige toegang voor online vertaling. Oefen met vertalen in een ondersteund iOS-tekstveld."
+  },
+  "/manifesto": {
+    "title": "Het manifest van AnyTranslator",
+    "description": "Lees waarom AnyTranslator vertalen, jezelf uitdrukken en oefenen samenbrengt voor wie in een andere taal woont, studeert of werkt."
+  },
+  "/features/screen-translation": {
+    "title": "Schermvertaling voor tekst en ondertitels | AnyTranslator",
+    "description": "Gebruik AnyTranslator om ondertitels of zichtbare tekst in beeld-in-beeld te lezen. Vergelijk de bron met de vertaling en vind zinnen later terug."
+  },
+  "/features/table": {
+    "title": "Tabellen en prijslijsten vertalen | AnyTranslator",
+    "description": "Lees vertaalde dienstregelingen en prijslijsten met de rijen en kolommen intact. Schuif door brede tabellen en controleer bedragen of tijden."
+  },
+  "/use-cases/media": {
+    "title": "Vertalen tijdens video’s en lezen | AnyTranslator",
+    "description": "Houd vertaalde ondertitels of schermtekst in beeld terwijl je kijkt of leest. Vergelijk met het origineel en vraag de AI-assistent om uitleg."
+  },
+  "/blog/chat-language-practice": {
+    "title": "Gesprekken oefenen met de AI-chat | AnyTranslator",
+    "description": "Gebruik de AI-assistent van AnyTranslator om een foto te begrijpen, een gesprek te laten tolken of je voor te bereiden op werk of reizen."
+  },
+  "/blog/translate-other-apps": {
+    "title": "Ondertitels vertalen in andere apps | AnyTranslator",
+    "description": "Kies ondertitels voor audio of vertaal zichtbare schermtekst. Volg deze handleiding om bron en vertaling in beeld-in-beeld te vergelijken."
+  },
+  "/support": {
+    "title": "AnyTranslator-hulpcentrum",
+    "description": "Hulp nodig bij de vertaalapp AnyTranslator? Vind de chat- en e-mailopties om vragen over functies, problemen of je abonnement te stellen."
+  },
+  "/terms-of-service": {
+    "title": "Gebruiksvoorwaarden van AnyTranslator",
+    "description": "Lees de voorwaarden voor de vertaalapp en de website van AnyTranslator, waaronder de afspraken voor aankopen, abonnementen en verlengingen."
+  },
+  "/privacy-policy": {
+    "title": "Privacybeleid van AnyTranslator",
+    "description": "Lees hoe de app en website van AnyTranslator gegevens verzamelen, gebruiken, bewaren en verwijderen, ook voor abonnementen via de website."
+  }
+}
