@@ -118,6 +118,7 @@ function EmailAccessForm({ locale, disabled, run, onAuthenticated, signIn = fals
       try {
         const { account } = await accountRequest<{ account: Account }>("/email-access/verify", { email: challenge.address, code });
         if (!account?.id) throw new Error("request_failed");
+        track("login", { method: "email_code" });
         onAuthenticated(account);
       } catch (failure) {
         if (failure instanceof AccountRequestError && ["creem_web_code_invalid", "creem_web_account_conflict"].includes(failure.message)) {
