@@ -2,6 +2,7 @@ import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type R
 import { Helmet } from "react-helmet-async";
 import { useLocation, useNavigate } from "react-router-dom";
 import MarketingShell, { marketingCopy, useMarketing } from "@/components/marketing/MarketingShell";
+import { track } from "@/lib/analytics";
 import {
   accountRequest, AccountRequestError, clearStoredCheckoutAttempt, isAccountCheckoutReturn, passkeyRegistrationBody,
   useAccountSession, type AccountBilling, type SharedAccount as Account,
@@ -376,6 +377,7 @@ function AccountManagement() {
     const data = await accountRequest<{ account: Account }>(`${prefix}/verify`, { credential });
     if (account && account.id !== data.account.id) setConfirmDeletion(false);
     setAccount(data.account);
+    track(kind === "register" ? "sign_up" : "login", { method: "passkey" });
   }
 
   function deleteAccount() {

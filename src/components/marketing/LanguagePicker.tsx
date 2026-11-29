@@ -7,6 +7,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useLocation } from "react-router-dom";
+import { track } from "@/lib/analytics";
 import { localesForPath } from "@/lib/site-config.mjs";
 
 export default function LanguagePicker({ full = false, inFooter = false }: { full?: boolean; inFooter?: boolean }) {
@@ -48,7 +49,12 @@ export default function LanguagePicker({ full = false, inFooter = false }: { ful
             aria-checked={currentLanguage.code === language.code}
             textValue={language.nativeName}
             className="mk-language-option"
-            onSelect={() => setLanguage(language)}
+            onSelect={() => {
+              if (language.code !== currentLanguage.code) {
+                track("select_language", { from_language: currentLanguage.code, to_language: language.code });
+              }
+              setLanguage(language);
+            }}
           >
             <span lang={language.code}>{language.nativeName}</span>
             {currentLanguage.code === language.code && (

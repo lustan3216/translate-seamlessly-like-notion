@@ -3,8 +3,17 @@ import { ThemeProvider, useTheme } from "next-themes";
 import HugeIcon from "@/components/HugeIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getCurrentMainCopy } from "@/data/current-copy";
+import { track } from "@/lib/analytics";
+
+let crispTrackingRegistered = false;
 
 export function MarketingThemeProvider({ children, forcedTheme }: { children: ReactNode; forcedTheme?: "light" | "dark" }) {
+  useEffect(() => {
+    if (crispTrackingRegistered || !window.$crisp) return;
+    window.$crisp.push(["on", "chat:opened", () => track("support_chat_open")]);
+    crispTrackingRegistered = true;
+  }, []);
+
   return (
     <ThemeProvider
       attribute="data-theme"
@@ -37,7 +46,11 @@ export default function ThemeToggle({ labelled = false }: { labelled?: boolean }
       aria-label={labelled ? undefined : copy.darkMode}
       aria-pressed={!labelled && mounted ? dark : undefined}
       title={action}
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      onClick={() => {
+        const theme = resolvedTheme === "dark" ? "light" : "dark";
+        setTheme(theme);
+        track("theme_change", { theme });
+      }}
     >
       <HugeIcon name="moon" className={labelled ? undefined : "mk-theme-icon"} />
       {labelled && <span>{action}</span>}

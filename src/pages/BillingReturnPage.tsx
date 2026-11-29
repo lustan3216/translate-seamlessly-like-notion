@@ -3,7 +3,9 @@ import { Helmet } from "react-helmet-async";
 import AppStoreLink, { APP_STORE_URL } from "@/components/AppStoreLink";
 import HugeIcon from "@/components/HugeIcon";
 import MarketingShell, { useMarketing } from "@/components/marketing/MarketingShell";
+import { track } from "@/lib/analytics";
 import { appStoreQr } from "@/lib/app-store-qr";
+import { trackPurchase } from "@/lib/checkout-analytics";
 import { accountRequest } from "@/lib/shared-account-client";
 import { sharedAccountCopy } from "@/translations/marketing/shared-account";
 import claimCopy from "@/translations/marketing/app-claim.json";
@@ -51,6 +53,7 @@ export default function BillingReturnPage({ checkoutId }: { checkoutId: string }
         if (response.ok) {
           const result = await response.json();
           if (!stopped && !controller.signal.aborted) {
+            if (result?.state === "paid" || result?.state === "delivered") void trackPurchase(checkoutId);
             if (result?.state === "delivered") {
               setPaymentStatus("delivered");
               window.clearTimeout(deadline);
@@ -89,6 +92,7 @@ export default function BillingReturnPage({ checkoutId }: { checkoutId: string }
     try {
       await accountRequest("/billing/guest-resend", { checkoutId }, controller.signal);
       if (controller.signal.aborted) return;
+      track("purchase_email_resend");
       setResendAccepted(true);
       cooldown.current = window.setTimeout(() => {
         cooldown.current = undefined;
