@@ -1,5 +1,6 @@
 import { translations as en } from './en';
 import { translations as ru } from './ru';
+import { translations as uk } from './uk';
 import { translations as es } from './es';
 import { translations as it } from './it';
 import { translations as fr } from './fr';
@@ -33,6 +34,7 @@ export const translations: Record<string, Record<string, string>> = {
   'en': en,
   'en-gb': en, // Use same as US English
   'ru': ru,
+  'uk': uk,
   'es': es,
   'it': it,
   'fr': fr,

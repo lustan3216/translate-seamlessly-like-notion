@@ -4,7 +4,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createServer } from "vite";
+import { createPrerenderServer } from "./create-prerender-server.mjs";
 import { readAffiliate } from "../api/plan-quotas.mjs";
 import { SITE_LOCALES, SITE_ROUTES, localesForPath } from "../src/lib/site-config.mjs";
 import { marketingCatalog, features, cases, articles, relatedFeatures } from "../src/data/marketing-content.mjs";
@@ -205,9 +205,7 @@ export async function checkMainContent() {
   for (const locale of SITE_LOCALES.filter(({ code }) => code !== "zh-tw"))
     assert.deepEqual(marketingCatalog(locale.code), zh, `Current catalogue parity: ${locale.code}`);
 
-  // Match Vite JSXDEV with the React runtime, as in prerender.mjs.
-  process.env.NODE_ENV = "development";
-  const server = await createServer({ root, mode: "production", server: { middlewareMode: true, hmr: false }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] }, ssr: { noExternal: ["react-helmet-async"] } });
+  const server = await createPrerenderServer(root);
   try {
     const { currentMainCopy: copy } = await server.ssrLoadModule("/src/data/main-zh-copy.ts");
     const { homeScenarioGroups } = await server.ssrLoadModule("/src/data/home-scenarios.ts");

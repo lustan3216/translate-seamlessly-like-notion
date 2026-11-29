@@ -202,4 +202,14 @@ export const emailCodeCopy = {
     invalidCode: "Неверный код или истёк срок его действия.",
     signIn: "Войти",
   },
+  uk: {
+    sendCode: "Надіслати код підтвердження",
+    codeLabel: "Введіть код підтвердження",
+    codeSent: "Код надіслано на {email}.",
+    resend: "Надіслати ще раз",
+    resendCountdown: "Надіслати ще раз ({time})",
+    changeEmail: "Використати іншу адресу",
+    invalidCode: "Код неправильний або термін його дії минув.",
+    signIn: "Увійти",
+  },
 } satisfies Record<keyof typeof creemCopy, EmailCodeCopy>;

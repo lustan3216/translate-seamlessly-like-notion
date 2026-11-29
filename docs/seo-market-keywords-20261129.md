@@ -1,6 +1,6 @@
 # AnyTranslator 官網各市場關鍵字｜2026-11-29
 
-以現有 19 個語系的目標市場為準。Google 搜尋建議用市場與介面語言參數 `gl`／`hl` 取樣。當地 App Store 標題與競品官網 title 用來交叉核對說法。各市場段落標出觀察到的詞和來源。公開建議可能因時間、位置與參數而變動，各市場精確搜尋量均為「無數據」。
+以網站 20 個語系的目標市場為準。Google 搜尋建議用市場與介面語言參數 `gl`／`hl` 取樣。當地 App Store 標題與競品官網 title 用來交叉核對說法。各市場段落標出觀察到的詞和來源。公開建議可能因時間、位置與參數而變動，各市場精確搜尋量均為「無數據」。
 
 首頁使用該市場的產品類別詞。照片、語音、鍵盤、AI 等功能頁各自對應搜尋意圖。案例、指南、下載、支援和法律頁以使用者要找的具體內容為主，依各頁語境使用在地字詞。
 
@@ -150,3 +150,10 @@
 - 次要詞涵蓋 `översätt bild`、`fotoöversättning`、`röstöversättare`、`översätt med tangentbordet`、`AI-översättning`。搜尋量無數據。
 - Google 建議實讀包括 `översättningsapp iphone`、`översättningsapp tal`、`översätt bild text`、`röstöversättare app`、`tangentbord översätt till engelska`、`ai översättning`。合寫 `översättningstangentbord` 回空陣列。 [翻譯 App](https://www.google.com/complete/search?client=firefox&hl=sv&gl=se&q=%C3%B6vers%C3%A4ttningsapp) · [照片](https://www.google.com/complete/search?client=firefox&hl=sv&gl=se&q=%C3%B6vers%C3%A4tt+bild) · [語音](https://www.google.com/complete/search?client=firefox&hl=sv&gl=se&q=r%C3%B6st%C3%B6vers%C3%A4ttare) · [鍵盤](https://www.google.com/complete/search?client=firefox&hl=sv&gl=se&q=%C3%B6vers%C3%A4tt+tangentbord) · [AI](https://www.google.com/complete/search?client=firefox&hl=sv&gl=se&q=ai+%C3%B6vers%C3%A4tt)
 - 瑞典 App Store 標題為 Google Översätt、DeepL Translate、iTranslate Översätt och Ordbok。Apple 專題頁用 `översättningsapparna`，DeepL 商店介紹用 `fotoöversättning`。競品官網標題為 Google Översätt，DeepL 官網標題含 `översättare`。 [Google App](https://apps.apple.com/se/app/google-%C3%B6vers%C3%A4tt/id414706506) · [DeepL App](https://apps.apple.com/se/app/deepl-translate/id1552407475) · [iTranslate App](https://apps.apple.com/se/app/itranslate-%C3%B6vers%C3%A4tt-och-ordbok/id288113403) · [Apple 專題](https://apps.apple.com/se/iphone/story/id1681938832) · [Google 官網](https://translate.google.com/?hl=sv) · [DeepL 官網](https://www.deepl.com/sv/translator)
+
+## uk｜烏克蘭
+
+- 首頁以 `перекладач` 為主要類別詞，採用「ШІ-перекладач для iPhone та iPad」。搜尋建議出現 `перекладач для айфона`、`голосовий перекладач для айфона` 與 `ші перекладач тексту`。寬泛的 `перекладач` 同時出現多組語對，因此首頁用裝置與用途明確說明產品。 [類別詞](https://suggestqueries.google.com/complete/search?client=firefox&hl=uk&gl=ua&q=перекладач) · [iPhone](https://suggestqueries.google.com/complete/search?client=firefox&hl=uk&gl=ua&q=перекладач+для+айфона) · [AI](https://suggestqueries.google.com/complete/search?client=firefox&hl=uk&gl=ua&q=ші+перекладач)
+- 照片與語音是獨立意圖。取樣出現 `перекладач з фото`、`переклад з фото айфон`、`голосовий перекладач онлайн`，以及烏克蘭語與英語、德語或波蘭語的語音翻譯查詢。功能頁分別用 `перекладач з фото`、`голосовий перекладач`，摘要說明照片文字疊譯與雙語字幕。 [照片工具](https://suggestqueries.google.com/complete/search?client=firefox&hl=uk&gl=ua&q=перекладач+з+фото) · [照片翻譯](https://suggestqueries.google.com/complete/search?client=firefox&hl=uk&gl=ua&q=переклад+з+фото) · [語音](https://suggestqueries.google.com/complete/search?client=firefox&hl=uk&gl=ua&q=голосовий+перекладач)
+- 鍵盤建議出現 `клавіатура з перекладачем на айфон`。功能頁用 `клавіатура з перекладачем`，設定指南用 App 內的名稱 `Клавіатура-перекладач`。Google 的 iOS 說明使用 `перекладати текст під час введення`。 [鍵盤建議](https://suggestqueries.google.com/complete/search?client=firefox&hl=uk&gl=ua&q=клавіатура+з+перекладачем) · [Gboard 說明](https://support.google.com/gboard/answer/7421372?co=GENIE.Platform%3DiOS&hl=uk)
+- 烏克蘭 App Store 專題使用「Найкращі перекладачі」，並列出副標題「Фото та Голосовий AI Переклад」。DeepL 烏克蘭語官網使用「Перекладач」和「голосовий переклад」。精確搜尋量無數據。 [Apple 專題](https://apps.apple.com/ua/iphone/story/id1681938832?l=uk) · [DeepL 翻譯器](https://www.deepl.com/uk/translator) · [DeepL 官網](https://www.deepl.com/uk)

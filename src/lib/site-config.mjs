@@ -32,6 +32,7 @@ export const SITE_LOCALES = [
   { code: "vi", tag: "vi-VN", ogLocale: "vi_VN" },
   { code: "th", tag: "th-TH", ogLocale: "th_TH" },
   { code: "ru", tag: "ru-RU", ogLocale: "ru_RU" },
+  { code: "uk", tag: "uk-UA", ogLocale: "uk_UA" },
 ];
 
 export function localeForCode(code) {

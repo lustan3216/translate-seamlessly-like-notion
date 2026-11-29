@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createServer } from "vite";
+import { createPrerenderServer } from "./create-prerender-server.mjs";
 import sharp from "sharp";
 import { SITE_LOCALES, SITE_ROUTES, localizedPath, localesForPath } from "../src/lib/site-config.mjs";
 import { marketingCatalog } from "../src/data/marketing-content.mjs";
@@ -52,8 +52,7 @@ const legalPacks = Object.fromEntries(SITE_LOCALES.map(({ code }) => {
   }
   return [code, copy];
 }));
-process.env.NODE_ENV = "development";
-const server = await createServer({ mode: "production", server: { middlewareMode: true, hmr: false }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] }, ssr: { noExternal: ["react-helmet-async"] } });
+const server = await createPrerenderServer();
 const visible = (html) => html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ")
   .replace(/&(?:amp|lt|gt|quot|#x27|#39|nbsp);/g, (s) => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#x27;": "'", "&#39;": "'", "&nbsp;": " " })[s]).replace(/\s+/g, " ").trim();
 let pages = 0;

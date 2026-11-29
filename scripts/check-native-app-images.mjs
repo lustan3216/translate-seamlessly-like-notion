@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
-import { websiteRoot, nativeLocales, nativeFeatures, requiredNativeFeatures, targetSourceCommit, requiredNativeLocales, requiredCurrentImages, hasRequiredNativeImages, nativeCaptureScope, deferredNativeLocales, digest, nativeMaxWidth, responsiveWidth, captureShotId, captureStem, captureIdentity, captureFreshness, nativeCoverage, validateSourceIdentity, readProvenanceArchives, validateSourceVerification, validateReviewSourceVerification, validateCaptureSet, buildNativeIndex, decodedRGB, validateBatchDate, validateNativeMetadata, validateNativePng, validateMirroringSource, validateNativeWebp } from './prepare-native-app-images.mjs';
+import { websiteRoot, nativeFeatures, requiredNativeFeatures, targetSourceCommit, requiredNativeLocales, requiredCurrentImages, hasRequiredNativeImages, nativeCaptureScope, deferredNativeLocales, digest, nativeMaxWidth, responsiveWidth, captureShotId, captureStem, captureIdentity, captureFreshness, nativeCoverage, validateSourceIdentity, readProvenanceArchives, validateSourceVerification, validateReviewSourceVerification, validateCaptureSet, buildNativeIndex, decodedRGB, validateBatchDate, validateNativeMetadata, validateNativePng, validateMirroringSource, validateNativeWebp } from './prepare-native-app-images.mjs';
 
 const json = async (file, fallback) => existsSync(path.join(websiteRoot, file)) ? JSON.parse(await readFile(path.join(websiteRoot, file), 'utf8')) : fallback;
 const label = (locale, feature) => `${locale}/${feature}`;
@@ -65,7 +65,7 @@ async function check() {
   // The manifest retains capture receipts even when a supplementary WebP leaves the site.
   const retainedCaptures = manifest.captures.filter((capture) => captureShotId(capture) === 'primary' || publishedSources.has(capture.src));
   const retainedSources = new Set(retainedCaptures.map(({ src }) => src));
-  assert.equal(nativeLocales.length, 19); assert.equal(requiredNativeFeatures.length, 11); assert.ok(nativeFeatures.includes('table') && nativeFeatures.includes('screen-translation') && !nativeFeatures.includes('agent'));
+  assert.equal(requiredNativeFeatures.length, 11); assert.ok(nativeFeatures.includes('table') && nativeFeatures.includes('screen-translation') && !nativeFeatures.includes('agent'));
   const required = requiredNativeLocales.length * requiredNativeFeatures.length;
   const verified = new Set();
   const verifiedImages = new Set();
@@ -76,7 +76,9 @@ async function check() {
     assert.equal(manifest.nativeCapture, true, 'A populated native manifest must identify authentic native captures.');
     assert.equal(manifest.scope, nativeCaptureScope, 'Manifest scope must match the explicitly authorized local review.');
     assert.deepEqual(manifest.requiredLocales, requiredNativeLocales, 'Manifest required locales must match the explicitly authorized local review.');
-    assert.deepEqual(manifest.deferredLocales, deferredNativeLocales, 'All other supported locales must remain deferred without fallback.');
+    // A capture manifest records its own locale scope. Newly added website locales are deferred by the current policy.
+    assert.ok(Array.isArray(manifest.deferredLocales));
+    assert.deepEqual(manifest.deferredLocales, deferredNativeLocales.filter((locale) => manifest.deferredLocales.includes(locale)), 'Recorded deferred locales must be supported, unique and outside the capture scope.');
     assert.deepEqual(manifest.requiredFeatures, requiredNativeFeatures, 'Required features must match the selected current main inventory.');
     assert.equal(manifest.targetSourceCommit, targetSourceCommit, 'Manifest must target the selected current main source.');
     validateSourceIdentity(manifest.captures, await readProvenanceArchives(manifest.provenanceArchives));

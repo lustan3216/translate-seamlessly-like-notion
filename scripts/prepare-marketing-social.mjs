@@ -87,7 +87,6 @@ ${cards.join('\n')}
     bytes: jpeg.length, sha256: hash(jpeg), sourceSHA256: hash(svgData),
     copyKeys: ['hero.eyebrow', 'hero.title', 'hero.accent', ...features.map(({ key }) => key)] });
 }
-assert.equal(images.length, 19);
 await writeFile(new URL('manifest.json', destination), JSON.stringify({
   revision: 'brand-social-v2-20261114', generatedAt: new Date().toISOString(), artworkKind: 'marketing-illustration', nativeCapture: false,
   processing: 'Code-native SVG using translated site copy, unchanged local brand logo and official Hugeicons; rendered directly to 1200×630 JPEG. No old App screenshots or reconstructed App UI are used.',

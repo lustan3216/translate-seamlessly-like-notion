@@ -25,4 +25,4 @@ for (const { code } of SITE_LOCALES) {
 }
 assert.equal(languageForLocation("/privacy-policy", "?lang=zh-tw"), "zh-tw");
 assert.equal(localesForPath("/terms-of-service").length, SITE_LOCALES.length);
-console.log("Current routes passed: all 19 locales, 11 features, 7 cases, 9 articles, manifesto, legal translations and retired Agent redirects.");
+console.log(`Current routes passed: all ${SITE_LOCALES.length} locales, 11 features, 7 cases, 9 articles, manifesto, legal translations and retired Agent redirects.`);
