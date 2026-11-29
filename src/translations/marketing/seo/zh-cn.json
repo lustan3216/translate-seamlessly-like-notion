@@ -131,6 +131,10 @@
     "title": "屏幕翻译与视频字幕 | AnyTranslator",
     "description": "用 AnyTranslator 的画中画查看外语视频的双语字幕，或对照网页和应用中看得见的文字。需要复查的句子可以稍后从翻译历史中找到。"
   },
+  "/features/browser-translation": {
+    "title": "网页翻译：Any 浏览器 | AnyTranslator",
+    "description": "用 Any 浏览器翻译网页，在原文和译文之间切换。也能翻译受支持视频已有的字幕，或在兼容的输入框里先翻译草稿，确认后再发送。"
+  },
   "/features/table": {
     "title": "表格翻译与价格阅读 | AnyTranslator",
     "description": "在原有的行和列中看懂时间、价格和单位。用 AnyTranslator 翻译外语时刻表与价目表，宽表可横向滚动，一边看译文一边核对原表。"

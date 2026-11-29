@@ -131,6 +131,10 @@
     "title": "Näytön tekstin ja tekstitysten kääntäjä | AnyTranslator",
     "description": "Lue käännetyt tekstitykset tai näytön teksti kuva kuvassa -näkymässä AnyTranslatorilla. Palaa hyödyllisiin riveihin myöhemmin historiasta."
   },
+  "/features/browser-translation": {
+    "title": "Käännä verkkosivuja selaimessa | AnyTranslator",
+    "description": "Käännä verkkosivuja Any-selaimessa ja vaihda tarvittaessa takaisin alkuperäiseen tekstiin. Voit myös kääntää tuettujen videoiden tekstityksiä."
+  },
   "/features/table": {
     "title": "Käännä taulukot ja hinnastot | AnyTranslator",
     "description": "Lue käännetyt aikataulut ja hinnastot samoissa riveissä ja sarakkeissa. Vieritä leveitä taulukoita sivulle ja tarkista ajat, hinnat ja yksiköt."

@@ -131,6 +131,10 @@
     "title": "Dịch màn hình và phụ đề video | AnyTranslator",
     "description": "Đọc phụ đề song ngữ cho video hoặc dịch chữ đang hiển thị trên trang web. So sánh bản dịch với nội dung gốc trong cửa sổ Hình trong hình."
   },
+  "/features/browser-translation": {
+    "title": "Dịch trang web trong trình duyệt Any | AnyTranslator",
+    "description": "Dịch trang web trong trình duyệt tích hợp của AnyTranslator và chuyển về bản gốc khi cần. Bạn cũng có thể dịch phụ đề của các video được hỗ trợ."
+  },
   "/features/table": {
     "title": "Dịch bảng giờ và bảng giá | AnyTranslator",
     "description": "Dịch bảng giờ hoặc bảng giá mà vẫn đọc theo hàng và cột. Vuốt ngang các bảng rộng để kiểm tra giờ, số tiền và đơn vị dựa trên vị trí gốc."

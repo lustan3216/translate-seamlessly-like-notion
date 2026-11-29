@@ -131,6 +131,10 @@
     "title": "Traduire l’écran : sous-titres et texte | AnyTranslator",
     "description": "Lisez les sous-titres traduits ou le texte visible en image dans l’image, tout en restant sur la vidéo ou la page. Comparez ensuite avec l’original."
   },
+  "/features/browser-translation": {
+    "title": "Traduire des pages web sur iPhone et iPad | AnyTranslator",
+    "description": "Traduisez des pages web dans le navigateur Any. Passez de la traduction au texte original et traduisez les sous-titres des vidéos compatibles."
+  },
   "/features/table": {
     "title": "Traduire les tableaux et les tarifs | AnyTranslator",
     "description": "Lisez les horaires et les tarifs sous forme de tableau. Faites défiler les colonnes pour vérifier les montants, les heures et les unités en contexte."

@@ -131,6 +131,10 @@
     "title": "螢幕翻譯與影片字幕 | AnyTranslator",
     "description": "用 AnyTranslator 的子母畫面閱讀影片的雙語字幕，或對照網頁和 App 裡看得到的文字。重要句子可以稍後回到翻譯歷史查看。"
   },
+  "/features/browser-translation": {
+    "title": "網頁翻譯：Any 瀏覽器 | AnyTranslator",
+    "description": "用 Any 瀏覽器閱讀外語網頁，隨時切換原文和譯文。也能翻譯支援影片已有的字幕，或在相容的網站輸入框先翻譯草稿，確認後再送出。"
+  },
   "/features/table": {
     "title": "表格翻譯與價目閱讀 | AnyTranslator",
     "description": "翻譯時保留時間、金額和單位所在的欄列。用 AnyTranslator 看懂外語時刻表與價目表，遇到較寬的表格可左右滑動，再對照原文。"

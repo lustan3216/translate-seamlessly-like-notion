@@ -131,6 +131,10 @@
     "title": "Tradurre lo schermo: testo e sottotitoli | AnyTranslator",
     "description": "Leggi sottotitoli tradotti e testo visibile in Picture in Picture mentre segui un video o un sito. Confronta il risultato con il contenuto originale."
   },
+  "/features/browser-translation": {
+    "title": "Traduci pagine web nel browser Any | AnyTranslator",
+    "description": "Traduci le pagine nel browser integrato di AnyTranslator e torna al testo originale quando vuoi. Puoi tradurre anche i sottotitoli dei video supportati."
+  },
   "/features/table": {
     "title": "Tradurre tabelle, orari e listini | AnyTranslator",
     "description": "Leggi orari e prezzi organizzati in tabelle. Scorri le colonne più ampie e verifica orari, importi e unità di misura nel loro contesto."

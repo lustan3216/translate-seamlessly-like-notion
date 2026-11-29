@@ -131,6 +131,10 @@
     "title": "Tradutor de tela para textos e legendas | AnyTranslator",
     "description": "Leia legendas traduzidas e textos visíveis em uma janela flutuante no vídeo ou na página. Compare a tradução com o conteúdo no idioma original."
   },
+  "/features/browser-translation": {
+    "title": "Traduza páginas da web no Navegador Any | AnyTranslator",
+    "description": "Traduza páginas da web no navegador integrado do AnyTranslator e alterne entre o original e a tradução. Traduza também legendas de vídeos compatíveis."
+  },
   "/features/table": {
     "title": "Traduzir tabelas, horários e preços | AnyTranslator",
     "description": "Leia horários e listas de preços em tabelas. Deslize pelas colunas para conferir valores, horários e unidades de medida no contexto certo."

@@ -131,6 +131,10 @@
     "title": "Skjermoversettelse av tekst og undertekster | AnyTranslator",
     "description": "Les oversatte undertekster eller synlig skjermtekst i bilde-i-bilde med AnyTranslator. Finn nyttige linjer igjen senere i historikken."
   },
+  "/features/browser-translation": {
+    "title": "Oversett nettsider i nettleseren | AnyTranslator",
+    "description": "Oversett nettsider i den innebygde Any-nettleseren og bytt tilbake til originalteksten ved behov. Du kan også oversette undertekster på støttede videoer."
+  },
   "/features/table": {
     "title": "Oversett tabeller og prislister | AnyTranslator",
     "description": "Les oversatte rutetabeller og prislister med rader og kolonner intakt. Bla sidelengs i brede tabeller for å sjekke priser, tider og enheter."

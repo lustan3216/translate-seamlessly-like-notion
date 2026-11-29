@@ -131,6 +131,10 @@
     "title": "Skärmöversättning för text och undertexter | AnyTranslator",
     "description": "Läs översatta undertexter eller synlig skärmtext i bild-i-bild med AnyTranslator. Gå sedan tillbaka till användbara rader i översättningshistoriken."
   },
+  "/features/browser-translation": {
+    "title": "Översätt webbsidor i webbläsaren | AnyTranslator",
+    "description": "Översätt webbsidor i den inbyggda Any-webbläsaren och växla tillbaka till originaltexten när du vill. Du kan även översätta undertexter på videor som stöds."
+  },
   "/features/table": {
     "title": "Översätt tabeller och prislistor | AnyTranslator",
     "description": "Läs tidtabeller och prislistor med rader och kolumner på rätt plats. Bläddra i sidled i breda tabeller och kontrollera tider, priser och enheter."

@@ -131,6 +131,10 @@
     "title": "Bildschirmübersetzer für Untertitel und Text | AnyTranslator",
     "description": "Lies übersetzte Untertitel und sichtbare Texte als Bild-in-Bild, während du beim Video oder auf der Webseite bleibst. Vergleiche mit dem Original."
   },
+  "/features/browser-translation": {
+    "title": "Webseiten im Browser übersetzen | AnyTranslator",
+    "description": "Übersetze Webseiten im integrierten Any-Browser und wechsle bei Bedarf zum Original. Auch Untertitel unterstützter Videos lassen sich übersetzen."
+  },
   "/features/table": {
     "title": "Tabellen und Preislisten übersetzen | AnyTranslator",
     "description": "Übersetze Fahrpläne und Preislisten in Tabellenform. Scrolle seitlich durch breite Tabellen und prüfe Uhrzeiten, Beträge und Einheiten im Kontext."

@@ -131,6 +131,10 @@
     "title": "Terjemahan layar dan subtitle video | AnyTranslator",
     "description": "Baca subtitle dua bahasa saat menonton video atau terjemahkan tulisan yang terlihat di layar. Bandingkan dengan teks asli di jendela gambar dalam gambar."
   },
+  "/features/browser-translation": {
+    "title": "Terjemahkan halaman web di peramban Any | AnyTranslator",
+    "description": "Terjemahkan halaman web di peramban bawaan AnyTranslator dan beralih ke teks asli kapan saja. Anda juga dapat menerjemahkan subtitle video yang didukung."
+  },
   "/features/table": {
     "title": "Terjemahkan tabel jadwal dan harga | AnyTranslator",
     "description": "Terjemahkan jadwal dan daftar harga dalam bentuk tabel. Geser tabel yang lebar ke samping untuk membaca waktu, nominal, dan satuan di baris yang tepat."

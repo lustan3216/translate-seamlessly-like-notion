@@ -131,6 +131,10 @@
     "title": "Traducir pantalla, subtítulos y texto | AnyTranslator",
     "description": "Lee subtítulos traducidos y texto visible en una ventana de imagen dentro de imagen sin salir del vídeo o la web. Compara el texto con el original."
   },
+  "/features/browser-translation": {
+    "title": "Traduce páginas web en el navegador | AnyTranslator",
+    "description": "Traduce páginas web en el navegador Any y vuelve al original cuando quieras. También puedes traducir los subtítulos de vídeos compatibles."
+  },
   "/features/table": {
     "title": "Traducir tablas, horarios y precios | AnyTranslator",
     "description": "Lee horarios y listas de precios como tablas. Desplázate por las columnas para comprobar importes, horas y unidades en el contexto correcto."

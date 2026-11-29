@@ -131,6 +131,10 @@
     "title": "Schermvertaling voor tekst en ondertitels | AnyTranslator",
     "description": "Gebruik AnyTranslator om ondertitels of zichtbare tekst in beeld-in-beeld te lezen. Vergelijk de bron met de vertaling en vind zinnen later terug."
   },
+  "/features/browser-translation": {
+    "title": "Webpagina’s vertalen in je browser | AnyTranslator",
+    "description": "Vertaal webpagina’s in de ingebouwde Any-browser en schakel zelf tussen de originele en vertaalde tekst. Vertaal ook ondertitels van ondersteunde video’s."
+  },
   "/features/table": {
     "title": "Tabellen en prijslijsten vertalen | AnyTranslator",
     "description": "Lees vertaalde dienstregelingen en prijslijsten met de rijen en kolommen intact. Schuif door brede tabellen en controleer bedragen of tijden."

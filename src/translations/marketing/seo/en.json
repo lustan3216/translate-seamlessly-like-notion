@@ -131,6 +131,10 @@
     "title": "Screen Translator for Subtitles and Text | AnyTranslator",
     "description": "Use AnyTranslator to follow translated video subtitles or visible screen text in Picture in Picture. Revisit useful lines later in history."
   },
+  "/features/browser-translation": {
+    "title": "Webpage Translation for iPhone & iPad | AnyTranslator",
+    "description": "Translate webpages in AnyTranslator’s built-in browser. Switch to the original, translate captions on supported videos or drafts in compatible fields."
+  },
   "/features/table": {
     "title": "Translate Tables, Timetables and Price Lists | AnyTranslator",
     "description": "Use AnyTranslator to read translated tables with the rows and columns intact. Scroll wide results to compare times, prices, numbers and units."

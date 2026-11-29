@@ -131,6 +131,10 @@
     "title": "画面翻訳と動画字幕 | AnyTranslator",
     "description": "AnyTranslatorで外国語の動画に二言語の字幕を表示したり、ウェブ画面の文字を翻訳したりできます。小窓で原文と訳を見比べられます。"
   },
+  "/features/browser-translation": {
+    "title": "ブラウザでWebページ翻訳 | AnyTranslator",
+    "description": "Any ブラウザでWebページを翻訳し、原文と訳文を切り替えられます。対応動画の字幕や、対応する入力欄に書いた下書きも翻訳できます。"
+  },
   "/features/table": {
     "title": "表の翻訳と時刻・料金の確認 | AnyTranslator",
     "description": "AnyTranslatorで外国語の時刻表や料金表を、行と列を保ったまま翻訳。幅の広い表は横に動かし、時刻や金額、単位を照らし合わせられます。"
