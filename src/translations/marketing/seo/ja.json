@@ -1,0 +1,162 @@
+{
+  "/": {
+    "title": "AI翻訳アプリ | AnyTranslator",
+    "description": "AnyTranslatorはiPhoneの翻訳アプリ。カメラで看板やメニューを読み、音声翻訳で会話し、翻訳キーボードで返信を作れます。"
+  },
+  "/features": {
+    "title": "翻訳アプリの機能一覧 | AnyTranslator",
+    "description": "文字や音声の翻訳、カメラでの読み取り、文書整理、翻訳キーボードなど、AnyTranslatorで使える機能を用途別に紹介します。"
+  },
+  "/features/text": {
+    "title": "AIテキスト翻訳と文体 | AnyTranslator",
+    "description": "AnyTranslatorは複雑な文や語順の異なる文章を翻訳します。チャットやメールの返信は文体を選び、分からない文法はAIに尋ねられます。"
+  },
+  "/features/photos": {
+    "title": "カメラ翻訳・写真翻訳 | AnyTranslator",
+    "description": "iPhoneのカメラを案内板や商品ラベルに向けるか、撮影済みの写真を選択。AnyTranslatorなら元の文字の上に訳を重ねて読めます。"
+  },
+  "/features/voice": {
+    "title": "リアルタイム音声翻訳 | AnyTranslator",
+    "description": "AnyTranslatorで対面の会話を音声翻訳。話す場面に合わせてモードを選び、二言語の字幕を見たりAI音声で訳を伝えたりできます。"
+  },
+  "/features/menu": {
+    "title": "メニューの撮影翻訳と注文 | AnyTranslator",
+    "description": "外国語のメニューを撮影し、料理名や価格、追加オプションを整理。AnyTranslatorで個数を選び、原文を残した注文一覧を見せられます。"
+  },
+  "/features/document": {
+    "title": "書類スキャン・文書翻訳 | AnyTranslator",
+    "description": "書類の写真を順番に取り込み、段落や箇条書き、表に整理して読みます。原本と照らし合わせ、必要な訳はAnyTranslatorの履歴から開けます。"
+  },
+  "/features/keyboard": {
+    "title": "iPhone翻訳キーボード | AnyTranslator",
+    "description": "対応するメールやチャットの入力欄で、入力やiOSの音声入力から翻訳できます。AnyTranslatorで文体を選び、訳を確認してから送信。"
+  },
+  "/features/chat": {
+    "title": "AI翻訳・会話アシスタント | AnyTranslator",
+    "description": "AnyTranslatorのAIアシスタントに写真について質問したり、日常や旅行の会話を練習したりできます。対面での通訳にも活用できます。"
+  },
+  "/features/helper": {
+    "title": "翻訳の文法・表現解説 | AnyTranslator",
+    "description": "AnyTranslatorで訳を読み、ロシア語の格やドイツ語の語尾など、気になる部分を解説できます。自分用の指示は次に訳す文にも使えます。"
+  },
+  "/features/widget": {
+    "title": "単語復習ウィジェット | AnyTranslator",
+    "description": "iPhoneのホーム画面にAnyTranslatorの学習ウィジェットを追加。単語や短い文の音声を聞き、覚えたかどうかを記録して復習できます。"
+  },
+  "/use-cases": {
+    "title": "翻訳アプリの活用シーン | AnyTranslator",
+    "description": "旅行先で道を聞く、仕事のメールを返す、飲食店で注文する。場面ごとに、AnyTranslatorの翻訳をどう使えるか具体例から探せます。"
+  },
+  "/use-cases/travel": {
+    "title": "海外旅行の翻訳と道案内 | AnyTranslator",
+    "description": "ホテルのチェックインや駅での乗り換えで困ったときに。AnyTranslatorで案内をカメラ翻訳し、次に何をすべきか音声翻訳で聞けます。"
+  },
+  "/use-cases/work": {
+    "title": "仕事の翻訳とメール返信 | AnyTranslator",
+    "description": "AnyTranslatorで外国語の連絡や仕事のメールを読み、相手に合わせた文体で返信を準備。書類はページ順に撮影して原本と見比べられます。"
+  },
+  "/use-cases/dining": {
+    "title": "飲食店のメニュー翻訳 | AnyTranslator",
+    "description": "海外の飲食店でメニューを撮影し、料理や価格を確認。AnyTranslatorで個数や追加を選んで、メニューの原文を残した注文一覧を店員に提示できます。"
+  },
+  "/use-cases/study": {
+    "title": "AIで外国語の会話練習 | AnyTranslator",
+    "description": "旅行や職場、日常の場面を選んで、AnyTranslatorと外国語を話す練習。AIからのフィードバックを見ながら、使いたい表現を繰り返せます。"
+  },
+  "/use-cases/messages": {
+    "title": "チャット・メッセージ翻訳 | AnyTranslator",
+    "description": "外国語のメッセージを読み、相手との関係に合わせて返信の文体を選べます。対応する入力欄では、AnyTranslatorのキーボードで訳を確認して送れます。"
+  },
+  "/use-cases/reading": {
+    "title": "外国語の文書を読み解く | AnyTranslator",
+    "description": "AnyTranslatorで書類を撮影し、段落や表を整理した訳と原本を見比べます。意味をとらえにくい表現が出てきたら、AIに背景を尋ねられます。"
+  },
+  "/pricing": {
+    "title": "翻訳アプリのプラン比較 | AnyTranslator",
+    "description": "AnyTranslatorの無料利用枠と有料プランを比較。文字翻訳、書類のスキャン、音声翻訳をどれくらい使うかに合わせ、利用枠を確認できます。"
+  },
+  "/download": {
+    "title": "翻訳アプリをダウンロード | AnyTranslator",
+    "description": "iPhoneやiPadで使えるAnyTranslatorをApp Storeで入手。文字、写真、音声を翻訳でき、Mac向けの対応情報も確認できます。"
+  },
+  "/about": {
+    "title": "翻訳アプリについて | AnyTranslator",
+    "description": "AnyTranslatorが文字、写真、音声の翻訳と外国語の会話練習をどのようにまとめているかを紹介。製品の考え方や連絡先も確認できます。"
+  },
+  "/affiliate": {
+    "title": "翻訳アプリの紹介プログラム | AnyTranslator",
+    "description": "ブログやSNSなどで翻訳アプリを紹介したい方へ。AnyTranslatorのアフィリエイトプログラムの仕組みや申請方法、よくある質問を確認できます。"
+  },
+  "/contact": {
+    "title": "翻訳アプリへの問い合わせ | AnyTranslator",
+    "description": "AnyTranslatorについて、使い方の質問、不具合の報告、提携の相談ができます。目的に合う項目を選び、メールの下書きを作成できます。"
+  },
+  "/blog": {
+    "title": "翻訳アプリの使い方ガイド | AnyTranslator",
+    "description": "AnyTranslatorでメニューを撮影する、書類を整理する、キーボードで返信する。翻訳や外国語の会話練習に役立つ手順をまとめました。"
+  },
+  "/blog/scan-and-read-documents": {
+    "title": "複数ページの書類翻訳手順 | AnyTranslator",
+    "description": "AnyTranslatorの写真機能で文書の整理を選び、チラシや書類を順番に追加。翻訳された段落、箇条書き、表を原本と見比べる方法を紹介します。"
+  },
+  "/blog/voice-translation-and-dictation": {
+    "title": "音声翻訳と音声入力の使い方 | AnyTranslator",
+    "description": "対面で話すときの音声翻訳、AIアシスタントとの会話練習、iOSの音声入力。AnyTranslatorの機能を用途ごとに使い分ける方法が分かります。"
+  },
+  "/blog/read-a-menu": {
+    "title": "メニューを写真翻訳する方法 | AnyTranslator",
+    "description": "AnyTranslatorの写真機能で、メニューの料理名や材料、価格を撮影。料理を選んで、原文を残した注文一覧を見せるまでのガイドです。"
+  },
+  "/blog/write-across-languages": {
+    "title": "外国語の作文と翻訳のコツ | AnyTranslator",
+    "description": "ロシア語やドイツ語を訳して内容を理解し、返信の文体を選ぶ手順を紹介。AnyTranslatorで格や語尾を調べたり、書いた文をAIに見せたりできます。"
+  },
+  "/blog/learn-from-translations": {
+    "title": "翻訳を生かした会話の練習法 | AnyTranslator",
+    "description": "AnyTranslatorで訳した表現を実際の会話で使う方法を紹介。AIと話す場面や目標を決め、フィードバックを読みながら練習を繰り返します。"
+  },
+  "/blog/anytranslator-on-mac": {
+    "title": "Macで使う翻訳アプリ | AnyTranslator",
+    "description": "対応するMacでAnyTranslatorを使い、文字を翻訳したりAIに質問したりする方法を紹介。対応機種とOSはApp Storeで確認できます。"
+  },
+  "/blog/ios-translation-keyboard": {
+    "title": "iOS翻訳キーボードの設定 | AnyTranslator",
+    "description": "オンライン翻訳を使うため、iOSでAnyTranslatorのキーボードを追加しフルアクセスを許可。対応欄での入力、文体の調整、訳の確認まで案内します。"
+  },
+  "/manifesto": {
+    "title": "翻訳アプリの開発理念 | AnyTranslator",
+    "description": "異なる言語で暮らし、学び、会話する人に向けて。AnyTranslatorが翻訳と、外国語で伝えたり練習したりする機能をまとめた理由を紹介します。"
+  },
+  "/features/screen-translation": {
+    "title": "画面翻訳と動画字幕 | AnyTranslator",
+    "description": "AnyTranslatorで外国語の動画に二言語の字幕を表示したり、ウェブ画面の文字を翻訳したりできます。小窓で原文と訳を見比べられます。"
+  },
+  "/features/table": {
+    "title": "表の翻訳と時刻・料金の確認 | AnyTranslator",
+    "description": "AnyTranslatorで外国語の時刻表や料金表を、行と列を保ったまま翻訳。幅の広い表は横に動かし、時刻や金額、単位を照らし合わせられます。"
+  },
+  "/use-cases/media": {
+    "title": "動画とウェブページの翻訳 | AnyTranslator",
+    "description": "外国語の動画を見たりウェブを読んだりしながら、AnyTranslatorの小窓で原文と訳を確認。分からない一文はAIアシスタントに質問できます。"
+  },
+  "/blog/chat-language-practice": {
+    "title": "AIアシスタントで会話練習 | AnyTranslator",
+    "description": "AnyTranslatorのAIアシスタントで、旅行や仕事の会話を予行演習する方法を紹介。写真についての質問や会話の通訳にも使えます。"
+  },
+  "/blog/translate-other-apps": {
+    "title": "他アプリの字幕・画面翻訳 | AnyTranslator",
+    "description": "他のアプリで動画やウェブを見るとき、AnyTranslatorで音声は字幕に、見えている文字は画面翻訳に。小窓で原文と訳を確認する手順を紹介します。"
+  },
+  "/support": {
+    "title": "翻訳アプリのサポート | AnyTranslator",
+    "description": "写真翻訳や音声翻訳、キーボードの使い方など、AnyTranslatorの利用でお困りのときに。サポートページから連絡方法を確認できます。"
+  },
+  "/terms-of-service": {
+    "title": "AnyTranslator利用規約",
+    "description": "AnyTranslatorの翻訳アプリとウェブサービスの利用規約です。利用にあたっての条件やサブスクリプション、支払いに関する取り決めを確認できます。"
+  },
+  "/privacy-policy": {
+    "title": "プライバシーとデータ管理 | AnyTranslator",
+    "description": "AnyTranslatorの翻訳アプリとウェブサービスのプライバシーポリシーです。データの収集、利用、保存、削除の扱いと問い合わせ先を確認できます。"
+  }
+}

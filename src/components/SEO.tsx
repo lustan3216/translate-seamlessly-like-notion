@@ -2,7 +2,18 @@ import { Helmet } from 'react-helmet-async';
 import { useLanguage } from '@/contexts/LanguageContext';
 import HreflangLinks from './HreflangLinks';
 import { useLocation } from 'react-router-dom';
-import { SITE_URL, canonicalUrl as getCanonicalUrl, localeForCode } from '@/lib/site-config.mjs';
+import { SITE_URL, SITE_ROUTES, canonicalUrl as getCanonicalUrl, localeForCode, localesForPath, normalizedPath } from '@/lib/site-config.mjs';
+import { getLegalCopy } from '@/data/legal-copy';
+import { marketingCopy } from './marketing/MarketingShell';
+import JsonLd, { PageFaqJsonLd, createBreadcrumbSchema } from './JsonLd';
+
+type SeoCopy = { title: string; description: string };
+const seoPacks = import.meta.glob<Record<string, SeoCopy>>('../translations/marketing/seo/*.json', { eager: true, import: 'default' });
+const sectionLabels: Record<string, string> = {
+  '/features': 'nav.features',
+  '/use-cases': 'nav.useCases',
+  '/blog': 'nav.blog',
+};
 
 interface SEOProps {
   title?: string;
@@ -29,16 +40,26 @@ const SEO = ({
 }: SEOProps) => {
   const { currentLanguage, t } = useLanguage();
   const { pathname } = useLocation();
-  const locale = localeForCode(currentLanguage.code);
+  const { code, tag, ogLocale } = localeForCode(currentLanguage.code);
+  const pagePath = normalizedPath(url || pathname);
+  const isPublicPage = !noIndex && SITE_ROUTES.includes(pagePath);
+  const seoCopy = isPublicPage ? seoPacks[`../translations/marketing/seo/${code}.json`]?.[pagePath] : undefined;
 
   const siteTitle = 'AnyTranslator';
   const defaultDescription = t('landing.textBody');
 
-  const pageTitle = title ? `${title} | ${siteTitle}` : `${siteTitle} - Smart Translation App`;
-  const pageDescription = description || defaultDescription;
-  const canonicalUrl = getCanonicalUrl(url || pathname, currentLanguage.code);
+  const pageTitle = seoCopy?.title ?? (title ? `${title} | ${siteTitle}` : `${siteTitle} - Smart Translation App`);
+  const pageDescription = seoCopy?.description ?? description ?? defaultDescription;
+  const canonicalUrl = getCanonicalUrl(pagePath, code);
   const imageUrl = (image || `${SITE_URL}/app-preview/social-v2/${currentLanguage.code}.jpg`)
     .replace(/^https:\/\/(?:www\.)?anytranslator\.app/, SITE_URL);
+  const needsBreadcrumbs = isPublicPage && !['/', '/terms-of-service', '/privacy-policy'].includes(pagePath);
+  const section = pagePath.slice(0, pagePath.lastIndexOf('/'));
+  const breadcrumbItems = needsBreadcrumbs ? [
+    { name: getLegalCopy(code).home, url: getCanonicalUrl('/', code) },
+    ...(sectionLabels[section] ? [{ name: marketingCopy[code][sectionLabels[section]], url: getCanonicalUrl(section, code) }] : []),
+    { name: title || pageTitle, url: canonicalUrl },
+  ] : [];
 
   return (
     <>
@@ -51,7 +72,7 @@ const SEO = ({
         <meta name="robots" content={noIndex ? 'noindex,nofollow' : 'index,follow'} />
 
         {/* Language and Locale */}
-        <html lang={locale.tag} />
+        <html lang={tag} />
         <meta name="language" content={currentLanguage.code} />
 
         {/* Canonical URL */}
@@ -64,7 +85,10 @@ const SEO = ({
         <meta property="og:image" content={imageUrl} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:site_name" content={siteTitle} />
-        <meta property="og:locale" content={locale.ogLocale} />
+        <meta property="og:locale" content={ogLocale} />
+        {isPublicPage && localesForPath(pagePath).filter((locale) => locale.code !== code).map((locale) => (
+          <meta key={locale.code} property="og:locale:alternate" content={locale.ogLocale} />
+        ))}
 
         {/* Twitter Card Tags */}
         <meta name="twitter:card" content="summary_large_image" />
@@ -111,7 +135,10 @@ const SEO = ({
       </Helmet>
 
       {/* Hreflang Links */}
-      {!noIndex && <HreflangLinks path={url || pathname} />}
+      {!noIndex && <HreflangLinks path={pagePath} />}
+      {isPublicPage && <PageFaqJsonLd path={pagePath} />}
+      {/* The legal pages already supply their localized breadcrumbs. */}
+      {needsBreadcrumbs && <JsonLd data={createBreadcrumbSchema(breadcrumbItems)} />}
     </>
   );
 };

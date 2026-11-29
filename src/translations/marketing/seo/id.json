@@ -1,0 +1,162 @@
+{
+  "/": {
+    "title": "Aplikasi penerjemah bahasa AI | AnyTranslator",
+    "description": "AnyTranslator adalah aplikasi penerjemah bahasa untuk iPhone. Terjemahkan teks dan foto, ikuti percakapan, atau balas pesan lewat keyboard penerjemah."
+  },
+  "/features": {
+    "title": "Fitur aplikasi penerjemah bahasa | AnyTranslator",
+    "description": "Lihat fitur AnyTranslator untuk menerjemahkan teks, foto, dan suara. Temukan juga pemindai dokumen, keyboard penerjemah, dan latihan percakapan dengan AI."
+  },
+  "/features/text": {
+    "title": "Penerjemah teks AI dan pilihan nada | AnyTranslator",
+    "description": "Terjemahkan teks dengan susunan kalimat yang berbeda. Pilih nada untuk pesan atau email, lalu minta AI menjelaskan ungkapan atau tata bahasa yang sulit."
+  },
+  "/features/photos": {
+    "title": "Terjemahan foto dan kamera iPhone | AnyTranslator",
+    "description": "Arahkan kamera iPhone ke papan petunjuk atau label, atau pilih foto yang sudah ada. Baca terjemahan langsung di atas teks pada gambar asli."
+  },
+  "/features/voice": {
+    "title": "Terjemahan suara dan percakapan | AnyTranslator",
+    "description": "Pilih mode terjemahan suara untuk percakapan tatap muka. Baca teks dua bahasa, dengarkan lawan bicara, atau gunakan suara AI untuk membacakan hasil."
+  },
+  "/features/menu": {
+    "title": "Terjemahkan foto menu dan susun pesanan | AnyTranslator",
+    "description": "Foto menu untuk memahami nama hidangan, harga, dan pilihan tambahan. Pilih jumlah lalu tunjukkan pesanan yang memuat nama hidangan dalam bahasa aslinya."
+  },
+  "/features/document": {
+    "title": "Pindai dan terjemahkan dokumen | AnyTranslator",
+    "description": "Tambahkan foto dokumen sesuai urutan halaman. Baca paragraf, daftar, dan tabel yang sudah ditata, lalu cocokkan terjemahan dengan foto aslinya."
+  },
+  "/features/keyboard": {
+    "title": "Keyboard penerjemah untuk iPhone | AnyTranslator",
+    "description": "Ketik atau pakai dikte iOS di kolom pesan dan email yang didukung. Atur nada, periksa terjemahan di keyboard penerjemah, lalu kirim sendiri balasan Anda."
+  },
+  "/features/chat": {
+    "title": "Penerjemah dan asisten percakapan AI | AnyTranslator",
+    "description": "Tanyakan isi foto atau berlatih percakapan untuk bepergian dan bekerja. Asisten AI juga bisa membantu menerjemahkan percakapan saat bertatap muka."
+  },
+  "/features/helper": {
+    "title": "Penjelasan tata bahasa dari terjemahan | AnyTranslator",
+    "description": "Pelajari kasus dalam bahasa Rusia atau akhiran dalam bahasa Jerman setelah menerjemahkan. Simpan instruksi penjelasan untuk kalimat berikutnya."
+  },
+  "/features/widget": {
+    "title": "Widget untuk mengulang kosakata | AnyTranslator",
+    "description": "Tambahkan widget belajar ke layar utama iPhone. Dengarkan pelafalan kata dan kalimat pendek, lalu tandai materi yang sudah diingat atau ingin diulang."
+  },
+  "/use-cases": {
+    "title": "Cara memakai aplikasi penerjemah | AnyTranslator",
+    "description": "Cari cara memakai terjemahan dalam berbagai situasi: bertanya arah, membaca menu, membalas email kerja, mengobrol, atau berlatih bahasa asing."
+  },
+  "/use-cases/travel": {
+    "title": "Penerjemah untuk perjalanan | AnyTranslator",
+    "description": "Gunakan kamera untuk membaca rambu atau petunjuk stasiun saat bepergian. Pakai terjemahan suara untuk bertanya arah atau memahami prosedur masuk hotel."
+  },
+  "/use-cases/work": {
+    "title": "Terjemahan untuk email dan pekerjaan | AnyTranslator",
+    "description": "Terjemahkan pesan kerja, lalu pilih nada yang sesuai sebelum membalas email. Pindai dokumen untuk membandingkan isi paragraf dan tabel dengan aslinya."
+  },
+  "/use-cases/dining": {
+    "title": "Terjemahan menu untuk makan di luar | AnyTranslator",
+    "description": "Saat makan di luar negeri, foto menu untuk memahami hidangan, harga, dan tambahan. Pilih jumlah lalu tunjukkan pesanan kepada staf dengan nama aslinya."
+  },
+  "/use-cases/study": {
+    "title": "Latihan percakapan bahasa asing dengan AI | AnyTranslator",
+    "description": "Pilih tujuan latihan untuk perjalanan, pekerjaan, atau kehidupan sehari-hari. Berlatih bicara dengan AI, baca masukan, lalu ulangi ungkapan yang berguna."
+  },
+  "/use-cases/messages": {
+    "title": "Terjemahan chat dan balasan pesan | AnyTranslator",
+    "description": "Pahami pesan teman atau keluarga dalam bahasa asing. Sesuaikan nada dan periksa salinan terjemahan di keyboard penerjemah sebelum mengirim balasan."
+  },
+  "/use-cases/reading": {
+    "title": "Terjemahan saat membaca dokumen asing | AnyTranslator",
+    "description": "Pindai dokumen berbahasa asing, lalu cocokkan paragraf dan tabel terjemahan dengan foto aslinya. Tanyakan pada AI jika ada ungkapan yang perlu dipahami."
+  },
+  "/pricing": {
+    "title": "Paket dan kuota aplikasi penerjemah | AnyTranslator",
+    "description": "Lihat kuota gratis dan paket AnyTranslator. Bandingkan jatah terjemahan teks, pemindaian dokumen, dan percakapan suara sesuai kebutuhan harian Anda."
+  },
+  "/download": {
+    "title": "Unduh aplikasi penerjemah iPhone | AnyTranslator",
+    "description": "Unduh AnyTranslator di App Store untuk menerjemahkan teks, foto, dan suara di iPhone atau iPad. Lihat juga opsi dan informasi kompatibilitas untuk Mac."
+  },
+  "/about": {
+    "title": "Tentang aplikasi penerjemah bahasa | AnyTranslator",
+    "description": "Kenali AnyTranslator dan alasan kami menyatukan terjemahan teks, foto, dan suara dengan latihan percakapan. Lihat fitur dan cara menghubungi kami."
+  },
+  "/affiliate": {
+    "title": "Program afiliasi aplikasi penerjemah | AnyTranslator",
+    "description": "Bagikan AnyTranslator kepada pembaca atau pengikut. Lihat cara mendaftar, cara kerja tautan rujukan untuk langganan situs, dan jawaban atas pertanyaan umum."
+  },
+  "/contact": {
+    "title": "Hubungi tim aplikasi penerjemah | AnyTranslator",
+    "description": "Butuh bantuan, ingin mengusulkan fitur, atau membahas kerja sama? Pilih topik, siapkan draf pesan untuk AnyTranslator, lalu kirim lewat aplikasi email Anda."
+  },
+  "/blog": {
+    "title": "Panduan memakai aplikasi penerjemah | AnyTranslator",
+    "description": "Baca panduan AnyTranslator untuk menerjemahkan foto menu, memindai dokumen, membalas dengan keyboard, mengikuti percakapan, dan melatih bahasa asing."
+  },
+  "/blog/scan-and-read-documents": {
+    "title": "Cara memindai banyak halaman dokumen | AnyTranslator",
+    "description": "Pilih penataan dokumen di fitur foto dan tambahkan foto halaman secara berurutan. Lihat cara membaca paragraf, daftar, dan tabel sambil mencocokkan aslinya."
+  },
+  "/blog/voice-translation-and-dictation": {
+    "title": "Panduan terjemahan suara dan dikte | AnyTranslator",
+    "description": "Bandingkan terjemahan suara untuk percakapan, suara asisten AI untuk berlatih, dan dikte iOS untuk mengetik. Pilih fitur yang sesuai dengan kebutuhan Anda."
+  },
+  "/blog/read-a-menu": {
+    "title": "Cara menerjemahkan menu dari foto | AnyTranslator",
+    "description": "Foto menu agar nama hidangan, bahan, dan harga terlihat. Rapikan hasilnya, pilih porsi yang diinginkan, lalu tunjukkan daftar pesanan dalam bahasa aslinya."
+  },
+  "/blog/write-across-languages": {
+    "title": "Menulis dan menerjemahkan bahasa asing | AnyTranslator",
+    "description": "Pahami teks bahasa Rusia atau Jerman, lalu pilih nada untuk membalas. Baca penjelasan kasus dan akhiran, atau minta asisten AI mengoreksi kalimat asli."
+  },
+  "/blog/learn-from-translations": {
+    "title": "Latihan bicara dari hasil terjemahan | AnyTranslator",
+    "description": "Gunakan ungkapan yang sudah diterjemahkan dalam percakapan nyata. Tentukan situasi dan tujuan, berlatih dengan AI, lalu ulangi setelah membaca masukan."
+  },
+  "/blog/anytranslator-on-mac": {
+    "title": "Cara memakai aplikasi penerjemah di Mac | AnyTranslator",
+    "description": "Terjemahkan teks dan ajukan pertanyaan kepada AI di Mac yang kompatibel. Periksa perangkat dan versi sistem yang didukung di App Store sebelum mengunduh."
+  },
+  "/blog/ios-translation-keyboard": {
+    "title": "Mengatur keyboard penerjemah di iOS | AnyTranslator",
+    "description": "Tambahkan keyboard AnyTranslator di iOS dan aktifkan Akses Penuh untuk terjemahan daring. Ketik atau gunakan dikte di kolom yang mendukung keyboard."
+  },
+  "/manifesto": {
+    "title": "Prinsip aplikasi penerjemah bahasa | AnyTranslator",
+    "description": "Mengapa AnyTranslator menggabungkan terjemahan, cara mengekspresikan diri, dan latihan bahasa untuk Anda yang belajar, bepergian, atau tinggal di luar negeri?"
+  },
+  "/features/screen-translation": {
+    "title": "Terjemahan layar dan subtitle video | AnyTranslator",
+    "description": "Baca subtitle dua bahasa saat menonton video atau terjemahkan tulisan yang terlihat di layar. Bandingkan dengan teks asli di jendela gambar dalam gambar."
+  },
+  "/features/table": {
+    "title": "Terjemahkan tabel jadwal dan harga | AnyTranslator",
+    "description": "Terjemahkan jadwal dan daftar harga dalam bentuk tabel. Geser tabel yang lebar ke samping untuk membaca waktu, nominal, dan satuan di baris yang tepat."
+  },
+  "/use-cases/media": {
+    "title": "Terjemahan video dan halaman web | AnyTranslator",
+    "description": "Tetap menonton video atau membaca situs dengan terjemahan di jendela gambar dalam gambar. Tanyakan ke asisten AI jika ada kalimat yang perlu dijelaskan."
+  },
+  "/blog/chat-language-practice": {
+    "title": "Latihan percakapan dengan asisten AI | AnyTranslator",
+    "description": "Pelajari cara menggunakan asisten AI untuk memahami foto, membantu percakapan tatap muka, dan menyiapkan dialog untuk perjalanan atau pekerjaan."
+  },
+  "/blog/translate-other-apps": {
+    "title": "Panduan menerjemahkan aplikasi lain | AnyTranslator",
+    "description": "Gunakan subtitle untuk suara video dan terjemahan layar untuk tulisan yang terlihat di aplikasi lain. Ikuti langkah untuk membandingkan hasil di jendela kecil."
+  },
+  "/support": {
+    "title": "Pusat bantuan aplikasi penerjemah | AnyTranslator",
+    "description": "Perlu bantuan dengan foto, terjemahan suara, atau keyboard penerjemah? Pilih cara menghubungi tim dukungan dan ceritakan masalah penggunaan Anda."
+  },
+  "/terms-of-service": {
+    "title": "Ketentuan penggunaan aplikasi | AnyTranslator",
+    "description": "Baca ketentuan penggunaan aplikasi dan situs AnyTranslator, termasuk aturan berlangganan, pembayaran, hak pengguna, serta kewajiban saat memakai layanan."
+  },
+  "/privacy-policy": {
+    "title": "Kebijakan privasi aplikasi | AnyTranslator",
+    "description": "Pelajari cara AnyTranslator mengumpulkan, memakai, dan menyimpan data, serta cara mengelola atau menghapus data lewat aplikasi dan situs web."
+  }
+}

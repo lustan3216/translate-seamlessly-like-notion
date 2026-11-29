@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createServer } from 'vite';
-import { SITE_LOCALES, SITE_ROUTES, localizedPath, outputPath, localesForPath } from '../src/lib/site-config.mjs';
+import { SITE_ROUTES, localizedPath, outputPath, localesForPath } from '../src/lib/site-config.mjs';
 
 // Vite's build-time module loader emits jsxDEV, so use its matching React runtime.
 process.env.NODE_ENV = 'development';
@@ -15,7 +15,7 @@ try {
     const result = render(url);
     const html = template
       .replace(/<html[^>]*>/, `<html ${result.htmlAttributes}>`)
-      .replace(/<!--seo-start-->[\s\S]*?<!--seo-end-->/, result.head)
+      .replace(/<!--seo-start-->[\s\S]*?<!--seo-end-->/, () => result.head)
       .replace('<div id="root"><!--ssr-outlet--></div>', `<div id="root" data-prerendered="true">${result.html}</div>`);
     if (!html.includes('data-prerendered="true"') || html.includes('<!--ssr-outlet-->')) throw new Error(`Incomplete prerender: ${url}`);
     await fs.mkdir(path.dirname(destination), { recursive: true });
