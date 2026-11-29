@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type RefObject } from "react";
 import type { CurrentCopy } from "@/data/current-copy";
+import { track } from "@/lib/analytics";
 import { useMarketing } from "./MarketingShell";
 import "./HardLanguages.css";
 
@@ -275,6 +276,7 @@ function LanguageStage({ copy, language }: { copy: HardLanguagesCopy; language: 
   }, [index]);
 
   function selectLanguage(next: number) {
+    if (next !== index) track("translation_example_select", { example_id: examples[next].id });
     setSelection((current) => current.index === next ? current : {
       index: next,
       previous: motion.enabled ? current.index : -1,

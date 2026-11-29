@@ -5,6 +5,7 @@ import { setImmediate } from "node:timers/promises";
 import { runInNewContext } from "node:vm";
 import * as jsxRuntime from "react/jsx-runtime";
 import ts from "typescript";
+import * as analytics from "../src/lib/analytics.ts";
 import { emailCodeCopy } from "../src/translations/marketing/shared-account-email-code.ts";
 
 const source = await readFile(new URL("../src/pages/SharedAccountPage.tsx", import.meta.url), "utf8");
@@ -79,6 +80,7 @@ function setup({ reply, hash = "", preview = false, catalog = { webEmailAccessEn
     "react/jsx-runtime": jsxRuntime,
     "react-helmet-async": { Helmet: "Helmet" },
     "react-router-dom": { useLocation: () => location, useNavigate: () => () => { location.hash = ""; } },
+    "@/lib/analytics": analytics,
     "@/components/marketing/MarketingShell": {
       default: "MarketingShell",
       marketingCopy: { en: { "contact.email": "Your email" } },

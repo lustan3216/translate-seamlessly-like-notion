@@ -1,11 +1,14 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
+import FaqDetails from "@/components/FaqDetails";
 import HugeIcon from "@/components/HugeIcon";
 import { useMarketing } from "@/components/marketing/MarketingShell";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { track } from "@/lib/analytics";
+import { trackBeginCheckout, trackCreemOfferList } from "@/lib/checkout-analytics";
 import {
   accountRequest, AccountRequestError, readAccountPlanQuotas, visitCreem,
   readBillingAttempt, saveBillingAttempt, type BillingAttempt, type SubscriptionAction,
@@ -71,6 +74,7 @@ export default function AccountSubscription({
   const [chosenTier, setChosenTier] = useState<BillingPlan>();
   const [selection, setSelection] = useState<CreemOffer["id"]>();
   const [updated, setUpdated] = useState<SubscriptionAction>();
+  const trackedOfferList = useRef(false);
   const attemptScope = appPage ? `app.${accountId}` : accountId;
   const [pending, setPending] = useState(() => {
     const attempt = readBillingAttempt(attemptScope);
@@ -94,6 +98,7 @@ export default function AccountSubscription({
   }
   function selectTier(next: BillingPlan) {
     if (next === tier) return;
+    track("pricing_period_select", { period: "all", plan: next });
     setUpdated(undefined);
     setChosenTier(next);
     setSelection(undefined);
@@ -127,6 +132,10 @@ export default function AccountSubscription({
     const offer = visibleOffers.find((entry) => entry.plan === tier && entry.period === period);
     return offer ? [offer] : [];
   });
+  useEffect(() => {
+    if (trackedOfferList.current || catalog.loading) return;
+    trackedOfferList.current = trackCreemOfferList(options);
+  }, [catalog.loading, options]);
   const selected = options.find(({ id }) => id === selection && (!hasPlan || id !== currentOfferId));
   const previewOffer = selected ?? options.find(({ id }) => id === currentOfferId)
     ?? options.find(({ period }) => period === "monthly") ?? options.at(-1);
@@ -196,6 +205,11 @@ export default function AccountSubscription({
         if (!result || !("subscription" in result)) throw new Error("request_failed");
         onBillingChange(result);
         if (!result.operationPending) {
+          track("subscription_change", {
+            action: attempt.action,
+            from_offer: currentOfferId,
+            to_offer: attempt.offer?.id ?? result.subscription?.offerId,
+          });
           finish();
           if (attempt.action !== "change-plan" || !result.subscription?.pendingChange) setUpdated(attempt.action);
         }
@@ -221,8 +235,9 @@ export default function AccountSubscription({
     setUpdated(undefined);
     return run(async () => {
       try {
+        trackBeginCheckout(offer);
         const { checkoutUrl } = await accountRequest<{ checkoutUrl: string }>("/billing/checkout", { offer, locale });
-        visitCreem(checkoutUrl, "account");
+        visitCreem(checkoutUrl, "account", offer.id);
       } catch (error) {
         if (error instanceof AccountRequestError && error.message === "creem_quote_changed") await catalog.refetch();
         throw error;
@@ -234,6 +249,7 @@ export default function AccountSubscription({
     return run(async () => {
       const { portalUrl } = await accountRequest<{ portalUrl: string }>("/billing/portal", {});
       visitCreem(portalUrl);
+      track("billing_portal_open");
     });
   }
 
@@ -372,10 +388,10 @@ export default function AccountSubscription({
             onClick={() => void quotaQuery.refetch()}>{messages.retry}</button>
         </section>
       ) : appPage && benefits ? (
-        <details className="mk-price-card mk-price-pro mk-faq">
+        <FaqDetails questionId="subscription_quota" className="mk-price-card mk-price-pro mk-faq">
           <summary>{m("nav.features")}</summary>
           {benefits}
-        </details>
+        </FaqDetails>
       ) : benefits}
 
       {(webQuotaProblem || catalogUnavailable) && (
@@ -406,7 +422,11 @@ export default function AccountSubscription({
                 return (
                   <label className="mk-subscription-option" data-current={current || undefined} key={offer.id}>
                     <input type="radio" name="account-offer" value={offer.id} checked={offer.id === selected?.id} disabled={current}
-                      onChange={current ? undefined : () => { setSelection(offer.id); setUpdated(undefined); }} />
+                      onChange={current ? undefined : () => {
+                        track("pricing_period_select", { period: offer.period, plan: offer.plan });
+                        setSelection(offer.id);
+                        setUpdated(undefined);
+                      }} />
                     <span aria-hidden="true" className="mk-subscription-mark" />
                     <span className="mk-subscription-option-copy">
                       <strong>{planTitle(offer.plan, offer.period)}</strong>

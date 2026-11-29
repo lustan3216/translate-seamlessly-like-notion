@@ -6,11 +6,13 @@ import MarketingShell, {
   Arrow,
   DownloadButtons,
 } from "@/components/marketing/MarketingShell";
+import FaqDetails from "@/components/FaqDetails";
 import SEO from "@/components/SEO";
 import AppScreen, { type ScreenFeature } from "@/components/AppScreen";
 import HugeIcon from "@/components/HugeIcon";
 import PricingPlans from "@/components/marketing/PricingPlans";
 import { sharedAccountPreviewEnabled } from "@/lib/shared-account-preview";
+import { track } from "@/lib/analytics";
 import creemCopy from "@/translations/marketing/creem-preview.json";
 import AppStoreLink from "@/components/AppStoreLink";
 import JsonLd, {
@@ -243,7 +245,7 @@ export function FAQ({ topics = faqTopics }: {
       </div>
       <div className="mk-faq-list">
         {topics.map((topic) => (
-          <details key={topic}>
+          <FaqDetails key={topic} questionId={topic}>
             <summary>
               {faqText(topic, "Q")}
               <HugeIcon name="arrow-down-01-round" />
@@ -253,7 +255,7 @@ export function FAQ({ topics = faqTopics }: {
                 ? m("download.macNote")
                 : faqText(topic, "A")}
             </p>
-          </details>
+          </FaqDetails>
         ))}
       </div>
     </section>
@@ -328,7 +330,10 @@ export function HomePage() {
               <button
                 aria-pressed={demo === id}
                 key={id}
-                onClick={() => setDemo(id)}
+                onClick={() => {
+                  if (id !== demo) track("feature_demo_select", { feature_id: id });
+                  setDemo(id);
+                }}
               >
                 <HugeIcon name={features.find((x) => x.id === id)!.icon} />
                 {m(`feature.${id}`)}
@@ -808,7 +813,7 @@ export function AffiliatePage() {
             <h3>{affiliateText(`faqGroup.${group}`)}</h3>
             <div className="mk-faq-list">
               {topics.map((topic) => (
-                <details name="affiliate-faq" key={topic}>
+                <FaqDetails name="affiliate-faq" key={topic} questionId={`affiliate_${topic}`}>
                   <summary>{affiliateText(`faq${topic}.question`)}<HugeIcon name="arrow-down-01-round" /></summary>
                   <p>
                     {affiliateText(`faq${topic}.answer`)}
@@ -816,7 +821,7 @@ export function AffiliatePage() {
                       <> <a href={affiliatePayoutGuide} target="_blank" rel="noopener noreferrer">{affiliateText("faqPayout.guide")}</a></>
                     )}
                   </p>
-                </details>
+                </FaqDetails>
               ))}
             </div>
           </div>
@@ -825,6 +830,8 @@ export function AffiliatePage() {
     </MarketingShell>
   );
 }
+const contactTopics = ["support", "feedback", "partnership", "privacy"];
+
 export function ContactPage() {
   const { m } = useMarketing();
   const location = useLocation();
@@ -863,6 +870,8 @@ export function ContactPage() {
     const body = encodeURIComponent(
       `${values.name}\n${values.email}\n\n${values.message}`,
     );
+    const topic = contactTopics.find((topic) => topic === values.topic);
+    track("contact_email_prepare", topic ? { topic } : undefined);
     window.location.href = `mailto:support@anytranslator.app?subject=${subject}&body=${body}`;
     setPrepared(true);
   };
@@ -893,7 +902,7 @@ export function ContactPage() {
                     setValues({ ...values, topic: e.target.value });
                   }}
                 >
-                  {["support", "feedback", "partnership", "privacy"].map(
+                  {contactTopics.map(
                     (topic) => (
                       <option key={topic} value={topic}>
                         {m(`contact.${topic}`)}
@@ -975,7 +984,10 @@ export function BlogPage() {
             <button
               key={category}
               aria-pressed={filter === category}
-              onClick={() => setFilter(category)}
+              onClick={() => {
+                if (category !== filter) track("blog_filter_select", { category });
+                setFilter(category);
+              }}
             >
               {m(`blog.${category}`)}
             </button>

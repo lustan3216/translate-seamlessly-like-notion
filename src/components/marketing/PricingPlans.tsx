@@ -2,6 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 import AppStoreLink from "@/components/AppStoreLink";
 import { useSearchParams } from "react-router-dom";
+import { track } from "@/lib/analytics";
+import { trackBeginCheckout, trackCreemOfferList } from "@/lib/checkout-analytics";
 import { formatCreemPrice, useCreemOffer, type BillingPeriod, type CreemOffer } from "@/lib/shared-account-preview";
 import { accountRequest, AccountRequestError, clearStoredCheckoutAttempt, readCheckoutAttempt, visitCreem } from "@/lib/shared-account-client";
 import { sharedAccountCopy } from "@/translations/marketing/shared-account";
@@ -73,6 +75,7 @@ export default function PricingPlans() {
   const [checkoutError, setCheckoutError] = useState<{ id: CreemOffer["id"]; code: string }>();
   const request = useRef<AbortController | null>(null);
   const attempts = useRef(new Map<CreemOffer["id"], string>());
+  const trackedOfferList = useRef(false);
   const catalog = useCreemOffer();
   const plans = (["free", "basic", "voice"] as const).map((id) => {
     const free = id === "free";
@@ -89,6 +92,11 @@ export default function PricingPlans() {
   const snapshot = selectedRegion && snapshotQuote(ascPrices, selectedRegion);
   const live = liveQuotes[selectedRegion];
   const storefront = live && (!snapshot || live.fetchedAt >= snapshot.fetchedAt) ? live : snapshot;
+
+  useEffect(() => {
+    if (trackedOfferList.current || catalog.loading) return;
+    trackedOfferList.current = trackCreemOfferList(plans.flatMap(({ offer }) => offer ? [offer] : []));
+  }, [catalog.loading, plans]);
 
   useEffect(() => {
     if (!needsApplePrices || selectedRegion) return;
@@ -162,6 +170,7 @@ export default function PricingPlans() {
       }, controller.signal);
     }
     try {
+      trackBeginCheckout(offer);
       const { checkoutUrl } = await submit().catch((failure) => {
         if (controller.signal.aborted || !(failure instanceof AccountRequestError)
           || failure.status !== 409 || failure.message !== "creem_checkout_expired") throw failure;
@@ -169,7 +178,7 @@ export default function PricingPlans() {
         return submit();
       });
       if (!controller.signal.aborted) {
-        visitCreem(checkoutUrl, true);
+        visitCreem(checkoutUrl, true, offer.id);
         resetAttempt();
       }
     } catch (failure) {
@@ -230,6 +239,7 @@ export default function PricingPlans() {
               className={billing === option ? "is-active" : ""}
               disabled={!!submitting}
               onClick={() => {
+                if (option !== billing) track("pricing_period_select", { period: offerPeriods[option], plan: "all" });
                 const next = new URLSearchParams(query);
                 if (option === "month") next.delete("term");
                 else next.set("term", option);

@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { creemPrice } from "./creem-price";
 import { SITE_URL } from "./site-config.mjs";
 
 export const sharedAccountPreviewEnabled = import.meta.env.VITE_SHARED_ACCOUNT_PREVIEW === "1"
@@ -24,10 +25,8 @@ export type CreemOffer = {
 };
 
 export function formatCreemPrice(locale: string, offer: CreemOffer) {
-  const formatter = new Intl.NumberFormat(locale, {
-    style: "currency", currency: offer.currency, currencyDisplay: "code",
-  });
-  return formatter.format(offer.amount / 10 ** formatter.resolvedOptions().maximumFractionDigits);
+  const { formatter, value } = creemPrice(offer, locale);
+  return formatter.format(value);
 }
 
 export function isLiveAccountHost() {

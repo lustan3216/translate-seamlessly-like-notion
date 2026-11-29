@@ -1,5 +1,7 @@
 import { useCallback } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { track } from "./analytics";
+import { bindCheckoutQuote } from "./checkout-analytics";
 import { applyCreemReferral } from "./creem-referral.mjs";
 import { sharedAccountPreviewEnabled } from "./shared-account-preview";
 import type { BillingPeriod, CreemOffer } from "./shared-account-preview";
@@ -117,6 +119,7 @@ export function useAccountSession(enabled: boolean, origin = "") {
   async function signOut() {
     await accountRequest("/logout", {}, undefined, undefined, origin);
     setAccount(null);
+    track("logout");
   }
 
   return { account: data?.account, sessionError: isError && !isFetching, setAccount, signOut, refetch };
@@ -171,7 +174,7 @@ export function isAccountCheckoutReturn(checkoutId: string) {
   catch { return false; }
 }
 
-export function visitCreem(value: string, checkout: boolean | "account" = false) {
+export function visitCreem(value: string, checkout: boolean | "account" = false, offerId?: CreemOffer["id"]) {
   const url = new URL(value);
   const liveCheckout = url.origin === "https://checkout.creem.io"
     ? /^\/ch_[A-Za-z0-9_-]+\/?$/.test(url.pathname)
@@ -184,10 +187,15 @@ export function visitCreem(value: string, checkout: boolean | "account" = false)
       : url.protocol === "https:" && (url.hostname === "creem.io" || url.hostname.endsWith(".creem.io"))
     : creemOrigins.has(url.origin) && (checkout ? liveCheckout : livePortal);
   if (!urlAllowed || url.username || url.password) throw new Error("request_failed");
-  if (checkout === "account") {
+  if (checkout) {
     const checkoutId = url.pathname.split("/").find((part) => /^ch_[A-Za-z0-9_-]+$/.test(part));
-    try { if (checkoutId) sessionStorage.setItem(accountCheckoutReturnKey, checkoutId); }
-    catch { /* The return page still gives safe recovery instructions. */ }
+    if (checkoutId) {
+      if (offerId) bindCheckoutQuote(offerId, checkoutId);
+      if (checkout === "account") {
+        try { sessionStorage.setItem(accountCheckoutReturnKey, checkoutId); }
+        catch { /* The return page still gives safe recovery instructions. */ }
+      }
+    }
   }
   applyCreemReferral(url, Boolean(checkout));
   window.location.assign(url.href);
