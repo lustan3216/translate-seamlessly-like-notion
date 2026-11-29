@@ -1,4 +1,5 @@
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { copyFile, cp, lstat, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
@@ -39,8 +40,17 @@ const headers = {
   "X-Robots-Tag": "noindex, nofollow",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
-  "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
 };
+const googleTag = "https://www.googletagmanager.com";
+const googleAnalytics = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+const contentSecurityPolicy = (googleTagHash) => [
+  "default-src 'self'",
+  `script-src 'self' 'sha256-${googleTagHash}' ${googleTag}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: ${googleAnalytics}`,
+  `connect-src 'self' ${googleAnalytics}`,
+  "frame-ancestors 'none'", "base-uri 'none'", "form-action 'self'",
+].join("; ");
 const routes = [
   { src: "^/.*$", headers, continue: true },
   { src: `^/api/${mode}(?:/.*)?$`, status: 404 },
@@ -92,10 +102,14 @@ try {
   if (!previewHtml.includes("/assets/")) {
     throw new Error("Account preview is missing its compiled entry point");
   }
-  // The isolated page uses only same-origin resources under its existing CSP.
+  // Strip Crisp and external stylesheets; the CSP below allows only same-origin resources plus the Google tag.
   await writeFile(indexFile, previewHtml
     .replace(/<!-- Crisp Chat Support -->\s*<script\b[^>]*>[\s\S]*?<\/script>/, "")
     .replace(/<link\b[^>]*\bhref="https:\/\/[^\"]+"[^>]*>\s*/g, ""));
+  // Google tag (GA4) is the only third-party script; its inline bootstrap is allowed by exact hash.
+  const googleTagInline = previewHtml.match(/<script>([^<]*gtag\('js', new Date\(\)\);[^<]*)<\/script>/)?.[1];
+  if (!googleTagInline || !previewHtml.includes(`${googleTag}/gtm.js?id=`)) throw new Error("Account page is missing the Google tag");
+  headers["Content-Security-Policy"] = contentSecurityPolicy(createHash("sha256").update(googleTagInline).digest("base64"));
   await copyPresentationAssets();
   await cp(path.join(production, quotaFunction), path.join(output, quotaFunction), {
     recursive: true,
