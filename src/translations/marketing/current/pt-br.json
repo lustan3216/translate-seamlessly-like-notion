@@ -133,7 +133,7 @@
           "items": [
             {
               "title": "Seis tons para situações diferentes",
-              "body": "“Automático” segue o contexto, “Educado” serve para pedidos e “Humor” deixa a conversa mais leve. “Carta” combina com e-mails, “Informal” com conversas do dia a dia e “Conciso” encurta o texto."
+              "body": "“Automático” segue o contexto, “Educado” serve para pedidos e “Humor” deixa a conversa mais leve. “Formal” combina com e-mails formais, “Informal” com conversas do dia a dia e “Conciso” encurta o texto."
             },
             {
               "title": "Entenda a gramática do russo e do alemão",
@@ -154,7 +154,7 @@
           "items": [
             {
               "title": "Faça um pedido de trabalho",
-              "body": "Use “Educado” ou “Carta” para fazer pedidos a colegas ou clientes."
+              "body": "Use “Educado” ou “Formal” para fazer pedidos a colegas ou clientes."
             },
             {
               "title": "Responda a um amigo",
@@ -938,7 +938,7 @@
     "menu.tip": "Leia pratos e preços, escolha quantidades, tamanhos ou adicionais disponíveis e acrescente observações. Abra o pedido original para mostrar à equipe pratos, opções e quantidades juntos.",
     "menu.limit": "Preços conhecidos são somados por moeda; não há total definitivo se faltarem preços. Confirme ingredientes, alérgenos e preparo diretamente com a equipe e mostre você o pedido.",
     "work.intro": "Traduza primeiro para entender russo ou alemão e depois escolha o tom. Helper explica casos e terminações; para revisar o original, peça expressamente ao assistente de IA.",
-    "work.tip": "Escolha o tom conforme a pessoa: Educado para pedidos de trabalho, Correspondência para e-mails e Amigável para conhecidos. Helper explica frases difíceis; adicione depois o contexto ao assistente de IA para comparar respostas.",
+    "work.tip": "Escolha o tom conforme a pessoa: Educado para pedidos de trabalho, Formal para e-mails formais e Amigável para conhecidos. Helper explica frases difíceis; adicione depois o contexto ao assistente de IA para comparar respostas.",
     "work.limit": "O tom Automático preserva trechos escritos inteiramente no idioma de destino. Para alterar casos, terminações ou gramática, veja a explicação do Helper e peça expressamente uma correção ao assistente de IA.",
     "mac.intro": "No Mac, você também traduz textos e pergunta à IA. Confira primeiro na App Store se o modelo e o sistema permitem o download.",
     "mac.tip": "Depois de baixar, traduza textos e use o assistente de IA. Em Fotos, selecione arquivos de imagem ou cole imagens. Veja modelos e sistemas compatíveis na página da loja do dispositivo.",

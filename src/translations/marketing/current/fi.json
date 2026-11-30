@@ -133,7 +133,7 @@
           "items": [
             {
               "title": "Kuusi sävyä eri tilanteisiin",
-              "body": "Automaattinen mukautuu asiayhteyteen, Kohtelias sopii pyyntöihin ja Huumori keventää tunnelmaa. Kirje sopii sähköpostiin, Rento arkiseen jutteluun, ja Tiivis lyhentää tekstiä."
+              "body": "Automaattinen mukautuu asiayhteyteen, Kohtelias sopii pyyntöihin ja Huumori keventää tunnelmaa. Muodollinen sopii virallisiin sähköposteihin, Rento arkiseen jutteluun, ja Tiivis lyhentää tekstiä."
             },
             {
               "title": "Ymmärrä venäjän ja saksan kielioppia",
@@ -154,7 +154,7 @@
           "items": [
             {
               "title": "Kirjoita pyyntö töissä",
-              "body": "Valitse Kohtelias tai Kirje, kun esität pyynnön kollegalle tai asiakkaalle."
+              "body": "Valitse Kohtelias tai Muodollinen, kun esität pyynnön kollegalle tai asiakkaalle."
             },
             {
               "title": "Vastaa ystävälle",
@@ -938,7 +938,7 @@
     "menu.tip": "Lue annokset ja hinnat, valitse määrät, koot ja saatavilla olevat lisukkeet ja lisää huomautukset. Avaa alkuperäiskielinen tilaus ja näytä annokset, valinnat ja määrät henkilökunnalle.",
     "menu.limit": "Tiedossa olevat hinnat lasketaan yhteen valuutoittain. Epäselvistä hinnoista ei anneta varmaa loppusummaa. Varmista ainekset, allergeenit ja valmistustapa suoraan henkilökunnalta ja näytä sitten tilaus itse.",
     "work.intro": "Käännä ensin venäjä tai saksa ymmärtääksesi ja valitse sitten vastauksen sävy. Helper selittää sijamuodot ja päätteet. Pyydä alkuperäisen lauseen oikolukua nimenomaisesti tekoälyavustajalta.",
-    "work.tip": "Valitse sävy vastaanottajan mukaan: Kohtelias työpyyntöihin, Kirje sähköpostiin ja Ystävällinen tuttaville. Helper selittää vaikeat lauseet, ja tekoälyavustaja vertaa vastauksia taustatietojen avulla.",
+    "work.tip": "Valitse sävy vastaanottajan mukaan: Kohtelias työpyyntöihin, Muodollinen virallisiin sähköposteihin ja Ystävällinen tuttaville. Helper selittää vaikeat lauseet, ja tekoälyavustaja vertaa vastauksia taustatietojen avulla.",
     "work.limit": "Automaattinen sävy säilyttää kokonaan kohdekielellä olevan alkuperäistekstin. Jos haluat muuttaa sijamuotoja, päätteitä tai kielioppia, tarkista syyt Helperistä ja pyydä sitten tekoälyavustajalta oikolukua.",
     "mac.intro": "Käännä tekstiä ja kysy tekoälyltä myös Macilla. Tarkista ensin App Storesta, tukeeko malli ja järjestelmä lataamista.",
     "mac.tip": "Latauksen jälkeen voit kääntää tekstiä ja käyttää tekoälyavustajaa. Kuvasivulla voit valita kuvatiedoston tai liittää kuvan. Tuetut mallit ja järjestelmävaatimukset näkyvät laitteen kauppasivulla.",

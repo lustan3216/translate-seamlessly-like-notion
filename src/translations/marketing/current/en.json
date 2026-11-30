@@ -133,7 +133,7 @@
           "items": [
             {
               "title": "Six tones for different occasions",
-              "body": "Automatic follows the context, Polite suits requests, and Humor lightens the mood. Letter fits email, Casual suits everyday chats, and Concise trims wording."
+              "body": "Automatic follows the context, Polite suits requests, and Humor lightens the mood. Formal fits formal emails, Casual suits everyday chats, and Concise trims wording."
             },
             {
               "title": "Understand Russian and German grammar",
@@ -154,7 +154,7 @@
           "items": [
             {
               "title": "Write a work request",
-              "body": "Use Polite or Letter for requests to colleagues or clients."
+              "body": "Use Polite or Formal for requests to colleagues or clients."
             },
             {
               "title": "Reply to a friend",
@@ -938,7 +938,7 @@
     "menu.tip": "Read the dishes and prices, choose quantities, sizes or available extras, and add notes. Open the original-language order to show items, options and quantities to staff.",
     "menu.limit": "Known prices are totalled separately by currency; no definite total is given for unclear prices. Confirm ingredients, allergens and preparation directly with staff before showing your order.",
     "work.intro": "Translate Russian or German to understand it, then choose a tone for your reply. Helper explains cases and endings; explicitly ask the AI assistant if you want your original sentence proofread.",
-    "work.tip": "Match the tone to your reader: Polite for work requests, Letter for email and Friendly for familiar chats. Ask Helper about difficult sentences, then give the AI assistant context to compare replies.",
+    "work.tip": "Match the tone to your reader: Polite for work requests, Formal for formal emails and Friendly for familiar chats. Ask Helper about difficult sentences, then give the AI assistant context to compare replies.",
     "work.limit": "Automatic tone preserves a whole passage already in the target language. For changes to cases, endings or grammar, use Helper to understand why, then explicitly ask the AI assistant to proofread.",
     "mac.intro": "Translate text and ask AI questions on your Mac too. Check the App Store to see whether your model and system are supported.",
     "mac.tip": "Once downloaded, translate text or use the AI assistant. Choose an image file or paste an image in Photos. Check your device's store page for compatibility and system requirements.",

@@ -133,7 +133,7 @@
           "items": [
             {
               "title": "Seks toner til forskellige situationer",
-              "body": "»Automatisk« følger sammenhængen, og »Høflig« passer til anmodninger. »Humor« letter stemningen, og »Brev« passer til e-mails. »Uformel« passer til hverdagssnak, og »Kortfattet« forkorter teksten."
+              "body": "»Automatisk« følger sammenhængen, og »Høflig« passer til anmodninger. »Humor« letter stemningen, og »Formel« passer til formelle e-mails. »Uformel« passer til hverdagssnak, og »Kortfattet« forkorter teksten."
             },
             {
               "title": "Forstå russisk og tysk grammatik",
@@ -154,7 +154,7 @@
           "items": [
             {
               "title": "Skriv en anmodning på arbejdet",
-              "body": "Brug »Høflig« eller »Brev« til anmodninger til kolleger eller kunder."
+              "body": "Brug »Høflig« eller »Formel« til anmodninger til kolleger eller kunder."
             },
             {
               "title": "Svar en ven",
@@ -938,7 +938,7 @@
     "menu.tip": "Læs retter og priser, vælg antal, størrelser og tilgængelige tilvalg, og tilføj bemærkninger. Åbn originalbestillingen, og vis retter, valg og antal til personalet.",
     "menu.limit": "Kendte priser summeres separat pr. valuta. Ukendte priser giver ingen sikker total. Bekræft ingredienser, allergener og tilberedning direkte med personalet, og vis derefter selv bestillingen.",
     "work.intro": "Oversæt først russisk eller tysk for at forstå, og vælg så svarenes tone. Helper forklarer kasus og endelser. Bed udtrykkeligt AI-assistenten korrekturlæse originalsætningen.",
-    "work.tip": "Vælg tone efter modtager: Høflig til arbejdsanmodninger, Brev til e-mails og Venlig til bekendte. Brug Helper til svære sætninger, og giv AI-assistenten baggrund til at sammenligne svar.",
+    "work.tip": "Vælg tone efter modtager: Høflig til arbejdsanmodninger, Formel til formelle e-mails og Venlig til bekendte. Brug Helper til svære sætninger, og giv AI-assistenten baggrund til at sammenligne svar.",
     "work.limit": "Automatisk tone bevarer originalteksten, når hele teksten allerede er på målsproget. Skal kasus, endelser eller grammatik ændres, så forstå årsagen med Helper og bed udtrykkeligt AI-assistenten om korrektur.",
     "mac.intro": "Oversæt tekst og spørg AI på Mac. Se først i App Store, om din model og dit system understøtter download.",
     "mac.tip": "Efter download kan du oversætte tekst og bruge AI-assistenten. På fotosiden kan du vælge en billedfil eller indsætte et billede. Se kompatible modeller og systemkrav på enhedens butiksside.",

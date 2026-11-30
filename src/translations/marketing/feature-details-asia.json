@@ -10,7 +10,7 @@
         "title": "伝えたいことに、ふさわしい言い方を。",
         "summary": "メッセージやメール、文章を翻訳し、相手に合う語調を選択。発音を聞く、コピーする、表現について質問するなど、返信前に確認できます。",
         "heading": "送る言葉を、きちんと整える。",
-        "body": "文章を入力または貼り付け、原文と翻訳先の言語を選びます。語調は自動のままでも、丁寧・ユーモア・手紙・友達・簡潔から選んでも構いません。翻訳を読み、発音を聞き、コピーやお気に入りへの保存ができます。もっと詳しく知りたいときは、チャットボタンで翻訳を会話に引き継げます。",
+        "body": "文章を入力または貼り付け、原文と翻訳先の言語を選びます。語調は自動のままでも、丁寧・ユーモア・フォーマル・友達・簡潔から選んでも構いません。翻訳を読み、発音を聞き、コピーやお気に入りへの保存ができます。もっと詳しく知りたいときは、チャットボタンで翻訳を会話に引き継げます。",
         "steps": [
           "原文と翻訳先の言語を選び、メッセージやメール、文章を入力または貼り付けます。",
           "返信の場面に合う語調を選び、翻訳を確認します。",
@@ -167,7 +167,7 @@
         "title": "뜻도 말투도 상황에 맞는 텍스트 번역.",
         "summary": "메시지, 이메일, 문장을 번역하고 원하는 말투를 선택하세요. 답장하기 전에 발음을 듣거나 복사하고, 표현에 관해 물어볼 수 있습니다.",
         "heading": "보내고 싶은 말을 미리 다듬으세요.",
-        "body": "텍스트를 입력하거나 붙여 넣고 원문과 번역 언어를 선택하세요. 말투는 자동으로 두거나 정중함, 유머, 편지, 친구, 간결함 중에서 고를 수 있습니다. 번역을 읽고 발음을 들은 뒤 복사하거나 즐겨찾기에 저장하세요. 더 물어보고 싶으면 채팅 버튼으로 번역 내용을 대화에 가져갈 수 있습니다.",
+        "body": "텍스트를 입력하거나 붙여 넣고 원문과 번역 언어를 선택하세요. 말투는 자동으로 두거나 정중함, 유머, 격식체, 친구, 간결함 중에서 고를 수 있습니다. 번역을 읽고 발음을 들은 뒤 복사하거나 즐겨찾기에 저장하세요. 더 물어보고 싶으면 채팅 버튼으로 번역 내용을 대화에 가져갈 수 있습니다.",
         "steps": [
           "언어를 선택하고 메시지, 이메일, 문장을 입력하거나 붙여 넣으세요.",
           "답장 상황에 맞는 말투를 고르고 번역을 확인하세요.",
@@ -324,7 +324,7 @@
         "title": "文字翻译：意思清楚，语气也合适。",
         "summary": "翻译消息、邮件或句子，再选择合适的语气。回复前，可以听发音、复制，或先问清楚措辞。",
         "heading": "把准备发送的话，先整理到位。",
-        "body": "输入或粘贴内容，选择原文与目标语言。语气可以保持自动，也能选择礼貌、幽默、书信、朋友或精简。阅读译文、听发音，再复制或收藏。想继续了解某种表达，点击聊天按钮就能带着译文继续提问。",
+        "body": "输入或粘贴内容，选择原文与目标语言。语气可以保持自动，也能选择礼貌、幽默、正式、朋友或精简。阅读译文、听发音，再复制或收藏。想继续了解某种表达，点击聊天按钮就能带着译文继续提问。",
         "steps": [
           "选择原文与目标语言，输入或粘贴消息、邮件或句子。",
           "根据回复的场景选择语气，检查译文。",
@@ -481,7 +481,7 @@
         "title": "Terjemahan teks dengan nada yang sesuai.",
         "summary": "Terjemahkan pesan, email, atau kalimat, lalu pilih nada yang kamu inginkan. Dengarkan, salin, atau tanyakan pilihan katanya sebelum membalas.",
         "heading": "Siapkan kata-kata yang ingin kamu kirim.",
-        "body": "Ketik atau tempel teks, lalu pilih bahasa sumber dan tujuan. Biarkan nadanya otomatis atau pilih gaya sopan, humor, surat, ramah, atau ringkas. Baca hasilnya, dengarkan pengucapannya, salin, atau simpan sebagai favorit. Tombol Obrolan membawa terjemahan ke percakapan saat kamu ingin bertanya lebih lanjut.",
+        "body": "Ketik atau tempel teks, lalu pilih bahasa sumber dan tujuan. Biarkan nadanya otomatis atau pilih gaya sopan, humor, formal, ramah, atau ringkas. Baca hasilnya, dengarkan pengucapannya, salin, atau simpan sebagai favorit. Tombol Obrolan membawa terjemahan ke percakapan saat kamu ingin bertanya lebih lanjut.",
         "steps": [
           "Pilih bahasa, lalu ketik atau tempel pesan, email, atau kalimat.",
           "Pilih nada yang sesuai untuk balasanmu dan periksa terjemahannya.",
@@ -638,7 +638,7 @@
         "title": "Dịch văn bản với giọng điệu phù hợp.",
         "summary": "Dịch tin nhắn, email hoặc câu văn, rồi chọn giọng điệu bạn muốn. Nghe phát âm, sao chép hoặc hỏi về cách diễn đạt trước khi trả lời.",
         "heading": "Chuẩn bị những lời bạn muốn gửi.",
-        "body": "Nhập hoặc dán văn bản và chọn ngôn ngữ nguồn, ngôn ngữ đích. Giữ giọng điệu tự động hoặc chọn lịch sự, hài hước, thư từ, thân thiện hay ngắn gọn. Đọc kết quả, nghe phát âm, sao chép hoặc lưu vào mục yêu thích. Nút Trò chuyện đưa bản dịch vào cuộc hội thoại khi bạn muốn hỏi thêm.",
+        "body": "Nhập hoặc dán văn bản và chọn ngôn ngữ nguồn, ngôn ngữ đích. Giữ giọng điệu tự động hoặc chọn lịch sự, hài hước, trang trọng, thân thiện hay ngắn gọn. Đọc kết quả, nghe phát âm, sao chép hoặc lưu vào mục yêu thích. Nút Trò chuyện đưa bản dịch vào cuộc hội thoại khi bạn muốn hỏi thêm.",
         "steps": [
           "Chọn ngôn ngữ, rồi nhập hoặc dán tin nhắn, email hay câu văn.",
           "Chọn giọng điệu phù hợp với câu trả lời và kiểm tra bản dịch.",
@@ -795,7 +795,7 @@
         "title": "แปลข้อความด้วยน้ำเสียงที่เหมาะสม",
         "summary": "แปลข้อความ อีเมล หรือประโยค แล้วเลือกน้ำเสียงที่ต้องการ ฟังการออกเสียง คัดลอก หรือถามเรื่องถ้อยคำก่อนตอบกลับ",
         "heading": "เตรียมคำที่ต้องการส่งให้พร้อม",
-        "body": "พิมพ์หรือวางข้อความ แล้วเลือกภาษาต้นฉบับและภาษาปลายทาง ใช้น้ำเสียงอัตโนมัติหรือเลือกแบบสุภาพ อารมณ์ขัน จดหมาย เป็นกันเอง หรือกระชับ อ่านผล ฟังการออกเสียง คัดลอก หรือบันทึกเป็นรายการโปรด เมื่อต้องการถามต่อ ปุ่มแชตจะนำคำแปลไปยังบทสนทนาได้",
+        "body": "พิมพ์หรือวางข้อความ แล้วเลือกภาษาต้นฉบับและภาษาปลายทาง ใช้น้ำเสียงอัตโนมัติหรือเลือกแบบสุภาพ อารมณ์ขัน ทางการ เป็นกันเอง หรือกระชับ อ่านผล ฟังการออกเสียง คัดลอก หรือบันทึกเป็นรายการโปรด เมื่อต้องการถามต่อ ปุ่มแชตจะนำคำแปลไปยังบทสนทนาได้",
         "steps": [
           "เลือกภาษา แล้วพิมพ์หรือวางข้อความ อีเมล หรือประโยค",
           "เลือกน้ำเสียงที่เหมาะกับการตอบกลับและตรวจคำแปล",

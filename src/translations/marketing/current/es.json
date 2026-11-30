@@ -133,7 +133,7 @@
           "items": [
             {
               "title": "Seis tonos para distintas ocasiones",
-              "body": "«Automático» se adapta al contexto, «Cortés» sirve para peticiones y «Humor» aligera la conversación. «Carta» encaja en los correos, «Informal» suena familiar y «Conciso» acorta el texto."
+              "body": "«Automático» se adapta al contexto, «Cortés» sirve para peticiones y «Humor» aligera la conversación. «Formal» encaja en los correos formales, «Informal» suena familiar y «Conciso» acorta el texto."
             },
             {
               "title": "Entiende la gramática del ruso y el alemán",
@@ -154,7 +154,7 @@
           "items": [
             {
               "title": "Escribe una petición de trabajo",
-              "body": "Usa «Cortés» o «Carta» para pedir algo a colegas o clientes."
+              "body": "Usa «Cortés» o «Formal» para pedir algo a colegas o clientes."
             },
             {
               "title": "Responde a un amigo",
@@ -938,7 +938,7 @@
     "menu.tip": "Lee los platos y precios, elige cantidades, tamaños o extras disponibles y añade notas. Abre el pedido original para mostrar al personal platos, opciones y cantidades juntos.",
     "menu.limit": "Los precios conocidos se suman por moneda; no se da un total definitivo si faltan precios. Confirma ingredientes, alérgenos y preparación directamente con el personal y muestra tú el pedido.",
     "work.intro": "Traduce primero para entender el ruso o el alemán y después elige el tono. Helper explica casos y terminaciones; para corregir el original, pídelo expresamente al asistente de IA.",
-    "work.tip": "Elige el tono según el destinatario: Cortés para peticiones de trabajo, Correspondencia para correos y Amistoso para conocidos. Helper puede explicar frases difíciles; después da contexto al asistente de IA para comparar respuestas.",
+    "work.tip": "Elige el tono según el destinatario: Cortés para peticiones de trabajo, Formal para correos formales y Amistoso para conocidos. Helper puede explicar frases difíciles; después da contexto al asistente de IA para comparar respuestas.",
     "work.limit": "El tono Automático conserva los pasajes íntegramente escritos en el idioma de destino. Para cambiar casos, terminaciones o gramática, consulta la explicación de Helper y pide expresamente una corrección al asistente de IA.",
     "mac.intro": "También puedes traducir textos y preguntar a la IA en Mac. Comprueba primero en el App Store si tu modelo y sistema admiten la descarga.",
     "mac.tip": "Tras descargar, traduce texto y usa el asistente de IA. En Fotos puedes seleccionar archivos de imagen o pegar imágenes. Consulta modelos y sistemas compatibles en la ficha de la tienda de tu dispositivo.",

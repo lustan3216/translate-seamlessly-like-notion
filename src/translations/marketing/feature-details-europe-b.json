@@ -10,7 +10,7 @@
         "title": "Tekstikäännös tilanteeseen sopivalla sävyllä.",
         "summary": "Käännä viesti, sähköposti tai lause ja valitse sopiva sävy. Kuuntele, kopioi tai kysy sanavalinnoista ennen vastaamista.",
         "heading": "Valmistele sanat, jotka haluat lähettää.",
-        "body": "Kirjoita tai liitä teksti ja valitse lähtö- ja kohdekieli. Pidä sävy automaattisena tai valitse kohtelias, humoristinen, kirjemäinen, ystävällinen tai tiivis ilmaisu. Lue käännös, kuuntele ääntäminen, kopioi se tai tallenna suosikiksi. Chat-painike vie käännöksen keskusteluun, kun haluat kysyä lisää.",
+        "body": "Kirjoita tai liitä teksti ja valitse lähtö- ja kohdekieli. Pidä sävy automaattisena tai valitse kohtelias, humoristinen, muodollinen, ystävällinen tai tiivis ilmaisu. Lue käännös, kuuntele ääntäminen, kopioi se tai tallenna suosikiksi. Chat-painike vie käännöksen keskusteluun, kun haluat kysyä lisää.",
         "steps": [
           "Valitse kielet ja kirjoita tai liitä viesti, sähköposti tai lause.",
           "Valitse vastaukseesi sopiva sävy ja tarkista käännös.",
@@ -167,7 +167,7 @@
         "title": "Tekstoversættelse med en tone, der passer.",
         "summary": "Oversæt en besked, e-mail eller sætning, og vælg, hvordan den skal lyde. Lyt, kopiér eller spørg til ordlyden, før du svarer.",
         "heading": "Gør de ord klar, du vil sende.",
-        "body": "Skriv eller indsæt teksten, og vælg kilde- og målsprog. Behold automatisk tone, eller vælg høflig, humoristisk, brevpræget, venlig eller kortfattet ordlyd. Læs resultatet, hør udtalen, kopiér det, eller gem det som favorit. Chat-knappen tager oversættelsen med ind i en samtale, når du vil spørge mere.",
+        "body": "Skriv eller indsæt teksten, og vælg kilde- og målsprog. Behold automatisk tone, eller vælg høflig, humoristisk, formel, venlig eller kortfattet ordlyd. Læs resultatet, hør udtalen, kopiér det, eller gem det som favorit. Chat-knappen tager oversættelsen med ind i en samtale, når du vil spørge mere.",
         "steps": [
           "Vælg sprog, og skriv eller indsæt en besked, e-mail eller sætning.",
           "Vælg en tone, der passer til dit svar, og gennemgå oversættelsen.",
@@ -324,7 +324,7 @@
         "title": "Tekstvertaling met een passende toon.",
         "summary": "Vertaal een bericht, e-mail of zin en kies hoe je wilt overkomen. Luister, kopieer of vraag naar de formulering voordat je antwoordt.",
         "heading": "Bereid de woorden voor die je wilt versturen.",
-        "body": "Typ of plak je tekst en selecteer de bron- en doeltaal. Laat de toon automatisch kiezen of gebruik een beleefde, humoristische, briefachtige, vriendelijke of beknopte formulering. Lees het resultaat, beluister de uitspraak, kopieer het of sla het op als favoriet. Met de Chat-knop neem je de vertaling mee naar een gesprek als je meer wilt vragen.",
+        "body": "Typ of plak je tekst en selecteer de bron- en doeltaal. Laat de toon automatisch kiezen of gebruik een beleefde, humoristische, formele, vriendelijke of beknopte formulering. Lees het resultaat, beluister de uitspraak, kopieer het of sla het op als favoriet. Met de Chat-knop neem je de vertaling mee naar een gesprek als je meer wilt vragen.",
         "steps": [
           "Selecteer je talen en typ of plak een bericht, e-mail of zin.",
           "Kies de toon die bij je antwoord past en controleer de vertaling.",
@@ -481,7 +481,7 @@
         "title": "Tekstoversettelse med en tone som passer.",
         "summary": "Oversett en melding, e-post eller setning, og velg hvordan den skal høres ut. Lytt, kopier eller spør om ordlyden før du svarer.",
         "heading": "Gjør klar ordene du vil sende.",
-        "body": "Skriv eller lim inn teksten, og velg kilde- og målspråk. Behold automatisk tone, eller velg høflig, humoristisk, brevpreget, vennlig eller kortfattet ordlyd. Les resultatet, hør uttalen, kopier det eller lagre det som favoritt. Chat-knappen tar oversettelsen med inn i en samtale når du vil spørre mer.",
+        "body": "Skriv eller lim inn teksten, og velg kilde- og målspråk. Behold automatisk tone, eller velg høflig, humoristisk, formell, vennlig eller kortfattet ordlyd. Les resultatet, hør uttalen, kopier det eller lagre det som favoritt. Chat-knappen tar oversettelsen med inn i en samtale når du vil spørre mer.",
         "steps": [
           "Velg språk, og skriv eller lim inn en melding, e-post eller setning.",
           "Velg tonen som passer til svaret, og se gjennom oversettelsen.",
@@ -638,7 +638,7 @@
         "title": "Textöversättning med en ton som passar.",
         "summary": "Översätt ett meddelande, mejl eller en mening och välj hur det ska låta. Lyssna, kopiera eller fråga om formuleringen innan du svarar.",
         "heading": "Förbered orden du vill skicka.",
-        "body": "Skriv eller klistra in texten och välj käll- och målspråk. Behåll automatisk ton eller välj en artig, humoristisk, brevlik, vänlig eller kortfattad formulering. Läs resultatet, hör uttalet, kopiera det eller spara det som favorit. Chat-knappen tar med översättningen till ett samtal när du vill fråga mer.",
+        "body": "Skriv eller klistra in texten och välj käll- och målspråk. Behåll automatisk ton eller välj en artig, humoristisk, formell, vänlig eller kortfattad formulering. Läs resultatet, hör uttalet, kopiera det eller spara det som favorit. Chat-knappen tar med översättningen till ett samtal när du vill fråga mer.",
         "steps": [
           "Välj språk och skriv eller klistra in ett meddelande, mejl eller en mening.",
           "Välj den ton som passar ditt svar och granska översättningen.",

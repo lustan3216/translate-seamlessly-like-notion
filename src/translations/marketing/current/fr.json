@@ -133,7 +133,7 @@
           "items": [
             {
               "title": "Six tons selon la situation",
-              "body": "« Automatique » suit le contexte, « Poli » convient aux demandes et « Humour » rend l’échange plus léger. « Lettre » convient aux e-mails, « Décontracté » aux échanges familiers et « Concis » raccourcit le texte."
+              "body": "« Automatique » suit le contexte, « Poli » convient aux demandes et « Humour » rend l’échange plus léger. « Formel » convient aux e-mails formels, « Décontracté » aux échanges familiers et « Concis » raccourcit le texte."
             },
             {
               "title": "Comprendre la grammaire russe et allemande",
@@ -154,7 +154,7 @@
           "items": [
             {
               "title": "Formuler une demande professionnelle",
-              "body": "Utilisez « Poli » ou « Lettre » pour vos demandes à des collègues ou à des clients."
+              "body": "Utilisez « Poli » ou « Formel » pour vos demandes à des collègues ou à des clients."
             },
             {
               "title": "Répondre à un ami",
@@ -938,7 +938,7 @@
     "menu.tip": "Lisez les plats et prix, choisissez quantités, tailles ou suppléments disponibles, puis ajoutez une note. Ouvrez la commande originale pour montrer plats, options et quantités au personnel.",
     "menu.limit": "Les prix connus sont additionnés par devise. Aucun total certain n’est fourni si des prix manquent. Confirmez ingrédients, allergènes et cuisson avec le personnel, puis montrez vous-même la commande.",
     "work.intro": "Traduisez d’abord pour comprendre le russe ou l’allemand, puis choisissez le ton de réponse. Helper explique cas et terminaisons ; demandez explicitement à l’assistant IA de corriger l’original si nécessaire.",
-    "work.tip": "Choisissez le ton selon le destinataire : Poli pour une demande professionnelle, Correspondance pour un e-mail, Amical entre proches. Faites expliquer une phrase difficile par Helper, puis donnez le contexte à l’assistant IA pour comparer les réponses.",
+    "work.tip": "Choisissez le ton selon le destinataire : Poli pour une demande professionnelle, Formel pour un e-mail formel, Amical entre proches. Faites expliquer une phrase difficile par Helper, puis donnez le contexte à l’assistant IA pour comparer les réponses.",
     "work.limit": "Le ton Automatique conserve un passage déjà entièrement dans la langue cible. Pour modifier cas, terminaisons ou grammaire, consultez les explications de Helper puis demandez explicitement une correction à l’assistant IA.",
     "mac.intro": "Traduisez aussi des textes et posez vos questions à l’IA sur Mac. Vérifiez d’abord dans l’App Store si votre modèle et votre système sont compatibles.",
     "mac.tip": "Après téléchargement, traduisez du texte et utilisez l’assistant IA. Dans Photos, choisissez un fichier image ou collez-en un. Consultez la fiche du store de votre appareil pour les modèles et systèmes compatibles.",

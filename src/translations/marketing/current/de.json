@@ -133,7 +133,7 @@
           "items": [
             {
               "title": "Sechs Tonlagen für verschiedene Anlässe",
-              "body": "„Automatisch“ richtet sich nach dem Kontext, „Höflich“ passt zu Bitten und „Humor“ lockert das Gespräch auf. „Brief“ passt zu E-Mails, „Locker“ klingt ungezwungen und „Prägnant“ kürzt den Text."
+              "body": "„Automatisch“ richtet sich nach dem Kontext, „Höflich“ passt zu Bitten und „Humor“ lockert das Gespräch auf. „Formell“ passt zu förmlichen E-Mails, „Locker“ klingt ungezwungen und „Prägnant“ kürzt den Text."
             },
             {
               "title": "Russische und deutsche Grammatik verstehen",
@@ -154,7 +154,7 @@
           "items": [
             {
               "title": "Eine Bitte für die Arbeit formulieren",
-              "body": "Wähle „Höflich“ oder „Brief“ für Bitten an Kollegen oder Kunden."
+              "body": "Wähle „Höflich“ oder „Formell“ für Bitten an Kollegen oder Kunden."
             },
             {
               "title": "Einem Freund antworten",
@@ -938,7 +938,7 @@
     "menu.tip": "Lies Gerichte und Preise, wähle Menge, Größe oder verfügbare Extras und ergänze Hinweise. Öffne die Originalbestellung, um Gerichte, Optionen und Mengen gemeinsam dem Personal zu zeigen.",
     "menu.limit": "Bekannte Preise werden je Währung addiert; bei unklaren Preisen gibt es keinen verbindlichen Gesamtbetrag. Bestätige Zutaten, Allergene und Zubereitung direkt beim Personal und zeige die Bestellung selbst vor.",
     "work.intro": "Übersetze zunächst, um Russisch oder Deutsch zu verstehen, und wähle dann den Antwortton. Helper erklärt Fälle und Endungen. Für eine Korrektur des Originals bitte den KI-Assistenten ausdrücklich darum.",
-    "work.tip": "Wähle den Ton nach Empfänger: Höflich für berufliche Bitten, Briefstil für E-Mails, Freundschaftlich für Bekannte. Lass Helper schwierige Sätze erklären und gib dem KI-Assistenten Kontext, um Antworten zu vergleichen.",
+    "work.tip": "Wähle den Ton nach Empfänger: Höflich für berufliche Bitten, Formell für förmliche E-Mails, Freundschaftlich für Bekannte. Lass Helper schwierige Sätze erklären und gib dem KI-Assistenten Kontext, um Antworten zu vergleichen.",
     "work.limit": "Automatisch erhält Abschnitte, die bereits vollständig in der Zielsprache sind. Wenn du Fälle, Endungen oder Grammatik ändern möchtest, nutze Helpers Erklärung und bitte den KI-Assistenten ausdrücklich um Korrektur.",
     "mac.intro": "Auch auf dem Mac kannst du Texte übersetzen und die KI fragen. Prüfe zuerst im App Store, ob Modell und System den Download unterstützen.",
     "mac.tip": "Nach dem Download kannst du Texte übersetzen und den KI-Assistenten nutzen. Auf der Fotoseite lassen sich Bilddateien auswählen oder Bilder einfügen. Kompatible Modelle und Systeme stehen auf der Store-Seite des Geräts.",

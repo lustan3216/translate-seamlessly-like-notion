@@ -11,8 +11,8 @@ import { marketingCatalog, features, cases, articles, relatedFeatures } from "..
 import { mainSourceCommit, currentMainFeatures, currentMainCases, currentMainArticles, currentMainRelated } from "../src/data/main-current.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const toneLabelSourceCommit = "f4ce7f6b79cd749355150472dbbc0f59d33f79a3";
-const websiteToneChoices = ["自動", "禮貌", "幽默", "書信", "朋友", "精簡"];
+const toneLabelSourceCommit = "40ae885b83aacd313bc233b995dd7771380af67f";
+const websiteToneChoices = ["自動", "禮貌", "幽默", "正式", "朋友", "精簡"];
 const read = (file) => readFileSync(path.join(root, file), "utf8");
 const json = (file) => JSON.parse(read(file));
 const pricingCopy = json("src/translations/marketing/pricing.json");

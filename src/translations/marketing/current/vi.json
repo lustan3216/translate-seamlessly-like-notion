@@ -133,7 +133,7 @@
           "items": [
             {
               "title": "Sáu giọng điệu cho từng tình huống",
-              "body": "“Tự động” theo ngữ cảnh, “Lịch sự” hợp với lời đề nghị và “Hài hước” giúp cuộc trò chuyện nhẹ nhàng hơn. “Thư” hợp với email, “Thân mật” hợp khi trò chuyện với người quen và “Ngắn gọn” giúp rút gọn câu chữ."
+              "body": "“Tự động” theo ngữ cảnh, “Lịch sự” hợp với lời đề nghị và “Hài hước” giúp cuộc trò chuyện nhẹ nhàng hơn. “Trang trọng” hợp với email trang trọng, “Thân mật” hợp khi trò chuyện với người quen và “Ngắn gọn” giúp rút gọn câu chữ."
             },
             {
               "title": "Hiểu ngữ pháp tiếng Nga và tiếng Đức",
@@ -154,7 +154,7 @@
           "items": [
             {
               "title": "Viết lời đề nghị trong công việc",
-              "body": "Dùng “Lịch sự” hoặc “Thư” khi gửi lời đề nghị cho đồng nghiệp hay khách hàng."
+              "body": "Dùng “Lịch sự” hoặc “Trang trọng” khi gửi lời đề nghị cho đồng nghiệp hay khách hàng."
             },
             {
               "title": "Trả lời bạn bè",
@@ -938,7 +938,7 @@
     "menu.tip": "Đọc món và giá, chọn số lượng, cỡ hoặc món thêm có sẵn rồi thêm ghi chú. Mở đơn gốc để cùng hiển thị món, lựa chọn và số lượng cho nhân viên.",
     "menu.limit": "Giá đã biết được cộng riêng theo tiền tệ; giá chưa rõ sẽ không có tổng chắc chắn. Xác nhận nguyên liệu, chất gây dị ứng và cách nấu trực tiếp với nhân viên trước khi đưa đơn.",
     "work.intro": "Dịch tiếng Nga, Đức để hiểu trước, rồi chọn giọng điệu trả lời. Helper giải thích cách và đuôi từ; muốn hiệu đính câu gốc, hãy yêu cầu rõ với Trợ lý AI.",
-    "work.tip": "Chọn theo người nhận: yêu cầu công việc dùng Lịch sự, email dùng Thư từ, người quen dùng Bạn bè. Câu khó nhờ Helper giải thích rồi đưa bối cảnh để Trợ lý AI so sánh câu trả lời.",
+    "work.tip": "Chọn theo người nhận: yêu cầu công việc dùng Lịch sự, email trang trọng dùng Trang trọng, người quen dùng Bạn bè. Câu khó nhờ Helper giải thích rồi đưa bối cảnh để Trợ lý AI so sánh câu trả lời.",
     "work.limit": "Giọng Tự động giữ nguyên văn bản nếu toàn bộ đã ở ngôn ngữ đích. Muốn sửa cách, đuôi từ hoặc ngữ pháp, dùng Helper hiểu lý do rồi yêu cầu Trợ lý AI hiệu đính rõ ràng.",
     "mac.intro": "Trên Mac cũng có thể dịch văn bản, hỏi AI. Trước tiên xem mẫu máy và hệ thống có hỗ trợ trên App Store.",
     "mac.tip": "Sau khi tải, dùng dịch văn bản và Trợ lý AI; trong trang Ảnh có thể chọn tệp ảnh hoặc dán ảnh. Xem mẫu máy tương thích và yêu cầu hệ thống trên trang cửa hàng của thiết bị.",

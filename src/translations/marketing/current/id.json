@@ -133,7 +133,7 @@
           "items": [
             {
               "title": "Enam nada untuk berbagai situasi",
-              "body": "“Otomatis” mengikuti konteks, “Sopan” cocok untuk permintaan, dan “Humor” mencairkan suasana. “Surat” cocok untuk email, “Santai” untuk obrolan sehari-hari, dan “Ringkas” mempersingkat kalimat."
+              "body": "“Otomatis” mengikuti konteks, “Sopan” cocok untuk permintaan, dan “Humor” mencairkan suasana. “Formal” cocok untuk email resmi, “Santai” untuk obrolan sehari-hari, dan “Ringkas” mempersingkat kalimat."
             },
             {
               "title": "Pahami tata bahasa Rusia dan Jerman",
@@ -154,7 +154,7 @@
           "items": [
             {
               "title": "Tulis permintaan kerja",
-              "body": "Gunakan “Sopan” atau “Surat” saat meminta sesuatu kepada rekan kerja atau klien."
+              "body": "Gunakan “Sopan” atau “Formal” saat meminta sesuatu kepada rekan kerja atau klien."
             },
             {
               "title": "Balas pesan teman",
@@ -938,7 +938,7 @@
     "menu.tip": "Baca hidangan dan harga, pilih jumlah, ukuran, atau tambahan yang tersedia, lalu tambahkan catatan. Buka pesanan asli untuk memperlihatkan hidangan, opsi, dan jumlah kepada staf.",
     "menu.limit": "Harga yang diketahui dijumlahkan per mata uang; harga yang tidak jelas tidak menghasilkan total pasti. Pastikan bahan, alergen, dan cara memasak langsung kepada staf sebelum menampilkan pesanan.",
     "work.intro": "Terjemahkan Rusia atau Jerman untuk memahami, lalu pilih nada balasan. Helper menjelaskan kasus dan akhiran; minta koreksi kalimat asli secara jelas kepada Asisten AI.",
-    "work.tip": "Sesuaikan dengan penerima: Sopan untuk permintaan kerja, Surat untuk email, Teman untuk orang dekat. Pahami kalimat sulit lewat Helper, lalu sertakan konteks untuk membandingkan balasan dengan Asisten AI.",
+    "work.tip": "Sesuaikan dengan penerima: Sopan untuk permintaan kerja, Formal untuk email resmi, Teman untuk orang dekat. Pahami kalimat sulit lewat Helper, lalu sertakan konteks untuk membandingkan balasan dengan Asisten AI.",
     "work.limit": "Nada Otomatis mempertahankan teks yang seluruhnya sudah dalam bahasa tujuan. Untuk memperbaiki kasus, akhiran, atau tata bahasa, pahami alasannya dengan Helper dan minta koreksi secara jelas kepada Asisten AI.",
     "mac.intro": "Terjemahkan teks dan tanyakan kepada AI di Mac juga. Periksa dukungan model dan sistem Anda di App Store terlebih dahulu.",
     "mac.tip": "Setelah mengunduh, gunakan terjemahan teks dan Asisten AI; pada halaman Foto, pilih file gambar atau tempelkan gambar. Lihat model yang kompatibel dan syarat sistem di halaman toko perangkat tersebut.",
