@@ -261,6 +261,10 @@
   min-height: 52px;
 }
 
+.mk-subscription-primary .mk-button + .mk-button {
+  margin-block-start: 8px;
+}
+
 .mk-subscription-dialog {
   width: min(calc(100% - 32px), 420px);
   max-height: calc(100dvh - 32px);
@@ -468,6 +472,10 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   padding-block: 8px;
+}
+
+.mk-subscription-secondary.mk-price-card > .mk-button {
+  margin-block: 8px;
 }
 
 .mk-subscription-secondary .mk-text-link {

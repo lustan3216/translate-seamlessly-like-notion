@@ -112,6 +112,7 @@ export default function AccountSubscription({
   const hasPlan = state !== "expired" && (entitlement !== null || subscription != null);
   const canManage = allowActions && !pending && isCreem && subscription != null;
   const canCancel = canManage && (state === "inUse" || state === "grace");
+  const canResume = canManage && state === "scheduledCancel";
   function timingFor(offer: CreemOffer, fromOfferId: string | null | undefined, fromPeriod?: BillingPeriod) {
     if (!fromOfferId || offer.id === fromOfferId) return;
     return planChangeTiming(
@@ -139,15 +140,15 @@ export default function AccountSubscription({
   const selected = options.find(({ id }) => id === selection && (!hasPlan || id !== currentOfferId));
   const previewOffer = selected ?? options.find(({ id }) => id === currentOfferId)
     ?? options.find(({ period }) => period === "monthly") ?? options.at(-1);
-  const showChange = canCancel && !!subscription?.offerId && options.length > 0;
+  // A scheduled cancellation must be resumed before changing plans, as in the App Store (the API rejects it).
+  const showChange = (canCancel || canResume) && !!subscription?.offerId && options.length > 0;
   const changesCurrent = showChange && !!selected;
   const timing = changesCurrent ? timingFor(selected, subscription.offerId, currentPeriod) : undefined;
-  const canChange = changesCurrent && !!timing && selected.id !== confirmedChange?.offerId
+  const canChange = changesCurrent && !canResume && !!timing && selected.id !== confirmedChange?.offerId
     && !(timing === "deferred" && confirmedChange);
   const changeLabel = timing === "immediate" ? copy.switchNow
     : timing === "deferred" || (appPage && !appAllowsPlanAction("immediate")) ? copy.switchAtRenewal : copy.changePlan;
   const changeHelp = timing === "immediate" ? copy.proration : copy.afterRenewal;
-  const canResume = canManage && state === "scheduledCancel";
   const portalAction = subscriptionPortalAction(appPage, billing.hasPortal ?? isCreem, state);
   const formatter = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
   function displayDate(value?: string | null) {
@@ -263,7 +264,7 @@ export default function AccountSubscription({
     return (
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          <button className={secondary ? "mk-text-link" : "mk-button"} type="button"
+          <button className={!secondary ? "mk-button" : appPage ? "mk-text-link" : "mk-button mk-button-secondary"} type="button"
             disabled={busy || disabled}>{label}</button>
         </AlertDialogTrigger>
         <AlertDialogContent className="marketing-site mk-subscription-dialog">
@@ -348,7 +349,7 @@ export default function AccountSubscription({
   const webQuotaProblem = !appPage && (quotaQuery.isError || (!quotaQuery.isPending && changesCurrent && !timing));
   const catalogUnavailable = !catalog.loading && !catalog.offers;
   const resumeControl = canResume && (
-    <button className={appPage ? "mk-button" : "mk-text-link"} type="button" disabled={busy}
+    <button className="mk-button" type="button" disabled={busy}
       onClick={() => void submitPlanChange("resume")}>{copy.resumeSubscription}</button>
   );
   const SummaryTitle = appPage ? "h2" : "h3";
@@ -454,14 +455,15 @@ export default function AccountSubscription({
             onClick={() => void submitPlanChange(pending.action, pending.offer)}>{messages.retry}</button>}
         </div>
       )}
-      {(canCheckout || showChange) && (
+      {(resumeControl || canCheckout || showChange) && (
         <div className="mk-subscription-primary">
+          {resumeControl}
           {canCheckout ? (
             <button className="mk-button" type="button" disabled={busy || !selected}
               onClick={() => selected && void checkout(selected)}>
               {pricing[tier === "standard" ? "subscribeStandard" : "subscribeVoice"]}
             </button>
-          ) : confirmControl({
+          ) : showChange && confirmControl({
             label: changeLabel,
             description: selected && <>
               <strong className="block">{planTitle(selected.plan, selected.period)}</strong>
@@ -475,14 +477,13 @@ export default function AccountSubscription({
             },
           })}
           {canChange && <p className="mk-small">{changeHelp}</p>}
+          {canResume && <p className="mk-small">{copy.resumeToChange}</p>}
           {timing === "deferred" && confirmedChange && selected.id !== confirmedChange.offerId &&
             <p className="mk-small">{copy.cancelBeforeScheduling}</p>}
         </div>
       )}
 
-      {appPage && resumeControl && <div className="mk-subscription-primary">{resumeControl}</div>}
-
-      {(canCancel || (!appPage && canResume) || portalAction || secondaryActions) && (
+      {(canCancel || portalAction || secondaryActions) && (
         <div className="mk-price-card mk-price-pro mk-subscription-secondary">
           {canCancel && confirmControl({
             label: copy.cancelSubscription,
@@ -490,9 +491,8 @@ export default function AccountSubscription({
             onConfirm: () => void submitPlanChange("cancel"),
             secondary: true,
           })}
-          {!appPage && resumeControl}
           {portalAction && (
-            <button className="mk-text-link" type="button" disabled={busy}
+            <button className={appPage ? "mk-text-link" : "mk-button mk-button-secondary"} type="button" disabled={busy}
               onClick={() => void openPortal()}>{!appPage && portalAction === "portalDetails" ? `Creem Portal · ${copy.portalDetails}` : copy[portalAction]}</button>
           )}
           {secondaryActions}
