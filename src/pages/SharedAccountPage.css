@@ -468,6 +468,10 @@
   margin-block-start: 8px;
 }
 
+.mk-subscription-primary .mk-small + .mk-button {
+  margin-block-start: 12px;
+}
+
 .mk-account-page .mk-subscription-secondary {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -646,7 +650,7 @@
   }
 }
 
-/* Outlined buttons inside web account cards sit on a raised fill so they read as buttons against the card. */
+/* Outlined buttons in web account cards and the primary bar sit on a raised fill so they read as buttons against the card. */
 .mk-account-page:not(.mk-account-management) {
   --mk-account-card-button: var(--mk-bg);
 }
@@ -655,12 +659,12 @@
   --mk-account-card-button: var(--mk-line);
 }
 
-.mk-account-page:not(.mk-account-management) .mk-price-card .mk-button-secondary:not(:disabled) {
+.mk-account-page:not(.mk-account-management) :is(.mk-price-card, .mk-subscription-primary) .mk-button-secondary:not(:disabled) {
   background: var(--mk-account-card-button);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .mk-account-page:not(.mk-account-management) .mk-price-card .mk-button-secondary:not(:disabled):hover {
+  .mk-account-page:not(.mk-account-management) :is(.mk-price-card, .mk-subscription-primary) .mk-button-secondary:not(:disabled):hover {
     background: var(--mk-surface-current);
   }
 }

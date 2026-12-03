@@ -148,7 +148,9 @@ export default function AccountSubscription({
   const resumesRenewalOnChange = !appPage && canResume && canChange;
   const changeLabel = timing === "immediate" ? copy.switchNow
     : timing === "deferred" || (appPage && !appAllowsPlanAction("immediate")) ? copy.switchAtRenewal : copy.changePlan;
-  const changeHelp = timing === "immediate" ? copy.proration : copy.afterRenewal;
+  const changeHelp = resumesRenewalOnChange
+    ? (timing === "immediate" ? copy.changeResumesNow : copy.changeResumesAtRenewal)
+    : (timing === "immediate" ? copy.proration : copy.afterRenewal);
   const portalAction = subscriptionPortalAction(appPage, billing.hasPortal ?? isCreem, state);
   const formatter = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
   function displayDate(value?: string | null) {
@@ -349,7 +351,7 @@ export default function AccountSubscription({
   const webQuotaProblem = !appPage && (quotaQuery.isError || (!quotaQuery.isPending && changesCurrent && !timing));
   const catalogUnavailable = !catalog.loading && !catalog.offers;
   const resumeControl = canResume && (
-    <button className="mk-button" type="button" disabled={busy}
+    <button className={resumesRenewalOnChange ? "mk-button mk-button-secondary" : "mk-button"} type="button" disabled={busy}
       onClick={() => void submitPlanChange("resume")}>{copy.resumeSubscription}</button>
   );
   const SummaryTitle = appPage ? "h2" : "h3";
@@ -457,7 +459,7 @@ export default function AccountSubscription({
       )}
       {(resumeControl || canCheckout || showChange) && (
         <div className="mk-subscription-primary">
-          {resumeControl}
+          {!resumesRenewalOnChange && resumeControl}
           {canCheckout ? (
             <button className="mk-button" type="button" disabled={busy || !selected}
               onClick={() => selected && void checkout(selected)}>
@@ -467,7 +469,7 @@ export default function AccountSubscription({
             label: changeLabel,
             description: selected && <>
               <strong className="block">{planTitle(selected.plan, selected.period)}</strong>
-              {resumesRenewalOnChange ? `${changeHelp} ${copy.changeResumesRenewal}` : changeHelp}
+              {changeHelp}
             </>,
             disabled: !canChange,
             onConfirm: () => {
@@ -477,7 +479,7 @@ export default function AccountSubscription({
             },
           })}
           {canChange && <p className="mk-small">{changeHelp}</p>}
-          {resumesRenewalOnChange && <p className="mk-small">{copy.changeResumesRenewal}</p>}
+          {resumesRenewalOnChange && resumeControl}
           {appPage && canResume && <p className="mk-small">{copy.appResumeToChange}</p>}
           {timing === "deferred" && confirmedChange && selected.id !== confirmedChange.offerId &&
             <p className="mk-small">{copy.cancelBeforeScheduling}</p>}
