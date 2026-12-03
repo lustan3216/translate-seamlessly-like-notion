@@ -140,12 +140,12 @@ export default function AccountSubscription({
   const selected = options.find(({ id }) => id === selection && (!hasPlan || id !== currentOfferId));
   const previewOffer = selected ?? options.find(({ id }) => id === currentOfferId)
     ?? options.find(({ period }) => period === "monthly") ?? options.at(-1);
-  // A scheduled cancellation must be resumed before changing plans, as in the App Store (the API rejects it).
   const showChange = (canCancel || canResume) && !!subscription?.offerId && options.length > 0;
   const changesCurrent = showChange && !!selected;
   const timing = changesCurrent ? timingFor(selected, subscription.offerId, currentPeriod) : undefined;
-  const canChange = changesCurrent && !canResume && !!timing && selected.id !== confirmedChange?.offerId
+  const canChange = changesCurrent && !!timing && selected.id !== confirmedChange?.offerId
     && !(timing === "deferred" && confirmedChange);
+  const resumesRenewalOnChange = !appPage && canResume && canChange;
   const changeLabel = timing === "immediate" ? copy.switchNow
     : timing === "deferred" || (appPage && !appAllowsPlanAction("immediate")) ? copy.switchAtRenewal : copy.changePlan;
   const changeHelp = timing === "immediate" ? copy.proration : copy.afterRenewal;
@@ -467,7 +467,7 @@ export default function AccountSubscription({
             label: changeLabel,
             description: selected && <>
               <strong className="block">{planTitle(selected.plan, selected.period)}</strong>
-              {changeHelp}
+              {resumesRenewalOnChange ? `${changeHelp} ${copy.changeResumesRenewal}` : changeHelp}
             </>,
             disabled: !canChange,
             onConfirm: () => {
@@ -477,7 +477,8 @@ export default function AccountSubscription({
             },
           })}
           {canChange && <p className="mk-small">{changeHelp}</p>}
-          {canResume && <p className="mk-small">{copy.resumeToChange}</p>}
+          {resumesRenewalOnChange && <p className="mk-small">{copy.changeResumesRenewal}</p>}
+          {appPage && canResume && <p className="mk-small">{copy.appResumeToChange}</p>}
           {timing === "deferred" && confirmedChange && selected.id !== confirmedChange.offerId &&
             <p className="mk-small">{copy.cancelBeforeScheduling}</p>}
         </div>
