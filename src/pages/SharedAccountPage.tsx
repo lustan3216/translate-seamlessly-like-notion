@@ -17,6 +17,9 @@ import appClaimCopy from "@/translations/marketing/app-claim.json";
 import creemCopy from "@/translations/marketing/creem-preview.json";
 import BillingReturnPage from "./BillingReturnPage";
 import AccountSubscription from "./AccountSubscription";
+import {
+  AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import "./SharedAccountPage.css";
 
 type Pairing = { confirmation_code: string; expires_at_ms: number };
@@ -30,7 +33,7 @@ function AccountSection({ id, title, children, plain = false, connect = false, h
   return (
     <section className={`mk-account-section${plain ? "" : " mk-price-card mk-price-pro"}${connect ? " mk-account-connect" : ""}${hideTitle ? " mk-account-untitled" : ""}`}
       aria-labelledby={id}>
-      <h2 id={id} className={hideTitle ? "mk-sr-only" : undefined} tabIndex={id === "delete" ? -1 : undefined}>{title}</h2>
+      <h2 id={id} className={hideTitle ? "mk-sr-only" : undefined}>{title}</h2>
       {children}
     </section>
   );
@@ -333,10 +336,6 @@ function AccountManagement() {
   }, [pair, pairApproved]);
 
   useEffect(() => {
-    if (account && location.hash === "#delete") document.getElementById("delete")?.focus();
-  }, [account, location.hash]);
-
-  useEffect(() => {
     const restoreBilling = (event: PageTransitionEvent) => {
       if (event.persisted) {
         if (!emailAccessPending) void refetchSession();
@@ -451,7 +450,7 @@ function AccountManagement() {
       <div className={showSignInIntro ? "mk-wrap mk-account-page mk-account-login" : "mk-wrap mk-account-page"}
         aria-busy={busy || sessionLoading || signInLoading}>
         {(busy || emailAccessPending) && <AccountSkeleton />}
-        {error && <p role="alert" className="mk-account-notice">{errorText}</p>}
+        {error && !(account && confirmDeletion) && <p role="alert" className="mk-account-notice">{errorText}</p>}
         {feedback === "deleted" && <p role="status" className="mk-account-notice">{messages.deleted}</p>}
         {guestReturning && account === null && !emailAccessPending && (
           <p role="status" className="mk-account-notice">{guest.checkInbox}</p>
@@ -527,16 +526,24 @@ function AccountManagement() {
                   )}
                 </AccountSection>
               )}
-              <AccountSection id="delete" title={messages.deleteAccount} hideTitle={!confirmDeletion}>
-                {confirmDeletion ? (
-                  <>
-                    <p>{messages.deleteHelp}</p>
+              <AccountSection id="delete" title={messages.deleteAccount} hideTitle>
+                <AlertDialog open={confirmDeletion} onOpenChange={(open) => {
+                  setConfirmDeletion(open);
+                  if (open) return;
+                  setEmailReauthentication(false);
+                  setError("");
+                }}>
+                  <AlertDialogTrigger asChild>
+                    <button className="mk-button mk-button-secondary mk-button-danger" type="button" disabled={busy}>{messages.deleteAccount}</button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent className="marketing-site mk-subscription-dialog">
+                    <AlertDialogTitle>{messages.deleteAccount}</AlertDialogTitle>
+                    <AlertDialogDescription>{messages.deleteHelp}</AlertDialogDescription>
+                    {error && <p role="alert">{errorText}</p>}
                     <div className="mk-account-actions">
-                      <button className="mk-button" type="button" disabled={busy} onClick={() => void deleteAccount()}>{messages.deleteConfirm}</button>
-                      <button className="mk-button mk-button-secondary" type="button" disabled={busy} onClick={() => {
-                        setConfirmDeletion(false);
-                        setEmailReauthentication(false);
-                      }}>{messages.cancel}</button>
+                      <AlertDialogCancel className="mk-button mk-button-secondary" disabled={busy}>{messages.cancel}</AlertDialogCancel>
+                      {/* A plain button, not AlertDialogAction: the dialog stays open so a failed delete can ask to sign in again. */}
+                      <button className="mk-button mk-button-danger" type="button" disabled={busy} onClick={() => void deleteAccount()}>{messages.deleteConfirm}</button>
                     </div>
                     {error === "recent_passkey_required" && (
                       <button className="mk-button mk-button-secondary" type="button" disabled={busy || !hasPasskeys} onClick={() => void run(() => authenticate("login"))}>{messages.signIn}</button>
@@ -544,10 +551,8 @@ function AccountManagement() {
                     {emailReauthentication && (
                       <EmailAccessForm locale={currentLanguage.code} disabled={busy} run={run} onAuthenticated={completeEmailAccess} />
                     )}
-                  </>
-                ) : (
-                  <button className="mk-button mk-button-secondary mk-button-danger" type="button" disabled={busy} onClick={() => setConfirmDeletion(true)}>{messages.deleteAccount}</button>
-                )}
+                  </AlertDialogContent>
+                </AlertDialog>
               </AccountSection>
             </>
           ) : null}

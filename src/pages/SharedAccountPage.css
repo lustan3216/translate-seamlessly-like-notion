@@ -499,6 +499,12 @@
   color: var(--mk-danger) !important;
 }
 
+.mk-subscription-dialog .mk-button-danger:not(.mk-button-secondary):not(:disabled) {
+  background: var(--mk-danger);
+  border-color: var(--mk-danger);
+  color: var(--mk-bg) !important;
+}
+
 .mk-subscription-secondary .mk-text-link {
   min-height: 48px;
   font-size: 14px;
