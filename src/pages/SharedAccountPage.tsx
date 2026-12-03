@@ -406,7 +406,17 @@ function AccountManagement() {
 
   function resendAppLink() {
     return run(async () => {
-      await accountRequest("/billing/app-link", { locale: currentLanguage.code });
+      try {
+        await accountRequest("/billing/app-link", { locale: currentLanguage.code });
+      } catch (failure) {
+        const recentlySent = failure instanceof AccountRequestError
+          && failure.status === 429 && failure.message === "creem_app_link_recent";
+        if (!recentlySent) {
+          setFeedback("app_link_failed");
+          setRefresh((value) => value + 1);
+          return;
+        }
+      }
       setFeedback("app_link_requested");
     });
   }
@@ -427,6 +437,7 @@ function AccountManagement() {
   const showPreviewAppDelivery = paidAccess && sharedAccountPreviewEnabled && billing?.entitlement?.source === "creem_test";
   const canResendAppLink = paidAccess && billing?.appClaimEmailEnabled === true
     && (showPreviewAppDelivery || (isLiveAccountHost() && billing.entitlement?.source === "creem_live"));
+  const appLinkFailed = allowAccountUse && feedback === "app_link_failed";
   const signedOut = account === null && !emailAccessPending && !sessionError && !guestReturning;
   const showSignInIntro = signedOut && !pairCode;
   const signInLoading = signedOut && catalog.loading;
@@ -513,17 +524,16 @@ function AccountManagement() {
                       </>
                     )}
               </AccountSection>}
-              {(showPreviewAppDelivery || canResendAppLink) && (
+              {(showPreviewAppDelivery || canResendAppLink || appLinkFailed) && (
                 <AccountSection id="account-app-delivery" title={showPreviewAppDelivery ? messages.pairTitle : email.title}
                   connect={showPreviewAppDelivery}>
                   {showPreviewAppDelivery && <><p>{webPricing.testMode}</p><p>{delivery.bindHelp}</p></>}
+                  {(canResendAppLink || appLinkFailed) && <p>{email.delivery}</p>}
                   {canResendAppLink && (
-                    <>
-                      <p>{email.delivery}</p>
-                      <button type="button" className="mk-button" disabled={busy} onClick={() => void resendAppLink()}>{email.resend}</button>
-                      {feedback === "app_link_requested" && <p role="status">{email.requested}</p>}
-                    </>
+                    <button type="button" className="mk-button" disabled={busy} onClick={() => void resendAppLink()}>{email.resend}</button>
                   )}
+                  {canResendAppLink && feedback === "app_link_requested" && <p role="status">{email.requested}</p>}
+                  {appLinkFailed && <p role="alert">{email.resendFailed}</p>}
                 </AccountSection>
               )}
               <AccountSection id="delete" title={messages.deleteAccount} hideTitle>

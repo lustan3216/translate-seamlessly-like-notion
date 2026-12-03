@@ -1,202 +1,222 @@
 {
   "en": {
-    "title": "Retrieve your subscription",
+    "title": "Activate in the app",
     "openHelp": "Open AnyTranslator to activate your subscription. After installing or updating the app, open the link in your email again.",
     "invalid": "Open the subscription link from your email to continue.",
     "open": "Open AnyTranslator",
     "download": "Download on the App Store",
-    "delivery": "Open the access link sent to the email address you used at checkout.",
-    "resend": "Email me a new link",
-    "requested": "Check the email address you used at checkout."
+    "delivery": "Open the activation email sent to the address you paid with and tap the link. AnyTranslator opens and activates your subscription.",
+    "resend": "Resend activation email",
+    "requested": "Sent. Check the inbox you paid with.",
+    "resendFailed": "Couldn't send the email. Refresh the page and try again."
   },
   "ko": {
-    "title": "구독 가져오기",
+    "title": "앱에서 구독 활성화",
     "openHelp": "AnyTranslator를 열어 구독을 활성화하세요. 앱을 설치하거나 업데이트했다면 이메일의 링크를 다시 열어 주세요.",
     "invalid": "계속하려면 이메일에 있는 구독 링크를 열어 주세요.",
     "open": "AnyTranslator 열기",
     "download": "App Store에서 다운로드",
-    "delivery": "결제할 때 사용한 이메일 주소로 전송된 이용 링크를 열어 주세요.",
-    "resend": "새 링크 이메일로 받기",
-    "requested": "결제할 때 사용한 이메일을 확인해 주세요."
+    "delivery": "결제할 때 사용한 이메일 주소로 받은 활성화 메일을 열고 링크를 누르세요. AnyTranslator가 열리면서 구독이 자동으로 활성화됩니다.",
+    "resend": "활성화 이메일 다시 보내기",
+    "requested": "이메일을 보냈습니다. 결제할 때 사용한 이메일의 받은편지함을 확인해 주세요.",
+    "resendFailed": "이메일을 보내지 못했습니다. 페이지를 새로고침한 뒤 다시 시도해 주세요."
   },
   "ja": {
-    "title": "サブスクリプションを引き継ぐ",
+    "title": "アプリでサブスクリプションを有効にする",
     "openHelp": "AnyTranslator を開いてサブスクリプションを有効にしてください。アプリをインストールまたは更新した場合は、メール内のリンクをもう一度開いてください。",
     "invalid": "続行するにはメールに記載されたサブスクリプションのリンクを開いてください。",
     "open": "AnyTranslator を開く",
     "download": "App Store でダウンロード",
-    "delivery": "決済時に使用したメールアドレスに届いた利用リンクを開いてください。",
-    "resend": "新しいリンクをメールで送る",
-    "requested": "決済時に使用したメールをご確認ください。"
+    "delivery": "お支払い時に使ったメールアドレスに届いた有効化メールを開き、リンクをタップしてください。AnyTranslator が開き、サブスクリプションが自動で有効になります。",
+    "resend": "有効化メールを再送する",
+    "requested": "送信しました。お支払い時に使ったメールアドレスの受信トレイをご確認ください。",
+    "resendFailed": "メールを送信できませんでした。ページを再読み込みして、もう一度お試しください。"
   },
   "fr": {
-    "title": "Récupérer votre abonnement",
+    "title": "Activez votre abonnement dans l’app",
     "openHelp": "Ouvrez AnyTranslator pour activer votre abonnement. Si vous installez ou mettez à jour l’app, ouvrez ensuite de nouveau le lien reçu par e-mail.",
     "invalid": "Pour continuer, ouvrez le lien de votre abonnement reçu par e-mail.",
     "open": "Ouvrir AnyTranslator",
     "download": "Télécharger sur l’App Store",
-    "delivery": "Ouvrez le lien d’accès envoyé à l’adresse e-mail utilisée lors du paiement.",
-    "resend": "Recevoir un nouveau lien par e-mail",
-    "requested": "Vérifiez la messagerie utilisée lors du paiement."
+    "delivery": "Ouvrez l’e-mail d’activation envoyé à l’adresse utilisée lors du paiement et touchez le lien. AnyTranslator s’ouvre et active votre abonnement.",
+    "resend": "Renvoyer l’e-mail d’activation",
+    "requested": "E-mail envoyé. Consultez la boîte de réception de l’adresse utilisée lors du paiement.",
+    "resendFailed": "Impossible d’envoyer l’e-mail. Actualisez la page et réessayez."
   },
   "de": {
-    "title": "Dein Abo abrufen",
+    "title": "Abo in der App aktivieren",
     "openHelp": "Öffne AnyTranslator, um dein Abo zu aktivieren. Wenn du die App installierst oder aktualisierst, öffne anschließend den Link in deiner E-Mail erneut.",
     "invalid": "Öffne den Abo-Link aus deiner E-Mail, um fortzufahren.",
     "open": "AnyTranslator öffnen",
     "download": "Im App Store laden",
-    "delivery": "Öffne den Zugangslink, den wir an die beim Bezahlen verwendete E-Mail-Adresse gesendet haben.",
-    "resend": "Neuen Link per E-Mail senden",
-    "requested": "Prüfe das E-Mail-Postfach, das du beim Bezahlen verwendet hast."
+    "delivery": "Öffne die Aktivierungs-E-Mail, die an deine beim Bezahlen verwendete Adresse gesendet wurde, und tippe auf den Link. AnyTranslator öffnet sich und aktiviert dein Abo.",
+    "resend": "Aktivierungs-E-Mail erneut senden",
+    "requested": "E-Mail gesendet. Schau im Postfach der Adresse nach, die du beim Bezahlen verwendet hast.",
+    "resendFailed": "Die E-Mail konnte nicht gesendet werden. Lade die Seite neu und versuche es noch einmal."
   },
   "es": {
-    "title": "Recuperar tu suscripción",
+    "title": "Activa tu suscripción en la app",
     "openHelp": "Abre AnyTranslator para activar tu suscripción. Si instalas o actualizas la app, vuelve a abrir el enlace del correo.",
     "invalid": "Abre el enlace de suscripción de tu correo para continuar.",
     "open": "Abrir AnyTranslator",
     "download": "Descargar en el App Store",
-    "delivery": "Abre el enlace de acceso enviado a la dirección de correo que usaste al pagar.",
-    "resend": "Enviarme un enlace nuevo por correo",
-    "requested": "Revisa el correo que usaste al pagar."
+    "delivery": "Abre el correo de activación que llegó a la dirección que usaste al pagar y toca el enlace. AnyTranslator se abrirá y activará tu suscripción.",
+    "resend": "Reenviar correo de activación",
+    "requested": "Enviado. Revisa la bandeja de entrada del correo que usaste al pagar.",
+    "resendFailed": "No se pudo enviar el correo. Actualiza la página e inténtalo de nuevo."
   },
   "it": {
-    "title": "Recupera il tuo abbonamento",
+    "title": "Attiva l’abbonamento nell’app",
     "openHelp": "Apri AnyTranslator per attivare il tuo abbonamento. Se installi o aggiorni l’app, apri di nuovo il link nell’email.",
     "invalid": "Apri il link dell’abbonamento nella tua email per continuare.",
     "open": "Apri AnyTranslator",
     "download": "Scarica dall’App Store",
-    "delivery": "Apri il link di accesso inviato all’indirizzo email usato per il pagamento.",
-    "resend": "Inviami un nuovo link via email",
-    "requested": "Controlla l’email che hai usato per il pagamento."
+    "delivery": "Apri l’email di attivazione inviata all’indirizzo che hai usato per il pagamento e tocca il link. AnyTranslator si aprirà e attiverà il tuo abbonamento.",
+    "resend": "Invia di nuovo l’email di attivazione",
+    "requested": "Email inviata. Controlla la casella di posta che hai usato per il pagamento.",
+    "resendFailed": "Impossibile inviare l’email. Ricarica la pagina e riprova."
   },
   "pt-br": {
-    "title": "Recupere sua assinatura",
+    "title": "Ative sua assinatura no app",
     "openHelp": "Abra o AnyTranslator para ativar sua assinatura. Se instalar ou atualizar o app, abra novamente o link do seu e-mail.",
     "invalid": "Para continuar, abra o link da assinatura que você recebeu por e-mail.",
     "open": "Abrir o AnyTranslator",
     "download": "Baixar na App Store",
-    "delivery": "Abra o link de acesso enviado para o endereço de e-mail usado no pagamento.",
-    "resend": "Receber um novo link por e-mail",
-    "requested": "Verifique o e-mail que você usou no pagamento."
+    "delivery": "Abra o e-mail de ativação enviado para o endereço que você usou no pagamento e toque no link. O AnyTranslator vai abrir e ativar sua assinatura.",
+    "resend": "Reenviar e-mail de ativação",
+    "requested": "E-mail enviado. Confira a caixa de entrada do endereço que você usou no pagamento.",
+    "resendFailed": "Não foi possível enviar o e-mail. Atualize a página e tente novamente."
   },
   "fi": {
-    "title": "Nouda tilauksesi",
+    "title": "Aktivoi tilaus sovelluksessa",
     "openHelp": "Avaa AnyTranslator aktivoidaksesi tilauksesi. Jos asennat tai päivität sovelluksen, avaa sähköpostissa oleva linkki uudelleen.",
     "invalid": "Jatka avaamalla sähköpostissa oleva tilauslinkki.",
     "open": "Avaa AnyTranslator",
     "download": "Lataa App Storesta",
-    "delivery": "Avaa maksun yhteydessä käyttämääsi sähköpostiosoitteeseen lähetetty käyttölinkki.",
-    "resend": "Lähetä uusi linkki sähköpostitse",
-    "requested": "Tarkista maksun yhteydessä käyttämäsi sähköposti."
+    "delivery": "Avaa maksun yhteydessä käyttämääsi sähköpostiosoitteeseen lähetetty aktivointiviesti ja napauta linkkiä. AnyTranslator avautuu ja aktivoi tilauksesi.",
+    "resend": "Lähetä aktivointiviesti uudelleen",
+    "requested": "Viesti lähetetty. Tarkista maksun yhteydessä käyttämäsi sähköpostin saapuneet viestit.",
+    "resendFailed": "Viestiä ei voitu lähettää. Lataa sivu uudelleen ja yritä uudestaan."
   },
   "da": {
-    "title": "Hent dit abonnement",
+    "title": "Aktivér dit abonnement i appen",
     "openHelp": "Åbn AnyTranslator for at aktivere dit abonnement. Hvis du installerer eller opdaterer appen, skal du derefter åbne linket i din e-mail igen.",
     "invalid": "Åbn abonnementslinket fra din e-mail for at fortsætte.",
     "open": "Åbn AnyTranslator",
     "download": "Hent i App Store",
-    "delivery": "Åbn adgangslinket, der er sendt til den e-mailadresse, du brugte ved betalingen.",
-    "resend": "Send mig et nyt link på e-mail",
-    "requested": "Tjek den e-mail, du brugte ved betalingen."
+    "delivery": "Åbn aktiveringsmailen, der er sendt til den e-mailadresse, du brugte ved betalingen, og tryk på linket. AnyTranslator åbner og aktiverer dit abonnement.",
+    "resend": "Send aktiveringsmailen igen",
+    "requested": "Mailen er sendt. Tjek indbakken for den e-mailadresse, du brugte ved betalingen.",
+    "resendFailed": "Mailen kunne ikke sendes. Opdater siden, og prøv igen."
   },
   "nl": {
-    "title": "Haal je abonnement op",
+    "title": "Activeer je abonnement in de app",
     "openHelp": "Open AnyTranslator om je abonnement te activeren. Als je de app installeert of bijwerkt, open je daarna de link uit je e-mail opnieuw.",
     "invalid": "Open de abonnementslink uit je e-mail om verder te gaan.",
     "open": "Open AnyTranslator",
     "download": "Download in de App Store",
-    "delivery": "Open de toegangslink die is verstuurd naar het e-mailadres dat je bij het afrekenen gebruikte.",
-    "resend": "Mail me een nieuwe link",
-    "requested": "Controleer het e-mailadres dat je bij het afrekenen gebruikte."
+    "delivery": "Open de activeringsmail die is verstuurd naar het e-mailadres dat je bij het afrekenen gebruikte en tik op de link. AnyTranslator wordt geopend en je abonnement wordt geactiveerd.",
+    "resend": "Activeringsmail opnieuw versturen",
+    "requested": "Verstuurd. Kijk in de inbox van het e-mailadres dat je bij het afrekenen gebruikte.",
+    "resendFailed": "De e-mail kon niet worden verstuurd. Vernieuw de pagina en probeer het opnieuw."
   },
   "no": {
-    "title": "Hent abonnementet ditt",
+    "title": "Aktiver abonnementet i appen",
     "openHelp": "Åpne AnyTranslator for å aktivere abonnementet ditt. Hvis du installerer eller oppdaterer appen, åpner du lenken i e-posten på nytt etterpå.",
     "invalid": "Åpne abonnementslenken i e-posten for å fortsette.",
     "open": "Åpne AnyTranslator",
     "download": "Last ned fra App Store",
-    "delivery": "Åpne tilgangslenken som er sendt til e-postadressen du brukte ved betalingen.",
-    "resend": "Send meg en ny lenke på e-post",
-    "requested": "Sjekk e-posten du brukte ved betalingen."
+    "delivery": "Åpne aktiveringsmeldingen som ble sendt til e-postadressen du brukte da du betalte, og trykk på lenken. AnyTranslator åpnes og aktiverer abonnementet ditt.",
+    "resend": "Send aktiveringsmeldingen på nytt",
+    "requested": "Sendt. Sjekk innboksen til e-postadressen du brukte da du betalte.",
+    "resendFailed": "E-posten kunne ikke sendes. Last inn siden på nytt og prøv igjen."
   },
   "sv": {
-    "title": "Hämta din prenumeration",
+    "title": "Aktivera prenumerationen i appen",
     "openHelp": "Öppna AnyTranslator för att aktivera din prenumeration. Om du installerar eller uppdaterar appen öppnar du sedan länken i ditt mejl igen.",
     "invalid": "Öppna prenumerationslänken i ditt mejl för att fortsätta.",
     "open": "Öppna AnyTranslator",
     "download": "Ladda ner i App Store",
-    "delivery": "Öppna åtkomstlänken som skickades till e-postadressen du använde vid betalningen.",
-    "resend": "Mejla mig en ny länk",
-    "requested": "Kontrollera e-posten du använde vid betalningen."
+    "delivery": "Öppna aktiveringsmejlet som skickades till adressen du använde när du betalade och tryck på länken. Då öppnas AnyTranslator och din prenumeration aktiveras.",
+    "resend": "Skicka aktiveringsmejlet igen",
+    "requested": "Skickat. Kolla inkorgen för mejladressen du använde när du betalade.",
+    "resendFailed": "Det gick inte att skicka mejlet. Ladda om sidan och försök igen."
   },
   "zh-cn": {
-    "title": "找回你的订阅",
+    "title": "在 App 中激活订阅",
     "openHelp": "打开 AnyTranslator 激活订阅。如果需要安装或更新 App，请完成后再次打开邮件中的链接。",
     "invalid": "请打开邮件中的订阅链接继续。",
     "open": "打开 AnyTranslator",
     "download": "在 App Store 下载",
-    "delivery": "请打开付款时使用的邮箱，查看订阅启用链接。",
-    "resend": "通过邮件获取新链接",
-    "requested": "请查看付款时使用的邮箱。"
+    "delivery": "打开付款邮箱中的激活邮件，点击邮件里的链接，即可打开 AnyTranslator 并自动激活订阅。",
+    "resend": "重新发送激活邮件",
+    "requested": "已发送，请查看付款时使用的邮箱。",
+    "resendFailed": "无法发送邮件，请刷新页面后重试。"
   },
   "zh-tw": {
-    "title": "取回你的訂閱",
+    "title": "在 App 啟用訂閱",
     "openHelp": "開啟 AnyTranslator 啟用訂閱。若需安裝或更新 App，完成後請再點一次信中的連結。",
     "invalid": "請從你的電子郵件開啟訂閱連結以繼續。",
     "open": "開啟 AnyTranslator",
     "download": "前往 App Store 下載",
-    "delivery": "請開啟付款時使用的電子郵件，查看訂閱啟用連結。",
-    "resend": "寄送新的連結",
-    "requested": "請查看付款時使用的電子郵件。"
+    "delivery": "打開付款信箱裡的啟用信，點信中的連結，就會開啟 AnyTranslator 並自動啟用訂閱。",
+    "resend": "重寄啟用信",
+    "requested": "已寄出，請查看付款時使用的信箱。",
+    "resendFailed": "無法寄出，請重新整理頁面後再試一次。"
   },
   "id": {
-    "title": "Pulihkan langganan Anda",
+    "title": "Aktifkan langganan di aplikasi",
     "openHelp": "Buka AnyTranslator untuk mengaktifkan langganan Anda. Jika Anda memasang atau memperbarui aplikasi, buka kembali tautan di email setelahnya.",
     "invalid": "Buka tautan langganan dari email Anda untuk melanjutkan.",
     "open": "Buka AnyTranslator",
     "download": "Unduh di App Store",
-    "delivery": "Buka tautan akses yang dikirim ke alamat email yang Anda gunakan saat membayar.",
-    "resend": "Kirimkan tautan baru lewat email",
-    "requested": "Periksa email yang Anda gunakan saat membayar."
+    "delivery": "Buka email aktivasi yang dikirim ke alamat yang Anda gunakan saat membayar, lalu ketuk tautannya. AnyTranslator akan terbuka dan mengaktifkan langganan Anda.",
+    "resend": "Kirim ulang email aktivasi",
+    "requested": "Email sudah dikirim. Periksa kotak masuk di alamat email yang Anda gunakan saat membayar.",
+    "resendFailed": "Email tidak dapat dikirim. Muat ulang halaman, lalu coba lagi."
   },
   "vi": {
-    "title": "Khôi phục gói đăng ký của bạn",
+    "title": "Kích hoạt gói đăng ký trong ứng dụng",
     "openHelp": "Mở AnyTranslator để kích hoạt gói đăng ký. Nếu cài đặt hoặc cập nhật ứng dụng, hãy mở lại liên kết trong email sau khi hoàn tất.",
     "invalid": "Mở liên kết đăng ký trong email của bạn để tiếp tục.",
     "open": "Mở AnyTranslator",
     "download": "Tải về trên App Store",
-    "delivery": "Mở liên kết truy cập được gửi đến địa chỉ email bạn dùng khi thanh toán.",
-    "resend": "Gửi liên kết mới qua email",
-    "requested": "Hãy kiểm tra email bạn dùng khi thanh toán."
+    "delivery": "Mở email kích hoạt được gửi đến địa chỉ bạn dùng khi thanh toán rồi nhấn vào liên kết. AnyTranslator sẽ mở và tự động kích hoạt gói đăng ký của bạn.",
+    "resend": "Gửi lại email kích hoạt",
+    "requested": "Đã gửi. Hãy kiểm tra hộp thư đến của địa chỉ email bạn dùng khi thanh toán.",
+    "resendFailed": "Không gửi được email. Hãy tải lại trang rồi thử lại."
   },
   "th": {
-    "title": "เรียกคืนการสมัครสมาชิก",
+    "title": "เปิดใช้งานการสมัครสมาชิกในแอป",
     "openHelp": "เปิด AnyTranslator เพื่อเปิดใช้งานการสมัครสมาชิก หากต้องติดตั้งหรืออัปเดตแอป ให้เปิดลิงก์ในอีเมลอีกครั้งหลังดำเนินการเสร็จ",
     "invalid": "เปิดลิงก์การสมัครสมาชิกในอีเมลเพื่อดำเนินการต่อ",
     "open": "เปิด AnyTranslator",
     "download": "ดาวน์โหลดจาก App Store",
-    "delivery": "เปิดลิงก์เข้าใช้งานที่ส่งไปยังอีเมลที่คุณใช้ชำระเงิน",
-    "resend": "ส่งลิงก์ใหม่ทางอีเมล",
-    "requested": "ตรวจสอบอีเมลที่คุณใช้ชำระเงิน"
+    "delivery": "เปิดอีเมลสำหรับเปิดใช้งานที่ส่งไปยังอีเมลที่คุณใช้ชำระเงิน แล้วแตะลิงก์ แอป AnyTranslator จะเปิดขึ้นและเปิดใช้งานการสมัครสมาชิกให้โดยอัตโนมัติ",
+    "resend": "ส่งอีเมลเปิดใช้งานอีกครั้ง",
+    "requested": "ส่งแล้ว โปรดตรวจสอบกล่องจดหมายของอีเมลที่คุณใช้ชำระเงิน",
+    "resendFailed": "ส่งอีเมลไม่ได้ โปรดรีเฟรชหน้าแล้วลองอีกครั้ง"
   },
   "ru": {
-    "title": "Восстановите свою подписку",
+    "title": "Активируйте подписку в приложении",
     "openHelp": "Откройте AnyTranslator, чтобы активировать подписку. Если вы установили или обновили приложение, снова откройте ссылку из письма.",
     "invalid": "Чтобы продолжить, откройте ссылку на подписку из письма.",
     "open": "Открыть AnyTranslator",
     "download": "Загрузить из App Store",
-    "delivery": "Откройте ссылку для доступа, отправленную на адрес электронной почты, который вы указали при оплате.",
-    "resend": "Отправить новую ссылку на почту",
-    "requested": "Проверьте почту, которую вы указали при оплате."
+    "delivery": "Откройте письмо для активации, отправленное на адрес, который вы указали при оплате, и нажмите на ссылку. AnyTranslator откроется и автоматически активирует подписку.",
+    "resend": "Отправить письмо для активации повторно",
+    "requested": "Письмо отправлено. Проверьте входящие на почте, которую указали при оплате.",
+    "resendFailed": "Не удалось отправить письмо. Обновите страницу и попробуйте ещё раз."
   },
   "uk": {
-    "title": "Отримайте доступ до підписки",
+    "title": "Активуйте підписку в застосунку",
     "openHelp": "Відкрийте AnyTranslator, щоб активувати підписку. Після встановлення або оновлення застосунку знову відкрийте посилання в листі.",
     "invalid": "Щоб продовжити, відкрийте посилання на підписку з листа.",
     "open": "Відкрити AnyTranslator",
     "download": "Завантажити з App Store",
-    "delivery": "Відкрийте посилання для доступу в листі, надісланому на адресу, яку ви вказали під час оплати.",
-    "resend": "Надіслати нове посилання",
-    "requested": "Перевірте пошту за адресою, яку ви вказали під час оплати."
+    "delivery": "Відкрийте лист для активації, надісланий на адресу, яку ви вказали під час оплати, і торкніться посилання. Відкриється AnyTranslator, і підписка активується автоматично.",
+    "resend": "Надіслати лист для активації ще раз",
+    "requested": "Лист надіслано. Перевірте вхідні повідомлення на пошті, яку ви вказали під час оплати.",
+    "resendFailed": "Не вдалося надіслати лист. Оновіть сторінку та спробуйте ще раз."
   }
 }

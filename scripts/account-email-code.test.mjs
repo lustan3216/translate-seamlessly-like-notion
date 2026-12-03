@@ -6,9 +6,11 @@ import { runInNewContext } from "node:vm";
 import * as jsxRuntime from "react/jsx-runtime";
 import ts from "typescript";
 import * as analytics from "../src/lib/analytics.ts";
+import { SITE_LOCALES } from "../src/lib/site-config.mjs";
 import { emailCodeCopy } from "../src/translations/marketing/shared-account-email-code.ts";
 
 const source = await readFile(new URL("../src/pages/SharedAccountPage.tsx", import.meta.url), "utf8");
+const appClaimCopy = JSON.parse(await readFile(new URL("../src/translations/marketing/app-claim.json", import.meta.url), "utf8"));
 const { outputText } = ts.transpileModule(`${source}\nexport { AccountManagement, EmailAccessForm };`, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
 });
@@ -45,7 +47,7 @@ const copy = emailCodeCopy.en;
 const account = { id: "synthetic-account" };
 const submit = (tree, email) => tree.props.onSubmit({ preventDefault() {}, currentTarget: { email } });
 
-function setup({ reply, hash = "", preview = false, catalog = { webEmailAccessEnabled: true, loading: false } } = {}) {
+function setup({ reply, hash = "", preview = false, live = false, catalog = { webEmailAccessEnabled: true, loading: false } } = {}) {
   const instances = new Map();
   let slots;
   let index;
@@ -86,6 +88,10 @@ function setup({ reply, hash = "", preview = false, catalog = { webEmailAccessEn
       marketingCopy: { en: { "contact.email": "Your email" } },
       useMarketing: () => ({ currentLanguage: { code: "en" } }),
     },
+    "@/components/ui/alert-dialog": Object.fromEntries(
+      ["AlertDialog", "AlertDialogTrigger", "AlertDialogContent", "AlertDialogTitle", "AlertDialogDescription",
+        "AlertDialogCancel"].map((name) => [name, name]),
+    ),
     "@/lib/shared-account-client": {
       async accountRequest(path, body) {
         calls.push({ path, body });
@@ -115,7 +121,7 @@ function setup({ reply, hash = "", preview = false, catalog = { webEmailAccessEn
       },
     },
     "@/lib/passkeys": {},
-    "@/lib/shared-account-preview": { sharedAccountPreviewEnabled: preview, useCreemOffer: () => catalog },
+    "@/lib/shared-account-preview": { sharedAccountPreviewEnabled: preview, isLiveAccountHost: () => live, useCreemOffer: () => catalog },
     "@/translations/marketing/shared-account": { sharedAccountCopy: () => ({
       title: "Your account", signIn: "Sign in with a passkey", create: "Create account with a passkey",
       error: "Something went wrong. Try again.", retry: "Try again", approve: "Approve connection",
@@ -126,7 +132,7 @@ function setup({ reply, hash = "", preview = false, catalog = { webEmailAccessEn
     "@/translations/marketing/shared-account-guest": {
       guestCheckoutCopy: { en: { emailSignIn: "Sign in by email", purchaseEmail: "Email used at checkout" } },
     },
-    "@/translations/marketing/app-claim.json": { default: { en: {} } },
+    "@/translations/marketing/app-claim.json": { default: appClaimCopy },
     "@/translations/marketing/creem-preview.json": { default: { en: { title: "Manage subscription" } } },
     "./BillingReturnPage": { default: "BillingReturnPage" },
     "./AccountSubscription": { default: "AccountSubscription" },
@@ -372,4 +378,68 @@ test("the email link still clears the fragment and opens subscription management
   assert.equal(find(render(), (node) => node.type === "AccountSubscription").props.accountId, account.id);
   assert.equal(session.calls.filter(({ path }) => path === "/email-access").length, 1);
   assert.equal(session.cleared(), 1);
+});
+
+test("activation resend failures stay in the delivery section with localized text and refreshed availability", async (t) => {
+  const activation = appClaimCopy.en;
+  assert.deepEqual(Object.keys(appClaimCopy).sort(), SITE_LOCALES.map(({ code }) => code).sort());
+  for (const [locale, { resendFailed }] of Object.entries(appClaimCopy)) {
+    assert.ok(typeof resendFailed === "string" && resendFailed.trim(), locale);
+    if (locale !== "en") assert.notEqual(resendFailed.trim().toLowerCase(), activation.resendFailed.toLowerCase(), locale);
+  }
+
+  const billing = {
+    entitlement: { source: "creem_live", expiresAt: new Date(60_000).toISOString() },
+    appClaimEmailEnabled: true,
+  };
+  const refresh = Promise.withResolvers();
+  let billingReads = 0;
+  let failure;
+  const session = setup({ live: true, reply(path) {
+    if (path === "/session") return { account };
+    if (path === "/billing/status") return ++billingReads === 1 ? billing : refresh.promise;
+    assert.equal(path, "/billing/app-link");
+    if (failure) throw failure;
+    return {};
+  } });
+  t.after(session.dispose);
+  const render = () => session.render("AccountManagement");
+  const delivery = (page) => find(page, (node) => node.props.id === "account-app-delivery");
+  const alerts = (page) => [...descendants(page)].filter((node) => node.props.role === "alert");
+  const resend = async () => {
+    button(delivery(render()), activation.resend).props.onClick();
+    await setImmediate();
+  };
+  render();
+  await setImmediate();
+  render();
+  await setImmediate();
+
+  for (const result of [undefined, new AccountRequestError(429, "creem_app_link_recent")]) {
+    failure = result;
+    await resend();
+    const page = render();
+    assert.equal(text(find(delivery(page), (node) => node.props.role === "status")), activation.requested);
+    assert.deepEqual(alerts(page), []);
+    assert.equal(billingReads, 1);
+  }
+
+  failure = new AccountRequestError(404, "creem_claim_unavailable");
+  await resend();
+  const page = render();
+  const section = delivery(page);
+  const inlineAlerts = alerts(section);
+  assert.equal(inlineAlerts.length, 1);
+  assert.equal(text(inlineAlerts[0]), activation.resendFailed);
+  const sectionNodes = [...descendants(section)];
+  assert.equal(sectionNodes[sectionNodes.indexOf(button(section, activation.resend)) + 1], inlineAlerts[0]);
+  assert.deepEqual(alerts(page), inlineAlerts);
+  assert.equal(billingReads, 2);
+
+  assert.equal(text(alerts(delivery(render()))[0]), activation.resendFailed);
+  refresh.resolve({ ...billing, appClaimEmailEnabled: false });
+  await setImmediate();
+  const updated = render();
+  assert.equal(button(delivery(updated), activation.resend), undefined);
+  assert.deepEqual(alerts(updated).map(text), [activation.resendFailed]);
 });
