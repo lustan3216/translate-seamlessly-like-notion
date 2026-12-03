@@ -109,9 +109,16 @@ export default function BillingReturnPage({ checkoutId }: { checkoutId: string }
   const { title, instructions } = {
     confirming: { title: copy.confirmingTitle, instructions: null },
     paid: { title: copy.paidTitle, instructions: copy.paidInstructions },
-    delivered: { title: copy.title, instructions: copy.instructions },
+    delivered: { title: copy.title, instructions: null },
     processing: { title: copy.processingTitle, instructions: copy.processingInstructions },
   }[paymentStatus];
+  const downloadLink = <AppStoreLink source="billing-return" className="mk-button">{download}</AppStoreLink>;
+  const downloadQr = (
+    <svg className="mk-billing-return-qr" viewBox={`0 0 ${qr.size} ${qr.size}`} aria-hidden="true" shapeRendering="crispEdges">
+      <rect width={qr.size} height={qr.size} fill="white" />
+      <path d={qr.path} fill="black" />
+    </svg>
+  );
 
   return (
     <MarketingShell close={false}>
@@ -128,11 +135,28 @@ export default function BillingReturnPage({ checkoutId }: { checkoutId: string }
           <h1 id="billing-return-title">{title}</h1>
           {instructions && <p className="mk-billing-return-copy">{instructions}</p>}
           <span className="mk-sr-only" role="status">{title} {instructions}</span>
-          <AppStoreLink source="billing-return" className="mk-button">{download}</AppStoreLink>
-          <svg className="mk-billing-return-qr" viewBox={`0 0 ${qr.size} ${qr.size}`} aria-hidden="true" shapeRendering="crispEdges">
-            <rect width={qr.size} height={qr.size} fill="white" />
-            <path d={qr.path} fill="black" />
-          </svg>
+          {paymentStatus === "delivered" ? (
+            <ol className="mk-step-list" role="list">
+              <li>
+                <span aria-hidden="true">1</span>
+                <div className="mk-billing-return-install mk-billing-return-install-desktop">
+                  <p>{copy.desktopInstallStep}</p>
+                  {downloadQr}
+                </div>
+                <div className="mk-billing-return-install mk-billing-return-install-mobile">
+                  <p>{copy.installStep}</p>
+                  {downloadLink}
+                </div>
+              </li>
+              <li><span aria-hidden="true">2</span><p>{copy.emailStep}</p></li>
+              <li><span aria-hidden="true">3</span><p>{copy.activateStep}</p></li>
+            </ol>
+          ) : (
+            <>
+              {downloadLink}
+              {downloadQr}
+            </>
+          )}
           <button className="mk-button mk-button-secondary" type="button" disabled={resending || resendAccepted}
             aria-busy={resending} onClick={() => void resend()}>{resendAccepted ? copy.resent : copy.resend}</button>
           <span className="mk-sr-only" role="status">{resendAccepted ? copy.resent : ""}</span>

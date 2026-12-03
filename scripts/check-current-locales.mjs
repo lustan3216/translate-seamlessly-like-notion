@@ -32,7 +32,13 @@ function compare(value, reference, label) {
   }
 }
 assert.deepEqual(Object.keys(returnCopy).sort(), SITE_LOCALES.map(({ code }) => code).sort(), "Payment return locale coverage");
-for (const [locale, copy] of Object.entries(returnCopy)) compare(copy, returnCopy.en, `${locale}.billingReturn`);
+for (const [locale, copy] of Object.entries(returnCopy)) {
+  compare(copy, returnCopy.en, `${locale}.billingReturn`);
+  if (locale === "en") continue;
+  for (const key of ["installStep", "desktopInstallStep", "emailStep", "activateStep"]) {
+    assert.notEqual(copy[key], returnCopy.en[key], `English fallback: ${locale}.billingReturn.${key}`);
+  }
+}
 const packs = Object.fromEntries(SITE_LOCALES.map(({ code }) => {
   const copy = readJson(`src/translations/marketing/current/${code}.json`);
   const reference = ["fi", "ko", "ru"].includes(code) ? structuredClone(source) : source;

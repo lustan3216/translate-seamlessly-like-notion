@@ -500,6 +500,9 @@
 }
 
 .mk-account-page .mk-billing-return {
+  --mk-billing-step-size: 32px;
+  --mk-billing-step-gap: 12px;
+  --mk-billing-step-row-gap: 20px;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   text-align: center;
@@ -537,6 +540,74 @@
   overflow: hidden;
 }
 
+.mk-billing-return .mk-step-list {
+  justify-self: stretch;
+  gap: var(--mk-billing-step-row-gap);
+  margin: 0;
+  padding: 0;
+  text-align: start;
+}
+
+.mk-billing-return .mk-step-list > li {
+  display: grid;
+  grid-template-columns: var(--mk-billing-step-size) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--mk-billing-step-gap);
+}
+
+.mk-billing-return .mk-step-list > li > span {
+  display: grid;
+  place-items: center;
+  block-size: var(--mk-billing-step-size);
+  padding: 0;
+  border-radius: var(--mk-radius-pill);
+  background: var(--mk-ink);
+  color: var(--mk-bg);
+  font-weight: 600;
+}
+
+.mk-billing-return .mk-step-list > li > :is(p, .mk-billing-return-install) {
+  padding-block-start: 2px;
+}
+
+.mk-billing-return-install {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.mk-billing-return-install-mobile {
+  display: none;
+}
+
+.mk-billing-return-install-desktop > .mk-billing-return-qr {
+  width: min(100%, 176px);
+}
+
+.mk-billing-return-install > .mk-button,
+.mk-billing-return .mk-step-list + .mk-button {
+  max-width: 280px;
+}
+
+.mk-billing-return .mk-step-list + .mk-button {
+  justify-self: stretch;
+  width: auto;
+  margin-inline: calc(var(--mk-billing-step-size) + var(--mk-billing-step-gap)) 0;
+}
+
+.mk-billing-return .mk-step-list > li:not(:last-child) {
+  position: relative;
+}
+
+.mk-billing-return .mk-step-list > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--mk-billing-step-size) calc(-1 * var(--mk-billing-step-row-gap));
+  inset-inline-start: calc((var(--mk-billing-step-size) - 1px) / 2);
+  inline-size: 1px;
+  background: var(--mk-line);
+}
+
 @media (max-width: 767px) {
   .mk-account-page {
     padding-bottom: 40px;
@@ -556,7 +627,13 @@
     padding-block-start: 24px;
   }
 
-  .mk-billing-return-qr {
+  /* On a phone, the App Store button opens the download on the same device. */
+  .mk-billing-return-qr,
+  .mk-billing-return-install-desktop {
     display: none;
+  }
+
+  .mk-billing-return-install-mobile {
+    display: grid;
   }
 }
