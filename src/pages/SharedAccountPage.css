@@ -482,6 +482,23 @@
   margin-block: 8px;
 }
 
+/* A card holding only one action (delete account before confirming) is spaced like the Portal card. */
+.mk-account-page .mk-account-section.mk-account-untitled {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  padding-block: 8px;
+}
+
+.marketing-site .mk-account-section.mk-account-untitled.mk-price-card > .mk-button {
+  width: 100%;
+  margin-block: 8px;
+}
+
+.mk-account-page .mk-button-danger:not(:disabled) {
+  border-color: var(--mk-danger);
+  color: var(--mk-danger) !important;
+}
+
 .mk-subscription-secondary .mk-text-link {
   min-height: 48px;
   font-size: 14px;

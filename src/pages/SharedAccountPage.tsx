@@ -24,13 +24,13 @@ type EmailAccessResult = { account: Account } | {
   error: "creem_web_link_unavailable" | "creem_web_account_conflict" | "request_failed";
 };
 
-function AccountSection({ id, title, children, plain = false, connect = false }: {
-  id: string; title: string; children: ReactNode; plain?: boolean; connect?: boolean;
+function AccountSection({ id, title, children, plain = false, connect = false, hideTitle = false }: {
+  id: string; title: string; children: ReactNode; plain?: boolean; connect?: boolean; hideTitle?: boolean;
 }) {
   return (
-    <section className={`mk-account-section${plain ? "" : " mk-price-card mk-price-pro"}${connect ? " mk-account-connect" : ""}`}
+    <section className={`mk-account-section${plain ? "" : " mk-price-card mk-price-pro"}${connect ? " mk-account-connect" : ""}${hideTitle ? " mk-account-untitled" : ""}`}
       aria-labelledby={id}>
-      <h2 id={id} tabIndex={id === "delete" ? -1 : undefined}>{title}</h2>
+      <h2 id={id} className={hideTitle ? "mk-sr-only" : undefined} tabIndex={id === "delete" ? -1 : undefined}>{title}</h2>
       {children}
     </section>
   );
@@ -527,7 +527,7 @@ function AccountManagement() {
                   )}
                 </AccountSection>
               )}
-              <AccountSection id="delete" title={messages.deleteAccount}>
+              <AccountSection id="delete" title={messages.deleteAccount} hideTitle={!confirmDeletion}>
                 {confirmDeletion ? (
                   <>
                     <p>{messages.deleteHelp}</p>
@@ -546,7 +546,7 @@ function AccountManagement() {
                     )}
                   </>
                 ) : (
-                  <button className="mk-button mk-button-secondary" type="button" disabled={busy} onClick={() => setConfirmDeletion(true)}>{messages.deleteAccount}</button>
+                  <button className="mk-button mk-button-secondary mk-button-danger" type="button" disabled={busy} onClick={() => setConfirmDeletion(true)}>{messages.deleteAccount}</button>
                 )}
               </AccountSection>
             </>
