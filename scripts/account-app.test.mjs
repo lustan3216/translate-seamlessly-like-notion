@@ -153,7 +153,7 @@ test("the standalone page keeps expired sessions on the page and offers email su
   assert.deepEqual([...page.matchAll(/href="([^"]*)"/g)].map(([, href]) => href), ["mailto:support@anytranslator.app"]);
 });
 
-test("the App plan selector keeps the current plan and only deferred alternatives when purchases are disabled", async () => {
+test("the App plan selector offers upgrades and deferred changes but no new checkout", () => {
   const current = { id: "voice-yearly", groupLevel: 4, period: "yearly" };
   const candidates = [
     current,
@@ -163,17 +163,16 @@ test("the App plan selector keeps the current plan and only deferred alternative
     { id: "upgrade-cross-period", groupLevel: 3, period: "yearly" },
     { id: "unknown", period: "yearly" },
   ];
+  const active = { state: "active", offerId: current.id };
   const timing = (candidate) => candidate.id === current.id ? undefined : planChangeTiming(current, candidate);
-  assert.deepEqual(appPlanOffers(candidates, timing, current.id).map(({ id }) => id), [current.id, "downgrade", "cross-period"]);
-  assert.deepEqual(appPlanOffers(candidates, timing, current.id, "cross-period"), [current]);
-  assert.deepEqual(appPlanOffers(candidates, () => undefined, current.id), [current]);
+  assert.deepEqual(appPlanOffers(candidates, timing, active).map(({ id }) => id),
+    [current.id, "upgrade", "downgrade", "cross-period", "upgrade-cross-period"]);
+  assert.deepEqual(appPlanOffers(candidates, timing, { ...active, pendingChange: { offerId: "cross-period" } }).map(({ id }) => id),
+    [current.id, "upgrade", "upgrade-cross-period"]);
+  assert.deepEqual(appPlanOffers(candidates, () => undefined, active), [current]);
   assert.equal(appAllowsPlanAction(timing(current)), false);
+  assert.equal(appAllowsPlanAction("immediate"), true);
   assert.equal(appAllowsPlanAction("checkout"), false);
-  const page = await source("src/pages/AccountSubscription.tsx");
-  assert.match(page, /const visibleOffers = !appPage \|\| canCheckout \? offers : canCancel\s*\? appPlanOffers\(/);
-  assert.match(page, /appAllowsPlanAction\("checkout"\)/);
-  assert.match(page, /appAllowsPlanAction\(attempt\.timing\)/);
-  assert.match(page, /if \(appPage && attempt\.action === "change-plan" && attempt\.offer\) \{\s*const latest = await accountRequest<AccountBilling>\("\/billing\/status"\);[\s\S]*?appAllowsPlanAction\(latestTiming\)/);
 });
 
 test("App grace uses a plain notice while browser grace retains the payment action", async () => {

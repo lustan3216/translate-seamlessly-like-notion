@@ -19,7 +19,7 @@ import { sharedAccountCopy } from "@/translations/marketing/shared-account";
 import { subscriptionCopy } from "@/translations/marketing/shared-account-subscription";
 import pricingCopy from "@/translations/marketing/pricing.json";
 import creemCopy from "@/translations/marketing/creem-preview.json";
-import { appAllowsPlanAction, appNextCharge, appPlanOffers, planChangeTiming, subscriptionPortalAction } from "./account-subscription-policy";
+import { appAllowsPlanAction, appNextCharge, appPlanChangeTiming, appPlanOffers, planChangeTiming, subscriptionPortalAction } from "./account-subscription-policy";
 
 const tiers = ["standard", "voice"] as const;
 const periods = ["weekly", "monthly", "yearly"] as const;
@@ -113,8 +113,11 @@ export default function AccountSubscription({
   const canManage = allowActions && !pending && isCreem && subscription != null;
   const canCancel = canManage && (state === "inUse" || state === "grace");
   const canResume = canManage && state === "scheduledCancel";
-  function timingFor(offer: CreemOffer, fromOfferId: string | null | undefined, fromPeriod?: BillingPeriod) {
+  function timingFor(offer: CreemOffer, status = billing) {
+    const fromOfferId = status.subscription?.offerId;
     if (!fromOfferId || offer.id === fromOfferId) return;
+    const definition = offers.find(({ id }) => id === fromOfferId) ?? quotaQuery.data?.billingOffers[fromOfferId];
+    const fromPeriod = definition?.period ?? periods.find((period) => period === status.entitlement?.period);
     return planChangeTiming(
       { groupLevel: quota(fromOfferId)?.groupLevel, period: fromPeriod },
       { groupLevel: quota(offer.id)?.groupLevel, period: offer.period },
@@ -125,7 +128,7 @@ export default function AccountSubscription({
   const canCheckout = allowActions && allowCheckout && !pending && !hasPlan && billing.enabled === true
     && (!appPage || appAllowsPlanAction("checkout"));
   const visibleOffers = !appPage || canCheckout ? offers : canCancel
-    ? appPlanOffers(offers, (offer) => timingFor(offer, subscription.offerId, currentPeriod), currentOfferId, confirmedChange?.offerId) : [];
+    ? appPlanOffers(offers, timingFor, subscription) : [];
   const availableTiers = tiers.filter((tab) => visibleOffers.some(({ plan }) => plan === tab));
   const initialTier = currentTier && availableTiers.includes(currentTier) ? currentTier : availableTiers[0];
   const tier = chosenTier && availableTiers.includes(chosenTier) ? chosenTier : (initialTier ?? "standard");
@@ -142,12 +145,12 @@ export default function AccountSubscription({
     ?? options.find(({ period }) => period === "monthly") ?? options.at(-1);
   const showChange = (canCancel || canResume) && !!subscription?.offerId && options.length > 0;
   const changesCurrent = showChange && !!selected;
-  const timing = changesCurrent ? timingFor(selected, subscription.offerId, currentPeriod) : undefined;
+  const timing = changesCurrent ? timingFor(selected) : undefined;
   const canChange = changesCurrent && !!timing && selected.id !== confirmedChange?.offerId
     && !(timing === "deferred" && confirmedChange);
   const resumesRenewalOnChange = !appPage && canResume && canChange;
   const changeLabel = timing === "immediate" ? copy.switchNow
-    : timing === "deferred" || (appPage && !appAllowsPlanAction("immediate")) ? copy.switchAtRenewal : copy.changePlan;
+    : timing === "deferred" ? copy.switchAtRenewal : copy.changePlan;
   const changeHelp = resumesRenewalOnChange
     ? (timing === "immediate" ? copy.changeResumesNow : copy.changeResumesAtRenewal)
     : (timing === "immediate" ? copy.proration : copy.afterRenewal);
@@ -189,13 +192,12 @@ export default function AccountSubscription({
       }
       if (appPage && attempt.action === "change-plan" && attempt.offer) {
         const latest = await accountRequest<AccountBilling>("/billing/status");
-        const latestOfferId = latest.subscription?.offerId;
-        const latestDefinition = latestOfferId ? quotaQuery.data?.billingOffers[latestOfferId] : undefined;
-        const latestPeriod = latestDefinition?.period ?? latest.entitlement?.period;
-        const latestTiming = timingFor(attempt.offer, latestOfferId, latestPeriod);
-        if (!appAllowsPlanAction(latestTiming) || !["active", "grace"].includes(latest.subscription?.state)) {
+        const latestTiming = appPlanChangeTiming(latest.subscription, attempt.offer.id, timingFor(attempt.offer, latest));
+        if (!latestTiming || latestTiming !== (pending ? pending.timing : timing)) {
           onBillingChange(latest);
           finish();
+          if (pending && (latest.subscription?.offerId === attempt.offer.id
+            || latest.subscription?.pendingChange?.offerId === attempt.offer.id)) return;
           throw new Error("creem_subscription_changed");
         }
         attempt = { ...attempt, timing: latestTiming };

@@ -7,16 +7,19 @@ export type PlanChangeTiming = "deferred" | "immediate";
 const APP_PAGE_ALLOW_PURCHASE = false;
 
 export function appAllowsPlanAction(timing?: PlanChangeTiming | "checkout") {
-  return timing === "deferred" || (timing !== undefined && APP_PAGE_ALLOW_PURCHASE);
+  // owner 2026-12-03: existing subscribers may upgrade (charged now) from the App page; new checkout stays off.
+  return timing === "deferred" || timing === "immediate" || (timing === "checkout" && APP_PAGE_ALLOW_PURCHASE);
+}
+
+export function appPlanChangeTiming(subscription: AccountBilling["subscription"], offerId: CreemOffer["id"], timing: PlanChangeTiming | undefined) {
+  if (!appAllowsPlanAction(timing) || offerId === subscription?.pendingChange?.offerId
+    || (timing === "deferred" && subscription?.pendingChange)) return;
+  if (subscription?.state === "active" || (subscription?.state === "grace" && timing === "deferred")) return timing;
 }
 
 export function appPlanOffers(offers: readonly CreemOffer[], timingFor: (offer: CreemOffer) => PlanChangeTiming | undefined,
-  currentOfferId: string | null | undefined, pendingOfferId?: CreemOffer["id"]) {
-  return offers.filter((offer) => {
-    if (offer.id === currentOfferId) return true;
-    const timing = timingFor(offer);
-    return offer.id !== pendingOfferId && appAllowsPlanAction(timing) && !(pendingOfferId && timing === "deferred");
-  });
+  subscription: NonNullable<AccountBilling["subscription"]>) {
+  return offers.filter((offer) => offer.id === subscription.offerId || appPlanChangeTiming(subscription, offer.id, timingFor(offer)));
 }
 
 export function subscriptionPortalAction(appPage: boolean, hasPortal: boolean, state: string | null) {
