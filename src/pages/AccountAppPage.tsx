@@ -9,7 +9,7 @@ import { localeForCode } from "@/lib/site-config.mjs";
 import { sharedAccountCopy } from "@/translations/marketing/shared-account";
 import { subscriptionCopy } from "@/translations/marketing/shared-account-subscription";
 import creemCopy from "@/translations/marketing/creem-preview.json";
-import AccountSubscription from "./AccountSubscription";
+import AccountSubscription, { AccountSettingsGroup, AccountSettingsRowContent } from "./AccountSubscription";
 import "./SharedAccountPage.css";
 
 const defaultLaunch: AccountAppLaunch = { locale: localeForCode().code };
@@ -38,7 +38,16 @@ function AccountAppContent({ launch }: { launch: AccountAppLaunch }) {
   }, [launch, refresh]);
 
   const tag = localeForCode(locale).tag;
-  const support = <a className="mk-text-link" href="mailto:support@anytranslator.app">{m("contact.support")}</a>;
+  const copy = subscriptionCopy[locale];
+  const support = (
+    <AccountSettingsGroup id="account-support" title={copy.supportSectionTitle}>
+      <a className="mk-account-settings-row" href="mailto:support@anytranslator.app" aria-labelledby="account-support-link-label"
+        aria-describedby="account-support-link-help">
+        <AccountSettingsRowContent id="account-support-link" icon="bubble-chat-question" title={m("contact.support")}
+          description={copy.supportSummary} />
+      </a>
+    </AccountSettingsGroup>
+  );
   return (
     <main className="marketing-site" lang={tag} dir="ltr" aria-labelledby="account-management-title" aria-busy={load.phase === "loading"}>
       <Helmet htmlAttributes={{ lang: tag }}>
@@ -65,9 +74,7 @@ function AccountAppContent({ launch }: { launch: AccountAppLaunch }) {
             }}>{messages.retry}</button>}
           </div>
         )}
-        {load.phase !== "loading" && load.phase !== "ready" && (
-          <div className="mk-price-card mk-price-pro mk-subscription-secondary">{support}</div>
-        )}
+        {load.phase !== "loading" && load.phase !== "ready" && support}
       </div>
     </main>
   );

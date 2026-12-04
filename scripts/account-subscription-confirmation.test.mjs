@@ -277,6 +277,7 @@ test("the app keeps benefits in a closed disclosure and can retry a failed quota
 
 const offerRadio = (tree, id) => find(tree, (node) => node.props.type === "radio" && node.props.value === id);
 const namedButton = (tree, title) => find(tree, (node) => node.type === "button" && node.props.children === title);
+const billingButton = (tree) => find(tree, (node) => node.type === "button" && node.props["aria-labelledby"] === "subscription-portal-label");
 const primary = (tree) => find(tree, (node) => node.props.className === "mk-subscription-primary");
 const changeDialog = (tree) => find(primary(tree), (node) => node.type === "AlertDialogContent");
 const changeAction = (tree) => find(changeDialog(tree), (node) => node.type === "AlertDialogAction");
@@ -329,6 +330,7 @@ function assertChangeCopy(tree, label, help, appPage = true, inlineHelp = help) 
 
 test("the web and App entry use the same billing management button in every subscription state", async () => {
   const portalUrl = "https://billing.example/portal";
+  const billingGroup = (tree) => find(tree, (node) => node.props.id === "subscription-billing");
   for (const appPage of [false, true]) {
     for (const state of ["active", "scheduled_cancel", "grace", "expired"]) {
       const fixture = mountSubscription(appPage, { respond: () => ({ portalUrl }) });
@@ -336,12 +338,16 @@ test("the web and App entry use the same billing management button in every subs
       const billing = withSubscription(fixture.billing, { state, periodEndsAt });
       if (state === "expired") billing.entitlement = null;
       const tree = fixture.render(billing);
-      const secondary = find(tree, (node) => node.props.className === "mk-price-card mk-price-pro mk-subscription-secondary");
-      const button = namedButton(secondary, "Manage subscription & billing");
-      assert.ok(button);
-      assert.equal(button.props.className, "mk-button mk-button-secondary mk-subscription-portal");
-      assert.equal(find(secondary, (node) => node.type === "AlertDialog"), undefined);
-      assert.equal(find(secondary, (node) => node.props.id === button.props["aria-describedby"]).props.children,
+      const group = billingGroup(tree);
+      const section = group.type(group.props);
+      assert.equal(find(section, (node) => node.props.id === section.props["aria-labelledby"]).props.children, copy.billingSectionTitle);
+      const button = billingButton(section);
+      assert.equal(find(section, (node) => node.type === "AlertDialog"), undefined);
+      const row = button.props.children;
+      const content = row.type(row.props);
+      assert.equal(find(content, (node) => node.props.id === button.props["aria-labelledby"]).props.children,
+        "Manage subscription & billing");
+      assert.equal(find(content, (node) => node.props.id === button.props["aria-describedby"]).props.children,
         "Cancel or resume renewal, update your card, and download invoices.");
       if (state === "scheduled_cancel") {
         const date = new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(periodEndsAt));
@@ -357,17 +363,21 @@ test("the web and App entry use the same billing management button in every subs
       assert.deepEqual(fixture.navigations, [portalUrl]);
     }
     const { billing, render } = mountSubscription(appPage);
-    assert.equal(namedButton(render({ ...billing, hasPortal: false }), copy.manageBilling), undefined);
+    assert.equal(billingGroup(render({ ...billing, hasPortal: false })), undefined);
   }
 });
 
-test("every website locale has localized confirmation, cross-period, and billing management copy", () => {
+test("every website locale has localized confirmation, billing management, and account section copy", () => {
   for (const { code } of SITE_LOCALES) {
     for (const key of ["confirmSwitchTitle", "confirmSwitchCharge", "confirmSwitchAction", "crossPeriodAtRenewal",
-      "manageBilling", "manageBillingHelp"]) {
+      "manageBilling", "manageBillingHelp", "sectionTitle", "billingSectionTitle", "accountSectionTitle",
+      "supportSectionTitle", "deleteAccountSummary", "supportSummary"]) {
       const value = subscriptionCopy[code]?.[key]?.trim();
       assert.ok(value, `${code}.${key}`);
-      if (code !== "en") assert.notEqual(value.toLowerCase(), copy[key].toLowerCase(), `${code}.${key}`);
+      // Italian and Dutch use the same spelling for the noun “account”.
+      if (code !== "en" && !(key === "accountSectionTitle" && ["it", "nl"].includes(code))) {
+        assert.notEqual(value.toLowerCase(), copy[key].toLowerCase(), `${code}.${key}`);
+      }
     }
   }
 });
@@ -560,7 +570,7 @@ test("old cancellation and resumption attempts are discarded on both pages witho
       const tree = fixture.render();
       assert.equal(confirming(tree), undefined);
       assert.equal(namedButton(tree, "Retry"), undefined);
-      assert.ok(namedButton(tree, copy.manageBilling));
+      assert.ok(billingButton(tree));
       assert.equal(storage.has(scope), false);
       assert.equal(fixture.timers.size, 0);
       assert.deepEqual(fixture.requests, []);

@@ -492,34 +492,6 @@
   margin-block-start: 12px;
 }
 
-.mk-account-page .mk-subscription-secondary {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  padding-block: 8px;
-}
-
-.mk-subscription-secondary.mk-price-card > .mk-button {
-  margin-block: 8px;
-}
-
-.mk-account-page .mk-subscription-secondary > .mk-subscription-portal-help {
-  margin-block: 0 8px;
-  line-height: 1.45;
-  text-align: center;
-}
-
-/* A card holding only one action (delete account before confirming) is spaced like the Portal card. */
-.mk-account-page .mk-account-section.mk-account-untitled {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 0;
-  padding-block: 8px;
-}
-
-.marketing-site .mk-account-section.mk-account-untitled.mk-price-card > .mk-button {
-  width: 100%;
-  margin-block: 8px;
-}
-
 .mk-account-page .mk-button-danger:not(:disabled) {
   border-color: var(--mk-danger);
   color: var(--mk-danger) !important;
@@ -529,13 +501,6 @@
   background: var(--mk-danger);
   border-color: var(--mk-danger);
   color: var(--mk-bg) !important;
-}
-
-.mk-subscription-secondary .mk-text-link {
-  min-height: 48px;
-  font-size: 14px;
-  color: var(--mk-muted);
-  text-align: start;
 }
 
 .marketing-site .mk-subscription .mk-pricing-periods button[aria-pressed="true"]:disabled {
@@ -732,8 +697,8 @@
   font-display: swap;
 }
 
-/* Subscription surfaces use the neutral roles from the App paywall palette. */
-:is(.mk-subscription-web, .mk-subscription-dialog-paywall, .mk-subscription-portal) {
+/* Account settings and subscription surfaces share the App's neutral palette. */
+:is(.mk-subscription-web, .mk-subscription-dialog-paywall, .mk-account-settings, .mk-account-settings-title) {
   --mk-paywall-bg: #f8f8f8;
   --mk-paywall-surface: var(--mk-bg);
   --mk-paywall-ink: #111;
@@ -745,13 +710,184 @@
   font-family: CeraRound, system-ui, sans-serif;
 }
 
-:root[data-theme="dark"] :is(.mk-subscription-web, .mk-subscription-dialog-paywall, .mk-subscription-portal) {
+:root[data-theme="dark"] :is(.mk-subscription-web, .mk-subscription-dialog-paywall, .mk-account-settings, .mk-account-settings-title) {
   --mk-paywall-bg: #121214;
   --mk-paywall-surface: #252427;
   --mk-paywall-ink: #fff;
   --mk-paywall-muted: #b8b8b8;
   --mk-paywall-chip: #333236;
   --mk-paywall-divider: #3a393d;
+}
+
+.mk-account-settings {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+  margin-block-start: 4px;
+}
+
+.marketing-site .mk-account-settings-title {
+  padding-inline: 16px;
+  color: var(--mk-paywall-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-wrap: wrap;
+}
+
+.mk-account-page .mk-account-section:has(> .mk-account-settings-title) {
+  gap: 8px;
+}
+
+.mk-subscription > .mk-account-settings-title {
+  margin-block-end: -8px;
+}
+
+.mk-account-settings-card {
+  overflow: clip;
+  border: 1px solid var(--mk-paywall-divider);
+  border-radius: var(--mk-radius-panel);
+  background: var(--mk-paywall-surface);
+}
+
+.marketing-site .mk-account-settings-row,
+.mk-account-settings-instructions {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 16px;
+  gap: 8px;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--mk-paywall-ink);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: start;
+}
+
+.mk-account-settings-card > * + :is(.mk-account-settings-row, .mk-account-settings-instructions) {
+  border-block-start: 1px solid var(--mk-paywall-divider);
+}
+
+/* Rows sit flush inside a clipped card: show focus as the row tint, not a ring around the card edge. */
+.marketing-site .mk-account-settings-row:focus-visible {
+  outline: none;
+  background: var(--mk-paywall-chip);
+}
+
+.marketing-site .mk-account-settings-row:active:not(:disabled) {
+  transform: none;
+  background: var(--mk-paywall-chip);
+}
+
+.marketing-site .mk-account-settings-row:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marketing-site .mk-account-settings-row:not(:disabled):hover {
+    background: var(--mk-paywall-chip);
+  }
+}
+
+.mk-account-settings-icon {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--mk-paywall-muted);
+}
+
+.mk-account-settings-chevron {
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--mk-paywall-muted);
+}
+
+.mk-account-settings-chevron:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.mk-account-settings-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.mk-account-settings-help,
+.mk-account-settings-instructions ol {
+  color: var(--mk-paywall-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.mk-account-settings-instructions {
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+}
+
+.mk-account-settings-instructions > .mk-account-settings-icon {
+  margin-block-start: 2px;
+}
+
+.mk-account-settings-instructions-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.marketing-site .mk-account-settings-instructions h3 {
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-wrap: wrap;
+}
+
+.mk-account-settings-instructions ol {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding-inline-start: 20px;
+  list-style: decimal;
+}
+
+.mk-account-settings-badge {
+  padding: 4px 8px;
+  border-radius: var(--mk-radius-pill);
+  background: var(--mk-paywall-chip);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.marketing-site .mk-account-settings-feedback {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 16px 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--mk-mint);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.mk-account-settings-feedback svg,
+.mk-account-settings-feedback [aria-hidden] {
+  align-self: start;
+  margin-block-start: 2px;
+}
+
+.marketing-site :is(.mk-account-settings-danger, .mk-account-settings-feedback[role="alert"]),
+.mk-account-settings-danger .mk-account-settings-icon {
+  color: var(--mk-danger);
+}
+
+.marketing-site .mk-account-settings-feedback[role="alert"] {
+  background: color-mix(in srgb, var(--mk-danger) 8%, var(--mk-paywall-surface));
 }
 
 .mk-subscription-web .mk-pricing-periods {
@@ -892,7 +1028,7 @@
   background: var(--mk-paywall-bg);
 }
 
-.marketing-site :is(.mk-subscription-web .mk-button, .mk-subscription-portal) {
+.marketing-site .mk-subscription-web .mk-button {
   gap: 8px;
   min-block-size: 48px;
   padding: 8px 16px;
@@ -909,7 +1045,7 @@
   min-block-size: 52px;
 }
 
-.marketing-site :is(.mk-subscription-web .mk-button-secondary, .mk-subscription-portal) {
+.marketing-site .mk-subscription-web .mk-button-secondary {
   min-block-size: 44px;
   padding-inline: 24px;
   border: 1px solid color-mix(in srgb, var(--mk-paywall-muted) 80%, var(--mk-paywall-surface));
@@ -917,16 +1053,12 @@
   font-weight: 500;
 }
 
-.marketing-site .mk-subscription-portal {
-  font-family: CeraRound, system-ui, sans-serif;
-}
-
-.mk-account-page :is(.mk-subscription-web .mk-button, .mk-subscription-portal).mk-button-secondary:not(:disabled) {
+.mk-account-page .mk-subscription-web .mk-button.mk-button-secondary:not(:disabled) {
   background: var(--mk-paywall-surface);
   color: var(--mk-paywall-ink) !important;
 }
 
-.marketing-site :is(.mk-subscription-web .mk-button, .mk-subscription-portal):disabled {
+.marketing-site .mk-subscription-web .mk-button:disabled {
   opacity: 0.45;
 }
 
@@ -935,7 +1067,7 @@
     background: color-mix(in srgb, var(--mk-paywall-ink) 90%, var(--mk-paywall-surface));
   }
 
-  .mk-account-page :is(.mk-subscription-web .mk-button, .mk-subscription-portal).mk-button-secondary:not(:disabled):hover {
+  .mk-account-page .mk-subscription-web .mk-button.mk-button-secondary:not(:disabled):hover {
     background: var(--mk-paywall-chip);
   }
 }

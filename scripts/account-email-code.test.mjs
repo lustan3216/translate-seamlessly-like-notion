@@ -7,10 +7,13 @@ import * as jsxRuntime from "react/jsx-runtime";
 import ts from "typescript";
 import * as analytics from "../src/lib/analytics.ts";
 import { SITE_LOCALES } from "../src/lib/site-config.mjs";
+import { accountDeliveryCopy } from "../src/translations/marketing/shared-account-delivery.ts";
 import { emailCodeCopy } from "../src/translations/marketing/shared-account-email-code.ts";
+import { subscriptionCopy } from "../src/translations/marketing/shared-account-subscription.ts";
 
 const source = await readFile(new URL("../src/pages/SharedAccountPage.tsx", import.meta.url), "utf8");
 const appClaimCopy = JSON.parse(await readFile(new URL("../src/translations/marketing/app-claim.json", import.meta.url), "utf8"));
+const creemCopy = JSON.parse(await readFile(new URL("../src/translations/marketing/creem-preview.json", import.meta.url), "utf8"));
 const { outputText } = ts.transpileModule(`${source}\nexport { AccountManagement, EmailAccessForm };`, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
 });
@@ -80,6 +83,7 @@ function setup({ reply, hash = "", preview = false, live = false, catalog = { we
   const modules = {
     react,
     "react/jsx-runtime": jsxRuntime,
+    "@/components/HugeIcon": { default: "HugeIcon" },
     "react-helmet-async": { Helmet: "Helmet" },
     "react-router-dom": { useLocation: () => location, useNavigate: () => () => { location.hash = ""; } },
     "@/lib/analytics": analytics,
@@ -125,17 +129,19 @@ function setup({ reply, hash = "", preview = false, live = false, catalog = { we
     "@/translations/marketing/shared-account": { sharedAccountCopy: () => ({
       title: "Your account", signIn: "Sign in with a passkey", create: "Create account with a passkey",
       error: "Something went wrong. Try again.", retry: "Try again", approve: "Approve connection",
-      pairDone: "Approved. Return to AnyTranslator.",
+      pairDone: "Approved. Return to AnyTranslator.", pairTitle: "Connect AnyTranslator",
     }) },
-    "@/translations/marketing/shared-account-delivery": { accountDeliveryCopy: { en: {} } },
+    "@/translations/marketing/shared-account-subscription": { subscriptionCopy },
+    "@/translations/marketing/shared-account-delivery": { accountDeliveryCopy },
     "@/translations/marketing/shared-account-email-code": { emailCodeCopy },
     "@/translations/marketing/shared-account-guest": {
       guestCheckoutCopy: { en: { emailSignIn: "Sign in by email", purchaseEmail: "Email used at checkout" } },
     },
     "@/translations/marketing/app-claim.json": { default: appClaimCopy },
-    "@/translations/marketing/creem-preview.json": { default: { en: { title: "Manage subscription" } } },
+    "@/translations/marketing/creem-preview.json": { default: creemCopy },
     "./BillingReturnPage": { default: "BillingReturnPage" },
-    "./AccountSubscription": { default: "AccountSubscription" },
+    "./AccountSubscription": { default: "AccountSubscription", AccountSettingsGroup: "AccountSettingsGroup",
+      AccountSettingsRowContent: "AccountSettingsRowContent" },
     "./SharedAccountPage.css": {},
   };
   runInNewContext(outputText, {
@@ -382,10 +388,19 @@ test("the email link still clears the fragment and opens subscription management
 
 test("activation resend failures stay in the delivery section with localized text and refreshed availability", async (t) => {
   const activation = appClaimCopy.en;
+  const activationUI = accountDeliveryCopy.en;
   assert.deepEqual(Object.keys(appClaimCopy).sort(), SITE_LOCALES.map(({ code }) => code).sort());
   for (const [locale, { resendFailed }] of Object.entries(appClaimCopy)) {
     assert.ok(typeof resendFailed === "string" && resendFailed.trim(), locale);
     if (locale !== "en") assert.notEqual(resendFailed.trim().toLowerCase(), activation.resendFailed.toLowerCase(), locale);
+    const localized = accountDeliveryCopy[locale];
+    assert.equal(localized.bindSteps.length, 3, locale);
+    assert.equal(localized.activationSteps.length, 2, locale);
+    const strings = ({ sectionTitle, resendSummary, bindSteps, activationSteps }) => [sectionTitle, resendSummary, ...bindSteps, ...activationSteps];
+    strings(localized).forEach((value, index) => {
+      assert.ok(value.trim(), locale);
+      if (locale !== "en") assert.notEqual(value, strings(activationUI)[index], locale);
+    });
   }
 
   const billing = {
@@ -405,15 +420,21 @@ test("activation resend failures stay in the delivery section with localized tex
   t.after(session.dispose);
   const render = () => session.render("AccountManagement");
   const delivery = (page) => find(page, (node) => node.props.id === "account-app-delivery");
+  const resendButton = (section) => find(section, (node) => node.type === "button" && node.props["aria-labelledby"] === "account-resend-label");
   const alerts = (page) => [...descendants(page)].filter((node) => node.props.role === "alert");
   const resend = async () => {
-    button(delivery(render()), activation.resend).props.onClick();
+    resendButton(delivery(render())).props.onClick();
     await setImmediate();
   };
   render();
   await setImmediate();
   render();
   await setImmediate();
+  const initialSection = delivery(render());
+  assert.equal(initialSection.props.title, activationUI.sectionTitle);
+  assert.deepEqual(find(initialSection, (node) => node.props.steps).props.steps, activationUI.activationSteps);
+  assert.equal(find(initialSection, (node) => node.props.badge), undefined);
+  assert.equal(resendButton(initialSection).props.children.props.title, activation.resend);
 
   for (const result of [undefined, new AccountRequestError(429, "creem_app_link_recent")]) {
     failure = result;
@@ -431,8 +452,8 @@ test("activation resend failures stay in the delivery section with localized tex
   const inlineAlerts = alerts(section);
   assert.equal(inlineAlerts.length, 1);
   assert.equal(text(inlineAlerts[0]), activation.resendFailed);
-  const sectionNodes = [...descendants(section)];
-  assert.equal(sectionNodes[sectionNodes.indexOf(button(section, activation.resend)) + 1], inlineAlerts[0]);
+  const sectionRows = section.props.children.filter(Boolean);
+  assert.equal(sectionRows[sectionRows.indexOf(resendButton(section)) + 1], inlineAlerts[0]);
   assert.deepEqual(alerts(page), inlineAlerts);
   assert.equal(billingReads, 2);
 
@@ -440,6 +461,6 @@ test("activation resend failures stay in the delivery section with localized tex
   refresh.resolve({ ...billing, appClaimEmailEnabled: false });
   await setImmediate();
   const updated = render();
-  assert.equal(button(delivery(updated), activation.resend), undefined);
+  assert.equal(resendButton(delivery(updated)), undefined);
   assert.deepEqual(alerts(updated).map(text), [activation.resendFailed]);
 });

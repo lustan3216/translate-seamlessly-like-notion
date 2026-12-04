@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { useLocation, useNavigate } from "react-router-dom";
+import HugeIcon from "@/components/HugeIcon";
 import MarketingShell, { marketingCopy, useMarketing } from "@/components/marketing/MarketingShell";
 import { track } from "@/lib/analytics";
 import {
@@ -9,6 +10,7 @@ import {
 } from "@/lib/shared-account-client";
 import { createPasskey, getPasskey, type LoginOptions, type RegistrationOptions } from "@/lib/passkeys";
 import { sharedAccountCopy } from "@/translations/marketing/shared-account";
+import { subscriptionCopy } from "@/translations/marketing/shared-account-subscription";
 import { isLiveAccountHost, sharedAccountLiveAccountEnabled, sharedAccountPreviewEnabled, useCreemOffer } from "@/lib/shared-account-preview";
 import { accountDeliveryCopy } from "@/translations/marketing/shared-account-delivery";
 import { emailCodeCopy } from "@/translations/marketing/shared-account-email-code";
@@ -16,7 +18,7 @@ import { guestCheckoutCopy } from "@/translations/marketing/shared-account-guest
 import appClaimCopy from "@/translations/marketing/app-claim.json";
 import creemCopy from "@/translations/marketing/creem-preview.json";
 import BillingReturnPage from "./BillingReturnPage";
-import AccountSubscription from "./AccountSubscription";
+import AccountSubscription, { AccountSettingsGroup, AccountSettingsRowContent } from "./AccountSubscription";
 import {
   AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
@@ -27,15 +29,30 @@ type EmailAccessResult = { account: Account } | {
   error: "creem_web_link_unavailable" | "creem_web_account_conflict" | "request_failed";
 };
 
-function AccountSection({ id, title, children, plain = false, connect = false, hideTitle = false }: {
-  id: string; title: string; children: ReactNode; plain?: boolean; connect?: boolean; hideTitle?: boolean;
+function AccountSection({ id, title, children, plain = false, connect = false }: {
+  id: string; title: string; children: ReactNode; plain?: boolean; connect?: boolean;
 }) {
   return (
-    <section className={`mk-account-section${plain ? "" : " mk-price-card mk-price-pro"}${connect ? " mk-account-connect" : ""}${hideTitle ? " mk-account-untitled" : ""}`}
+    <section className={`mk-account-section${plain ? "" : " mk-price-card mk-price-pro"}${connect ? " mk-account-connect" : ""}`}
       aria-labelledby={id}>
-      <h2 id={id} className={hideTitle ? "mk-sr-only" : undefined}>{title}</h2>
+      <h2 id={id} className={plain ? "mk-account-settings-title" : undefined}>{title}</h2>
       {children}
     </section>
+  );
+}
+
+function AppDeliverySteps({ title, steps, badge }: { title: string; steps: readonly string[]; badge?: string }) {
+  return (
+    <div className="mk-account-settings-instructions">
+      <HugeIcon name="link-01" className="mk-account-settings-icon" />
+      <div>
+        <div className="mk-account-settings-instructions-heading">
+          <h3>{title}</h3>
+          {badge && <span className="mk-account-settings-badge">{badge}</span>}
+        </div>
+        <ol>{steps.map((step) => <li key={step}>{step}</li>)}</ol>
+      </div>
+    </div>
   );
 }
 
@@ -206,6 +223,7 @@ function AccountManagement() {
   const location = useLocation();
   const navigate = useNavigate();
   const messages = sharedAccountCopy(currentLanguage.code);
+  const subscription = subscriptionCopy[currentLanguage.code];
   const delivery = accountDeliveryCopy[currentLanguage.code];
   const email = appClaimCopy[currentLanguage.code as keyof typeof appClaimCopy];
   const webPricing = creemCopy[currentLanguage.code];
@@ -438,6 +456,7 @@ function AccountManagement() {
   const canResendAppLink = paidAccess && billing?.appClaimEmailEnabled === true
     && (showPreviewAppDelivery || (isLiveAccountHost() && billing.entitlement?.source === "creem_live"));
   const appLinkFailed = allowAccountUse && feedback === "app_link_failed";
+  const showSubscription = billing !== undefined && !billingError;
   const signedOut = account === null && !emailAccessPending && !sessionError && !guestReturning;
   const showSignInIntro = signedOut && !pairCode;
   const signInLoading = signedOut && catalog.loading;
@@ -502,8 +521,9 @@ function AccountManagement() {
         ) : account === undefined ? <AccountSkeleton />
           : account ? (
             <>
-              {showBilling && <AccountSection id="account-billing" title={sharedAccountPreviewEnabled ? messages.testBilling : webPricing.title}
-                plain={billing !== undefined && !billingError}>
+              {showBilling && <AccountSection id="account-billing"
+                title={showSubscription ? subscription.sectionTitle : sharedAccountPreviewEnabled ? messages.testBilling : webPricing.title}
+                plain={showSubscription}>
                 {billingError ? (
                   <>
                     <p role="alert">{messages.error}</p>
@@ -525,18 +545,28 @@ function AccountManagement() {
                     )}
               </AccountSection>}
               {(showPreviewAppDelivery || canResendAppLink || appLinkFailed) && (
-                <AccountSection id="account-app-delivery" title={showPreviewAppDelivery ? messages.pairTitle : email.title}
-                  connect={showPreviewAppDelivery}>
-                  {showPreviewAppDelivery && <><p>{webPricing.testMode}</p><p>{delivery.bindHelp}</p></>}
-                  {(canResendAppLink || appLinkFailed) && <p>{email.delivery}</p>}
+                <AccountSettingsGroup id="account-app-delivery" title={delivery.sectionTitle}>
+                  {showPreviewAppDelivery && <AppDeliverySteps title={messages.pairTitle} steps={delivery.bindSteps} badge={webPricing.testMode} />}
+                  {(canResendAppLink || appLinkFailed) && <AppDeliverySteps title={email.title} steps={delivery.activationSteps} />}
                   {canResendAppLink && (
-                    <button type="button" className="mk-button" disabled={busy} onClick={() => void resendAppLink()}>{email.resend}</button>
+                    <button type="button" className="mk-account-settings-row" disabled={busy} aria-labelledby="account-resend-label"
+                      aria-describedby="account-resend-help" onClick={() => void resendAppLink()}>
+                      <AccountSettingsRowContent id="account-resend" icon="mail-setting-01" title={email.resend} description={delivery.resendSummary} />
+                    </button>
                   )}
-                  {canResendAppLink && feedback === "app_link_requested" && <p role="status">{email.requested}</p>}
-                  {appLinkFailed && <p role="alert">{email.resendFailed}</p>}
-                </AccountSection>
+                  {canResendAppLink && feedback === "app_link_requested" && (
+                    <p role="status" className="mk-account-settings-feedback">
+                      <HugeIcon name="tick-02" className="h-4 w-4" /><span>{email.requested}</span>
+                    </p>
+                  )}
+                  {appLinkFailed && (
+                    <p role="alert" className="mk-account-settings-feedback">
+                      <HugeIcon name="alert-02" className="h-4 w-4" /><span>{email.resendFailed}</span>
+                    </p>
+                  )}
+                </AccountSettingsGroup>
               )}
-              <AccountSection id="delete" title={messages.deleteAccount} hideTitle>
+              <AccountSettingsGroup id="delete" title={subscription.accountSectionTitle}>
                 <AlertDialog open={confirmDeletion} onOpenChange={(open) => {
                   setConfirmDeletion(open);
                   if (open) return;
@@ -544,7 +574,11 @@ function AccountManagement() {
                   setError("");
                 }}>
                   <AlertDialogTrigger asChild>
-                    <button className="mk-button mk-button-secondary mk-button-danger" type="button" disabled={busy}>{messages.deleteAccount}</button>
+                    <button className="mk-account-settings-row mk-account-settings-danger" type="button" disabled={busy}
+                      aria-labelledby="account-delete-label" aria-describedby="account-delete-help">
+                      <AccountSettingsRowContent id="account-delete" icon="delete-02" title={messages.deleteAccount}
+                        description={subscription.deleteAccountSummary} />
+                    </button>
                   </AlertDialogTrigger>
                   <AlertDialogContent className="marketing-site mk-subscription-dialog">
                     <AlertDialogTitle>{messages.deleteAccount}</AlertDialogTitle>
@@ -563,7 +597,7 @@ function AccountManagement() {
                     )}
                   </AlertDialogContent>
                 </AlertDialog>
-              </AccountSection>
+              </AccountSettingsGroup>
             </>
           ) : null}
       </div>

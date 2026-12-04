@@ -44,6 +44,30 @@ type Props = {
   onBillingChange: (status: AccountBilling) => void;
 };
 
+export function AccountSettingsGroup({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="mk-account-settings" aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="mk-account-settings-title">{title}</h2>
+      <div className="mk-account-settings-card">{children}</div>
+    </section>
+  );
+}
+
+export function AccountSettingsRowContent({ id, icon, title, description }: {
+  id: string; icon: string; title: string; description: string;
+}) {
+  return (
+    <>
+      <HugeIcon name={icon} className="mk-account-settings-icon" />
+      <span className="mk-account-settings-copy">
+        <span id={`${id}-label`}>{title}</span>
+        <span id={`${id}-help`} className="mk-account-settings-help">{description}</span>
+      </span>
+      <HugeIcon name="arrow-right-01-round" className="mk-account-settings-chevron" />
+    </>
+  );
+}
+
 function planState(entitlement: AccountBilling["entitlement"]) {
   if (!entitlement) return null;
   const { status, expiresAt } = entitlement;
@@ -435,9 +459,12 @@ export default function AccountSubscription({
   const retryAppQuotas = appPage && quotaQuery.isError && !quotaQuery.data;
   const webQuotaProblem = !appPage && (quotaQuery.isError || (!quotaQuery.isPending && changesCurrent && !timing));
   const catalogUnavailable = !catalog.loading && !catalog.offers;
+  const showAppSubscriptionHeading = appPage && (entitlement || subscription || updated || pending || retryAppQuotas
+    || catalog.loading || catalogUnavailable || visibleOffers.length > 0);
   const SummaryTitle = appPage ? "h2" : "h3";
   return (
     <div className={appPage ? "mk-subscription" : "mk-subscription mk-subscription-web"}>
+      {showAppSubscriptionHeading && <h2 className="mk-account-settings-title">{copy.sectionTitle}</h2>}
       {(entitlement || subscription) && !currentShown && (
         <div className="mk-price-card mk-price-pro mk-subscription-summary">
           <div className="mk-card-top">
@@ -584,16 +611,16 @@ export default function AccountSubscription({
         </div>
       )}
 
-      {(showPortal || secondaryActions) && (
-        <div className="mk-price-card mk-price-pro mk-subscription-secondary">
-          {showPortal && <>
-            <button className="mk-button mk-button-secondary mk-subscription-portal" type="button" disabled={busy}
-              aria-describedby="subscription-portal-help" onClick={() => void openPortal()}>{copy.manageBilling}</button>
-            <p id="subscription-portal-help" className="mk-small mk-subscription-portal-help">{copy.manageBillingHelp}</p>
-          </>}
-          {secondaryActions}
-        </div>
+      {showPortal && (
+        <AccountSettingsGroup id="subscription-billing" title={copy.billingSectionTitle}>
+          <button className="mk-account-settings-row" type="button" disabled={busy} aria-labelledby="subscription-portal-label"
+            aria-describedby="subscription-portal-help" onClick={() => void openPortal()}>
+            <AccountSettingsRowContent id="subscription-portal" icon="credit-card" title={copy.manageBilling}
+              description={copy.manageBillingHelp} />
+          </button>
+        </AccountSettingsGroup>
       )}
+      {secondaryActions}
     </div>
   );
 }
