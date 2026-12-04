@@ -32,6 +32,7 @@ export type AccountBilling = {
     periodEndsAt: string | null;
     expiresAt: string | null;
     cancelAtPeriodEnd: boolean;
+    crossPeriodAtRenewal?: boolean;
     pendingChange?: { offerId: CreemOffer["id"]; effectiveAt: string | null } | null;
   } | null;
   hasPortal?: boolean;
@@ -131,7 +132,7 @@ const checkoutAttemptPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f
 const billingAttemptKey = "anytranslator.creem.billingAttempt";
 const accountCheckoutReturnKey = "anytranslator.creem.accountCheckout";
 
-export type SubscriptionAction = "change-plan" | "cancel-pending-change" | "cancel" | "resume";
+export type SubscriptionAction = "change-plan" | "cancel-pending-change";
 export type BillingAttempt = { action: SubscriptionAction; key: string; offer?: CreemOffer; timing?: PlanChangeTiming };
 
 export function readBillingAttempt(scope: string): BillingAttempt | undefined {
@@ -140,8 +141,9 @@ export function readBillingAttempt(scope: string): BillingAttempt | undefined {
     if (!saved) return;
     const attempt = JSON.parse(saved);
     if (!attempt || typeof attempt.key !== "string" || !checkoutAttemptPattern.test(attempt.key)) return;
-    if (attempt.action === "cancel" || attempt.action === "resume" || attempt.action === "cancel-pending-change" ||
+    if (attempt.action === "cancel-pending-change" ||
       (attempt.action === "change-plan" && typeof attempt.offer?.id === "string")) return attempt;
+    saveBillingAttempt(scope);
   } catch { /* Same-page retries keep their key when storage is unavailable. */ }
 }
 

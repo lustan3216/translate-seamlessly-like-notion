@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { loadAccountApp, takeAccountAppLaunch } from "../src/lib/account-app-entry.ts";
 import { accountAppPath, SITE_LOCALES } from "../src/lib/site-config.mjs";
-import { appAllowsPlanAction, appPlanOffers, planChangeTiming, subscriptionPortalAction } from "../src/pages/account-subscription-policy.ts";
+import { appAllowsPlanAction, appPlanOffers, planChangeTiming } from "../src/pages/account-subscription-policy.ts";
 
 const source = (path) => readFile(new URL(`../${path}`, import.meta.url), "utf8");
 const token = "Az_-".repeat(10) + "987";
@@ -175,19 +175,9 @@ test("the App plan selector offers upgrades and deferred changes but no new chec
   assert.equal(appAllowsPlanAction("checkout"), false);
 });
 
-test("App grace uses a plain notice while browser grace retains the payment action", async () => {
-  for (const state of ["inUse", "scheduledCancel"]) {
-    assert.equal(subscriptionPortalAction(true, true, state), "portalDetails");
-    assert.equal(subscriptionPortalAction(false, true, state), "portalDetails");
-  }
-  assert.equal(subscriptionPortalAction(true, true, "grace"), undefined);
-  assert.equal(subscriptionPortalAction(true, true, "expired"), undefined);
-  assert.equal(subscriptionPortalAction(true, false, "inUse"), undefined);
-  assert.equal(subscriptionPortalAction(false, true, "grace"), "updatePayment");
-
+test("App grace keeps its subscription status notice", async () => {
   const page = await source("src/pages/AccountSubscription.tsx");
   assert.match(page, /appPage && state === "grace" && <p className="mk-account-notice" role="alert">\{copy\.appGracePayment\}<\/p>/);
-  assert.match(page, /portalAction && \(\s*<button[\s\S]*?openPortal\(\)/);
 });
 
 test("App quota failures offer a features retry without the general billing error card", async () => {

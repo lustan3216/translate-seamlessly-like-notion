@@ -6,7 +6,7 @@
     "taxAtCheckout": "Applicable tax is calculated at checkout.",
     "manageSubscription": "Manage subscription",
     "quoteChanged": "The price changed. Review the updated price before continuing.",
-    "deletionBlocked": "Manage your Creem subscription before deleting this account."
+    "deletionBlocked": "Manage your subscription before deleting this account."
   },
   "ko": {
     "title": "웹 구독",
@@ -15,7 +15,7 @@
     "taxAtCheckout": "적용되는 세금은 결제 시 계산됩니다.",
     "manageSubscription": "구독 관리",
     "quoteChanged": "가격이 변경되었습니다. 변경된 가격을 확인한 후 계속하세요.",
-    "deletionBlocked": "이 계정을 삭제하기 전에 Creem 구독을 관리하세요."
+    "deletionBlocked": "이 계정을 삭제하기 전에 구독을 관리하세요."
   },
   "ja": {
     "title": "ウェブのサブスクリプション",
@@ -24,7 +24,7 @@
     "taxAtCheckout": "適用される税金は決済時に計算されます。",
     "manageSubscription": "サブスクリプションを管理",
     "quoteChanged": "価格が変更されました。新しい価格を確認してから続行してください。",
-    "deletionBlocked": "このアカウントを削除する前に、Creemのサブスクリプションを管理してください。"
+    "deletionBlocked": "このアカウントを削除する前に、サブスクリプションを管理してください。"
   },
   "fr": {
     "title": "Abonnements sur le web",
@@ -33,7 +33,7 @@
     "taxAtCheckout": "Les taxes applicables sont calculées au paiement.",
     "manageSubscription": "Gérer l’abonnement",
     "quoteChanged": "Le prix a changé. Vérifiez le nouveau prix avant de continuer.",
-    "deletionBlocked": "Gérez votre abonnement Creem avant de supprimer ce compte."
+    "deletionBlocked": "Gérez votre abonnement avant de supprimer ce compte."
   },
   "de": {
     "title": "Web-Abos",
@@ -42,7 +42,7 @@
     "taxAtCheckout": "Anfallende Steuern werden beim Bezahlen berechnet.",
     "manageSubscription": "Abo verwalten",
     "quoteChanged": "Der Preis hat sich geändert. Prüfe den neuen Preis, bevor du fortfährst.",
-    "deletionBlocked": "Verwalte dein Creem-Abo, bevor du dieses Konto löschst."
+    "deletionBlocked": "Verwalte dein Abo, bevor du dieses Konto löschst."
   },
   "es": {
     "title": "Suscripciones en la web",
@@ -51,7 +51,7 @@
     "taxAtCheckout": "Los impuestos aplicables se calculan al pagar.",
     "manageSubscription": "Gestionar suscripción",
     "quoteChanged": "El precio ha cambiado. Revisa el precio actualizado antes de continuar.",
-    "deletionBlocked": "Gestiona tu suscripción de Creem antes de eliminar esta cuenta."
+    "deletionBlocked": "Gestiona tu suscripción antes de eliminar esta cuenta."
   },
   "it": {
     "title": "Abbonamenti sul web",
@@ -60,7 +60,7 @@
     "taxAtCheckout": "Le imposte applicabili sono calcolate al pagamento.",
     "manageSubscription": "Gestisci abbonamento",
     "quoteChanged": "Il prezzo è cambiato. Controlla il nuovo prezzo prima di continuare.",
-    "deletionBlocked": "Gestisci l’abbonamento Creem prima di eliminare questo account."
+    "deletionBlocked": "Gestisci l’abbonamento prima di eliminare questo account."
   },
   "pt-br": {
     "title": "Assinaturas pela web",
@@ -69,7 +69,7 @@
     "taxAtCheckout": "Os impostos aplicáveis são calculados no checkout.",
     "manageSubscription": "Gerenciar assinatura",
     "quoteChanged": "O preço mudou. Confira o novo valor antes de continuar.",
-    "deletionBlocked": "Gerencie sua assinatura da Creem antes de excluir esta conta."
+    "deletionBlocked": "Gerencie sua assinatura antes de excluir esta conta."
   },
   "fi": {
     "title": "Verkkotilaukset",
@@ -78,7 +78,7 @@
     "taxAtCheckout": "Sovellettavat verot lasketaan maksun yhteydessä.",
     "manageSubscription": "Hallitse tilausta",
     "quoteChanged": "Hinta muuttui. Tarkista uusi hinta ennen kuin jatkat.",
-    "deletionBlocked": "Hallitse Creem-tilaustasi ennen tämän tilin poistamista."
+    "deletionBlocked": "Hallitse tilaustasi ennen tämän tilin poistamista."
   },
   "da": {
     "title": "Abonnementer på nettet",
@@ -87,7 +87,7 @@
     "taxAtCheckout": "Eventuelle skatter beregnes ved betaling.",
     "manageSubscription": "Administrer abonnement",
     "quoteChanged": "Prisen er ændret. Se den nye pris, før du fortsætter.",
-    "deletionBlocked": "Administrer dit Creem-abonnement, før du sletter denne konto."
+    "deletionBlocked": "Administrer dit abonnement, før du sletter denne konto."
   },
   "nl": {
     "title": "Abonnementen op het web",
@@ -96,7 +96,7 @@
     "taxAtCheckout": "Toepasselijke belastingen worden bij het afrekenen berekend.",
     "manageSubscription": "Abonnement beheren",
     "quoteChanged": "De prijs is gewijzigd. Controleer de nieuwe prijs voordat je doorgaat.",
-    "deletionBlocked": "Beheer je Creem-abonnement voordat je dit account verwijdert."
+    "deletionBlocked": "Beheer je abonnement voordat je dit account verwijdert."
   },
   "no": {
     "title": "Abonnementer på nett",
@@ -105,7 +105,7 @@
     "taxAtCheckout": "Gjeldende avgifter beregnes ved betaling.",
     "manageSubscription": "Administrer abonnement",
     "quoteChanged": "Prisen har endret seg. Se den nye prisen før du fortsetter.",
-    "deletionBlocked": "Administrer Creem-abonnementet før du sletter denne kontoen."
+    "deletionBlocked": "Administrer abonnementet ditt før du sletter denne kontoen."
   },
   "sv": {
     "title": "Webbabonnemang",
@@ -114,7 +114,7 @@
     "taxAtCheckout": "Tillämpliga skatter beräknas vid betalning.",
     "manageSubscription": "Hantera abonnemang",
     "quoteChanged": "Priset har ändrats. Kontrollera det nya priset innan du fortsätter.",
-    "deletionBlocked": "Hantera ditt Creem-abonnemang innan du raderar det här kontot."
+    "deletionBlocked": "Hantera ditt abonnemang innan du raderar det här kontot."
   },
   "zh-cn": {
     "title": "网页订阅",
@@ -123,7 +123,7 @@
     "taxAtCheckout": "适用税费将在结账时计算。",
     "manageSubscription": "管理订阅",
     "quoteChanged": "价格已变更，请核对新价格后继续。",
-    "deletionBlocked": "请先管理你的 Creem 订阅，再删除此账号。"
+    "deletionBlocked": "请先管理你的订阅，再删除此账号。"
   },
   "zh-tw": {
     "title": "網頁訂閱",
@@ -132,7 +132,7 @@
     "taxAtCheckout": "適用稅費會在結帳時計算。",
     "manageSubscription": "管理訂閱",
     "quoteChanged": "價格已變更，請核對新價格後再繼續。",
-    "deletionBlocked": "請先管理你的 Creem 訂閱，再刪除此帳號。"
+    "deletionBlocked": "請先管理你的訂閱，再刪除此帳號。"
   },
   "id": {
     "title": "Langganan web",
@@ -141,7 +141,7 @@
     "taxAtCheckout": "Pajak yang berlaku dihitung saat pembayaran.",
     "manageSubscription": "Kelola langganan",
     "quoteChanged": "Harga telah berubah. Periksa harga terbaru sebelum melanjutkan.",
-    "deletionBlocked": "Kelola langganan Creem sebelum menghapus akun ini."
+    "deletionBlocked": "Kelola langganan sebelum menghapus akun ini."
   },
   "vi": {
     "title": "Gói đăng ký trên web",
@@ -150,7 +150,7 @@
     "taxAtCheckout": "Các khoản thuế áp dụng được tính khi thanh toán.",
     "manageSubscription": "Quản lý gói đăng ký",
     "quoteChanged": "Giá đã thay đổi. Hãy kiểm tra giá mới trước khi tiếp tục.",
-    "deletionBlocked": "Hãy quản lý gói đăng ký Creem trước khi xóa tài khoản này."
+    "deletionBlocked": "Hãy quản lý gói đăng ký trước khi xóa tài khoản này."
   },
   "th": {
     "title": "แพ็กเกจสมาชิกบนเว็บ",
@@ -159,7 +159,7 @@
     "taxAtCheckout": "ภาษีที่เกี่ยวข้องจะคำนวณตอนชำระเงิน",
     "manageSubscription": "จัดการการสมัครสมาชิก",
     "quoteChanged": "ราคามีการเปลี่ยนแปลง โปรดตรวจสอบราคาใหม่ก่อนดำเนินการต่อ",
-    "deletionBlocked": "จัดการการสมัครสมาชิก Creem ก่อนลบบัญชีนี้"
+    "deletionBlocked": "จัดการการสมัครสมาชิก ก่อนลบบัญชีนี้"
   },
   "ru": {
     "title": "Подписки на сайте",
@@ -168,7 +168,7 @@
     "taxAtCheckout": "Применимые налоги рассчитываются при оплате.",
     "manageSubscription": "Управление подпиской",
     "quoteChanged": "Цена изменилась. Проверьте новую цену, прежде чем продолжить.",
-    "deletionBlocked": "Управляйте подпиской Creem перед удалением этого аккаунта."
+    "deletionBlocked": "Управляйте подпиской перед удалением этого аккаунта."
   },
   "uk": {
     "title": "Підписки на сайті",
@@ -177,6 +177,6 @@
     "taxAtCheckout": "Застосовний податок розраховується під час оплати.",
     "manageSubscription": "Керувати підпискою",
     "quoteChanged": "Ціна змінилася. Перегляньте оновлену ціну, перш ніж продовжити.",
-    "deletionBlocked": "Перш ніж видалити цей обліковий запис, перейдіть до керування підпискою Creem."
+    "deletionBlocked": "Перш ніж видалити цей обліковий запис, перейдіть до керування підпискою."
   }
 }
