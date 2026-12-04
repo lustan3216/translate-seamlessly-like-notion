@@ -369,12 +369,12 @@
   margin-block-start: 4px;
 }
 
-.mk-account-management .mk-faq {
+.mk-subscription .mk-faq {
   display: block;
   padding-block: 0;
 }
 
-.mk-account-management .mk-faq summary::after {
+.mk-subscription .mk-faq summary::after {
   content: "";
   width: 8px;
   height: 8px;
@@ -386,11 +386,11 @@
   transition: transform 0.2s;
 }
 
-.mk-account-management .mk-faq[open] summary::after {
+.mk-subscription .mk-faq[open] summary::after {
   transform: translateY(2px) rotate(225deg);
 }
 
-.mk-account-management .mk-subscription-benefits {
+.mk-subscription .mk-faq .mk-subscription-benefits {
   padding: 0 0 20px;
 }
 
@@ -418,7 +418,7 @@
   margin: 16px 0 0;
 }
 
-.mk-subscription .mk-pricing-periods {
+.marketing-site .mk-subscription .mk-pricing-periods {
   margin: 0;
 }
 
@@ -699,7 +699,6 @@
 
 /* Account settings and subscription surfaces share the App's neutral palette. */
 :is(.mk-subscription-web, .mk-subscription-dialog-paywall, .mk-account-settings, .mk-account-settings-title) {
-  --mk-paywall-bg: #f8f8f8;
   --mk-paywall-surface: var(--mk-bg);
   --mk-paywall-ink: #111;
   --mk-paywall-muted: #6e6e6e;
@@ -711,7 +710,6 @@
 }
 
 :root[data-theme="dark"] :is(.mk-subscription-web, .mk-subscription-dialog-paywall, .mk-account-settings, .mk-account-settings-title) {
-  --mk-paywall-bg: #121214;
   --mk-paywall-surface: #252427;
   --mk-paywall-ink: #fff;
   --mk-paywall-muted: #b8b8b8;
@@ -923,13 +921,13 @@
   gap: 12px;
   padding: 0;
   border-radius: var(--mk-radius-panel);
-  background: var(--mk-paywall-bg);
+  background: transparent;
 }
 
 .mk-subscription-web .mk-subscription-option {
   padding: 16px;
-  background: var(--mk-paywall-glass);
-  backdrop-filter: blur(24px);
+  border: 1px solid var(--mk-paywall-divider);
+  background: var(--mk-paywall-surface);
 }
 
 .mk-subscription-web .mk-subscription-option[data-selected] {
@@ -1025,7 +1023,7 @@
 }
 
 .mk-subscription-web .mk-subscription-primary {
-  background: var(--mk-paywall-bg);
+  background: var(--mk-paywall-surface);
 }
 
 .marketing-site .mk-subscription-web .mk-button {

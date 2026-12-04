@@ -411,7 +411,7 @@ export default function AccountSubscription({
       customHelpers: { title: pricing.profiles, description: benefits.helper, icon: "bubble-chat-question" },
     };
     return (
-      <ul className={appPage ? "mk-subscription-benefits" : "mk-price-card mk-price-pro mk-subscription-benefits"} aria-label={m("nav.features")}>
+      <ul className="mk-subscription-benefits" aria-label={m("nav.features")}>
         {selectedQuota.features.map(({ id, quotaKey, maxPhotosPerBatch, maxLanguages }) => {
           const feature = featureCopy[id];
           if (!Object.prototype.hasOwnProperty.call(featureCopy, id)) return null;
@@ -498,12 +498,12 @@ export default function AccountSubscription({
           <button type="button" className="mk-button mk-button-secondary" disabled={busy || quotaQuery.isFetching}
             onClick={() => void quotaQuery.refetch()}>{messages.retry}</button>
         </section>
-      ) : appPage && benefits ? (
+      ) : benefits && (
         <FaqDetails questionId="subscription_quota" className="mk-price-card mk-price-pro mk-faq">
           <summary>{m("nav.features")}</summary>
           {benefits}
         </FaqDetails>
-      ) : benefits}
+      )}
 
       {(webQuotaProblem || catalogUnavailable) && (
         <div className="mk-account-notice">
