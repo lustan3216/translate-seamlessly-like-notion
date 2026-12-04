@@ -142,7 +142,7 @@ function mountSubscription(appPage, { currentId = "voice-yearly", levels = {}, s
     },
     "@/lib/shared-account-preview": { formatCreemPrice: () => "USD 10.00" },
     "@/translations/marketing/shared-account": {
-      sharedAccountCopy: () => ({ cancel: "Cancel", retry: "Retry", paidUntil: "Paid until {date}" }),
+      sharedAccountCopy: () => ({ cancel: "Cancel", retry: "Retry", error: "Something went wrong", paidUntil: "Paid until {date}" }),
     },
     "@/translations/marketing/shared-account-subscription": { subscriptionCopy, subscriptionTabLabels },
     "@/translations/marketing/pricing.json": { default: { [locale]: {} } },
@@ -259,20 +259,26 @@ test("the web account can still purchase an expired plan again", () => {
   assert.equal(find(render(expired), (node) => node.props.type === "radio" && node.props.value === current.id).props.checked, true);
 });
 
-test("the app keeps benefits in a closed disclosure and can retry a failed quota request", () => {
+test("the web account retains the benefits disclosure and the App shows a quota error with retry", () => {
   const { current, render } = mountSubscription(true);
-  const details = find(render(), (node) => node.type === "details");
+  assert.equal(find(render(), (node) => node.type === "details"), undefined);
+
+  const details = find(mountSubscription(false).render(), (node) => node.type === "details");
   assert.equal(details.props.open, undefined);
   assert.equal(find(details, (node) => node.type === "summary").props.children, "nav.features");
-  assert.ok(find(details, (node) => node.props.children === subscriptionCopy.en.benefits.translation));
+  assert.ok(find(details, (node) => node.props.children === copy.benefits.translation));
 
   let retried = false;
-  const failed = render(undefined, { isError: true, refetch: () => { retried = true; } });
-  assert.equal(find(failed, (node) => node.type === "details"), undefined);
-  assert.equal(find(failed, (node) => node.props.value === current.id).props.disabled, true);
-  const retry = find(failed, (node) => node.type === "button" && node.props.children === "Retry");
-  retry.props.onClick();
+  const quotas = { isError: true, isFetching: false, refetch: () => { retried = true; } };
+  const failed = render(undefined, quotas);
+  assert.equal(find(failed, (node) => node.props.children === "nav.features"), undefined);
+  assert.equal(offerRadio(failed, current.id).props.disabled, true);
+  assert.equal(offerRadio(failed, "voice-monthly").props.disabled, true);
+  const notice = find(failed, (node) => node.props.className === "mk-account-notice");
+  assert.ok(find(notice, (node) => node.props.role === "alert" && node.props.children === "Something went wrong"));
+  namedButton(notice, "Retry").props.onClick();
   assert.equal(retried, true);
+  assert.equal(namedButton(render(undefined, { ...quotas, isFetching: true }), "Retry").props.disabled, true);
 });
 
 const offerRadio = (tree, id) => find(tree, (node) => node.props.type === "radio" && node.props.value === id);
@@ -482,16 +488,16 @@ test("the App distinguishes immediate and renewal changes and posts the full quo
   }
 });
 
-test("an App upgrade with a pending downgrade uses the web change-plan request and hides deferred alternatives", async () => {
+test("an App upgrade with a pending downgrade uses the same change-plan request as the web", async () => {
   const payloads = [];
   for (const appPage of [true, false]) {
     const fixture = mountSubscription(appPage, { currentId: "standard-monthly", respond: ({ path }, billing) =>
       path === "/billing/status" ? scheduled : withSubscription(billing, { offerId: "voice-yearly", pendingChange: null }) });
     const scheduled = withSubscription(fixture.billing, { pendingChange: { offerId: "standard-weekly" } });
     const render = () => fixture.render(scheduled);
-    if (appPage) assert.equal(offerRadio(render(), "standard-weekly"), undefined);
+    if (appPage) assert.equal(offerRadio(render(), "standard-weekly").props.disabled, true);
     namedButton(render(), copy.names.voice).props.onClick();
-    if (appPage) assert.equal(offerRadio(render(), "voice-weekly"), undefined);
+    if (appPage) assert.equal(offerRadio(render(), "voice-weekly").props.disabled, true);
     const selected = chooseOffer(render, "voice-yearly");
     assertChangeCopy(selected, copy.switchNow, copy.proration, appPage);
     changeAction(selected).props.onClick();
@@ -515,25 +521,76 @@ test("scheduled cancellation lets the web change-plan request resume renewal and
   assert.deepEqual(fixture.requests.map(({ path }) => path), ["/billing/change-plan"]);
 });
 
-test("the App hides immediate upgrades in grace and retains deferred changes", () => {
+test("the App disables immediate upgrades in grace and retains deferred changes", () => {
   const fixture = mountSubscription(true, { currentId: "standard-monthly" });
   const grace = withSubscription(fixture.billing, { state: "grace" });
   const render = () => fixture.render(grace);
   assert.ok(find(render(), (node) => node.props.role === "alert" && node.props.children === copy.appGracePayment));
-  assert.equal(offerRadio(render(), "standard-yearly"), undefined);
+  assert.equal(offerRadio(render(), "standard-yearly").props.disabled, true);
   namedButton(render(), copy.names.voice).props.onClick();
-  assert.equal(offerRadio(render(), "voice-yearly"), undefined);
-  assert.equal(offerRadio(render(), "voice-monthly"), undefined);
+  assert.equal(offerRadio(render(), "voice-yearly").props.disabled, true);
+  assert.equal(offerRadio(render(), "voice-monthly").props.disabled, true);
   assertChangeCopy(chooseOffer(render, "voice-weekly"), copy.switchAtRenewal, copy.afterRenewal);
 });
 
-test("the App can still cancel a scheduled plan change", async () => {
-  const fixture = mountSubscription(true, { respond: (_request, billing) => withSubscription(billing, { pendingChange: null }) });
-  const scheduled = withSubscription(fixture.billing, { pendingChange: { offerId: "voice-monthly" } });
-  namedButton(fixture.render(scheduled), copy.cancelChange).props.onClick();
-  await fixture.operation();
-  assert.deepEqual(fixture.requests.map(({ path }) => path), ["/billing/cancel-pending-change"]);
-  assert.ok(find(fixture.render(), (node) => node.props.role === "status" && node.props.children === copy.changeCanceled));
+test("scheduled changes appear in the summary card or fall back to a notice when the summary is hidden", async () => {
+  for (const appPage of [true, false]) {
+    const fixture = mountSubscription(appPage, { respond: (_request, billing) => withSubscription(billing, { pendingChange: null }) });
+    const scheduled = withSubscription(fixture.billing, { pendingChange: { offerId: "voice-monthly" } });
+    const summary = (tree) => find(tree, (node) => node.props.className?.includes("mk-subscription-summary"));
+    const note = (node) => node.props.role === "status"
+      && node.props.children === copy.changeAfterPayment.replace("{plan}", copy.names.voice + copy.names.separator + copy.names.monthly);
+    if (!appPage) {
+      const tree = fixture.render(scheduled);
+      assert.equal(summary(tree), undefined);
+      const notice = find(tree, (node) => node.props.className === "mk-account-notice");
+      assert.ok(find(notice, note));
+      assert.ok(namedButton(notice, copy.cancelChange));
+      namedButton(tree, "Standard").props.onClick();
+    }
+
+    const tree = fixture.render(scheduled);
+    const card = summary(tree);
+    assert.ok(find(card, note));
+    const cancel = namedButton(card, copy.cancelChange);
+    assert.equal(namedButton(tree, copy.cancelChange), cancel);
+    assert.equal(find(tree, (node) => node.props.className === "mk-account-notice"), undefined);
+    cancel.props.onClick();
+    await fixture.operation();
+    assert.deepEqual(fixture.requests.map(({ path }) => path), ["/billing/cancel-pending-change"]);
+    assert.ok(find(fixture.render(), (node) => node.props.role === "status" && node.props.children === copy.changeCanceled));
+  }
+});
+
+test("an App scheduled change keeps both tiers and all offers visible with blocked radios disabled", () => {
+  const { billing, current, render } = mountSubscription(true);
+  const selectedOffer = "voice-weekly";
+  offerRadio(render(), selectedOffer).props.onChange();
+  const scheduled = withSubscription(billing, { pendingChange: { offerId: "voice-monthly" } });
+  let tree = render(scheduled);
+  const hint = (node) => node.props.children === copy.cancelBeforeScheduling;
+  assert.ok(find(tree, hint));
+  assert.equal(find(tree, (node) => node.type === "AlertDialogTrigger").props.children.props.disabled, true);
+  const currentRow = find(tree, (node) => node.type === "label" && !!offerRadio(node, current.id));
+  assert.equal(currentRow.props["data-current"], true);
+  assert.ok(find(currentRow, (node) => node.props.children === copy.inUse));
+
+  for (const tier of ["voice", "standard"]) {
+    const tab = namedButton(tree, copy.names[tier]);
+    assert.equal(tab.props.disabled, false);
+    tab.props.onClick();
+    tree = render(scheduled);
+    for (const { id } of offers.filter(({ plan }) => plan === tier)) {
+      const radio = offerRadio(tree, id);
+      assert.equal(radio.props.disabled, true, id);
+      assert.equal(radio.props.checked, false, id);
+      assert.equal(radio.props.onChange, undefined, id);
+    }
+    const list = find(tree, (node) => node.type === "fieldset");
+    const planSection = find(tree, (node) => Array.isArray(node.props.children) && node.props.children.includes(list));
+    assert.equal(planSection.props.children[planSection.props.children.indexOf(list) + 1], find(tree, hint));
+  }
+  assert.equal(find(render(), hint), undefined);
 });
 
 const webAttemptScope = "test-account";
@@ -716,12 +773,12 @@ test("the App exposes no checkout for unsubscribed or expired accounts even with
   assert.deepEqual(requests, []);
 });
 
-test("the App hides targets when either group level is missing or invalid", () => {
+test("the App disables targets when either group level is missing or invalid", () => {
   for (const value of [undefined, 0]) {
     for (const id of ["standard-monthly", "standard-yearly"]) {
       const { render } = mountSubscription(true, { currentId: "standard-monthly", levels: { [id]: value } });
       const tree = render();
-      assert.equal(offerRadio(tree, "standard-yearly"), undefined);
+      assert.equal(offerRadio(tree, "standard-yearly").props.disabled, true);
       assert.equal(offerRadio(tree, "standard-monthly").props.disabled, true);
     }
   }

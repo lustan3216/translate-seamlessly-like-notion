@@ -256,7 +256,8 @@
   background: var(--mk-bg);
 }
 
-.mk-subscription-primary .mk-button {
+.mk-subscription-primary .mk-button,
+.marketing-site .mk-subscription .mk-button.mk-subscription-cancel-change {
   width: 100%;
   min-height: 52px;
 }
@@ -394,26 +395,6 @@
   padding: 0 0 20px;
 }
 
-.mk-account-management .mk-subscription-benefits li {
-  display: block;
-}
-
-.mk-account-management .mk-subscription-quota-retry {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding-block: 8px;
-}
-
-.mk-account-management .mk-subscription-quota-retry .mk-button {
-  width: auto;
-  min-height: 44px;
-  margin: 0;
-  padding: 8px 16px;
-}
-
 .mk-account-management .mk-section-heading {
   margin: 16px 0 0;
 }
@@ -458,8 +439,12 @@
   background: var(--mk-ink);
 }
 
-.mk-subscription:not(.mk-subscription-web) .mk-subscription-option input[disabled] + .mk-subscription-mark {
+.mk-account-management .mk-subscription-option[data-current] .mk-subscription-mark {
   visibility: hidden;
+}
+
+.mk-account-management .mk-subscription-option:not([data-current]):has(input[disabled]) {
+  opacity: 0.55;
 }
 
 .mk-subscription-option-copy {
@@ -664,21 +649,23 @@
   }
 }
 
-/* Outlined buttons in web account cards and the primary bar sit on a raised fill so they read as buttons against the card. */
-.mk-account-page:not(.mk-account-management) {
+/* Secondary actions use a solid fill on account cards and the primary bar. */
+.mk-account-page {
   --mk-account-card-button: var(--mk-bg);
 }
 
-:root[data-theme="dark"] .mk-account-page:not(.mk-account-management) {
+:root[data-theme="dark"] .mk-account-page {
   --mk-account-card-button: var(--mk-line);
 }
 
-.mk-account-page:not(.mk-account-management) :is(.mk-price-card, .mk-subscription-primary) .mk-button-secondary:not(:disabled) {
+.mk-account-page :is(.mk-price-card, .mk-subscription-primary) .mk-button.mk-button-secondary:not(:disabled),
+.mk-account-page .mk-subscription .mk-button.mk-button-secondary.mk-subscription-cancel-change:not(:disabled) {
   background: var(--mk-account-card-button);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .mk-account-page:not(.mk-account-management) :is(.mk-price-card, .mk-subscription-primary) .mk-button-secondary:not(:disabled):hover {
+  .mk-account-page :is(.mk-price-card, .mk-subscription-primary) .mk-button.mk-button-secondary:not(:disabled):hover,
+  .mk-account-page .mk-subscription .mk-button.mk-button-secondary.mk-subscription-cancel-change:not(:disabled):hover {
     background: var(--mk-surface-current);
   }
 }

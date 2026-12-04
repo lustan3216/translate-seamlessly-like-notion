@@ -180,15 +180,12 @@ test("App grace keeps its subscription status notice", async () => {
   assert.match(page, /appPage && state === "grace" && <p className="mk-account-notice" role="alert">\{copy\.appGracePayment\}<\/p>/);
 });
 
-test("App quota failures offer a features retry without the general billing error card", async () => {
+test("App quota failures share the error notice and retry, without the features section", async () => {
   const page = await source("src/pages/AccountSubscription.tsx");
-  assert.match(page, /const retryAppQuotas = appPage && quotaQuery\.isError && !quotaQuery\.data/);
-  const retry = page.match(/\{retryAppQuotas \? \(\s*(<section[\s\S]*?<\/section>)/)?.[1];
-  assert.ok(retry);
-  assert.match(retry, /onClick=\{\(\) => void quotaQuery\.refetch\(\)\}>\{messages\.retry\}/);
-  assert.doesNotMatch(retry, /mk-account-notice|messages\.error/);
-  assert.match(page, /const webQuotaProblem = !appPage && \(quotaQuery\.isError/);
-  assert.match(page, /\{\(webQuotaProblem \|\| catalogUnavailable\) && \(/);
+  assert.match(page, /const benefits = !appPage && previewOffer && planBenefits/);
+  assert.match(page, /const quotaProblem = appPage \? quotaQuery\.isError && !quotaQuery\.data/);
+  assert.match(page, /\{\(quotaProblem \|\| catalogUnavailable\) && \(/);
+  assert.match(page, /if \(quotaProblem\) void quotaQuery\.refetch\(\);/);
 });
 
 test("web passkey registration sends the default name and exposes no editable or signed-in name", async () => {

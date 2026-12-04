@@ -212,8 +212,11 @@ export default function AccountSubscription({
   const canCancelChange = canChangeActive && !!confirmedChange;
   const canCheckout = allowActions && allowCheckout && !pending && !hasPlan && billing.enabled === true
     && (!appPage || appAllowsPlanAction("checkout"));
-  const visibleOffers = !appPage || canCheckout ? offers : canChangeActive
-    ? appPlanOffers(offers, timingFor, subscription) : [];
+  const visibleOffers = !appPage || canCheckout || canChangeActive ? offers : [];
+  const selectableOffers = appPage && canChangeActive
+    ? appPlanOffers(visibleOffers, timingFor, subscription) : visibleOffers;
+  const blockedByScheduledChange = appPage && canChangeActive && confirmedChange
+    && appPlanOffers(visibleOffers, timingFor, { ...subscription, pendingChange: null }).length > selectableOffers.length;
   const availableTiers = tiers.filter((tab) => visibleOffers.some(({ plan }) => plan === tab));
   const initialTier = currentTier && availableTiers.includes(currentTier) ? currentTier : availableTiers[0];
   const tier = chosenTier && availableTiers.includes(chosenTier) ? chosenTier : (initialTier ?? "standard");
@@ -233,7 +236,8 @@ export default function AccountSubscription({
     if (trackedOfferList.current || catalog.loading) return;
     trackedOfferList.current = trackCreemOfferList(options);
   }, [catalog.loading, options]);
-  const selected = options.find(({ id }) => id === selection && (!hasPlan || id !== currentOfferId));
+  const selected = options.find((offer) => offer.id === selection && (!hasPlan || offer.id !== currentOfferId)
+    && selectableOffers.includes(offer));
   const previewOffer = selected ?? options.find(({ id }) => id === currentOfferId)
     ?? monthlyOffer ?? options.at(-1);
   const showChange = (canChangeActive || canChangeCanceled) && !!subscription?.offerId && options.length > 0;
@@ -266,6 +270,7 @@ export default function AccountSubscription({
       ? !appPage && (accessEnd ? copy.graceUntil.replace("{date}", accessEnd) : copy.gracePayment)
       : paidUntil ? messages.paidUntil.replace("{date}", paidUntil) : undefined;
   const currentShown = !appPage && !!currentOffer && currentOffer.plan === tier && state !== "expired";
+  const showSummary = (entitlement || subscription) && !currentShown;
   const nextCharge = appPage ? appNextCharge(subscription, offers) : undefined;
 
   const nextOffer = confirmedChange && (quotaQuery.data?.billingOffers[confirmedChange.offerId]
@@ -428,7 +433,7 @@ export default function AccountSubscription({
               : null;
           return (
             <li key={id}>
-              {!appPage && <HugeIcon name={feature.icon} className="h-5 w-5" />}
+              <HugeIcon name={feature.icon} className="h-5 w-5" />
               <div>
                 <strong>{feature.title}</strong>
                 {description && <span>{description}</span>}
@@ -454,18 +459,24 @@ export default function AccountSubscription({
   }
 
   const operationNote = updated === "cancel-pending-change" ? copy.changeCanceled : copy.updated;
-  const benefitsOfferId = appPage ? currentOfferId : previewOffer?.id;
-  const benefits = benefitsOfferId && planBenefits(quota(benefitsOfferId));
-  const retryAppQuotas = appPage && quotaQuery.isError && !quotaQuery.data;
-  const webQuotaProblem = !appPage && (quotaQuery.isError || (!quotaQuery.isPending && changesCurrent && !timing));
+  const scheduledChangeContent = confirmedChange && (nextPlanNote || canCancelChange) && (
+    <>
+      {nextPlanNote && <p role="status">{nextPlanNote}</p>}
+      {canCancelChange && <button className="mk-button mk-button-secondary mk-subscription-cancel-change"
+        type="button" disabled={busy} onClick={() => void submitPlanChange("cancel-pending-change")}>{copy.cancelChange}</button>}
+    </>
+  );
+  const benefits = !appPage && previewOffer && planBenefits(quota(previewOffer.id));
+  const quotaProblem = appPage ? quotaQuery.isError && !quotaQuery.data
+    : quotaQuery.isError || (!quotaQuery.isPending && changesCurrent && !timing);
   const catalogUnavailable = !catalog.loading && !catalog.offers;
-  const showAppSubscriptionHeading = appPage && (entitlement || subscription || updated || pending || retryAppQuotas
+  const showAppSubscriptionHeading = appPage && (entitlement || subscription || updated || pending || quotaProblem
     || catalog.loading || catalogUnavailable || visibleOffers.length > 0);
   const SummaryTitle = appPage ? "h2" : "h3";
   return (
     <div className={appPage ? "mk-subscription" : "mk-subscription mk-subscription-web"}>
       {showAppSubscriptionHeading && <h2 className="mk-account-settings-title">{copy.sectionTitle}</h2>}
-      {(entitlement || subscription) && !currentShown && (
+      {showSummary && (
         <div className="mk-price-card mk-price-pro mk-subscription-summary">
           <div className="mk-card-top">
             {currentTier && <SummaryTitle>{planTitle(currentTier, currentPeriod)}</SummaryTitle>}
@@ -479,39 +490,31 @@ export default function AccountSubscription({
           {nextCharge && <p>{copy.nextCharge.replace("{date}", formatter.format(nextCharge.date))
             .replace("{amount}", formatCreemPrice(locale, nextCharge.offer))}</p>}
           {currentNote && <p>{currentNote}</p>}
+          {scheduledChangeContent}
         </div>
       )}
 
       {appPage && state === "grace" && <p className="mk-account-notice" role="alert">{copy.appGracePayment}</p>}
 
-      {confirmedChange && (nextPlanNote || canCancelChange) && (
-        <div className="mk-account-notice">
-          {nextPlanNote && <p role="status">{nextPlanNote}</p>}
-          {canCancelChange && <button className="mk-button mk-button-secondary" type="button" disabled={busy}
-            onClick={() => void submitPlanChange("cancel-pending-change")}>{copy.cancelChange}</button>}
-        </div>
+      {!showSummary && scheduledChangeContent && (
+        <div className="mk-account-notice">{scheduledChangeContent}</div>
       )}
 
-      {retryAppQuotas ? (
-        <section className="mk-price-card mk-price-pro mk-subscription-quota-retry" aria-label={m("nav.features")}>
-          <span>{m("nav.features")}</span>
-          <button type="button" className="mk-button mk-button-secondary" disabled={busy || quotaQuery.isFetching}
-            onClick={() => void quotaQuery.refetch()}>{messages.retry}</button>
-        </section>
-      ) : benefits && (
+      {benefits && (
         <FaqDetails questionId="subscription_quota" className="mk-price-card mk-price-pro mk-faq">
           <summary>{m("nav.features")}</summary>
           {benefits}
         </FaqDetails>
       )}
 
-      {(webQuotaProblem || catalogUnavailable) && (
+      {(quotaProblem || catalogUnavailable) && (
         <div className="mk-account-notice">
           <p role="alert">{messages.error}</p>
-          <button type="button" className="mk-button mk-button-secondary" disabled={busy} onClick={() => {
-            if (webQuotaProblem) void quotaQuery.refetch();
-            if (!catalog.offers) void catalog.refetch();
-          }}>{messages.retry}</button>
+          <button type="button" className="mk-button mk-button-secondary"
+            disabled={busy || (appPage && quotaProblem && quotaQuery.isFetching)} onClick={() => {
+              if (quotaProblem) void quotaQuery.refetch();
+              if (!catalog.offers) void catalog.refetch();
+            }}>{messages.retry}</button>
         </div>
       )}
 
@@ -531,6 +534,7 @@ export default function AccountSubscription({
               <legend className="mk-sr-only">{pricing.billing}</legend>
               {options.map((offer) => {
                 const current = hasPlan && offer.id === currentOfferId;
+                const disabled = current || !selectableOffers.includes(offer);
                 const data = quota(offer.id);
                 const checked = offer.id === selected?.id;
                 const marked = !appPage && checked;
@@ -538,8 +542,8 @@ export default function AccountSubscription({
                 return (
                   <label className="mk-subscription-option" data-current={current || undefined}
                     data-selected={marked || undefined} key={offer.id}>
-                    <input type="radio" name="account-offer" value={offer.id} checked={checked} disabled={current}
-                      onChange={current ? undefined : () => {
+                    <input type="radio" name="account-offer" value={offer.id} checked={checked} disabled={disabled}
+                      onChange={disabled ? undefined : () => {
                         track("pricing_period_select", { period: offer.period, plan: offer.plan });
                         setSelection(offer.id);
                         setUpdated(undefined);
@@ -568,6 +572,7 @@ export default function AccountSubscription({
                 );
               })}
             </fieldset>
+            {blockedByScheduledChange && <p className="mk-small">{copy.cancelBeforeScheduling}</p>}
             {canCheckout && selected?.taxMode === "exclusive" && <p className="mk-small">{creemCopy[locale].taxAtCheckout}</p>}
           </>
         )}
@@ -606,7 +611,7 @@ export default function AccountSubscription({
             },
           })}
           {canChange && <p className="mk-small">{crossPeriodDeferred ? copy.crossPeriodAtRenewal : changeHelp}</p>}
-          {timing === "deferred" && confirmedChange && selected.id !== confirmedChange.offerId &&
+          {!appPage && timing === "deferred" && confirmedChange && selected.id !== confirmedChange.offerId &&
             <p className="mk-small">{copy.cancelBeforeScheduling}</p>}
         </div>
       )}
