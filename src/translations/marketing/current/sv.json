@@ -5,12 +5,12 @@
     "nav.manifesto": "Vårt manifest",
     "hero.body": "Förstå menyn och beställ. Översätt meddelandet och svara. Text, foton och videoundertexter tillsammans med naturlig AI-röst och samtalsövning gör främmande språk användbara i vardagen.",
     "feature.table": "Tabellöversättning",
-    "home.featuresTitle": "11 verktyg för översättning och lärande, alltid med dig.",
+    "home.featuresTitle": "{count} verktyg för översättning och lärande, alltid med dig.",
     "home.featuresBody": "Läs menyer och dokument, svara på meddelanden och öva på att prata. Allt du behöver samlat.",
     "home.blogTitle": "Praktiska guider för att få mer nytta av översättning.",
     "download.macNote": "Se kompatibla Mac-modeller och systemkrav i App Store. Översättningstangentbord, inlärningswidget och översättning i andra appar är för iOS/iPadOS.",
     "features.title": "Översättning, samtal och lärande i en app.",
-    "features.body": "Förstå menyer, dokument och tabeller, svara på meddelanden, följ videor och öva tal med AI-assistenten. 11 verktyg knyter ihop läsning, skrivande, lyssnande och tal.",
+    "features.body": "Förstå menyer, dokument och tabeller, svara på meddelanden, följ videor och öva tal med AI-assistenten. {count} verktyg knyter ihop läsning, skrivande, lyssnande och tal.",
     "pricing.allowance": "Se den kostnadsfria kvoten i appen",
     "pricing.more": "Välj Standard eller Röst efter dina behov",
     "pricing.manage": "Återställ köp i appen och hantera förnyelse och uppsägning hos Apple. Användningskortet visar återstående kvot och uppdateringsdatum.",
@@ -90,6 +90,7 @@
     "article.chat": "Din språkcoach på språng: bilder, tolkning och talövning",
     "article.learning": "Ta med de övade meningarna in i vardagen.",
     "feature.screen-translation": "Översättning i alla appar",
+    "feature.browser-translation": "Översättning i webbläsaren",
     "article.screen": "Undertexter och webbsidor över appgränserna",
     "case.media.title": "Se videor och läs webbsidor med översättningen intill.",
     "case.media.body": "Videon fortsätter och webbsidan är kvar. Jämför undertexter eller synlig text i bild-i-bild och fråga AI-assistenten om meningar du vill förstå bättre."
@@ -132,7 +133,7 @@
           "items": [
             {
               "title": "Sex toner för olika tillfällen",
-              "body": "”Automatisk” följer sammanhanget, ”Artig” passar för förfrågningar och ”Humor” lättar upp samtalet. ”Brev” passar för mejl, ”Ledig” för vardagssamtal och ”Koncist” kortar ned texten."
+              "body": "”Automatisk” följer sammanhanget, ”Artig” passar för förfrågningar och ”Humor” lättar upp samtalet. ”Formell” passar för formella mejl, ”Ledig” för vardagssamtal och ”Koncist” kortar ned texten."
             },
             {
               "title": "Förstå rysk och tysk grammatik",
@@ -153,7 +154,7 @@
           "items": [
             {
               "title": "Skriv en förfrågan på jobbet",
-              "body": "Välj ”Artig” eller ”Brev” när du ber en kollega eller kund om något."
+              "body": "Välj ”Artig” eller ”Formell” när du ber en kollega eller kund om något."
             },
             {
               "title": "Svara en vän",
@@ -747,6 +748,78 @@
         }
       }
     },
+    "browser-translation": {
+      "title": "Webbläsaren Any: översätt medan du surfar.",
+      "summary": "Översätt webbsidor, videoundertexter och det du skriver i AnyTranslators inbyggda webbläsare.",
+      "heading": "Läs, titta och svara i samma webbläsare.",
+      "body": "Öppna en webbplats via en av 24 genvägar eller ange en webbadress. Läs på språket du väljer, följ undertexterna i videor som stöds och översätt text i kompatibla fält. Översättningen omfattas av ditt abonnemangs gräns för översättning.",
+      "steps": [
+        "Webbsidor: växla mellan originalet och översättningen.",
+        "Videoundertexter: slå på undertexter i en spelare som stöds.",
+        "Textfält: översätt utkastet innan du skickar det."
+      ],
+      "guide": {
+        "steps": {
+          "title": "Så här gör du",
+          "items": [
+            {
+              "title": "Öppna webbläsaren Any",
+              "body": "Öppna webbläsaren Any från Verktyg på iPhone eller iPad. Välj en genväg eller ange en webbadress."
+            },
+            {
+              "title": "Välj språk att läsa på",
+              "body": "Tryck på pilen bredvid flaggan för att välja språk. Tryck på flaggan för att växla mellan original och översättning."
+            },
+            {
+              "title": "Slå på videoundertexter",
+              "body": "Slå på undertexter i videospelaren och låt sidan vara kvar i översatt läge."
+            },
+            {
+              "title": "Översätt det du skriver",
+              "body": "Skriv i ett fält som stöds och tryck på översättningsknappen ovanför tangentbordet. Tryck igen för att återställa originaltexten."
+            }
+          ]
+        },
+        "abilities": {
+          "title": "Det här kan du göra",
+          "items": [
+            {
+              "title": "24 genvägar till webbplatser",
+              "body": "Öppna webbplatser som Wikipedia, Reddit och BBC News från startsidan."
+            },
+            {
+              "title": "Översättning av webbsidor",
+              "body": "Läs översättningen direkt på sidan och växla tillbaka till originalet när det behövs."
+            },
+            {
+              "title": "Videoundertexter",
+              "body": "Översätt befintliga undertexter i videor som stöds, bland annat på YouTube och TED."
+            },
+            {
+              "title": "Översättning i textfält",
+              "body": "Översätt ditt utkast i ett kompatibelt fält på en webbplats och läs igenom det innan du skickar."
+            }
+          ]
+        },
+        "situations": {
+          "title": "När det passar",
+          "items": [
+            {
+              "title": "Läs artiklar från utlandet",
+              "body": "Öppna en artikel och växla till originalet för att kontrollera ett citat eller ett ord."
+            },
+            {
+              "title": "Följ ett föredrag eller en guidevideo",
+              "body": "Slå på undertexterna och läs översättningen medan du tittar."
+            },
+            {
+              "title": "Skriv en kommentar eller ett svar",
+              "body": "Skriv ditt utkast på ditt språk och översätt det i samma fält innan du publicerar."
+            }
+          ]
+        }
+      }
+    },
     "screen-translation": {
       "title": "Skärmöversättning gör undertexter och text begripliga.",
       "summary": "Stanna i videon eller på webbsidan och läs undertexter och skärmtext i bild-i-bild. Jämför original och översättning och läs nyttiga uttryck igen från historiken.",
@@ -865,7 +938,7 @@
     "menu.tip": "Läs rätter och priser, välj antal, storlekar och tillgängliga tillval och lägg till kommentarer. Öppna originalbeställningen och visa rätter, val och antal för personalen.",
     "menu.limit": "Kända priser summeras separat per valuta. Okända priser ger ingen säker totalsumma. Bekräfta ingredienser, allergener och tillagning direkt med personalen och visa sedan beställningen själv.",
     "work.intro": "Översätt först ryska eller tyska för att förstå och välj sedan svarets ton. Helper förklarar kasus och ändelser. Be uttryckligen AI-assistenten korrekturläsa originalmeningen.",
-    "work.tip": "Välj ton efter mottagare: Artig för arbetsförfrågningar, Brev för mejl och Vänlig för bekanta. Låt Helper förklara svåra meningar och ge AI-assistenten bakgrund för att jämföra svar.",
+    "work.tip": "Välj ton efter mottagare: Artig för arbetsförfrågningar, Formell för formella mejl och Vänlig för bekanta. Låt Helper förklara svåra meningar och ge AI-assistenten bakgrund för att jämföra svar.",
     "work.limit": "Automatisk ton bevarar originalet när hela texten redan är på målspråket. För att ändra kasus, ändelser eller grammatik, förstå orsaken med Helper och be sedan uttryckligen AI-assistenten om korrektur.",
     "mac.intro": "Översätt text och fråga AI även på Mac. Kontrollera först i App Store om din modell och ditt system stöder hämtning.",
     "mac.tip": "Efter hämtningen kan du översätta text och använda AI-assistenten. På fotosidan kan du välja en bildfil eller klistra in en bild. Se kompatibla modeller och systemkrav på enhetens butikssida.",
@@ -920,6 +993,78 @@
     "freeAccess": "Prova gratis"
   },
   "extras": {
+    "hardLanguages": {
+      "eyebrow": "Språkets nyanser",
+      "title": "Svår grammatik.\nNaturliga översättningar.",
+      "body": "Ryska kasus, koreanska artighetsformer, arabisk dualis och finsk kasusböjning. AnyTranslator återger innebörden så som den naturligt uttrycks på målspråket.",
+      "sourceLabel": "Originaltext",
+      "literalLabel": "Ordagrann översättning",
+      "naturalLabel": "AnyTranslator",
+      "whyLabel": "Vad är det svåra?",
+      "note": "Exemplen kommer direkt från AnyTranslators textöversättning (test i november 2026).",
+      "examples": [
+        {
+          "id": "ru",
+          "lang": "ru",
+          "dir": "ltr",
+          "language": "Ryska",
+          "topic": "Kasus och verbaspekt",
+          "source": "Jag har inte tid just nu, jag ringer tillbaka om fem minuter.",
+          "literal": "Я сейчас не имею время, после пять минута звоню тебе.",
+          "natural": "У меня сейчас нет времени, я перезвоню через пять минут.",
+          "highlights": [
+            "нет времени",
+            "перезвоню",
+            "пять минут"
+          ],
+          "why": "Efter ”нет” står substantivet i genitiv och efter räkneordet fem i genitiv plural. Ett enda verb i perfektiv aspekt räcker för att uttrycka ”ringa tillbaka”."
+        },
+        {
+          "id": "ko",
+          "lang": "ko",
+          "dir": "ltr",
+          "language": "Koreanska",
+          "topic": "Artighetsformer",
+          "source": "Farmor, har du ätit?",
+          "literal": "할머니, 당신은 밥을 먹었어요?",
+          "natural": "할머니, 식사하셨어요?",
+          "highlights": [
+            "식사하셨어요"
+          ],
+          "why": "När man talar med äldre undviker man ”당신”. Man använder det respektfulla uttrycket ”식사” för ”äta” och lägger till respektmarkören ”-시-” i verbet."
+        },
+        {
+          "id": "ar",
+          "lang": "ar",
+          "dir": "rtl",
+          "language": "Arabiska",
+          "topic": "Dualis och grammatiskt genus",
+          "source": "Jag har två döttrar, de är båda läkare.",
+          "literal": "عندي اثنان بنات، هم كلهم أطباء.",
+          "natural": "لدي ابنتان، كلتاهما طبيبتان.",
+          "highlights": [
+            "ابنتان",
+            "كلتاهما",
+            "طبيبتان"
+          ],
+          "why": "Substantivets dualform uttrycker ”två” utan räkneord. Även ”de båda” och ”läkare” står i feminin dualform."
+        },
+        {
+          "id": "fi",
+          "lang": "fi",
+          "dir": "ltr",
+          "language": "Finska",
+          "topic": "Kasusböjning",
+          "source": "Jag glömde nycklarna i bilen.",
+          "literal": "Minä unohdin avaimet autossa.",
+          "natural": "Unohdin avaimet autoon.",
+          "highlights": [
+            "autoon"
+          ],
+          "why": "När man på finska berättar var man glömde något använder man autoon, den kasusform som annars betyder ”in i bilen”. Autossa betyder ”inne i bilen”."
+        }
+      ]
+    },
     "homeScenarios": [
       {
         "id": "travel-and-dining",

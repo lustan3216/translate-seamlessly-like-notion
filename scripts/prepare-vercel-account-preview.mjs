@@ -1,26 +1,29 @@
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { copyFile, cp, lstat, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SITE_ROUTES } from "../src/lib/site-config.mjs";
+import { accountAppPath, SITE_ROUTES } from "../src/lib/site-config.mjs";
 import { accountClaimPath } from "../src/lib/creem-app-claim.mjs";
 import { writeLiveAccountFunction } from "./prepare-vercel-account-function.mjs";
 
 const website = fileURLToPath(new URL("../", import.meta.url));
 const args = process.argv.slice(2);
 const live = args[0] === "--live";
-if (live) args.shift();
+const dev = args[0] === "--dev";
+if (live || dev) args.shift();
 if (args.length > 1 || args[0]?.startsWith("-")) {
-  throw new Error("Usage: node scripts/prepare-vercel-account-preview.mjs [--live] [marketing build output]");
+  throw new Error("Usage: node scripts/prepare-vercel-account-preview.mjs [--live | --dev] [marketing build output]");
 }
 const production = path.resolve(args[0] ?? path.join(website, "output/vercel-release/.vercel/output"));
 const productionStatic = path.join(production, "static");
-const mode = live ? "account-live" : "account-preview";
+const buildMode = live ? "account-live" : "account-preview";
+const mode = dev ? "account-dev" : buildMode;
 const preview = await mkdtemp(path.join(tmpdir(), `anytranslator-vercel-${mode}-`));
 const output = path.join(preview, ".vercel", "output");
 const staticRoot = path.join(output, "static");
-const proxy = path.join(output, "functions", "api", "account-preview.func");
+const proxy = path.join(output, "functions", "api", `${mode}.func`);
 const quotaFunction = "functions/api/plan-quotas.func";
 const presentationAssets = live ? ["app-preview/icons"] : [
   "app-preview/backgrounds/abstract-mist-v3.webp",
@@ -30,15 +33,24 @@ const presentationAssets = live ? ["app-preview/icons"] : [
   "app-preview/native",
   "app-preview/localized-ui",
 ];
-const documentPaths = live ? ["/account", accountClaimPath] : [...SITE_ROUTES.filter((route) => route !== "/"), "/account"];
+const documentPaths = ["/account", accountAppPath, ...(live ? [accountClaimPath] : SITE_ROUTES.filter((route) => route !== "/"))];
 const escapePattern = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 const headers = {
   "Cache-Control": "private, no-store",
   "X-Robots-Tag": "noindex, nofollow",
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "no-referrer",
-  "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'",
 };
+const googleTag = "https://www.googletagmanager.com";
+const googleAnalytics = "https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com";
+const contentSecurityPolicy = (googleTagHash) => [
+  "default-src 'self'",
+  `script-src 'self' 'sha256-${googleTagHash}' ${googleTag}`,
+  "style-src 'self' 'unsafe-inline'",
+  `img-src 'self' data: ${googleAnalytics}`,
+  `connect-src 'self' ${googleAnalytics}`,
+  "frame-ancestors 'none'", "base-uri 'none'", "form-action 'self'",
+].join("; ");
 const routes = [
   { src: "^/.*$", headers, continue: true },
   { src: `^/api/${mode}(?:/.*)?$`, status: 404 },
@@ -81,7 +93,7 @@ try {
   delete env.SHARED_ACCOUNT_LIVE_PROXY_TOKEN;
   const build = spawnSync(process.execPath, [
     path.join(website, "node_modules", "vite", "bin", "vite.js"),
-    "build", "--mode", mode, "--outDir", staticRoot,
+    "build", "--mode", buildMode, "--outDir", staticRoot,
   ], { cwd: website, env, stdio: ["ignore", process.stderr, process.stderr] });
   if (build.error) throw build.error;
   if (build.status !== 0) throw new Error("Account preview build failed");
@@ -90,9 +102,13 @@ try {
   if (!previewHtml.includes("/assets/")) {
     throw new Error("Account preview is missing its compiled entry point");
   }
-  // The isolated page uses only same-origin resources under its existing CSP.
+  // Strip Crisp and external stylesheets; the CSP below allows only same-origin resources plus the Google tag.
   await writeFile(indexFile, previewHtml
     .replace(/<link\b[^>]*\bhref="https:\/\/[^\"]+"[^>]*>\s*/g, ""));
+  // Google tag (GA4) is the only third-party script; its inline bootstrap is allowed by exact hash.
+  const googleTagInline = previewHtml.match(/<script>([^<]*gtag\('js', new Date\(\)\);[^<]*)<\/script>/)?.[1];
+  if (!googleTagInline || !previewHtml.includes(`${googleTag}/gtm.js?id=`)) throw new Error("Account page is missing the Google tag");
+  headers["Content-Security-Policy"] = contentSecurityPolicy(createHash("sha256").update(googleTagInline).digest("base64"));
   await copyPresentationAssets();
   await cp(path.join(production, quotaFunction), path.join(output, quotaFunction), {
     recursive: true,
@@ -102,10 +118,11 @@ try {
       return true;
     },
   });
-  if (live) await writeLiveAccountFunction(output, "account-live");
+  if (live) await writeLiveAccountFunction(output, mode);
   else {
     await mkdir(proxy, { recursive: true });
-    await copyFile(path.join(website, "scripts", "vercel-account-preview-proxy.mjs"), path.join(proxy, "handler.mjs"));
+    await copyFile(path.join(website, "scripts", "vercel-account-preview-proxy.mjs"), path.join(proxy, dev ? "proxy.mjs" : "handler.mjs"));
+    if (dev) await writeFile(path.join(proxy, "handler.mjs"), 'export { devAccountProxy as default } from "./proxy.mjs";\n');
     await writeFile(path.join(proxy, ".vc-config.json"), JSON.stringify({
       runtime: "nodejs24.x", handler: "handler.mjs", launcherType: "Nodejs", maxDuration: 60,
     }) + "\n");

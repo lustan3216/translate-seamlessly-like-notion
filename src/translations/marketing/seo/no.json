@@ -1,0 +1,166 @@
+{
+  "/": {
+    "title": "Oversettelsesapp med KI for iPhone og iPad | AnyTranslator",
+    "description": "Oversett tekst, bilder og samtaler med AnyTranslator. Les undertekster i andre apper, og øv på å snakke et nytt språk med KI-assistenten."
+  },
+  "/features": {
+    "title": "Funksjoner i oversettelsesappen | AnyTranslator",
+    "description": "Se hvordan AnyTranslator oversetter tekst, bilder, tale og skjerminnhold. Velg verktøy etter oppgaven, fra korte meldinger til hele dokumenter."
+  },
+  "/features/text": {
+    "title": "Oversett tekst med seks tonevalg | AnyTranslator",
+    "description": "Oversett meldinger, e-poster og lengre tekster med AnyTranslator. Velg mellom seks toner, og få forklart grammatikk eller ordbruk du lurer på."
+  },
+  "/features/photos": {
+    "title": "Oversett bilder med iPhone-kameraet | AnyTranslator",
+    "description": "Pek kameraet mot et skilt, eller åpne et lagret bilde. AnyTranslator legger oversettelsen oppå bildet, slik at du kan lese teksten i sammenheng."
+  },
+  "/features/voice": {
+    "title": "Oversett tale i samtaler | AnyTranslator",
+    "description": "Følg begge parter i en samtale med tospråklige undertekster. Prøv fire talemoduser i AnyTranslator, eller la KI-stemmen lese opp svaret ditt."
+  },
+  "/features/menu": {
+    "title": "Oversett restaurantmenyer og bestill | AnyTranslator",
+    "description": "Skann en meny med AnyTranslator og les retter, valg og priser. Sett sammen en bestilling og vis den med de opprinnelige navnene fra menyen."
+  },
+  "/features/document": {
+    "title": "Skann og oversett dokumenter | AnyTranslator",
+    "description": "Ta bilder av sidene i et dokument i riktig rekkefølge. Les oversatte avsnitt, lister og tabeller, og sammenlign dem med de originale bildene."
+  },
+  "/features/keyboard": {
+    "title": "Oversett med tastaturet på iPhone | AnyTranslator",
+    "description": "Skriv eller bruk iOS-diktering i støttede tekstfelt. Oversett med AnyTranslator-tastaturet, tilpass tonen og send selv når du har sjekket teksten."
+  },
+  "/features/chat": {
+    "title": "KI-oversetter med chat og taleøving | AnyTranslator",
+    "description": "Spør KI-assistenten i AnyTranslator om et bilde eller en formulering, bruk den til å tolke en samtale eller øv på det du selv vil si."
+  },
+  "/features/helper": {
+    "title": "Hjelp med grammatikk og oversettelse | AnyTranslator",
+    "description": "Bruk Helper i AnyTranslator til å få forklart grammatikk, bøyninger og ordbruk. Lagre egne instruksjoner til neste gang du ber om en forklaring."
+  },
+  "/features/widget": {
+    "title": "Lær språk med en widget for iPhone | AnyTranslator",
+    "description": "Øv på setninger på iPhone-hjemskjermen med AnyTranslator-widgeten. Lytt til uttalen, og merk det du vil øve mer på eller det du allerede kan."
+  },
+  "/use-cases": {
+    "title": "Når trenger du en oversettelsesapp? | AnyTranslator",
+    "description": "Se hvordan du bruker AnyTranslator for å sjekke inn på hotell, bestille på en restaurant, lese et dokument eller svare på en melding på et annet språk."
+  },
+  "/use-cases/travel": {
+    "title": "Oversettelsesapp til reisen | AnyTranslator",
+    "description": "Oversett skilt og oppslag med AnyTranslator på iPhone eller iPad. Følg med når du sjekker inn på hotellet, og still det neste spørsmålet ditt."
+  },
+  "/use-cases/work": {
+    "title": "Oversett på jobb og i e-post | AnyTranslator",
+    "description": "Les jobbmeldinger på et annet språk, og skriv et svar som passer mottakeren. Med AnyTranslator kan du sjekke innholdet og tilpasse tonen."
+  },
+  "/use-cases/dining": {
+    "title": "Les restaurantmenyer på reise | AnyTranslator",
+    "description": "Skann menyen når du spiser ute i et annet land. Sjekk retter, valg og priser, og vis bestillingen med de opprinnelige navnene på menyen."
+  },
+  "/use-cases/study": {
+    "title": "Øv på å snakke et språk med KI | AnyTranslator",
+    "description": "Velg et samtalemål for reisen, jobben eller hverdagen. Snakk med KI-assistenten til AnyTranslator, les tilbakemeldingen og prøv på nytt."
+  },
+  "/use-cases/messages": {
+    "title": "Oversett meldinger og svar i chat | AnyTranslator",
+    "description": "Les en melding på språket ditt, og skriv et svar som passer den du snakker med. Sjekk oversettelsen og tonen før du sender meldingen selv."
+  },
+  "/use-cases/reading": {
+    "title": "Les oversatte dokumenter i sammenheng | AnyTranslator",
+    "description": "Les et oversatt dokument ved siden av originalbildet. Sjekk detaljer i lister eller tabeller, og be AnyTranslator forklare ord du ikke kjenner."
+  },
+  "/pricing": {
+    "title": "Priser og abonnement for oversettelsesappen | AnyTranslator",
+    "description": "Sammenlign gratis bruk av AnyTranslator med Pro og Voice. Sjekk hvilke oversettelsesfunksjoner og bruksgrenser som følger med hvert abonnement."
+  },
+  "/download": {
+    "title": "Last ned AnyTranslator-appen",
+    "description": "Finn AnyTranslator i App Store for iPhone og iPad. Vil du bruke appen på Mac, kan du sjekke hvilke modeller og systemversjoner som støttes."
+  },
+  "/about": {
+    "title": "Om oversettelsesappen AnyTranslator",
+    "description": "Les hvorfor AnyTranslator samler oversettelse, forklaringer og taleøving for deg som lever, studerer eller jobber på tvers av språk."
+  },
+  "/affiliate": {
+    "title": "Partnerprogram for oversettelsesappen | AnyTranslator",
+    "description": "Del AnyTranslator med en egen henvisningslenke. Se hvordan du følger kvalifiserte nettabonnementer og ber om utbetaling i partnerprogrammet."
+  },
+  "/contact": {
+    "title": "Kontakt AnyTranslator på e-post",
+    "description": "Still spørsmål om oversettelsesappen, gi tilbakemelding eller foreslå et samarbeid. Velg et emne for å åpne et utkast i e-postappen din."
+  },
+  "/blog": {
+    "title": "Veiledninger for oversettelsesappen | AnyTranslator",
+    "description": "Les guider til å oversette menyer, dokumenter og undertekster, skrive meldinger på andre språk og øve på samtaler med AnyTranslator."
+  },
+  "/blog/scan-and-read-documents": {
+    "title": "Slik skanner og oversetter du dokumenter | AnyTranslator",
+    "description": "Ta bilde av én dokumentside om gangen med AnyTranslator. Les de oversatte avsnittene, listene og tabellene, og sammenlign med originalen."
+  },
+  "/blog/voice-translation-and-dictation": {
+    "title": "Taleoversettelse, diktering og undertekster | AnyTranslator",
+    "description": "Se når du bør velge taleoversettelse i samtaler, iOS-diktering, taleøving med KI eller undertekster fra andre apper med AnyTranslator."
+  },
+  "/blog/read-a-menu": {
+    "title": "Slik oversetter du en restaurantmeny | AnyTranslator",
+    "description": "Ta tydelige bilder av menyen og les de oversatte rettene og prisene. Lær å sette sammen en bestilling som bruker de opprinnelige navnene."
+  },
+  "/blog/write-across-languages": {
+    "title": "Oversett og skriv på russisk eller tysk | AnyTranslator",
+    "description": "Få forklart russiske kasus og tyske endelser, velg riktig tone i oversettelsen og be KI-assistenten i AnyTranslator om å lese korrektur."
+  },
+  "/blog/learn-from-translations": {
+    "title": "Lær et språk med oversatte setninger | AnyTranslator",
+    "description": "Velg et samtalemål og øv på fraser du faktisk vil bruke. Snakk med KI-assistenten i AnyTranslator og bruk tilbakemeldingen til å øve videre."
+  },
+  "/blog/anytranslator-on-mac": {
+    "title": "Bruk AnyTranslator på Mac",
+    "description": "Se hvordan du oversetter tekst og stiller spørsmål til KI-assistenten på Mac. Sjekk modell og systemkrav i appoppføringen i App Store."
+  },
+  "/blog/ios-translation-keyboard": {
+    "title": "Sett opp tastaturet for oversettelse i iOS | AnyTranslator",
+    "description": "Legg til AnyTranslator-tastaturet og slå på full tilgang for nettbasert oversettelse. Lær å oversette en melding i et støttet iOS-tekstfelt."
+  },
+  "/manifesto": {
+    "title": "Manifestet til AnyTranslator",
+    "description": "Les tanken bak AnyTranslator og hvordan det å forstå, uttrykke seg og øve kan gjøre det lettere å leve med flere språk i hverdagen."
+  },
+  "/features/screen-translation": {
+    "title": "Skjermoversettelse av tekst og undertekster | AnyTranslator",
+    "description": "Les oversatte undertekster eller synlig skjermtekst i bilde-i-bilde med AnyTranslator. Finn nyttige linjer igjen senere i historikken."
+  },
+  "/features/browser-translation": {
+    "title": "Oversett nettsider i nettleseren | AnyTranslator",
+    "description": "Oversett nettsider i den innebygde Any-nettleseren og bytt tilbake til originalteksten ved behov. Du kan også oversette undertekster på støttede videoer."
+  },
+  "/features/table": {
+    "title": "Oversett tabeller og prislister | AnyTranslator",
+    "description": "Les oversatte rutetabeller og prislister med rader og kolonner intakt. Bla sidelengs i brede tabeller for å sjekke priser, tider og enheter."
+  },
+  "/use-cases/media": {
+    "title": "Oversett mens du ser video eller leser | AnyTranslator",
+    "description": "Hold oversatte undertekster eller skjermtekst synlig. Sammenlign med originalen, og be KI-assistenten forklare en setning mens du ser eller leser."
+  },
+  "/blog/chat-language-practice": {
+    "title": "Øv på samtaler med KI-chat | AnyTranslator",
+    "description": "Bruk KI-assistenten i AnyTranslator til å forstå et bilde, tolke en samtale eller øve på det du skal si før en reise eller et møte på jobben."
+  },
+  "/blog/translate-other-apps": {
+    "title": "Oversett undertekster i andre apper | AnyTranslator",
+    "description": "Velg undertekster for lyd eller oversett synlig tekst på skjermen. Lær å sammenligne originalen og oversettelsen i bilde-i-bilde med AnyTranslator."
+  },
+  "/support": {
+    "title": "Hjelp med AnyTranslator",
+    "description": "Få hjelp med oversettelsesappen AnyTranslator. Finn chat og e-post for å stille spørsmål om bruk, feilsøking eller abonnementet ditt."
+  },
+  "/terms-of-service": {
+    "title": "Bruksvilkår for AnyTranslator",
+    "description": "Les vilkårene for å bruke AnyTranslator-appen og nettstedet, inkludert vilkårene som gjelder for kjøp, abonnementer og fornyelser."
+  },
+  "/privacy-policy": {
+    "title": "Personvernerklæring for AnyTranslator",
+    "description": "Se hvordan AnyTranslator-appen og nettstedet samler inn, bruker, lagrer og sletter opplysninger, også ved abonnementer kjøpt på nett."
+  }
+}

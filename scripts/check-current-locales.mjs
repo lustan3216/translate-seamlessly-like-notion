@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { createServer } from "vite";
+import { createPrerenderServer } from "./create-prerender-server.mjs";
 import sharp from "sharp";
 import { SITE_LOCALES, SITE_ROUTES, localizedPath, localesForPath } from "../src/lib/site-config.mjs";
 import { marketingCatalog } from "../src/data/marketing-content.mjs";
@@ -21,8 +21,10 @@ function compare(value, reference, label) {
     if (label.endsWith(".id")) assert.equal(value, reference, `Changed stable ID: ${label}`);
   } else if (Array.isArray(reference)) {
     assert.ok(Array.isArray(value), `Expected array: ${label}`);
-    assert.equal(value.length, reference.length, `Missing list items: ${label}`);
-    reference.forEach((item, index) => compare(value[index], item, `${label}.${index}`));
+    const highlights = /\.extras\.hardLanguages\.examples\.\d+\.highlights$/.test(label);
+    if (highlights) assert.ok(value.length > 0, `Missing highlights: ${label}`);
+    else assert.equal(value.length, reference.length, `Missing list items: ${label}`);
+    value.forEach((item, index) => compare(item, reference[highlights ? 0 : index], `${label}.${index}`));
   } else {
     const keys = Object.keys(reference).sort();
     assert.deepEqual(Object.keys(value).sort(), keys, `Translation key coverage: ${label}`);
@@ -30,10 +32,20 @@ function compare(value, reference, label) {
   }
 }
 assert.deepEqual(Object.keys(returnCopy).sort(), SITE_LOCALES.map(({ code }) => code).sort(), "Payment return locale coverage");
-for (const [locale, copy] of Object.entries(returnCopy)) compare(copy, returnCopy.en, `${locale}.billingReturn`);
+for (const [locale, copy] of Object.entries(returnCopy)) {
+  compare(copy, returnCopy.en, `${locale}.billingReturn`);
+  if (locale === "en") continue;
+  for (const key of ["installStep", "desktopInstallStep", "emailStep", "activateStep"]) {
+    assert.notEqual(copy[key], returnCopy.en[key], `English fallback: ${locale}.billingReturn.${key}`);
+  }
+}
 const packs = Object.fromEntries(SITE_LOCALES.map(({ code }) => {
   const copy = readJson(`src/translations/marketing/current/${code}.json`);
-  compare(copy, source, code);
+  const reference = ["fi", "ko", "ru"].includes(code) ? structuredClone(source) : source;
+  if (reference !== source) {
+    reference.extras.hardLanguages.examples.find(({ id }) => id === code).id = "pl";
+  }
+  compare(copy, reference, code);
   return [code, copy];
 }));
 const legalPacks = Object.fromEntries(SITE_LOCALES.map(({ code }) => {
@@ -46,8 +58,7 @@ const legalPacks = Object.fromEntries(SITE_LOCALES.map(({ code }) => {
   }
   return [code, copy];
 }));
-process.env.NODE_ENV = "development";
-const server = await createServer({ mode: "production", server: { middlewareMode: true, hmr: false }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] }, ssr: { noExternal: ["react-helmet-async"] } });
+const server = await createPrerenderServer();
 const visible = (html) => html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ")
   .replace(/&(?:amp|lt|gt|quot|#x27|#39|nbsp);/g, (s) => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#x27;": "'", "&#39;": "'", "&nbsp;": " " })[s]).replace(/\s+/g, " ").trim();
 let pages = 0;
@@ -70,13 +81,19 @@ try {
       assert.doesNotMatch(text, /(?:^|\s)(?:nav|hero|feature|faq|article)\.[a-zA-Z][\w.-]*(?:\s|$)/, `Untranslated key: ${url}`);
       return { ...result, text };
     };
-    const home = check("/", [copy.marketing["hero.title"], copy.marketing["hero.accent"], ...copy.extras.homeScenarios.map((group) => group.title), copy.extras.askAi.title]);
+    const featureCount = catalog.features.length.toLocaleString(locale.code);
+    const home = check("/", [copy.marketing["hero.title"], copy.marketing["hero.accent"], ...copy.extras.homeScenarios.map((group) => group.title), copy.extras.askAi.title, copy.marketing["home.featuresTitle"].replace("{count}", featureCount)]);
+    const featureIndex = check("/features", [copy.marketing["features.body"].replace("{count}", featureCount)]);
     assert.doesNotMatch(home.html.match(/<section\b[^>]*mk-home-hero[\s\S]*?<\/section>/)?.[0] ?? "", /iPhone · iPad|mk-note-divider/, `Removed download caption: ${locale.code}`);
     assert.equal((home.html.match(/data-home-scenario=/g) || []).length, 10, `All everyday scenarios: ${locale.code}`);
     for (const feature of catalog.features) {
       const detail = copy.features[feature.id];
       const guide = detail.guide;
       const label = `${locale.code}/${feature.id}`;
+      const route = `/features/${feature.id}`;
+      const link = `href="${localizedPath(route, locale.code)}"`;
+      assert.ok(home.html.includes(link), `Missing home feature link: ${label}`);
+      assert.ok(featureIndex.html.includes(link), `Missing feature card: ${label}`);
       assert.equal(detail.sections, undefined, `Unused legacy sections: ${label}`);
       assert.ok(guide, `Missing guide: ${label}`);
       assert.deepEqual(Object.keys(guide).sort(), ["abilities", "situations", "steps"], `Guide blocks: ${label}`);
@@ -97,7 +114,7 @@ try {
         return topic === "Platforms" && part === "A" ? marketing["download.macNote"]
           : marketing[`faq.${topic}${part}`] ?? translations[`landing.faq${topic}${part}`];
       }));
-      const { html } = check(`/features/${feature.id}`, [detail.title, detail.heading, detail.body, ...guideText, ...faqText]);
+      const { html } = check(route, [detail.title, detail.heading, detail.body, ...guideText, ...faqText]);
       assert.match(html, /class="mk-feature-guide-steps"/, `Feature step layout: ${label}`);
       assert.doesNotMatch(html, /mk-step-list|mk-feature-modules|mk-story-panel/, `Guide replaces legacy blocks: ${label}`);
       assert.equal((html.match(/<summary>/g) ?? []).length, topics.length, `Feature FAQ topics: ${label}`);

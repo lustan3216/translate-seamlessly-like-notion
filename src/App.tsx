@@ -3,12 +3,14 @@ import { lazy, Suspense } from "react";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useMatch } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { MarketingThemeProvider } from "./components/marketing/ThemeToggle";
 import SupportChat from "./components/support/SupportChat";
 import { accountClaimPath } from "./lib/creem-app-claim.mjs";
+import { accountAppPath } from "./lib/site-config.mjs";
+import type { AccountAppLaunch } from "./lib/account-app-entry";
 import { isLiveAccountHost, sharedAccountEnabled, sharedAccountLiveAccountEnabled, sharedAccountPreviewEnabled } from "./lib/shared-account-preview";
 
 import {
@@ -35,12 +37,16 @@ const queryClient = new QueryClient();
 const SharedAccountPage = sharedAccountEnabled
   ? lazy(() => import("./pages/SharedAccountPage"))
   : null;
+const AccountAppPage = sharedAccountEnabled
+  ? lazy(() => import("./pages/AccountAppPage"))
+  : null;
 const AppClaimPage = sharedAccountLiveAccountEnabled
   ? lazy(() => import("./pages/AppClaimPage"))
   : null;
 
-const App = ({ helmetContext = {} }: { helmetContext?: object }) => (
-  <MarketingThemeProvider>
+function App({ helmetContext = {}, accountAppLaunch }: { helmetContext?: object; accountAppLaunch?: AccountAppLaunch }) {
+  const accountAppRoute = useMatch(accountAppPath);
+  return <MarketingThemeProvider forcedTheme={accountAppRoute ? accountAppLaunch?.theme : undefined}>
   <HelmetProvider context={helmetContext}>
     <QueryClientProvider client={queryClient}>
       <LanguageProvider>
@@ -68,6 +74,9 @@ const App = ({ helmetContext = {} }: { helmetContext?: object }) => (
               {SharedAccountPage && (!sharedAccountLiveAccountEnabled || isLiveAccountHost()) && (
                 <Route path="/account" element={<Suspense fallback={null}><SharedAccountPage /></Suspense>} />
               )}
+              {AccountAppPage && (!sharedAccountLiveAccountEnabled || isLiveAccountHost()) && (
+                <Route path={accountAppPath} element={<Suspense fallback={null}><AccountAppPage launch={accountAppLaunch} /></Suspense>} />
+              )}
               {AppClaimPage && isLiveAccountHost() && (
                 <Route path={accountClaimPath} element={<Suspense fallback={null}><AppClaimPage /></Suspense>} />
               )}
@@ -78,7 +87,7 @@ const App = ({ helmetContext = {} }: { helmetContext?: object }) => (
       </LanguageProvider>
     </QueryClientProvider>
   </HelmetProvider>
-  </MarketingThemeProvider>
-);
+  </MarketingThemeProvider>;
+}
 
 export default App;

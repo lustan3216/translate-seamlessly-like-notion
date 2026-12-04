@@ -1,0 +1,166 @@
+{
+  "/": {
+    "title": "App di traduzione per testi, foto e voce | AnyTranslator",
+    "description": "AnyTranslator è un’app di traduzione per iPhone e iPad. Traduci testi, foto e conversazioni ed esercitati a parlare nelle situazioni di ogni giorno."
+  },
+  "/features": {
+    "title": "Funzioni dell’app di traduzione | AnyTranslator",
+    "description": "Scopri gli strumenti di AnyTranslator per tradurre testi, foto, menu e tabelle, scrivere risposte in un’altra lingua e fare conversazione con l’IA."
+  },
+  "/features/text": {
+    "title": "Tradurre testi con il tono giusto | AnyTranslator",
+    "description": "Traduci messaggi ed e-mail e scegli tra sei toni. Se un passaggio è poco chiaro, chiedi una spiegazione della grammatica o del lessico utilizzato."
+  },
+  "/features/photos": {
+    "title": "Traduttore fotografico per cartelli | AnyTranslator",
+    "description": "Inquadra un cartello, un’etichetta o un avviso. AnyTranslator sovrappone la traduzione al testo nell’immagine così puoi leggerla sul posto."
+  },
+  "/features/voice": {
+    "title": "Traduttore vocale con sottotitoli bilingui | AnyTranslator",
+    "description": "Segui una conversazione con i sottotitoli in due lingue. AnyTranslator può leggere la risposta tradotta ad alta voce quando è il tuo turno di parlare."
+  },
+  "/features/menu": {
+    "title": "Fotografare e tradurre un menu | AnyTranslator",
+    "description": "Fotografa il menu, controlla piatti, prezzi e supplementi e prepara un ordine da mostrare al personale con i nomi originali delle pietanze."
+  },
+  "/features/document": {
+    "title": "Scansionare e tradurre documenti | AnyTranslator",
+    "description": "Fotografa più pagine, leggi la traduzione di paragrafi, elenchi e tabelle e confronta i dettagli con le immagini del documento originale."
+  },
+  "/features/keyboard": {
+    "title": "Tastiera con traduttore per iPhone e iPad | AnyTranslator",
+    "description": "Scrivi o usa la dettatura di iOS in un campo compatibile, traduci dalla tastiera e adatta il tono. Controlla il messaggio prima di inviarlo."
+  },
+  "/features/chat": {
+    "title": "Assistente IA per tradurre e conversare | AnyTranslator",
+    "description": "Fai domande su una foto, traduci un dialogo o esercitati a parlare con una voce sintetica per un viaggio, il lavoro o le situazioni quotidiane."
+  },
+  "/features/helper": {
+    "title": "Capire la grammatica delle traduzioni | AnyTranslator",
+    "description": "Chiedi spiegazioni su casi, desinenze o parole nel loro contesto. Salva le tue istruzioni per applicarle quando incontri un’altra frase."
+  },
+  "/features/widget": {
+    "title": "Widget per imparare parole e frasi | AnyTranslator",
+    "description": "Ripassa dalla schermata Home, ascolta la pronuncia e indica quali parole o frasi hai imparato e quali vuoi rivedere nel widget AnyTranslator."
+  },
+  "/use-cases": {
+    "title": "Traduzione quotidiana: esempi pratici | AnyTranslator",
+    "description": "Scopri come tradurre in viaggio, al lavoro o a casa. Trova esempi pratici per capire quando usare testo, foto o voce con la tua app di traduzione."
+  },
+  "/use-cases/travel": {
+    "title": "App di traduzione per viaggiare | AnyTranslator",
+    "description": "Traduci cartelli e avvisi, prepara una domanda alla stazione o capisci una risposta in hotel con gli strumenti di AnyTranslator per chi viaggia."
+  },
+  "/use-cases/work": {
+    "title": "Tradurre i messaggi di lavoro | AnyTranslator",
+    "description": "Comprendi un messaggio di lavoro, scegli un tono adatto all’interlocutore e prepara una risposta tradotta da controllare prima dell’invio."
+  },
+  "/use-cases/dining": {
+    "title": "Tradurre il menu al ristorante | AnyTranslator",
+    "description": "Leggi il menu in un’altra lingua, controlla ingredienti e supplementi e mostra al personale il tuo ordine con il nome originale di ogni piatto."
+  },
+  "/use-cases/study": {
+    "title": "Fare conversazione in un’altra lingua con IA | AnyTranslator",
+    "description": "Scegli una situazione di viaggio, lavoro o vita quotidiana, esercitati con la voce dell’assistente IA e ripassa le espressioni partendo dai riscontri."
+  },
+  "/use-cases/messages": {
+    "title": "Tradurre messaggi e conversazioni | AnyTranslator",
+    "description": "Comprendi i messaggi e prepara una risposta con il tono adatto. La tastiera iOS permette di tradurre nei campi di testo delle app compatibili."
+  },
+  "/use-cases/reading": {
+    "title": "Leggere documenti in un’altra lingua | AnyTranslator",
+    "description": "Leggi i passaggi tradotti, confronta i dettagli con l’originale e chiedi chiarimenti sulle parole il cui significato dipende dal contesto."
+  },
+  "/pricing": {
+    "title": "Piani e quote dell’app di traduzione | AnyTranslator",
+    "description": "Confronta le quote gratuite e i piani Standard e Voce. Scopri come vengono conteggiate le traduzioni e i minuti previsti per l’uso della voce."
+  },
+  "/download": {
+    "title": "Scaricare l’app di traduzione | AnyTranslator",
+    "description": "Scarica AnyTranslator per iPhone o iPad dall’App Store. Controlla sulla scheda quali modelli di Mac e versioni del sistema sono compatibili."
+  },
+  "/about": {
+    "title": "Informazioni sull’app di traduzione | AnyTranslator",
+    "description": "Scopri il progetto AnyTranslator e perché riunisce traduzione, spiegazioni ed esercizi di conversazione per affrontare gli scambi quotidiani."
+  },
+  "/affiliate": {
+    "title": "Programma di affiliazione del traduttore | AnyTranslator",
+    "description": "Scopri come aderire al programma di affiliazione di AnyTranslator. Leggi le condizioni, come usare il link e come vengono tracciati gli inviti."
+  },
+  "/contact": {
+    "title": "Contattare chi sviluppa il traduttore | AnyTranslator",
+    "description": "Hai una domanda, un suggerimento o una proposta di collaborazione? Scegli un argomento e prepara un messaggio per il team di AnyTranslator."
+  },
+  "/blog": {
+    "title": "Guide di traduzione e apprendimento | AnyTranslator",
+    "description": "Trova guide pratiche per tradurre menu, documenti, sottotitoli e messaggi. Usa gli esempi per esercitarti nelle conversazioni di ogni giorno."
+  },
+  "/blog/scan-and-read-documents": {
+    "title": "Guida per scansionare e tradurre documenti | AnyTranslator",
+    "description": "Fotografa le pagine in ordine e impara a leggere paragrafi, elenchi e tabelle tradotti a fianco della foto originale per verificare i dettagli."
+  },
+  "/blog/voice-translation-and-dictation": {
+    "title": "Guida: traduzione vocale e dettatura | AnyTranslator",
+    "description": "Scopri quando usare la traduzione vocale, la voce dell’assistente IA o i sottotitoli video. La guida spiega le differenze con esempi pratici."
+  },
+  "/blog/read-a-menu": {
+    "title": "Guida per leggere il menu e ordinare | AnyTranslator",
+    "description": "In Foto, scegli la modalità Organizza e poi Menu. Impara a fotografare il menu per raggruppare ingredienti, porzioni e prezzi per piatto."
+  },
+  "/blog/write-across-languages": {
+    "title": "Scrivere e tradurre in altre lingue | AnyTranslator",
+    "description": "Comprendi i casi del russo e le desinenze del tedesco, regola il tono della risposta e, se serve, chiedi all’assistente di rileggere la bozza."
+  },
+  "/blog/learn-from-translations": {
+    "title": "Imparare una lingua con le traduzioni | AnyTranslator",
+    "description": "Scegli una situazione che conosci, esercitati con l’assistente IA e ripassa le frasi che vuoi impiegare nelle conversazioni di ogni giorno."
+  },
+  "/blog/anytranslator-on-mac": {
+    "title": "Tradurre su Mac: guida | AnyTranslator",
+    "description": "Traduci testi e fai domande all’assistente IA dal Mac. Verifica nell’App Store se il tuo modello e la versione del sistema sono compatibili."
+  },
+  "/blog/ios-translation-keyboard": {
+    "title": "Configurare la tastiera di traduzione iOS | AnyTranslator",
+    "description": "Aggiungi la tastiera su iPhone o iPad. Scopri come dettare in un campo compatibile e come controllare il testo tradotto prima di inviarlo."
+  },
+  "/manifesto": {
+    "title": "Manifesto sulla traduzione quotidiana | AnyTranslator",
+    "description": "Scopri perché AnyTranslator unisce traduzione, comprensione e pratica orale per aiutarti a studiare, vivere all’estero e comunicare ogni giorno."
+  },
+  "/features/screen-translation": {
+    "title": "Tradurre lo schermo: testo e sottotitoli | AnyTranslator",
+    "description": "Leggi sottotitoli tradotti e testo visibile in Picture in Picture mentre segui un video o un sito. Confronta il risultato con il contenuto originale."
+  },
+  "/features/browser-translation": {
+    "title": "Traduci pagine web nel browser Any | AnyTranslator",
+    "description": "Traduci le pagine nel browser integrato di AnyTranslator e torna al testo originale quando vuoi. Puoi tradurre anche i sottotitoli dei video supportati."
+  },
+  "/features/table": {
+    "title": "Tradurre tabelle, orari e listini | AnyTranslator",
+    "description": "Leggi orari e prezzi organizzati in tabelle. Scorri le colonne più ampie e verifica orari, importi e unità di misura nel loro contesto."
+  },
+  "/use-cases/media": {
+    "title": "Guardare video e leggere siti con traduzione | AnyTranslator",
+    "description": "Tieni la traduzione in vista durante un video o una lettura. Confronta i sottotitoli o chiedi all’assistente IA di spiegarti una frase che non capisci."
+  },
+  "/blog/chat-language-practice": {
+    "title": "Guida per fare pratica con l’assistente IA | AnyTranslator",
+    "description": "Parti da foto ed esercizi orali per preparare conversazioni di viaggio e di lavoro. Trova esempi per iniziare ad allenarti con l’assistente IA."
+  },
+  "/blog/translate-other-apps": {
+    "title": "Guida alla traduzione in altre app | AnyTranslator",
+    "description": "Scopri come vedere i sottotitoli di un video o leggere il testo di una pagina in Picture in Picture e ritrovare i passaggi utili nella cronologia."
+  },
+  "/support": {
+    "title": "Assistenza per l’app di traduzione | AnyTranslator",
+    "description": "Ti serve aiuto con AnyTranslator? Scopri come contattarci per chiedere informazioni, segnalare un problema o inviare un suggerimento."
+  },
+  "/terms-of-service": {
+    "title": "Termini di servizio del traduttore | AnyTranslator",
+    "description": "Consulta i termini per usare AnyTranslator. La pagina illustra le condizioni di accesso all’app e al sito e quelle di acquisto degli abbonamenti."
+  },
+  "/privacy-policy": {
+    "title": "Privacy dell’app di traduzione | AnyTranslator",
+    "description": "Scopri quali dati raccoglie AnyTranslator, per quali scopi li usa, come li conserva e quali opzioni hai per chiederne la cancellazione."
+  }
+}

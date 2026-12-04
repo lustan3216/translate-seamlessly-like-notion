@@ -1,0 +1,166 @@
+{
+  "/": {
+    "title": "AI 번역 앱 | AnyTranslator",
+    "description": "AnyTranslator는 아이폰용 AI 번역 앱입니다. 메뉴를 사진으로 번역하고, 음성 번역으로 대화하고, 번역 키보드로 답장을 써 보세요."
+  },
+  "/features": {
+    "title": "번역 앱 기능 둘러보기 | AnyTranslator",
+    "description": "텍스트와 음성 번역부터 카메라 사진 번역, 문서 스캔, 번역 키보드까지 살펴보세요. 필요한 기능을 상황별로 찾을 수 있습니다."
+  },
+  "/features/text": {
+    "title": "AI 텍스트 번역과 말투 | AnyTranslator",
+    "description": "어순이 다른 문장도 뜻을 살려 번역하세요. 메시지나 이메일 답장에는 말투를 고르고, 모르는 표현이나 문법을 AI에 물을 수 있습니다."
+  },
+  "/features/photos": {
+    "title": "사진 번역과 카메라 번역 | AnyTranslator",
+    "description": "아이폰 카메라로 표지판이나 상품 라벨을 비추거나 이미 찍은 사진을 선택하세요. 원래 글자 위치에 번역을 겹쳐 보여 줍니다."
+  },
+  "/features/voice": {
+    "title": "실시간 음성 번역 | AnyTranslator",
+    "description": "대면 대화를 음성 번역해 보세요. 상황에 맞는 모드를 골라 이중 언어 자막을 읽거나 AI 음성으로 번역을 들려줄 수 있습니다."
+  },
+  "/features/menu": {
+    "title": "메뉴판 번역과 주문 | AnyTranslator",
+    "description": "외국어 메뉴판을 찍어 음식 이름, 가격과 추가 옵션을 살펴보세요. 수량을 고르고 메뉴 원문을 담은 주문을 보여 줄 수 있습니다."
+  },
+  "/features/document": {
+    "title": "문서 스캔과 번역 | AnyTranslator",
+    "description": "외국어 문서 사진을 순서대로 추가하고 문단, 목록이나 표로 정리된 결과를 읽어 보세요. 원본과 비교하고 기록을 다시 열 수 있습니다."
+  },
+  "/features/keyboard": {
+    "title": "아이폰 번역 키보드 | AnyTranslator",
+    "description": "지원되는 채팅과 이메일 입력란에서 타이핑하거나 iOS 받아쓰기를 써 보세요. 번역 키보드에서 말투와 번역을 확인한 뒤 직접 보냅니다."
+  },
+  "/features/chat": {
+    "title": "AI 번역과 대화 도우미 | AnyTranslator",
+    "description": "AI 도우미에게 사진을 묻거나 여행과 일상에 필요한 대화를 연습해 보세요. 마주 보고 이야기할 때 통역에도 쓸 수 있습니다."
+  },
+  "/features/helper": {
+    "title": "번역 문법과 표현 설명 | AnyTranslator",
+    "description": "번역한 뒤 러시아어 격이나 독일어 어미가 궁금할 때 설명을 받아 보세요. 원하는 설명 방식을 저장해 다음 문장에도 쓸 수 있습니다."
+  },
+  "/features/widget": {
+    "title": "단어 복습 위젯 | AnyTranslator",
+    "description": "아이폰 홈 화면에 복습 위젯을 추가해 외국어 단어나 문장의 발음을 들어 보세요. 외웠다고 표시하거나 나중에 복습할 수 있습니다."
+  },
+  "/use-cases": {
+    "title": "상황별 번역 앱 활용법 | AnyTranslator",
+    "description": "여행지에서 길을 묻거나 업무 메일에 답장하고 외국어 메뉴를 읽을 때, 상황에 따라 번역 앱을 활용하는 방법을 살펴보세요."
+  },
+  "/use-cases/travel": {
+    "title": "해외여행 번역과 길 묻기 | AnyTranslator",
+    "description": "역 안내판과 호텔 체크인 안내가 어렵다면 사진 번역으로 뜻을 읽어 보세요. 음성 번역으로 다음에 무엇을 해야 하는지도 물어볼 수 있습니다."
+  },
+  "/use-cases/work": {
+    "title": "업무 번역과 이메일 답장 | AnyTranslator",
+    "description": "업무 메일을 번역해 뜻을 파악하고 상대에게 맞는 말투로 답장을 준비하세요. 문서를 스캔해 문단과 표를 원본과 비교할 수도 있습니다."
+  },
+  "/use-cases/dining": {
+    "title": "식당 메뉴판 번역하기 | AnyTranslator",
+    "description": "외국 식당에서 메뉴판을 찍고 음식 이름, 가격과 추가 재료를 확인하세요. 수량을 고르고 원문이 담긴 주문을 직원에게 보여 주세요."
+  },
+  "/use-cases/study": {
+    "title": "AI로 외국어 회화 연습 | AnyTranslator",
+    "description": "여행, 일, 일상에서 하고 싶은 대화를 골라 외국어로 연습해 보세요. AI의 피드백을 보고 실제로 쓸 표현을 반복해 말할 수 있습니다."
+  },
+  "/use-cases/messages": {
+    "title": "채팅 번역과 메시지 답장 | AnyTranslator",
+    "description": "친구나 가족의 외국어 메시지를 읽고 대화에 맞는 말투로 답장을 써 보세요. 지원되는 앱에서 키보드로 번역을 확인한 뒤 보냅니다."
+  },
+  "/use-cases/reading": {
+    "title": "외국어 문서 읽기와 번역 | AnyTranslator",
+    "description": "외국어 문서를 스캔하고 문단과 표 단위로 원본을 대조해 보세요. 맥락이 궁금한 표현은 AI에 뜻이나 쓰임을 더 물을 수 있습니다."
+  },
+  "/pricing": {
+    "title": "번역 앱 요금제 비교 | AnyTranslator",
+    "description": "무료 사용량과 유료 요금제를 살펴보세요. 평소 텍스트 번역, 문서 스캔과 음성 대화를 얼마나 쓰는지에 맞춰 사용량을 비교할 수 있습니다."
+  },
+  "/download": {
+    "title": "번역 앱 다운로드 | AnyTranslator",
+    "description": "App Store에서 앱을 받아 아이폰이나 아이패드에서 텍스트와 사진, 음성을 번역해 보세요. Mac 호환 정보도 확인할 수 있습니다."
+  },
+  "/about": {
+    "title": "번역 앱 소개 | AnyTranslator",
+    "description": "텍스트, 사진, 음성 번역과 외국어 대화 연습을 한 앱에 담은 이유를 알아보세요. 제품 소개와 문의 방법을 확인할 수 있습니다."
+  },
+  "/affiliate": {
+    "title": "번역 앱 제휴 프로그램 | AnyTranslator",
+    "description": "독자에게 번역 앱을 소개한다면 제휴 프로그램을 살펴보세요. 신청 방법과 웹 구독 추천 링크, 자주 묻는 질문을 확인할 수 있습니다."
+  },
+  "/contact": {
+    "title": "번역 앱 팀에 문의 | AnyTranslator",
+    "description": "번역 앱 사용법이 궁금하거나 개선 의견과 제휴 제안이 있나요? 주제를 골라 이메일 초안을 작성하고 평소 쓰는 메일 앱에서 보내세요."
+  },
+  "/blog": {
+    "title": "번역 앱 사용 가이드 | AnyTranslator",
+    "description": "메뉴판을 사진으로 읽고, 문서를 정리하고, 번역 키보드로 답장하는 방법을 알아보세요. 음성 대화와 외국어 연습 안내도 볼 수 있습니다."
+  },
+  "/blog/scan-and-read-documents": {
+    "title": "여러 장 문서 스캔 가이드 | AnyTranslator",
+    "description": "사진 기능에서 문서를 선택하고 안내문이나 자료 사진을 순서대로 추가하세요. 정리된 문단과 목록, 표를 원본과 비교하는 방법을 안내합니다."
+  },
+  "/blog/voice-translation-and-dictation": {
+    "title": "음성 번역과 받아쓰기 | AnyTranslator",
+    "description": "대면 대화에는 음성 번역, 회화 연습에는 AI 도우미, 말로 글을 입력할 땐 iOS 받아쓰기. 상황에 맞는 기능을 안내합니다."
+  },
+  "/blog/read-a-menu": {
+    "title": "사진으로 메뉴판 번역하기 | AnyTranslator",
+    "description": "사진 기능으로 메뉴 이름과 재료, 가격을 찍으세요. 먹고 싶은 음식을 고르고 메뉴 원문이 들어간 주문을 보여 주는 법을 알아보세요."
+  },
+  "/blog/write-across-languages": {
+    "title": "외국어 글쓰기와 번역 | AnyTranslator",
+    "description": "러시아어나 독일어 원문을 번역하고 답장에 맞는 말투를 골라 보세요. 격과 어미 설명을 보거나 AI에 원문 교정을 요청할 수 있습니다."
+  },
+  "/blog/learn-from-translations": {
+    "title": "번역한 문장으로 회화 연습 | AnyTranslator",
+    "description": "번역했던 문장을 실제 대화에 써 보세요. 목표와 상황을 정해 AI와 대화하고, 피드백을 참고해 필요한 표현을 연습하는 방법을 소개합니다."
+  },
+  "/blog/anytranslator-on-mac": {
+    "title": "Mac에서 쓰는 번역 앱 | AnyTranslator",
+    "description": "호환되는 Mac에서 텍스트를 번역하거나 AI에 질문하는 방법을 소개합니다. 지원 기기와 운영체제는 App Store에서 확인하세요."
+  },
+  "/blog/ios-translation-keyboard": {
+    "title": "iOS 번역 키보드 설정 | AnyTranslator",
+    "description": "iOS에 번역 키보드를 추가하고 전체 접근을 허용하는 방법을 알아보세요. 지원 입력란에서 온라인으로 번역하고 말투를 고를 수 있습니다."
+  },
+  "/manifesto": {
+    "title": "번역 앱의 개발 철학 | AnyTranslator",
+    "description": "외국어로 생활하고 배우는 사람들을 위해 번역을 읽고, 직접 말하고, 표현을 연습하는 기능을 한곳에 모은 이유를 소개합니다."
+  },
+  "/features/screen-translation": {
+    "title": "화면 번역과 영상 자막 | AnyTranslator",
+    "description": "외국어 영상의 이중 언어 자막을 보거나 웹 화면의 글자를 번역하세요. 화면 속 화면에서 원문과 번역을 비교하고 기록을 볼 수 있습니다."
+  },
+  "/features/browser-translation": {
+    "title": "브라우저에서 웹페이지 번역 | AnyTranslator",
+    "description": "Any 브라우저에서 웹페이지를 번역하고 원문과 번역문을 전환하세요. 지원되는 동영상의 자막과 호환되는 입력란에 쓴 글도 번역할 수 있습니다."
+  },
+  "/features/table": {
+    "title": "표 번역과 가격표 읽기 | AnyTranslator",
+    "description": "외국어 시간표와 가격표를 번역해 행과 열에 맞춰 읽어 보세요. 폭이 넓은 표는 옆으로 밀며 시간, 가격과 단위를 확인할 수 있습니다."
+  },
+  "/use-cases/media": {
+    "title": "외국어 영상과 웹 번역 | AnyTranslator",
+    "description": "영상을 보거나 웹페이지를 읽는 동안 작은 창에서 자막과 글자를 번역해 보세요. 어려운 표현은 AI 도우미에게 뜻을 물을 수 있습니다."
+  },
+  "/blog/chat-language-practice": {
+    "title": "AI 도우미로 대화 연습 | AnyTranslator",
+    "description": "AI 도우미로 여행이나 업무 대화를 미리 연습하는 법을 알아보세요. 사진 속 내용을 묻거나 대면 대화의 통역에 활용할 수 있습니다."
+  },
+  "/blog/translate-other-apps": {
+    "title": "다른 앱의 화면 번역 | AnyTranslator",
+    "description": "다른 앱에서 영상의 소리는 자막으로, 웹페이지의 글자는 화면 번역으로 보세요. 작은 창에 원문과 번역을 함께 띄우는 방법을 안내합니다."
+  },
+  "/support": {
+    "title": "번역 앱 고객 지원 | AnyTranslator",
+    "description": "사진 번역, 음성 번역이나 번역 키보드 사용에 도움이 필요하신가요? 지원 페이지에서 연락 방법을 골라 이용 중인 상황을 알려 주세요."
+  },
+  "/terms-of-service": {
+    "title": "AnyTranslator 이용약관",
+    "description": "번역 앱과 웹사이트 이용 조건을 안내합니다. 서비스 이용, 구독과 결제에 관한 규칙을 비롯해 이용자의 권리와 책임을 확인할 수 있습니다."
+  },
+  "/privacy-policy": {
+    "title": "AnyTranslator 개인정보 처리방침",
+    "description": "번역 앱과 웹사이트에서 데이터를 어떻게 수집, 사용하고 보관하는지 알아보세요. 데이터 삭제와 개인정보 문의 방법을 확인할 수 있습니다."
+  }
+}

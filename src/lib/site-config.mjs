@@ -1,6 +1,9 @@
 import { marketingRoutes } from "../data/marketing-content.mjs";
 import { currentMainOnlyRoutes } from "../data/main-current.mjs";
 export const SITE_URL = "https://www.anytranslator.app";
+export const accountAppPath = "/account/app";
+// Date of the substantive, site-wide metadata and structured-data revision.
+export const SITE_LAST_MODIFIED = "2026-11-29";
 export const SITE_ROUTES = [...new Set([
   "/",
   ...marketingRoutes,
@@ -29,6 +32,7 @@ export const SITE_LOCALES = [
   { code: "vi", tag: "vi-VN", ogLocale: "vi_VN" },
   { code: "th", tag: "th-TH", ogLocale: "th_TH" },
   { code: "ru", tag: "ru-RU", ogLocale: "ru_RU" },
+  { code: "uk", tag: "uk-UA", ogLocale: "uk_UA" },
 ];
 
 export function localeForCode(code) {

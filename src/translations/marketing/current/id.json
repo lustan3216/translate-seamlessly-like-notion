@@ -5,12 +5,12 @@
     "nav.manifesto": "Yang kami yakini",
     "hero.body": "Pahami menu, lalu pesan. Terjemahkan pesan, lalu balas. Teks, foto, subtitel video, suara AI alami, dan latihan percakapan—agar bahasa asing benar-benar berguna.",
     "feature.table": "Terjemahan tabel",
-    "home.featuresTitle": "11 alat penerjemahan dan belajar, selalu siap dibawa.",
+    "home.featuresTitle": "{count} alat penerjemahan dan belajar, selalu siap dibawa.",
     "home.featuresBody": "Baca menu dan dokumen, balas pesan, latih percakapan. Semua alat yang Anda butuhkan.",
     "home.blogTitle": "Panduan praktis untuk memaksimalkan terjemahan.",
     "download.macNote": "Model Mac dan persyaratan sistem mengikuti App Store. Keyboard terjemahan, Widget belajar, dan terjemahan di aplikasi lain tersedia untuk iOS／iPadOS.",
     "features.title": "Terjemahan, percakapan, dan belajar dalam satu aplikasi.",
-    "features.body": "Pahami menu, dokumen, dan tabel. Balas pesan, ikuti video, lalu berlatih bicara bersama Asisten AI. 11 alat yang menghubungkan membaca, menulis, mendengar, dan berbicara.",
+    "features.body": "Pahami menu, dokumen, dan tabel. Balas pesan, ikuti video, lalu berlatih bicara bersama Asisten AI. {count} alat yang menghubungkan membaca, menulis, mendengar, dan berbicara.",
     "pricing.allowance": "Lihat kuota gratis di aplikasi",
     "pricing.more": "Pilih paket Standar atau Suara sesuai kebutuhan",
     "pricing.manage": "Pulihkan pembelian di aplikasi; kelola perpanjangan dan pembatalan melalui Apple. Kartu penggunaan menampilkan sisa kuota dan tanggal pembaruan.",
@@ -90,6 +90,7 @@
     "article.chat": "Pelatih bahasa saku: foto, penerjemahan lisan, dan latihan bicara",
     "article.learning": "Bawa kalimat yang dilatih ke kehidupan sehari-hari.",
     "feature.screen-translation": "Terjemahan di aplikasi lain",
+    "feature.browser-translation": "Terjemahan di peramban",
     "article.screen": "Baca subtitel dan web lintas aplikasi",
     "case.media.title": "Tonton video dan baca web, sambil tetap memahami.",
     "case.media.body": "Video tetap berjalan, halaman tetap terbuka. Bandingkan subtitel atau teks yang terlihat lewat Gambar dalam Gambar. Tanyakan kalimat yang menarik kepada Asisten AI."
@@ -132,7 +133,7 @@
           "items": [
             {
               "title": "Enam nada untuk berbagai situasi",
-              "body": "“Otomatis” mengikuti konteks, “Sopan” cocok untuk permintaan, dan “Humor” mencairkan suasana. “Surat” cocok untuk email, “Santai” untuk obrolan sehari-hari, dan “Ringkas” mempersingkat kalimat."
+              "body": "“Otomatis” mengikuti konteks, “Sopan” cocok untuk permintaan, dan “Humor” mencairkan suasana. “Formal” cocok untuk email resmi, “Santai” untuk obrolan sehari-hari, dan “Ringkas” mempersingkat kalimat."
             },
             {
               "title": "Pahami tata bahasa Rusia dan Jerman",
@@ -153,7 +154,7 @@
           "items": [
             {
               "title": "Tulis permintaan kerja",
-              "body": "Gunakan “Sopan” atau “Surat” saat meminta sesuatu kepada rekan kerja atau klien."
+              "body": "Gunakan “Sopan” atau “Formal” saat meminta sesuatu kepada rekan kerja atau klien."
             },
             {
               "title": "Balas pesan teman",
@@ -747,6 +748,78 @@
         }
       }
     },
+    "browser-translation": {
+      "title": "Peramban Any: terjemahkan sambil menjelajah.",
+      "summary": "Terjemahkan halaman web, subtitle video, dan teks yang Anda ketik di peramban bawaan AnyTranslator.",
+      "heading": "Baca, tonton, dan balas di peramban yang sama.",
+      "body": "Buka situs melalui salah satu dari 24 pintasan atau masukkan alamat web. Baca dalam bahasa pilihan Anda, ikuti subtitle video yang didukung, dan terjemahkan teks di kolom yang kompatibel. Penerjemahan mengikuti kuota paket Anda.",
+      "steps": [
+        "Halaman web: beralih antara teks asli dan terjemahan.",
+        "Subtitle video: aktifkan subtitle di pemutar yang didukung.",
+        "Kolom teks: terjemahkan draf sebelum mengirimkannya."
+      ],
+      "guide": {
+        "steps": {
+          "title": "Cara pakai",
+          "items": [
+            {
+              "title": "Buka Peramban Any",
+              "body": "Di iPhone atau iPad, buka Peramban Any dari Alat. Pilih pintasan atau masukkan alamat web."
+            },
+            {
+              "title": "Pilih bahasa untuk membaca",
+              "body": "Ketuk panah di sebelah bendera untuk memilih bahasa. Ketuk bendera untuk beralih antara teks asli dan terjemahan."
+            },
+            {
+              "title": "Aktifkan subtitle video",
+              "body": "Aktifkan subtitle di pemutar video dan tetap gunakan tampilan halaman terjemahan."
+            },
+            {
+              "title": "Terjemahkan yang Anda ketik",
+              "body": "Ketik di kolom yang didukung dan ketuk tombol Terjemahkan di atas papan ketik. Ketuk lagi untuk mengembalikan teks asli."
+            }
+          ]
+        },
+        "abilities": {
+          "title": "Yang bisa dilakukan",
+          "items": [
+            {
+              "title": "24 pintasan situs web",
+              "body": "Buka situs seperti Wikipedia, Reddit, dan BBC News dari halaman awal."
+            },
+            {
+              "title": "Terjemahan halaman web",
+              "body": "Baca terjemahan langsung di halaman, lalu kembali ke teks asli jika perlu."
+            },
+            {
+              "title": "Subtitle video",
+              "body": "Terjemahkan subtitle yang tersedia pada video yang didukung, termasuk di YouTube dan TED."
+            },
+            {
+              "title": "Terjemahan di kolom teks",
+              "body": "Terjemahkan draf di kolom yang kompatibel pada situs web dan periksa sebelum mengirimkannya."
+            }
+          ]
+        },
+        "situations": {
+          "title": "Kapan dipakai",
+          "items": [
+            {
+              "title": "Baca artikel dari luar negeri",
+              "body": "Buka artikel lalu kembali ke teks asli untuk memeriksa kutipan atau kata."
+            },
+            {
+              "title": "Ikuti ceramah atau tutorial",
+              "body": "Aktifkan subtitle dan baca terjemahannya sambil menonton."
+            },
+            {
+              "title": "Tulis komentar atau balasan",
+              "body": "Tulis draf dalam bahasa Anda, lalu terjemahkan di kolom yang sama sebelum mengirimnya."
+            }
+          ]
+        }
+      }
+    },
     "screen-translation": {
       "title": "Terjemahan layar, pahami subtitel dan teks.",
       "summary": "Tetap di video atau web yang sedang dibuka. Baca subtitel dan teks layar melalui Gambar dalam Gambar, bandingkan teks asli, lalu buka ungkapan berguna dari riwayat.",
@@ -865,7 +938,7 @@
     "menu.tip": "Baca hidangan dan harga, pilih jumlah, ukuran, atau tambahan yang tersedia, lalu tambahkan catatan. Buka pesanan asli untuk memperlihatkan hidangan, opsi, dan jumlah kepada staf.",
     "menu.limit": "Harga yang diketahui dijumlahkan per mata uang; harga yang tidak jelas tidak menghasilkan total pasti. Pastikan bahan, alergen, dan cara memasak langsung kepada staf sebelum menampilkan pesanan.",
     "work.intro": "Terjemahkan Rusia atau Jerman untuk memahami, lalu pilih nada balasan. Helper menjelaskan kasus dan akhiran; minta koreksi kalimat asli secara jelas kepada Asisten AI.",
-    "work.tip": "Sesuaikan dengan penerima: Sopan untuk permintaan kerja, Surat untuk email, Teman untuk orang dekat. Pahami kalimat sulit lewat Helper, lalu sertakan konteks untuk membandingkan balasan dengan Asisten AI.",
+    "work.tip": "Sesuaikan dengan penerima: Sopan untuk permintaan kerja, Formal untuk email resmi, Teman untuk orang dekat. Pahami kalimat sulit lewat Helper, lalu sertakan konteks untuk membandingkan balasan dengan Asisten AI.",
     "work.limit": "Nada Otomatis mempertahankan teks yang seluruhnya sudah dalam bahasa tujuan. Untuk memperbaiki kasus, akhiran, atau tata bahasa, pahami alasannya dengan Helper dan minta koreksi secara jelas kepada Asisten AI.",
     "mac.intro": "Terjemahkan teks dan tanyakan kepada AI di Mac juga. Periksa dukungan model dan sistem Anda di App Store terlebih dahulu.",
     "mac.tip": "Setelah mengunduh, gunakan terjemahan teks dan Asisten AI; pada halaman Foto, pilih file gambar atau tempelkan gambar. Lihat model yang kompatibel dan syarat sistem di halaman toko perangkat tersebut.",
@@ -920,6 +993,78 @@
     "freeAccess": "Coba gratis"
   },
   "extras": {
+    "hardLanguages": {
+      "eyebrow": "Seluk-beluk bahasa",
+      "title": "Tata bahasa boleh rumit.\nTerjemahannya tetap alami.",
+      "body": "Kasus dalam bahasa Rusia, bentuk hormat dalam bahasa Korea, bentuk dual dalam bahasa Arab, dan perubahan bentuk kata dalam bahasa Finlandia. AnyTranslator mengungkapkan kembali maksudnya dengan cara yang wajar dalam tiap bahasa.",
+      "sourceLabel": "Teks asli",
+      "literalLabel": "Kata demi kata",
+      "naturalLabel": "AnyTranslator",
+      "whyLabel": "Apa yang sulit?",
+      "note": "Contoh ini adalah hasil terjemahan teks AnyTranslator (pengujian pada November 2026).",
+      "examples": [
+        {
+          "id": "ru",
+          "lang": "ru",
+          "dir": "ltr",
+          "language": "Rusia",
+          "topic": "Kasus dan aspek verba",
+          "source": "Saya tidak punya waktu sekarang, saya akan menelepon Anda kembali dalam lima menit.",
+          "literal": "Я сейчас не имею время, после пять минута звоню тебе.",
+          "natural": "У меня сейчас нет времени, я перезвоню вам через пять минут.",
+          "highlights": [
+            "нет времени",
+            "перезвоню",
+            "пять минут"
+          ],
+          "why": "Setelah нет (“tidak ada”), kata benda memakai kasus genitif. Setelah angka 5, bentuknya genitif jamak. “Menelepon kembali” cukup dengan satu verba beraspek perfektif."
+        },
+        {
+          "id": "ko",
+          "lang": "ko",
+          "dir": "ltr",
+          "language": "Korea",
+          "topic": "Bentuk hormat",
+          "source": "Nenek, apakah Anda sudah makan?",
+          "literal": "할머니, 당신은 밥을 먹었어요?",
+          "natural": "할머니, 식사하셨어요?",
+          "highlights": [
+            "식사하셨어요"
+          ],
+          "why": "Saat berbicara kepada orang yang lebih tua, sapaan 당신 dihindari. Untuk mengatakan “makan” dengan sopan, gunakan ungkapan dengan 식사 dan tambahkan penanda hormat -시- pada kata kerja."
+        },
+        {
+          "id": "ar",
+          "lang": "ar",
+          "dir": "rtl",
+          "language": "Arab",
+          "topic": "Bentuk dual dan gender gramatikal",
+          "source": "Saya memiliki dua orang putri, mereka berdua adalah dokter.",
+          "literal": "عندي اثنان بنات، هم كلهم أطباء.",
+          "natural": "لدي ابنتان، كلتاهما طبيبتان.",
+          "highlights": [
+            "ابنتان",
+            "كلتاهما",
+            "طبيبتان"
+          ],
+          "why": "Kata “putri” memakai bentuk dual yang sudah menyatakan jumlah dua. “Keduanya” dan “dokter” juga memakai bentuk dual feminin."
+        },
+        {
+          "id": "fi",
+          "lang": "fi",
+          "dir": "ltr",
+          "language": "Finlandia",
+          "topic": "Perubahan bentuk menurut kasus",
+          "source": "Kunci saya ketinggalan di mobil.",
+          "literal": "Minä unohdin avaimet autossa.",
+          "natural": "Avaimeni jäivät autoon.",
+          "highlights": [
+            "autoon"
+          ],
+          "why": "Untuk menyebut tempat barang tertinggal, bahasa Finlandia memakai bentuk yang berarti “masuk ke dalam” (autoon). Bentuk autossa menunjukkan posisi di dalam."
+        }
+      ]
+    },
     "homeScenarios": [
       {
         "id": "travel-and-dining",

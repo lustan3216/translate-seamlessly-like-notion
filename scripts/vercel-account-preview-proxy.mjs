@@ -2,18 +2,20 @@ import { isIP } from "node:net";
 
 const liveWorker = "https://cloudflare.anytranslator.app";
 const liveAccountHost = "account.anytranslator.app";
+const devAccountHost = "account-dev.anytranslator.app";
+const liveMarketingHost = "www.anytranslator.app";
 const billingCatalog = "billing/catalog";
 const guestResend = "billing/guest-resend";
 const guestStatus = "billing/guest-status";
 const guestPostRoutes = new Set(["billing/guest-checkout", guestResend]);
 const subscriptionWrites = new Set(["billing/change-plan", "billing/cancel-pending-change", "billing/cancel", "billing/resume"]);
 const billingAccountPosts = new Set(["billing/checkout", ...subscriptionWrites]);
-const livePostRoutes = new Set(["email-access", "email-access/request"]);
 const getRoutes = new Set([billingCatalog, guestStatus, "session", "billing/status"]);
 const postRoutes = new Set([
   "passkeys/register/options", "passkeys/register/verify",
   "passkeys/login/options", "passkeys/login/verify",
   "pair/preview", "pair/approve", "logout", "delete",
+  "email-access", "email-access/request", "email-access/verify",
   "billing/portal", "billing/app-link", ...billingAccountPosts, ...guestPostRoutes,
 ]);
 const prefix = "/api/account/";
@@ -53,7 +55,7 @@ function reply(res, status, error) {
   res.end(JSON.stringify({ error }));
 }
 
-async function proxy(req, res, { vercelEnvironment, host, token, backend, functionPath, publicBilling = false }) {
+async function proxy(req, res, { vercelEnvironment, host, token, backend, functionPath, live = false, publicBilling = false, marketingOrigin }) {
   res.setHeader("Content-Type", "application/json; charset=utf-8");
   res.setHeader("Cache-Control", "private, no-store");
   res.setHeader("X-Content-Type-Options", "nosniff");
@@ -71,24 +73,44 @@ async function proxy(req, res, { vercelEnvironment, host, token, backend, functi
   const { route, search } = destination;
   const publicRoute = route === billingCatalog || route === guestStatus || guestPostRoutes.has(route);
   if (publicBilling && !publicRoute) return reply(res, 404, "not_found");
-  const canPost = postRoutes.has(route) || (vercelEnvironment === "production" && livePostRoutes.has(route));
-  const method = getRoutes.has(route) ? "GET" : canPost ? "POST" : null;
+  const method = getRoutes.has(route) ? "GET" : postRoutes.has(route) ? "POST" : null;
   if (!method) return reply(res, 404, "not_found");
-  if (req.method !== method) {
-    res.setHeader("Allow", method);
-    return reply(res, 405, "method_not_allowed");
-  }
 
   const origin = `https://${host}`;
   const { origin: requestOrigin, "sec-fetch-site": fetchSite } = req.headers;
-  if ((requestOrigin !== undefined && requestOrigin !== origin)
-    || (fetchSite !== undefined && fetchSite !== "same-origin") || (method === "POST" && requestOrigin !== origin)) {
+  const marketingRoute = marketingOrigin && (route === "session" || route === "logout");
+  const fromMarketing = marketingRoute && requestOrigin === marketingOrigin && fetchSite === "same-site";
+  const preflight = fromMarketing && route === "logout" && req.method === "OPTIONS";
+  if (marketingRoute) res.setHeader("Vary", "Origin");
+  if (req.method !== method && !preflight) {
+    res.setHeader("Allow", method);
+    return reply(res, 405, "method_not_allowed");
+  }
+  if (!fromMarketing && ((requestOrigin !== undefined && requestOrigin !== origin)
+    || (fetchSite !== undefined && fetchSite !== "same-origin") || (method === "POST" && requestOrigin !== origin))) {
     return reply(res, 403, "invalid_preview_request");
+  }
+  if (preflight) {
+    const requestedHeaders = req.headers["access-control-request-headers"];
+    if (req.headers["access-control-request-method"] !== "POST"
+      || (requestedHeaders !== undefined && (typeof requestedHeaders !== "string" || requestedHeaders.toLowerCase() !== "content-type"))) {
+      return reply(res, 403, "invalid_preview_request");
+    }
+  }
+  if (fromMarketing) {
+    res.setHeader("Access-Control-Allow-Origin", marketingOrigin);
+    res.setHeader("Access-Control-Allow-Credentials", "true");
+  }
+  if (preflight) {
+    res.setHeader("Access-Control-Allow-Methods", "POST");
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    res.statusCode = 204;
+    return res.end();
   }
 
   const headers = { Accept: jsonType, Origin: publicBilling ? `https://${liveAccountHost}` : origin, "X-AT-Account-Proxy-Token": token };
   const visitorIp = req.headers["x-vercel-forwarded-for"];
-  if (vercelEnvironment === "production" && typeof visitorIp === "string" && isIP(visitorIp)) {
+  if (live && typeof visitorIp === "string" && isIP(visitorIp)) {
     headers["X-AT-Account-Client-IP"] = visitorIp;
   }
   const forwardCookies = !publicRoute;
@@ -145,12 +167,25 @@ async function proxy(req, res, { vercelEnvironment, host, token, backend, functi
   }
 }
 
-export default function previewAccountProxy(req, res) {
-  const { VERCEL_URL: host, SHARED_ACCOUNT_PROXY_TOKEN: token, SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN: backend } = process.env;
+function previewWorkerProxy(req, res, { vercelEnvironment, host, functionPath }) {
+  const { SHARED_ACCOUNT_PROXY_TOKEN: token, SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN: backend } = process.env;
   return proxy(req, res, {
+    vercelEnvironment, host, functionPath, token, backend: isPreviewWorkerOrigin(backend) ? backend : undefined,
+  });
+}
+
+export default function previewAccountProxy(req, res) {
+  const host = process.env.VERCEL_URL;
+  return previewWorkerProxy(req, res, {
     vercelEnvironment: "preview",
     host: /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.vercel\.app$/.test(host ?? "") ? host : null,
-    token, backend: isPreviewWorkerOrigin(backend) ? backend : undefined, functionPath: "/api/account-preview",
+    functionPath: "/api/account-preview",
+  });
+}
+
+export function devAccountProxy(req, res) {
+  return previewWorkerProxy(req, res, {
+    vercelEnvironment: "production", host: devAccountHost, functionPath: "/api/account-dev",
   });
 }
 
@@ -158,14 +193,14 @@ export function liveAccountProxy(req, res) {
   return proxy(req, res, {
     vercelEnvironment: "production", host: liveAccountHost,
     token: process.env.SHARED_ACCOUNT_LIVE_PROXY_TOKEN, backend: liveWorker,
-    functionPath: "/api/account-live",
+    functionPath: "/api/account-live", live: true, marketingOrigin: `https://${liveMarketingHost}`,
   });
 }
 
 export function liveCatalogProxy(req, res) {
   return proxy(req, res, {
-    vercelEnvironment: "production", host: "www.anytranslator.app",
+    vercelEnvironment: "production", host: liveMarketingHost,
     token: process.env.SHARED_ACCOUNT_LIVE_PROXY_TOKEN, backend: liveWorker,
-    functionPath: "/api/account-catalog", publicBilling: true,
+    functionPath: "/api/account-catalog", live: true, publicBilling: true,
   });
 }

@@ -1,0 +1,166 @@
+{
+  "/": {
+    "title": "AI 翻译软件 | AnyTranslator",
+    "description": "iPhone 上用 AnyTranslator 翻译文字、照片和语音对话。看菜单时可以拍照，回消息时可用翻译键盘，看外语视频还能对照字幕。"
+  },
+  "/features": {
+    "title": "翻译软件功能一览 | AnyTranslator",
+    "description": "从文字和语音翻译，到拍照看菜单、扫描文档和用键盘回消息，了解 AnyTranslator 怎么帮你读懂外语、写出回复和练习对话。"
+  },
+  "/features/text": {
+    "title": "AI 文本翻译与语气 | AnyTranslator",
+    "description": "用 AnyTranslator 翻译文本，理解复杂句子和不同语序。回复聊天消息或邮件时可以切换语气，遇到不懂的语法再请 AI 说明。"
+  },
+  "/features/photos": {
+    "title": "拍照翻译与图片翻译 | AnyTranslator",
+    "description": "在 iPhone 上把镜头对准路牌、标签或公告，也可导入现有图片。AnyTranslator 将译文显示在原图文字上，方便对照位置和上下文。"
+  },
+  "/features/voice": {
+    "title": "实时语音与对话翻译 | AnyTranslator",
+    "description": "面对面交流时，用 AnyTranslator 看双语字幕、听对方说话，或让 AI 读出译文。按场合选择语音翻译模式，结束后可回看对话记录。"
+  },
+  "/features/menu": {
+    "title": "菜单拍照翻译与点餐 | AnyTranslator",
+    "description": "拍下外语菜单，让 AnyTranslator 整理菜名、价格和配料选项。选好份数和备注后，给店员看保留了菜单原文的点餐清单。"
+  },
+  "/features/document": {
+    "title": "文档扫描与翻译 | AnyTranslator",
+    "description": "按先后顺序拍摄或导入外语文档照片，在 AnyTranslator 中逐页阅读整理好的段落、列表和表格，对照原图，也可从历史记录找回结果。"
+  },
+  "/features/keyboard": {
+    "title": "iPhone 翻译键盘 | AnyTranslator",
+    "description": "用 AnyTranslator 的翻译键盘，在 iPhone 支持的聊天或邮件输入框里打字或听写，选择目标语言和语气，确认译文后再自己发送。"
+  },
+  "/features/chat": {
+    "title": "AI 翻译与对话助手 | AnyTranslator",
+    "description": "用 AnyTranslator 的 AI 助手看懂图片、练习外语对话，也可在现场交流时辅助口译。遇到不明白的表达，继续追问用法或示范发音。"
+  },
+  "/features/helper": {
+    "title": "翻译语法及用法讲解 | AnyTranslator",
+    "description": "译完俄语、德语等句子后，可以请 AnyTranslator 讲解格的变化、词尾和表达习惯。保存常用的说明要求，下次翻译时可继续使用。"
+  },
+  "/features/widget": {
+    "title": "单词复习小组件 | AnyTranslator",
+    "description": "将 AnyTranslator 的语言学习小组件添加到 iPhone 主屏幕，看看单词与实用句子，听发音并标记已记住，或安排之后再复习。"
+  },
+  "/use-cases": {
+    "title": "跨语言翻译应用场景 | AnyTranslator",
+    "description": "出国问路、工作回邮件、餐厅点菜或练外语时，可以怎么使用翻译软件？看看 AnyTranslator 在这些实际场景中的操作方法。"
+  },
+  "/use-cases/travel": {
+    "title": "旅行翻译与问路 | AnyTranslator",
+    "description": "出国碰到看不懂的车站指示，或不知道怎么问酒店入住手续？用 AnyTranslator 拍照翻译指示牌，也能通过语音翻译询问下一步。"
+  },
+  "/use-cases/work": {
+    "title": "工作翻译与外语回信 | AnyTranslator",
+    "description": "用 AnyTranslator 读懂外语消息和工作邮件，按对象选语气，再拟好回复。遇到包含段落或表格的文件，也能逐页扫描来对照阅读。"
+  },
+  "/use-cases/dining": {
+    "title": "餐厅菜单翻译与点菜 | AnyTranslator",
+    "description": "在外用餐时，用 AnyTranslator 拍摄菜单，查看菜名、价格和加料选项。定好份数后把保留菜单原文的清单给店员，方便核对菜品。"
+  },
+  "/use-cases/study": {
+    "title": "跟 AI 练习外语口语 | AnyTranslator",
+    "description": "用 AnyTranslator 设定旅行、工作或日常交流的目标，和 AI 开口练习。看完反馈后再试一次，把练过的说法带到实际对话里。"
+  },
+  "/use-cases/messages": {
+    "title": "聊天与消息回复翻译 | AnyTranslator",
+    "description": "先看懂朋友或家人的外语消息，再选符合对话的说法。用 AnyTranslator 的翻译键盘在支持的输入框里检查译文，满意后再发送。"
+  },
+  "/use-cases/reading": {
+    "title": "外语文档与段落阅读 | AnyTranslator",
+    "description": "用 AnyTranslator 扫描外语文档，逐页阅读段落、列表和表格，随时对照译文和原图。读到难理解的表达，还能请 AI 说明背景和用法。"
+  },
+  "/pricing": {
+    "title": "翻译软件套餐与用量 | AnyTranslator",
+    "description": "查看 AnyTranslator 的免费用量和付费方案说明，根据平时文字、语音翻译或文档扫描的需要，比较各个方案的功能和使用额度。"
+  },
+  "/download": {
+    "title": "下载 iPhone 翻译软件 | AnyTranslator",
+    "description": "在 App Store 获取 AnyTranslator，用 iPhone 或 iPad 翻译文字、语音和图片，也可以查看 Mac 的下载选项和兼容条件。"
+  },
+  "/about": {
+    "title": "关于翻译软件和品牌 | AnyTranslator",
+    "description": "了解 AnyTranslator 如何把文字、语音、拍照翻译和外语练习放在一起，方便在不同语言的环境里交流，也可查看产品功能与联系渠道。"
+  },
+  "/affiliate": {
+    "title": "翻译软件推荐合作 | AnyTranslator",
+    "description": "了解 AnyTranslator 的推荐合作、申请方法及常见问题。如果你会向读者介绍翻译软件，可以查看专属链接如何记录官网订阅推荐。"
+  },
+  "/contact": {
+    "title": "联系翻译软件团队 | AnyTranslator",
+    "description": "对 AnyTranslator 的功能有疑问、想反馈建议或洽谈合作？选好要联系的主题就能准备邮件草稿，再用自己的邮件应用发送。"
+  },
+  "/blog": {
+    "title": "翻译软件使用指南 | AnyTranslator",
+    "description": "阅读 AnyTranslator 的使用指南，了解怎样拍照翻译菜单、扫描文档、用键盘回消息，也可查看语音翻译和外语对话练习示例。"
+  },
+  "/blog/scan-and-read-documents": {
+    "title": "多页文档扫描翻译指南 | AnyTranslator",
+    "description": "在 AnyTranslator 的照片功能选整理文档，按顺序加入公告、传单或文件照片。整理好的段落、列表和表格可随时与原图对照。"
+  },
+  "/blog/voice-translation-and-dictation": {
+    "title": "语音翻译与听写指南 | AnyTranslator",
+    "description": "比较 AnyTranslator 的语音翻译、AI 助手语音和 iOS 听写。面对面交谈、练习口语、输入文字或看视频时，分别选适合的功能。"
+  },
+  "/blog/read-a-menu": {
+    "title": "拍照翻译菜单教程 | AnyTranslator",
+    "description": "在 AnyTranslator 的照片功能选整理菜单，清楚拍下菜名、食材和价格。按份数选好想点的菜，用保留菜单原文的清单和店员确认。"
+  },
+  "/blog/write-across-languages": {
+    "title": "外语写作与语法翻译 | AnyTranslator",
+    "description": "先翻译俄语或德语确认原意，再选择适合的回复语气。用 AnyTranslator 查看格和词尾的解释，需要检查原句时可请 AI 助手校对。"
+  },
+  "/blog/learn-from-translations": {
+    "title": "用 AI 翻译练习外语 | AnyTranslator",
+    "description": "把 AnyTranslator 翻过的句子用到下一次外语对话。选好情景和想练的目标，再和 AI 开口交流，根据反馈反复练习有用的说法。"
+  },
+  "/blog/anytranslator-on-mac": {
+    "title": "Mac 翻译软件指南 | AnyTranslator",
+    "description": "了解怎样在兼容的 Mac 上用 AnyTranslator 翻译文字或向 AI 提问。下载之前可在 App Store 查看支持的机型和系统版本。"
+  },
+  "/blog/ios-translation-keyboard": {
+    "title": "iPhone 翻译键盘设置 | AnyTranslator",
+    "description": "按指南在 iOS 添加 AnyTranslator 键盘并启用完全访问，以便在线翻译。在支持的输入框内打字或用系统听写，调整语气后检查译文。"
+  },
+  "/manifesto": {
+    "title": "翻译软件设计理念 | AnyTranslator",
+    "description": "阅读 AnyTranslator 的产品理念，了解我们如何将理解、表达和练习放到一处，帮助身处国外、正在旅行或学习外语的人继续做想做的事。"
+  },
+  "/features/screen-translation": {
+    "title": "屏幕翻译与视频字幕 | AnyTranslator",
+    "description": "用 AnyTranslator 的画中画查看外语视频的双语字幕，或对照网页和应用中看得见的文字。需要复查的句子可以稍后从翻译历史中找到。"
+  },
+  "/features/browser-translation": {
+    "title": "网页翻译：Any 浏览器 | AnyTranslator",
+    "description": "用 Any 浏览器翻译网页，在原文和译文之间切换。也能翻译受支持视频已有的字幕，或在兼容的输入框里先翻译草稿，确认后再发送。"
+  },
+  "/features/table": {
+    "title": "表格翻译与价格阅读 | AnyTranslator",
+    "description": "在原有的行和列中看懂时间、价格和单位。用 AnyTranslator 翻译外语时刻表与价目表，宽表可横向滚动，一边看译文一边核对原表。"
+  },
+  "/use-cases/media": {
+    "title": "外语视频与网页翻译 | AnyTranslator",
+    "description": "看视频或读网页时，用 AnyTranslator 的画中画对照字幕与屏幕上的文字。遇到读不懂的句子，还可以请 AI 助手讲解意思和用法。"
+  },
+  "/blog/chat-language-practice": {
+    "title": "用 AI 助手练习对话 | AnyTranslator",
+    "description": "了解如何用 AnyTranslator 的 AI 助手理解照片、辅助现场口译，或预演旅行和工作对话。选一个实际情景，就可以开始练习。"
+  },
+  "/blog/translate-other-apps": {
+    "title": "跨应用翻译操作指南 | AnyTranslator",
+    "description": "在其他应用看外语视频或网页时，用 AnyTranslator 的视频字幕翻译声音、用屏幕文字翻译可见内容，再通过画中画对照原文与译文。"
+  },
+  "/support": {
+    "title": "翻译软件使用支持 | AnyTranslator",
+    "description": "需要 AnyTranslator 的使用帮助，或想反馈拍照、语音和键盘翻译遇到的问题？从支持页面选择联系方式，告诉我们你的使用情况。"
+  },
+  "/terms-of-service": {
+    "title": "AnyTranslator 服务条款",
+    "description": "阅读 AnyTranslator 翻译软件及网站的服务条款，了解使用服务需遵守的规则、各渠道的订阅和付款规则，以及相关的权利与责任。"
+  },
+  "/privacy-policy": {
+    "title": "AnyTranslator 隐私政策",
+    "description": "了解 AnyTranslator 及网站如何收集、使用和存储数据，以及你如何管理或删除数据。隐私政策也提供了有关个人信息问题的联系方式。"
+  }
+}

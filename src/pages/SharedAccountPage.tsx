@@ -1,52 +1,206 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { Helmet } from "react-helmet-async";
 import { useLocation, useNavigate } from "react-router-dom";
-import MarketingShell, { useMarketing } from "@/components/marketing/MarketingShell";
+import HugeIcon from "@/components/HugeIcon";
+import MarketingShell, { marketingCopy, useMarketing } from "@/components/marketing/MarketingShell";
+import { track } from "@/lib/analytics";
 import {
-  accountRequest, AccountRequestError, clearStoredCheckoutAttempt, isAccountCheckoutReturn, type AccountBilling,
+  accountRequest, AccountRequestError, clearStoredCheckoutAttempt, isAccountCheckoutReturn, passkeyRegistrationBody,
+  useAccountSession, type AccountBilling, type SharedAccount as Account,
 } from "@/lib/shared-account-client";
 import { createPasskey, getPasskey, type LoginOptions, type RegistrationOptions } from "@/lib/passkeys";
 import { sharedAccountCopy } from "@/translations/marketing/shared-account";
+import { subscriptionCopy } from "@/translations/marketing/shared-account-subscription";
 import { isLiveAccountHost, sharedAccountLiveAccountEnabled, sharedAccountPreviewEnabled, useCreemOffer } from "@/lib/shared-account-preview";
 import { accountDeliveryCopy } from "@/translations/marketing/shared-account-delivery";
+import { emailCodeCopy } from "@/translations/marketing/shared-account-email-code";
 import { guestCheckoutCopy } from "@/translations/marketing/shared-account-guest";
 import appClaimCopy from "@/translations/marketing/app-claim.json";
 import creemCopy from "@/translations/marketing/creem-preview.json";
 import BillingReturnPage from "./BillingReturnPage";
-import AccountSubscription from "./AccountSubscription";
+import AccountSubscription, { AccountSettingsGroup, AccountSettingsRowContent } from "./AccountSubscription";
+import {
+  AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import "./SharedAccountPage.css";
 
-type Account = { id: string; display_name: string };
 type Pairing = { confirmation_code: string; expires_at_ms: number };
 type EmailAccessResult = { account: Account } | {
   error: "creem_web_link_unavailable" | "creem_web_account_conflict" | "request_failed";
 };
 
-function AccountSection({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+function AccountSection({ id, title, children, plain = false, connect = false }: {
+  id: string; title: string; children: ReactNode; plain?: boolean; connect?: boolean;
+}) {
   return (
-    <section className="mk-account-section" aria-labelledby={id}>
-      <h2 id={id} tabIndex={id === "delete" ? -1 : undefined}>{title}</h2>
+    <section className={`mk-account-section${plain ? "" : " mk-price-card mk-price-pro"}${connect ? " mk-account-connect" : ""}`}
+      aria-labelledby={id}>
+      <h2 id={id} className={plain ? "mk-account-settings-title" : undefined}>{title}</h2>
       {children}
     </section>
   );
 }
 
-function EmailAccessForm({
-  copy, disabled, onRequest,
-}: { copy: (typeof guestCheckoutCopy)[keyof typeof guestCheckoutCopy]; disabled: boolean; onRequest: (address: string) => void }) {
-  function submit(event: FormEvent<HTMLFormElement>) {
+function AppDeliverySteps({ title, steps, badge }: { title: string; steps: readonly string[]; badge?: string }) {
+  return (
+    <div className="mk-account-settings-instructions">
+      <HugeIcon name="link-01" className="mk-account-settings-icon" />
+      <div>
+        <div className="mk-account-settings-instructions-heading">
+          <h3>{title}</h3>
+          {badge && <span className="mk-account-settings-badge">{badge}</span>}
+        </div>
+        <ol>{steps.map((step) => <li key={step}>{step}</li>)}</ol>
+      </div>
+    </div>
+  );
+}
+
+const emailResendCooldownMs = 5 * 60_000;
+
+function secondsUntil(deadline: number) {
+  return Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+}
+
+function EmailAccessForm({ locale, disabled, run, onAuthenticated, signIn = false }: {
+  locale: keyof typeof emailCodeCopy;
+  disabled: boolean;
+  run: (action: () => Promise<void>) => Promise<void>;
+  onAuthenticated: (account: Account) => void;
+  signIn?: boolean;
+}) {
+  const copy = emailCodeCopy[locale];
+  const fieldId = useId();
+  const field = useRef<HTMLInputElement>(null);
+  const focusField = useRef(false);
+  const [resendDeadlines] = useState(() => new Map<string, number>());
+  const [challenge, setChallenge] = useState<{ address: string; resendAt: number }>();
+  const [remaining, setRemaining] = useState(0);
+  const [code, setCode] = useState("");
+  const [invalid, setInvalid] = useState(false);
+  const resendAt = challenge?.resendAt;
+
+  useEffect(() => {
+    if (resendAt === undefined) return;
+    const remainingSeconds = secondsUntil(resendAt);
+    setRemaining(remainingSeconds);
+    if (!remainingSeconds) return;
+    const interval = window.setInterval(() => {
+      const seconds = secondsUntil(resendAt);
+      setRemaining(seconds);
+      if (!seconds) window.clearInterval(interval);
+    }, 1000);
+    return () => window.clearInterval(interval);
+  }, [resendAt]);
+
+  useEffect(() => {
+    if (!focusField.current) return;
+    focusField.current = false;
+    field.current?.focus();
+  }, [challenge]);
+
+  function requestCode(address: string) {
+    if (disabled) return;
+    const key = address.toLowerCase();
+    function showChallenge(deadline: number) {
+      focusField.current = true;
+      setChallenge({ address, resendAt: deadline });
+      setRemaining(secondsUntil(deadline));
+      setCode("");
+      setInvalid(false);
+    }
+
+    const existing = resendDeadlines.get(key);
+    if (existing && secondsUntil(existing)) {
+      if (!challenge) showChallenge(existing);
+      return;
+    }
+    return run(async () => {
+      const result = await accountRequest<{ accepted: boolean }>("/email-access/request", { email: address, locale });
+      if (result?.accepted !== true) throw new Error("request_failed");
+      const deadline = Date.now() + emailResendCooldownMs;
+      resendDeadlines.set(key, deadline);
+      showChallenge(deadline);
+    });
+  }
+
+  function submitEmail(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const address = new FormData(event.currentTarget).get("email");
-    if (typeof address === "string" && address.trim()) onRequest(address.trim());
+    if (typeof address === "string" && address.trim()) return requestCode(address.trim());
+  }
+
+  function submitCode(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (disabled || !challenge || !/^[0-9]{6}$/.test(code)) return;
+    setInvalid(false);
+    return run(async () => {
+      try {
+        const { account } = await accountRequest<{ account: Account }>("/email-access/verify", { email: challenge.address, code });
+        if (!account?.id) throw new Error("request_failed");
+        track("login", { method: "email_code" });
+        onAuthenticated(account);
+      } catch (failure) {
+        if (failure instanceof AccountRequestError && ["creem_web_code_invalid", "creem_web_account_conflict"].includes(failure.message)) {
+          setInvalid(true);
+          return;
+        }
+        throw failure;
+      }
+    });
+  }
+
+  function updateCode(value: string) {
+    setCode(value.replace(/[^0-9]/g, "").slice(0, 6));
+    setInvalid(false);
+  }
+
+  if (challenge) {
+    const domain = challenge.address.slice(challenge.address.lastIndexOf("@"));
+    const masked = `${challenge.address[0]}•••${domain}`;
+    const [sentPrefix, sentSuffix] = copy.codeSent.split("{email}");
+    const countdown = `${Math.floor(remaining / 60)}:${String(remaining % 60).padStart(2, "0")}`;
+    return (
+      <form className="mk-account-email-code" onSubmit={submitCode}>
+        <p role="status" className="mk-small">{sentPrefix}<bdi dir="ltr">{masked}</bdi>{sentSuffix}</p>
+        <div className="mk-field">
+          <label htmlFor={fieldId}>{copy.codeLabel}</label>
+          <input ref={field} id={fieldId} name="code" type="text" inputMode="numeric" autoComplete="one-time-code"
+            maxLength={6} pattern="[0-9]{6}" required dir="ltr" value={code} readOnly={disabled}
+            aria-invalid={invalid || undefined} aria-describedby={invalid ? `${fieldId}-error` : undefined}
+            onChange={(event) => updateCode(event.currentTarget.value)}
+            onPaste={(event) => {
+              if (disabled) return;
+              event.preventDefault();
+              updateCode(event.clipboardData.getData("text"));
+            }} />
+          {invalid && <p role="alert" className="mk-error" id={`${fieldId}-error`}>{copy.invalidCode}</p>}
+        </div>
+        <button className="mk-button" type="submit" disabled={disabled || code.length !== 6}>{copy.signIn}</button>
+        <button className="mk-text-link" type="button" disabled={disabled || remaining > 0}
+          onClick={() => requestCode(challenge.address)}>
+          {remaining > 0 ? copy.resendCountdown.replace("{time}", countdown) : copy.resend}
+        </button>
+        <button className="mk-text-link" type="button" disabled={disabled} onClick={() => {
+          focusField.current = true;
+          setChallenge(undefined);
+          setCode("");
+          setInvalid(false);
+        }}>{copy.changeEmail}</button>
+      </form>
+    );
   }
 
   return (
-    <form onSubmit={submit}>
+    <form className={signIn ? "mk-account-email-code" : undefined} onSubmit={submitEmail}>
       <div className="mk-field">
-        <label htmlFor="account-purchase-email">{copy.purchaseEmail}</label>
-        <input id="account-purchase-email" name="email" type="email" autoComplete="email" maxLength={254} required dir="ltr" />
+        <label htmlFor={fieldId}>
+          {signIn ? marketingCopy[locale]["contact.email"] : guestCheckoutCopy[locale].purchaseEmail}
+        </label>
+        <input ref={field} id={fieldId} name="email" type="email" autoComplete="email" maxLength={254} required dir="ltr"
+          placeholder={signIn ? "name@example.com" : undefined} />
       </div>
-      <button className="mk-button" type="submit" disabled={disabled}>{copy.sendLink}</button>
+      <button className="mk-button" type="submit" disabled={disabled}>{copy.sendCode}</button>
     </form>
   );
 }
@@ -69,20 +223,20 @@ function AccountManagement() {
   const location = useLocation();
   const navigate = useNavigate();
   const messages = sharedAccountCopy(currentLanguage.code);
+  const subscription = subscriptionCopy[currentLanguage.code];
   const delivery = accountDeliveryCopy[currentLanguage.code];
   const email = appClaimCopy[currentLanguage.code as keyof typeof appClaimCopy];
   const webPricing = creemCopy[currentLanguage.code];
   const guest = guestCheckoutCopy[currentLanguage.code];
+  const emailCode = emailCodeCopy[currentLanguage.code];
   const catalog = useCreemOffer();
   const { webEmailAccessEnabled } = catalog;
-  const [account, setAccount] = useState<Account | null>();
   const [billing, setBilling] = useState<AccountBilling>();
   const [pair, setPair] = useState<Pairing>();
   const [pairProblem, setPairProblem] = useState<"expired" | "failed">();
   const [pairRefresh, setPairRefresh] = useState(0);
   const [pairApproved, setPairApproved] = useState(false);
   const [confirmDeletion, setConfirmDeletion] = useState(location.hash === "#delete");
-  const [sessionError, setSessionError] = useState(false);
   const [billingError, setBillingError] = useState(false);
   const [emailAccess, setEmailAccess] = useState<Promise<EmailAccessResult> | null>(null);
   const [emailReauthentication, setEmailReauthentication] = useState(false);
@@ -91,7 +245,6 @@ function AccountManagement() {
   const [busy, setBusy] = useState(false);
   const [refresh, setRefresh] = useState(0);
   const lock = useRef(false);
-  const displayName = useRef<HTMLInputElement>(null);
   const handlingEmailFragment = useRef(false);
   const fragment = new URLSearchParams(location.hash.slice(1));
   const pairCode = sharedAccountPreviewEnabled ? fragment.get("pair") : null;
@@ -100,11 +253,18 @@ function AccountManagement() {
   const params = new URLSearchParams(location.search);
   const billingReturn = params.get("billing") === "return";
   const guestReturning = sharedAccountLiveAccountEnabled && billingReturn;
-  const emailAccessHash = sharedAccountLiveAccountEnabled && /^#access(?:=|$)/.test(location.hash) ? location.hash : "";
+  const emailAccessHash = /^#access(?:=|$)/.test(location.hash) ? location.hash : "";
   const emailAccessPending = Boolean(emailAccessHash || emailAccess);
+  const { account, sessionError, setAccount, signOut, refetch: refetchSession } = useAccountSession(!emailAccessPending);
   const sessionLoading = emailAccessPending || (account === undefined && !sessionError);
   const hasPasskeys = typeof window !== "undefined" && window.isSecureContext
     && typeof PublicKeyCredential !== "undefined" && !!navigator.credentials;
+
+  const completeEmailAccess = useCallback((active: Account) => {
+    setAccount(active);
+    setEmailReauthentication(false);
+    clearStoredCheckoutAttempt();
+  }, [setAccount]);
 
   useEffect(() => {
     if (!emailAccessHash) {
@@ -134,26 +294,14 @@ function AccountManagement() {
     emailAccess.then((result) => {
       if (!active) return;
       if ("account" in result) {
-        setAccount(result.account);
-        setEmailReauthentication(false);
-        clearStoredCheckoutAttempt();
+        completeEmailAccess(result.account);
       } else {
         setError(result.error);
       }
       setEmailAccess(null);
     });
     return () => { active = false; };
-  }, [emailAccess]);
-
-  useEffect(() => {
-    if (emailAccessPending) return;
-    const controller = new AbortController();
-    setSessionError(false);
-    accountRequest<{ account: Account | null }>("/session", undefined, controller.signal)
-      .then(({ account: active }) => { if (!controller.signal.aborted) setAccount(active); })
-      .catch(() => { if (!controller.signal.aborted) setSessionError(true); });
-    return () => controller.abort();
-  }, [refresh, emailAccessPending]);
+  }, [emailAccess, completeEmailAccess]);
 
   useEffect(() => {
     setBilling(undefined);
@@ -206,16 +354,20 @@ function AccountManagement() {
   }, [pair, pairApproved]);
 
   useEffect(() => {
-    if (account && location.hash === "#delete") document.getElementById("delete")?.focus();
-  }, [account, location.hash]);
-
-  useEffect(() => {
     const restoreBilling = (event: PageTransitionEvent) => {
-      if (event.persisted) setRefresh((value) => value + 1);
+      if (event.persisted) {
+        if (!emailAccessPending) void refetchSession();
+        setRefresh((value) => value + 1);
+      }
     };
     window.addEventListener("pageshow", restoreBilling);
     return () => window.removeEventListener("pageshow", restoreBilling);
-  }, []);
+  }, [emailAccessPending, refetchSession]);
+
+  function retryAccount() {
+    void refetchSession();
+    setRefresh((value) => value + 1);
+  }
 
   async function run(action: () => Promise<void>) {
     if (lock.current) return;
@@ -237,19 +389,13 @@ function AccountManagement() {
     const prefix = `/passkeys/${kind}`;
     const credential = kind === "register"
       ? await createPasskey((await accountRequest<{ options: RegistrationOptions }>(
-        `${prefix}/options`, { display_name: displayName.current?.value.trim() },
+        `${prefix}/options`, passkeyRegistrationBody,
       )).options)
       : await getPasskey((await accountRequest<{ options: LoginOptions }>(`${prefix}/options`, {})).options);
     const data = await accountRequest<{ account: Account }>(`${prefix}/verify`, { credential });
     if (account && account.id !== data.account.id) setConfirmDeletion(false);
     setAccount(data.account);
-  }
-
-  function signOut() {
-    return run(async () => {
-      await accountRequest("/logout", {});
-      setAccount(null);
-    });
+    track(kind === "register" ? "sign_up" : "login", { method: "passkey" });
   }
 
   function deleteAccount() {
@@ -278,15 +424,18 @@ function AccountManagement() {
 
   function resendAppLink() {
     return run(async () => {
-      await accountRequest("/billing/app-link", { locale: currentLanguage.code });
+      try {
+        await accountRequest("/billing/app-link", { locale: currentLanguage.code });
+      } catch (failure) {
+        const recentlySent = failure instanceof AccountRequestError
+          && failure.status === 429 && failure.message === "creem_app_link_recent";
+        if (!recentlySent) {
+          setFeedback("app_link_failed");
+          setRefresh((value) => value + 1);
+          return;
+        }
+      }
       setFeedback("app_link_requested");
-    });
-  }
-
-  function requestEmailLink(address: string) {
-    return run(async () => {
-      await accountRequest("/email-access/request", { email: address, locale: currentLanguage.code });
-      setFeedback("email_link_requested");
     });
   }
 
@@ -299,39 +448,54 @@ function AccountManagement() {
       ? sharedAccountPreviewEnabled ? messages.billingBlock : webPricing.deletionBlocked
     : error === "creem_quote_changed" ? webPricing.quoteChanged
     : error === "passkey_cancelled" ? messages.passkeyCancelled
-    : error === "sign_in_required" ? messages.signIn
+    : error === "sign_in_required" ? account === null ? emailCode.signIn : messages.signIn
     : messages.error;
   const expiry = billing?.entitlement ? new Date(billing.entitlement.expiresAt) : null;
   const paidAccess = allowAccountUse && expiry && expiry.getTime() > Date.now();
   const showPreviewAppDelivery = paidAccess && sharedAccountPreviewEnabled && billing?.entitlement?.source === "creem_test";
   const canResendAppLink = paidAccess && billing?.appClaimEmailEnabled === true
     && (showPreviewAppDelivery || (isLiveAccountHost() && billing.entitlement?.source === "creem_live"));
+  const appLinkFailed = allowAccountUse && feedback === "app_link_failed";
+  const showSubscription = billing !== undefined && !billingError;
+  const signedOut = account === null && !emailAccessPending && !sessionError && !guestReturning;
+  const showSignInIntro = signedOut && !pairCode;
+  const signInLoading = signedOut && catalog.loading;
+  const introClass = showSignInIntro ? " mk-account-login-intro" : "";
 
   return (
-    <MarketingShell close={false}>
+    <MarketingShell close={false} accountSession={{
+      signedIn: !!account && !emailAccessPending && !sessionError,
+      busy,
+      signOut: () => run(signOut),
+    }}>
       <Helmet>
         <title>{sessionLoading ? "AnyTranslator" : `${messages.title} | AnyTranslator`}</title>
         <meta name="robots" content="noindex, nofollow" />
         <meta name="referrer" content="no-referrer" />
       </Helmet>
-      <header className="mk-page-intro mk-wrap">
+      <header className={`mk-page-intro mk-wrap${introClass}`}>
         {sessionLoading ? <AccountSkeleton className="mk-account-skeleton-title" /> : <h1>{messages.title}</h1>}
+        {showSignInIntro && <p className="mk-lead">{confirmDeletion ? messages.deleteAccount : guest.emailSignIn}</p>}
       </header>
-      <div className="mk-wrap mk-account-page" aria-busy={busy || sessionLoading}>
+      <div className={showSignInIntro ? "mk-wrap mk-account-page mk-account-login" : "mk-wrap mk-account-page"}
+        aria-busy={busy || sessionLoading || signInLoading}>
         {(busy || emailAccessPending) && <AccountSkeleton />}
-        {error && <p role="alert" className="mk-account-notice">{errorText}</p>}
+        {error && !(account && confirmDeletion) && <p role="alert" className="mk-account-notice">{errorText}</p>}
         {feedback === "deleted" && <p role="status" className="mk-account-notice">{messages.deleted}</p>}
-        {feedback === "email_link_requested" && <p role="status" className="mk-account-notice">{guest.linkRequested}</p>}
         {guestReturning && account === null && !emailAccessPending && (
           <p role="status" className="mk-account-notice">{guest.checkInbox}</p>
         )}
-        {webEmailAccessEnabled && !billingReturn && account === null && !emailAccessPending && (
-          <AccountSection id="account-email-sign-in" title={guest.emailSignIn}>
-            <EmailAccessForm copy={guest} disabled={busy} onRequest={requestEmailLink} />
-          </AccountSection>
-        )}
+        {signedOut && (signInLoading ? <AccountSkeleton />
+          : webEmailAccessEnabled ? (
+            <EmailAccessForm locale={currentLanguage.code} disabled={busy} run={run} onAuthenticated={completeEmailAccess} signIn />
+          ) : (
+            <div className="mk-account-notice">
+              <p role="alert">{messages.error}</p>
+              <button className="mk-button mk-button-secondary" type="button" onClick={() => void catalog.refetch()}>{messages.retry}</button>
+            </div>
+          ))}
         {pairCode && (
-          <AccountSection id="account-pairing" title={messages.pairTitle}>
+          <AccountSection id="account-pairing" title={messages.pairTitle} connect>
             {pairApproved ? <p role="status">{messages.pairDone}</p>
               : pairProblem === "expired" ? <p role="alert">{messages.pairExpired}</p>
               : pairProblem === "failed" ? (
@@ -352,19 +516,18 @@ function AccountManagement() {
         {emailAccessPending ? null : sessionError ? (
           <div className="mk-account-notice">
             <p role="alert">{messages.error}</p>
-            <button className="mk-button mk-button-secondary" type="button" onClick={() => setRefresh((value) => value + 1)}>{messages.retry}</button>
+            <button className="mk-button mk-button-secondary" type="button" onClick={retryAccount}>{messages.retry}</button>
           </div>
         ) : account === undefined ? <AccountSkeleton />
           : account ? (
             <>
-              <AccountSection id="account-session" title={account.display_name}>
-                <button type="button" className="mk-button mk-button-secondary" disabled={busy} onClick={() => void signOut()}>{messages.signOut}</button>
-              </AccountSection>
-              {showBilling && <AccountSection id="account-billing" title={sharedAccountPreviewEnabled ? messages.testBilling : webPricing.title}>
+              {showBilling && <AccountSection id="account-billing"
+                title={showSubscription ? subscription.sectionTitle : sharedAccountPreviewEnabled ? messages.testBilling : webPricing.title}
+                plain={showSubscription}>
                 {billingError ? (
                   <>
                     <p role="alert">{messages.error}</p>
-                    <button className="mk-button mk-button-secondary" type="button" onClick={() => setRefresh((value) => value + 1)}>{messages.retry}</button>
+                    <button className="mk-button mk-button-secondary" type="button" onClick={retryAccount}>{messages.retry}</button>
                   </>
                 ) : billing === undefined ? <AccountSkeleton />
                   : (
@@ -373,7 +536,7 @@ function AccountManagement() {
                           <>
                             <p role="status">{delivery.paymentPending}</p>
                             <button type="button" className="mk-button mk-button-secondary" disabled={busy}
-                              onClick={() => setRefresh((value) => value + 1)}>{messages.retry}</button>
+                              onClick={retryAccount}>{messages.retry}</button>
                           </>
                         )}
                         <AccountSubscription key={account.id} accountId={account.id} billing={billing} catalog={catalog} busy={busy}
@@ -381,55 +544,62 @@ function AccountManagement() {
                       </>
                     )}
               </AccountSection>}
-              {(showPreviewAppDelivery || canResendAppLink) && (
-                <AccountSection id="account-app-delivery" title={showPreviewAppDelivery ? messages.pairTitle : email.title}>
-                  {showPreviewAppDelivery && <><p>{webPricing.testMode}</p><p>{delivery.bindHelp}</p></>}
+              {(showPreviewAppDelivery || canResendAppLink || appLinkFailed) && (
+                <AccountSettingsGroup id="account-app-delivery" title={delivery.sectionTitle}>
+                  {showPreviewAppDelivery && <AppDeliverySteps title={messages.pairTitle} steps={delivery.bindSteps} badge={webPricing.testMode} />}
+                  {(canResendAppLink || appLinkFailed) && <AppDeliverySteps title={email.title} steps={delivery.activationSteps} />}
                   {canResendAppLink && (
-                    <>
-                      <p>{email.delivery}</p>
-                      <button type="button" className="mk-button" disabled={busy} onClick={() => void resendAppLink()}>{email.resend}</button>
-                      {feedback === "app_link_requested" && <p role="status">{email.requested}</p>}
-                    </>
+                    <button type="button" className="mk-account-settings-row" disabled={busy} aria-labelledby="account-resend-label"
+                      aria-describedby="account-resend-help" onClick={() => void resendAppLink()}>
+                      <AccountSettingsRowContent id="account-resend" icon="mail-setting-01" title={email.resend} description={delivery.resendSummary} />
+                    </button>
                   )}
-                </AccountSection>
+                  {canResendAppLink && feedback === "app_link_requested" && (
+                    <p role="status" className="mk-account-settings-feedback">
+                      <HugeIcon name="tick-02" className="h-4 w-4" /><span>{email.requested}</span>
+                    </p>
+                  )}
+                  {appLinkFailed && (
+                    <p role="alert" className="mk-account-settings-feedback">
+                      <HugeIcon name="alert-02" className="h-4 w-4" /><span>{email.resendFailed}</span>
+                    </p>
+                  )}
+                </AccountSettingsGroup>
               )}
-              <AccountSection id="delete" title={messages.deleteAccount}>
-                {confirmDeletion ? (
-                  <>
-                    <p>{messages.deleteHelp}</p>
+              <AccountSettingsGroup id="delete" title={subscription.accountSectionTitle}>
+                <AlertDialog open={confirmDeletion} onOpenChange={(open) => {
+                  setConfirmDeletion(open);
+                  if (open) return;
+                  setEmailReauthentication(false);
+                  setError("");
+                }}>
+                  <AlertDialogTrigger asChild>
+                    <button className="mk-account-settings-row mk-account-settings-danger" type="button" disabled={busy}
+                      aria-labelledby="account-delete-label" aria-describedby="account-delete-help">
+                      <AccountSettingsRowContent id="account-delete" icon="delete-02" title={messages.deleteAccount}
+                        description={subscription.deleteAccountSummary} />
+                    </button>
+                  </AlertDialogTrigger>
+                  <AlertDialogContent className="marketing-site mk-subscription-dialog">
+                    <AlertDialogTitle>{messages.deleteAccount}</AlertDialogTitle>
+                    <AlertDialogDescription>{messages.deleteHelp}</AlertDialogDescription>
+                    {error && <p role="alert">{errorText}</p>}
                     <div className="mk-account-actions">
-                      <button className="mk-button" type="button" disabled={busy} onClick={() => void deleteAccount()}>{messages.deleteConfirm}</button>
-                      <button className="mk-button mk-button-secondary" type="button" disabled={busy} onClick={() => {
-                        setConfirmDeletion(false);
-                        setEmailReauthentication(false);
-                      }}>{messages.cancel}</button>
+                      <AlertDialogCancel className="mk-button mk-button-secondary" disabled={busy}>{messages.cancel}</AlertDialogCancel>
+                      {/* A plain button, not AlertDialogAction: the dialog stays open so a failed delete can ask to sign in again. */}
+                      <button className="mk-button mk-button-danger" type="button" disabled={busy} onClick={() => void deleteAccount()}>{messages.deleteConfirm}</button>
                     </div>
                     {error === "recent_passkey_required" && (
                       <button className="mk-button mk-button-secondary" type="button" disabled={busy || !hasPasskeys} onClick={() => void run(() => authenticate("login"))}>{messages.signIn}</button>
                     )}
-                    {emailReauthentication && <EmailAccessForm copy={guest} disabled={busy} onRequest={requestEmailLink} />}
-                  </>
-                ) : (
-                  <button className="mk-button mk-button-secondary" type="button" disabled={busy} onClick={() => setConfirmDeletion(true)}>{messages.deleteAccount}</button>
-                )}
-              </AccountSection>
+                    {emailReauthentication && (
+                      <EmailAccessForm locale={currentLanguage.code} disabled={busy} run={run} onAuthenticated={completeEmailAccess} />
+                    )}
+                  </AlertDialogContent>
+                </AlertDialog>
+              </AccountSettingsGroup>
             </>
-          ) : guestReturning ? null : (
-            <AccountSection id="account-sign-in" title={messages.signIn}>
-              {confirmDeletion && <p>{messages.reauthenticate}</p>}
-              {!hasPasskeys && <p role="status">{messages.passkeyUnavailable}</p>}
-              <button className="mk-button" type="button" disabled={busy || !hasPasskeys} onClick={() => void run(() => authenticate("login"))}>{messages.signIn}</button>
-              {!confirmDeletion && (
-                <form onSubmit={(event) => { event.preventDefault(); void run(() => authenticate("register")); }}>
-                  <div className="mk-field">
-                    <label htmlFor="account-name">{messages.name}</label>
-                    <input id="account-name" ref={displayName} autoComplete="name" maxLength={64} required dir="auto" />
-                  </div>
-                  <button className="mk-button mk-button-secondary" type="submit" disabled={busy || !hasPasskeys}>{messages.create}</button>
-                </form>
-              )}
-            </AccountSection>
-          )}
+          ) : null}
       </div>
     </MarketingShell>
   );

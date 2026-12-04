@@ -5,12 +5,12 @@
     "nav.manifesto": "Nosso manifesto",
     "hero.body": "Entenda o cardápio e peça. Traduza a mensagem e responda. Texto, fotos e legendas, com voz de IA natural e prática: idiomas que funcionam na vida real.",
     "feature.table": "Tradução de tabelas",
-    "home.featuresTitle": "11 ferramentas para traduzir e aprender. Sempre com você.",
+    "home.featuresTitle": "{count} ferramentas para traduzir e aprender. Sempre com você.",
     "home.featuresBody": "Cardápios, documentos, mensagens e prática de conversação: tudo de que você precisa em um só lugar.",
     "home.blogTitle": "Guias práticos para aproveitar melhor a tradução.",
     "download.macNote": "Consulte os modelos de Mac e os requisitos do sistema na App Store. Teclado tradutor, widget de aprendizado e tradução em qualquer app são para iOS/iPadOS.",
     "features.title": "Traduza, converse e aprenda em um só app.",
-    "features.body": "Entenda cardápios, documentos e tabelas, responda mensagens, acompanhe vídeos e pratique com o assistente de IA. 11 ferramentas conectam leitura, escrita, escuta e fala.",
+    "features.body": "Entenda cardápios, documentos e tabelas, responda mensagens, acompanhe vídeos e pratique com o assistente de IA. {count} ferramentas conectam leitura, escrita, escuta e fala.",
     "pricing.allowance": "Consulte as cotas gratuitas no app",
     "pricing.more": "Escolha Padrão ou Voz conforme seu uso",
     "pricing.manage": "Restaure compras no app e gerencie renovação e cancelamento pela Apple. O cartão de uso mostra o saldo e a data de renovação das cotas.",
@@ -90,6 +90,7 @@
     "article.chat": "Seu professor de idiomas de bolso: fotos, interpretação e prática oral",
     "article.learning": "Leve as frases que praticou para o dia a dia.",
     "feature.screen-translation": "Tradução em qualquer app",
+    "feature.browser-translation": "Tradução no navegador",
     "article.screen": "Legendas e leitura da web entre apps",
     "case.media.title": "Vídeos e páginas da web: a tradução vai com você.",
     "case.media.body": "O vídeo continua e a leitura também. Compare legendas ou texto visível em Picture in Picture; para explorar uma frase, leve-a ao assistente de IA."
@@ -132,7 +133,7 @@
           "items": [
             {
               "title": "Seis tons para situações diferentes",
-              "body": "“Automático” segue o contexto, “Educado” serve para pedidos e “Humor” deixa a conversa mais leve. “Carta” combina com e-mails, “Informal” com conversas do dia a dia e “Conciso” encurta o texto."
+              "body": "“Automático” segue o contexto, “Educado” serve para pedidos e “Humor” deixa a conversa mais leve. “Formal” combina com e-mails formais, “Informal” com conversas do dia a dia e “Conciso” encurta o texto."
             },
             {
               "title": "Entenda a gramática do russo e do alemão",
@@ -153,7 +154,7 @@
           "items": [
             {
               "title": "Faça um pedido de trabalho",
-              "body": "Use “Educado” ou “Carta” para fazer pedidos a colegas ou clientes."
+              "body": "Use “Educado” ou “Formal” para fazer pedidos a colegas ou clientes."
             },
             {
               "title": "Responda a um amigo",
@@ -747,6 +748,78 @@
         }
       }
     },
+    "browser-translation": {
+      "title": "Navegador Any: traduza enquanto navega.",
+      "summary": "Traduza páginas da web, legendas de vídeos e o que você digita no navegador integrado do AnyTranslator.",
+      "heading": "Leia, assista e responda no mesmo navegador.",
+      "body": "Abra um site usando um dos 24 atalhos ou digite um endereço. Leia no idioma que escolher, acompanhe legendas de vídeos compatíveis e traduza texto nos campos disponíveis. A tradução está sujeita ao limite do seu plano.",
+      "steps": [
+        "Páginas da web: alterne entre o original e a tradução.",
+        "Legendas de vídeos: ative as legendas em um player compatível.",
+        "Campos de texto: traduza o rascunho antes de enviar."
+      ],
+      "guide": {
+        "steps": {
+          "title": "Como usar",
+          "items": [
+            {
+              "title": "Abra o Navegador Any",
+              "body": "No iPhone ou iPad, abra o Navegador Any em Ferramentas. Escolha um atalho ou digite um endereço."
+            },
+            {
+              "title": "Escolha o idioma de leitura",
+              "body": "Toque na seta ao lado da bandeira para escolher um idioma. Toque na bandeira para alternar entre o original e a tradução."
+            },
+            {
+              "title": "Ative as legendas do vídeo",
+              "body": "Ative as legendas no player e mantenha a página no modo de tradução."
+            },
+            {
+              "title": "Traduza o que você digitou",
+              "body": "Digite em um campo compatível e toque na tecla de tradução acima do teclado. Toque nela novamente para restaurar o texto original."
+            }
+          ]
+        },
+        "abilities": {
+          "title": "O que você pode fazer",
+          "items": [
+            {
+              "title": "24 atalhos para sites",
+              "body": "Abra sites como Wikipédia, Reddit e BBC News a partir da página inicial."
+            },
+            {
+              "title": "Tradução de páginas da web",
+              "body": "Leia a tradução direto na página e volte ao texto original quando precisar."
+            },
+            {
+              "title": "Legendas de vídeos",
+              "body": "Traduza as legendas que já existem em vídeos compatíveis, inclusive no YouTube e no TED."
+            },
+            {
+              "title": "Tradução em campos de texto",
+              "body": "Traduza seu rascunho em um campo compatível no site e revise antes de enviar."
+            }
+          ]
+        },
+        "situations": {
+          "title": "Quando usar",
+          "items": [
+            {
+              "title": "Leia artigos de outros países",
+              "body": "Abra um artigo e volte ao original para conferir uma citação ou uma palavra."
+            },
+            {
+              "title": "Acompanhe uma palestra ou um tutorial",
+              "body": "Ative as legendas e leia a tradução enquanto assiste."
+            },
+            {
+              "title": "Escreva comentários ou respostas",
+              "body": "Escreva no seu idioma e traduza a mensagem no mesmo campo antes de publicar."
+            }
+          ]
+        }
+      }
+    },
     "screen-translation": {
       "title": "Tradução de tela: entenda legendas e texto.",
       "summary": "Continue no vídeo ou na página e leia legendas e texto em Picture in Picture. Compare original e tradução e recupere frases úteis no histórico.",
@@ -865,7 +938,7 @@
     "menu.tip": "Leia pratos e preços, escolha quantidades, tamanhos ou adicionais disponíveis e acrescente observações. Abra o pedido original para mostrar à equipe pratos, opções e quantidades juntos.",
     "menu.limit": "Preços conhecidos são somados por moeda; não há total definitivo se faltarem preços. Confirme ingredientes, alérgenos e preparo diretamente com a equipe e mostre você o pedido.",
     "work.intro": "Traduza primeiro para entender russo ou alemão e depois escolha o tom. Helper explica casos e terminações; para revisar o original, peça expressamente ao assistente de IA.",
-    "work.tip": "Escolha o tom conforme a pessoa: Educado para pedidos de trabalho, Correspondência para e-mails e Amigável para conhecidos. Helper explica frases difíceis; adicione depois o contexto ao assistente de IA para comparar respostas.",
+    "work.tip": "Escolha o tom conforme a pessoa: Educado para pedidos de trabalho, Formal para e-mails formais e Amigável para conhecidos. Helper explica frases difíceis; adicione depois o contexto ao assistente de IA para comparar respostas.",
     "work.limit": "O tom Automático preserva trechos escritos inteiramente no idioma de destino. Para alterar casos, terminações ou gramática, veja a explicação do Helper e peça expressamente uma correção ao assistente de IA.",
     "mac.intro": "No Mac, você também traduz textos e pergunta à IA. Confira primeiro na App Store se o modelo e o sistema permitem o download.",
     "mac.tip": "Depois de baixar, traduza textos e use o assistente de IA. Em Fotos, selecione arquivos de imagem ou cole imagens. Veja modelos e sistemas compatíveis na página da loja do dispositivo.",
@@ -920,6 +993,78 @@
     "freeAccess": "Experimente grátis"
   },
   "extras": {
+    "hardLanguages": {
+      "eyebrow": "Nuances dos idiomas",
+      "title": "Até com uma gramática difícil,\na tradução soa natural.",
+      "body": "Os casos do russo, as formas de respeito do coreano, o dual do árabe e as declinações do finlandês. O AnyTranslator reformula a mensagem como ela seria dita em cada idioma.",
+      "sourceLabel": "Texto original",
+      "literalLabel": "Palavra por palavra",
+      "naturalLabel": "AnyTranslator",
+      "whyLabel": "Onde está a dificuldade?",
+      "note": "Estes exemplos foram gerados pelo recurso de tradução de texto do AnyTranslator (testes em novembro de 2026).",
+      "examples": [
+        {
+          "id": "ru",
+          "lang": "ru",
+          "dir": "ltr",
+          "language": "Russo",
+          "topic": "Casos e aspecto verbal",
+          "source": "Não tenho tempo agora, te ligo de volta em cinco minutos.",
+          "literal": "Я сейчас не имею время, после пять минута звоню тебе.",
+          "natural": "У меня сейчас нет времени, я перезвоню тебе через пять минут.",
+          "highlights": [
+            "нет времени",
+            "перезвоню",
+            "пять минут"
+          ],
+          "why": "Depois de нет (“não ter”), o substantivo fica no genitivo. Depois de 5, fica no genitivo plural. Para dizer “ligar de volta”, basta um verbo no aspecto perfectivo."
+        },
+        {
+          "id": "ko",
+          "lang": "ko",
+          "dir": "ltr",
+          "language": "Coreano",
+          "topic": "Formas de respeito",
+          "source": "Vovó, a senhora já comeu?",
+          "literal": "할머니, 당신은 밥을 먹었어요?",
+          "natural": "할머니, 식사하셨어요?",
+          "highlights": [
+            "식사하셨어요"
+          ],
+          "why": "Ao falar com alguém mais velho, evita-se 당신. Para dizer “comer” de forma respeitosa, usa-se uma expressão com 식사 e acrescenta-se ao verbo o sufixo honorífico -시-."
+        },
+        {
+          "id": "ar",
+          "lang": "ar",
+          "dir": "rtl",
+          "language": "Árabe",
+          "topic": "Número dual e gênero",
+          "source": "Tenho duas filhas, e as duas são médicas.",
+          "literal": "عندي اثنان بنات، هم كلهم أطباء.",
+          "natural": "لدي ابنتان، وكلتاهما طبيبتان.",
+          "highlights": [
+            "ابنتان",
+            "كلتاهما",
+            "طبيبتان"
+          ],
+          "why": "A forma dual de “filhas” já indica que são duas. “As duas” e “médicas” também ficam no dual feminino."
+        },
+        {
+          "id": "fi",
+          "lang": "fi",
+          "dir": "ltr",
+          "language": "Finlandês",
+          "topic": "Declinação",
+          "source": "Esqueci as chaves no carro.",
+          "literal": "Minä unohdin avaimet autossa.",
+          "natural": "Unohdin avaimet autoon.",
+          "highlights": [
+            "autoon"
+          ],
+          "why": "Para dizer onde deixou ou esqueceu algo, o finlandês usa o caso que indica movimento para dentro (autoon). A forma autossa indica que algo está dentro."
+        }
+      ]
+    },
     "homeScenarios": [
       {
         "id": "travel-and-dining",

@@ -7,9 +7,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useLocation } from "react-router-dom";
+import { track } from "@/lib/analytics";
 import { localesForPath } from "@/lib/site-config.mjs";
 
-export default function LanguagePicker({ full = false }: { full?: boolean }) {
+export default function LanguagePicker({ full = false, inFooter = false }: { full?: boolean; inFooter?: boolean }) {
   const { t, languages, currentLanguage, setLanguage } = useLanguage();
   const { pathname } = useLocation();
   const available = localesForPath(pathname);
@@ -24,7 +25,7 @@ export default function LanguagePicker({ full = false }: { full?: boolean }) {
           }
           aria-label={`${t("landing.language")}: ${currentLanguage.nativeName}`}
           data-testid={
-            full ? "language-picker-mobile" : "language-picker-header"
+            inFooter ? "language-picker-footer" : full ? "language-picker-mobile" : "language-picker-header"
           }
         >
           <HugeIcon name="language-square" />
@@ -33,7 +34,8 @@ export default function LanguagePicker({ full = false }: { full?: boolean }) {
         </button>
       </DropdownMenuTrigger>
       <DropdownMenuContent
-        align="end"
+        align={inFooter ? "start" : "end"}
+        side={inFooter ? "top" : "bottom"}
         sideOffset={8}
         collisionPadding={16}
         className="mk-language-menu"
@@ -47,7 +49,12 @@ export default function LanguagePicker({ full = false }: { full?: boolean }) {
             aria-checked={currentLanguage.code === language.code}
             textValue={language.nativeName}
             className="mk-language-option"
-            onSelect={() => setLanguage(language)}
+            onSelect={() => {
+              if (language.code !== currentLanguage.code) {
+                track("select_language", { from_language: currentLanguage.code, to_language: language.code });
+              }
+              setLanguage(language);
+            }}
           >
             <span lang={language.code}>{language.nativeName}</span>
             {currentLanguage.code === language.code && (

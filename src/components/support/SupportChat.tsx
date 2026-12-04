@@ -3,6 +3,7 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { useLocation } from "react-router-dom";
 import HugeIcon from "@/components/HugeIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { track } from "@/lib/analytics";
 import { prepareSupportImage, SupportImageError } from "./prepareSupportImage";
 import { demoDraftImages, type ChatDemo, type DraftImage } from "./supportChatDemo";
 import { SupportImageViewer, SupportThumbnail, type ImageSelection } from "./SupportChatImages";
@@ -75,6 +76,9 @@ function SupportChatHost({ children }: { children: ReactNode }) {
     window.addEventListener("resize", resizeInput);
     return () => window.removeEventListener("resize", resizeInput);
   }, [open, draft]);
+
+  // Same event the Crisp widget reported, so the analytics series continues.
+  useEffect(() => { if (open) track("support_chat_open"); }, [open]);
 
   const openChat = useCallback((element: HTMLElement) => {
     opener.current = element;

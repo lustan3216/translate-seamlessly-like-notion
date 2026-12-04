@@ -1,6 +1,19 @@
+import { useCallback } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { track } from "./analytics";
+import { bindCheckoutQuote } from "./checkout-analytics";
 import { applyCreemReferral } from "./creem-referral.mjs";
 import { sharedAccountPreviewEnabled } from "./shared-account-preview";
 import type { BillingPeriod, CreemOffer } from "./shared-account-preview";
+import type { PlanChangeTiming } from "../pages/account-subscription-policy";
+
+export type SharedAccount = { id: string };
+export type AccountSession = {
+  account: SharedAccount | null;
+  session?: { source: "app_link" | "web" } | null;
+};
+
+export const passkeyRegistrationBody = { display_name: "AnyTranslator" };
 
 export type AccountBilling = {
   enabled?: boolean;
@@ -19,6 +32,7 @@ export type AccountBilling = {
     periodEndsAt: string | null;
     expiresAt: string | null;
     cancelAtPeriodEnd: boolean;
+    crossPeriodAtRenewal?: boolean;
     pendingChange?: { offerId: CreemOffer["id"]; effectiveAt: string | null } | null;
   } | null;
   hasPortal?: boolean;
@@ -61,16 +75,16 @@ export class AccountRequestError extends Error {
   constructor(readonly status: number, code: string) { super(code); }
 }
 
-export async function accountRequest<T>(path: string, body?: object, signal?: AbortSignal, idempotencyKey?: string): Promise<T> {
+export async function accountRequest<T>(path: string, body?: object, signal?: AbortSignal, idempotencyKey?: string, origin = ""): Promise<T> {
   const timeout = new AbortController();
   const cancel = () => timeout.abort();
   signal?.addEventListener("abort", cancel, { once: true });
   if (signal?.aborted) cancel();
   const timer = window.setTimeout(cancel, 20_000);
   try {
-    const response = await fetch(`/api/account${path}`, {
+    const response = await fetch(`${origin}/api/account${path}`, {
       method: body ? "POST" : "GET",
-      credentials: path === "/billing/guest-checkout" || path === "/billing/guest-resend" ? "omit" : "same-origin",
+      credentials: path === "/billing/guest-checkout" || path === "/billing/guest-resend" ? "omit" : origin ? "include" : "same-origin",
       cache: "no-store",
       signal: timeout.signal,
       ...(body ? {
@@ -89,28 +103,52 @@ export async function accountRequest<T>(path: string, body?: object, signal?: Ab
   }
 }
 
+export function useAccountSession(enabled: boolean, origin = "") {
+  const queryClient = useQueryClient();
+  const { data, isError, isFetching, refetch } = useQuery({
+    queryKey: ["account-session", origin],
+    enabled,
+    retry: false,
+    queryFn: ({ signal }) => accountRequest<AccountSession>("/session", undefined, signal, undefined, origin),
+  });
+  const setAccount = useCallback((account: SharedAccount | null) => {
+    const queryKey = ["account-session", origin];
+    void queryClient.cancelQueries({ queryKey, exact: true });
+    queryClient.setQueryData<AccountSession>(queryKey, { account });
+  }, [origin, queryClient]);
+
+  async function signOut() {
+    await accountRequest("/logout", {}, undefined, undefined, origin);
+    setAccount(null);
+    track("logout");
+  }
+
+  return { account: data?.account, sessionError: isError && !isFetching, setAccount, signOut, refetch };
+}
+
 const creemOrigins = new Set(["https://creem.io", "https://www.creem.io", "https://checkout.creem.io"]);
 const checkoutAttemptKey = "anytranslator.creem.checkoutAttempt";
 const checkoutAttemptPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i;
 const billingAttemptKey = "anytranslator.creem.billingAttempt";
 const accountCheckoutReturnKey = "anytranslator.creem.accountCheckout";
 
-export type SubscriptionAction = "change-plan" | "cancel-pending-change" | "cancel" | "resume";
-export type BillingAttempt = { action: SubscriptionAction; key: string; offer?: CreemOffer };
+export type SubscriptionAction = "change-plan" | "cancel-pending-change";
+export type BillingAttempt = { action: SubscriptionAction; key: string; offer?: CreemOffer; timing?: PlanChangeTiming };
 
-export function readBillingAttempt(accountId: string): BillingAttempt | undefined {
+export function readBillingAttempt(scope: string): BillingAttempt | undefined {
   try {
-    const saved = sessionStorage.getItem(`${billingAttemptKey}.${accountId}`);
+    const saved = sessionStorage.getItem(`${billingAttemptKey}.${scope}`);
     if (!saved) return;
     const attempt = JSON.parse(saved);
     if (!attempt || typeof attempt.key !== "string" || !checkoutAttemptPattern.test(attempt.key)) return;
-    if (attempt.action === "cancel" || attempt.action === "resume" || attempt.action === "cancel-pending-change" ||
+    if (attempt.action === "cancel-pending-change" ||
       (attempt.action === "change-plan" && typeof attempt.offer?.id === "string")) return attempt;
+    saveBillingAttempt(scope);
   } catch { /* Same-page retries keep their key when storage is unavailable. */ }
 }
 
-export function saveBillingAttempt(accountId: string, attempt?: BillingAttempt) {
-  const key = `${billingAttemptKey}.${accountId}`;
+export function saveBillingAttempt(scope: string, attempt?: BillingAttempt) {
+  const key = `${billingAttemptKey}.${scope}`;
   try {
     if (attempt) sessionStorage.setItem(key, JSON.stringify(attempt));
     else sessionStorage.removeItem(key);
@@ -138,7 +176,7 @@ export function isAccountCheckoutReturn(checkoutId: string) {
   catch { return false; }
 }
 
-export function visitCreem(value: string, checkout: boolean | "account" = false) {
+export function visitCreem(value: string, checkout: boolean | "account" = false, offerId?: CreemOffer["id"]) {
   const url = new URL(value);
   const liveCheckout = url.origin === "https://checkout.creem.io"
     ? /^\/ch_[A-Za-z0-9_-]+\/?$/.test(url.pathname)
@@ -151,10 +189,15 @@ export function visitCreem(value: string, checkout: boolean | "account" = false)
       : url.protocol === "https:" && (url.hostname === "creem.io" || url.hostname.endsWith(".creem.io"))
     : creemOrigins.has(url.origin) && (checkout ? liveCheckout : livePortal);
   if (!urlAllowed || url.username || url.password) throw new Error("request_failed");
-  if (checkout === "account") {
+  if (checkout) {
     const checkoutId = url.pathname.split("/").find((part) => /^ch_[A-Za-z0-9_-]+$/.test(part));
-    try { if (checkoutId) sessionStorage.setItem(accountCheckoutReturnKey, checkoutId); }
-    catch { /* The return page still gives safe recovery instructions. */ }
+    if (checkoutId) {
+      if (offerId) bindCheckoutQuote(offerId, checkoutId);
+      if (checkout === "account") {
+        try { sessionStorage.setItem(accountCheckoutReturnKey, checkoutId); }
+        catch { /* The return page still gives safe recovery instructions. */ }
+      }
+    }
   }
   applyCreemReferral(url, Boolean(checkout));
   window.location.assign(url.href);

@@ -3,7 +3,9 @@ import { Helmet } from "react-helmet-async";
 import AppStoreLink, { APP_STORE_URL } from "@/components/AppStoreLink";
 import HugeIcon from "@/components/HugeIcon";
 import MarketingShell, { useMarketing } from "@/components/marketing/MarketingShell";
+import { track } from "@/lib/analytics";
 import { appStoreQr } from "@/lib/app-store-qr";
+import { trackPurchase } from "@/lib/checkout-analytics";
 import { accountRequest } from "@/lib/shared-account-client";
 import { sharedAccountCopy } from "@/translations/marketing/shared-account";
 import claimCopy from "@/translations/marketing/app-claim.json";
@@ -51,6 +53,7 @@ export default function BillingReturnPage({ checkoutId }: { checkoutId: string }
         if (response.ok) {
           const result = await response.json();
           if (!stopped && !controller.signal.aborted) {
+            if (result?.state === "paid" || result?.state === "delivered") void trackPurchase(checkoutId);
             if (result?.state === "delivered") {
               setPaymentStatus("delivered");
               window.clearTimeout(deadline);
@@ -89,6 +92,7 @@ export default function BillingReturnPage({ checkoutId }: { checkoutId: string }
     try {
       await accountRequest("/billing/guest-resend", { checkoutId }, controller.signal);
       if (controller.signal.aborted) return;
+      track("purchase_email_resend");
       setResendAccepted(true);
       cooldown.current = window.setTimeout(() => {
         cooldown.current = undefined;
@@ -105,9 +109,16 @@ export default function BillingReturnPage({ checkoutId }: { checkoutId: string }
   const { title, instructions } = {
     confirming: { title: copy.confirmingTitle, instructions: null },
     paid: { title: copy.paidTitle, instructions: copy.paidInstructions },
-    delivered: { title: copy.title, instructions: copy.instructions },
+    delivered: { title: copy.title, instructions: null },
     processing: { title: copy.processingTitle, instructions: copy.processingInstructions },
   }[paymentStatus];
+  const downloadLink = <AppStoreLink source="billing-return" className="mk-button">{download}</AppStoreLink>;
+  const downloadQr = (
+    <svg className="mk-billing-return-qr" viewBox={`0 0 ${qr.size} ${qr.size}`} aria-hidden="true" shapeRendering="crispEdges">
+      <rect width={qr.size} height={qr.size} fill="white" />
+      <path d={qr.path} fill="black" />
+    </svg>
+  );
 
   return (
     <MarketingShell close={false}>
@@ -116,19 +127,36 @@ export default function BillingReturnPage({ checkoutId }: { checkoutId: string }
         <meta name="robots" content="noindex, nofollow" />
         <meta name="referrer" content="no-referrer" />
       </Helmet>
-      <div className="mk-wrap mk-account-page mk-billing-return-page">
-        <section className="mk-account-section mk-billing-return" aria-labelledby="billing-return-title">
+      <div className="mk-wrap mk-account-page mk-account-result-page">
+        <section className="mk-account-section mk-price-card mk-price-pro mk-billing-return" aria-labelledby="billing-return-title">
           <span className="mk-billing-return-badge" aria-hidden="true">
             <HugeIcon name={paymentStatus === "paid" || paymentStatus === "delivered" ? "tick-02" : "clock-01"} className="h-6 w-6" />
           </span>
           <h1 id="billing-return-title">{title}</h1>
           {instructions && <p className="mk-billing-return-copy">{instructions}</p>}
           <span className="mk-sr-only" role="status">{title} {instructions}</span>
-          <AppStoreLink source="billing-return" className="mk-button">{download}</AppStoreLink>
-          <svg className="mk-billing-return-qr" viewBox={`0 0 ${qr.size} ${qr.size}`} aria-hidden="true" shapeRendering="crispEdges">
-            <rect width={qr.size} height={qr.size} fill="white" />
-            <path d={qr.path} fill="black" />
-          </svg>
+          {paymentStatus === "delivered" ? (
+            <ol className="mk-step-list" role="list">
+              <li>
+                <span aria-hidden="true">1</span>
+                <div className="mk-billing-return-install mk-billing-return-install-desktop">
+                  <p>{copy.desktopInstallStep}</p>
+                  {downloadQr}
+                </div>
+                <div className="mk-billing-return-install mk-billing-return-install-mobile">
+                  <p>{copy.installStep}</p>
+                  {downloadLink}
+                </div>
+              </li>
+              <li><span aria-hidden="true">2</span><p>{copy.emailStep}</p></li>
+              <li><span aria-hidden="true">3</span><p>{copy.activateStep}</p></li>
+            </ol>
+          ) : (
+            <>
+              {downloadLink}
+              {downloadQr}
+            </>
+          )}
           <button className="mk-button mk-button-secondary" type="button" disabled={resending || resendAccepted}
             aria-busy={resending} onClick={() => void resend()}>{resendAccepted ? copy.resent : copy.resend}</button>
           <span className="mk-sr-only" role="status">{resendAccepted ? copy.resent : ""}</span>

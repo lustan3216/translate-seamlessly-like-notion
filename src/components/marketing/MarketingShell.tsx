@@ -1,8 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
+import { toast } from "sonner";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { localizedPath, SITE_URL } from "@/lib/site-config.mjs";
-import { liveAccountOrigin, sharedAccountLiveAccountEnabled, sharedAccountLiveEnabled, sharedAccountPreviewEnabled } from "@/lib/shared-account-preview";
+import { useAccountSession } from "@/lib/shared-account-client";
+import { isLiveAccountHost, liveAccountOrigin, sharedAccountEnabled, sharedAccountLiveAccountEnabled, sharedAccountLiveEnabled, sharedAccountPreviewEnabled } from "@/lib/shared-account-preview";
 import HugeIcon from "@/components/HugeIcon";
 import { useOpenSupportChat } from "@/components/support/SupportChat";
 import AppStoreLink from "@/components/AppStoreLink";
@@ -14,6 +16,8 @@ import asia from "@/translations/marketing/asia.json";
 import europeA from "@/translations/marketing/europe-a.json";
 import europeB from "@/translations/marketing/europe-b.json";
 import creemCopy from "@/translations/marketing/creem-preview.json";
+import { sharedAccountCopy } from "@/translations/marketing/shared-account";
+import { emailCodeCopy } from "@/translations/marketing/shared-account-email-code";
 import "@/marketing.css";
 import "./PhotoStages.css";
 import { featureDetails } from "@/data/feature-details";
@@ -40,7 +44,8 @@ export function useMarketing() {
     const localized = localizedPath(path, context.currentLanguage.code);
     return sharedAccountLiveAccountEnabled && path !== "/account" ? `${SITE_URL}${localized}` : localized;
   };
-  return { ...context, ...marketingCatalog(context.currentLanguage.code), m, href, details, copy: getCurrentMainCopy(context.currentLanguage.code) };
+  const accountHref = `${sharedAccountEnabled ? "" : liveAccountOrigin}${href("/account")}`;
+  return { ...context, ...marketingCatalog(context.currentLanguage.code), m, href, accountHref, details, copy: getCurrentMainCopy(context.currentLanguage.code) };
 }
 export const Arrow = () => (
   <HugeIcon name="arrow-right-01-round" className="mk-arrow" />
@@ -62,12 +67,35 @@ export function DownloadButtons({ source = "marketing" }: { source?: string }) {
     </div>
   );
 }
-export function MarketingNavigation({ liveMarketing = false }: { liveMarketing?: boolean }) {
-  const { m, t, href, currentLanguage } = useMarketing();
+type AccountNavigationSession = {
+  signedIn: boolean;
+  busy: boolean;
+  signOut: () => Promise<void>;
+};
+
+export function MarketingNavigation({ liveMarketing = false, accountSession }: {
+  liveMarketing?: boolean;
+  accountSession?: AccountNavigationSession;
+}) {
+  const { m, t, href, accountHref, currentLanguage } = useMarketing();
   const [open, setOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const location = useLocation();
-  const isPurchasePage = /^\/(?:pricing|account)\/?$/.test(location.pathname);
   const webPlans = sharedAccountPreviewEnabled || sharedAccountLiveAccountEnabled || liveMarketing;
+  const readSession = !accountSession && (sharedAccountPreviewEnabled || liveMarketing
+    || (sharedAccountLiveAccountEnabled && isLiveAccountHost()));
+  const { account, sessionError, signOut, refetch } = useAccountSession(readSession, liveMarketing ? liveAccountOrigin : "");
+  const signedIn = accountSession?.signedIn ?? (readSession && !!account && !sessionError);
+  const signIn = emailCodeCopy[currentLanguage.code].signIn;
+  const accountCopy = sharedAccountCopy(currentLanguage.code);
+  useEffect(() => {
+    if (!readSession) return;
+    const restoreSession = (event: PageTransitionEvent) => {
+      if (event.persisted) void refetch();
+    };
+    window.addEventListener("pageshow", restoreSession);
+    return () => window.removeEventListener("pageshow", restoreSession);
+  }, [readSession, refetch]);
   useEffect(() => {
     const media = window.matchMedia("(max-width: 1100px)");
     const closeDesktopMenu = () => {
@@ -121,6 +149,39 @@ export function MarketingNavigation({ liveMarketing = false }: { liveMarketing?:
       document.body.style.overflow = previousOverflow;
     };
   }, [open]);
+
+  async function handleSignOut() {
+    if (accountSession) return accountSession.signOut();
+    setSigningOut(true);
+    try {
+      await signOut();
+    } catch {
+      toast.error(accountCopy.error);
+    } finally {
+      setSigningOut(false);
+    }
+  }
+
+  function accountAction(mobile = false) {
+    const desktopClass = "mk-button mk-button-secondary mk-nav-action mk-nav-sign-in";
+    return signedIn ? (
+      <button
+        type="button"
+        className={mobile ? undefined : desktopClass}
+        disabled={accountSession?.busy ?? signingOut}
+        onClick={() => void handleSignOut()}
+      >
+        {accountCopy.signOut}
+        {mobile && <Arrow />}
+      </button>
+    ) : (
+      <a className={mobile ? undefined : desktopClass} href={accountHref}>
+        {signIn}
+        {mobile && <Arrow />}
+      </a>
+    );
+  }
+
   const links = [
     ["manifesto", "/manifesto"],
     ["features", "/features"],
@@ -133,7 +194,7 @@ export function MarketingNavigation({ liveMarketing = false }: { liveMarketing?:
       <a href="#main-content" className="mk-skip">
         {m("skip")}
       </a>
-      <div className="mk-wrap mk-nav">
+      <div className="mk-wrap mk-nav mk-nav-with-sign-in">
         <Link to={href("/")} className="mk-brand" aria-label="AnyTranslator">
           <img src="/app-preview/logo.png" width="36" height="36" alt="" />
           <span>AnyTranslator</span>
@@ -148,12 +209,14 @@ export function MarketingNavigation({ liveMarketing = false }: { liveMarketing?:
         <div className="mk-nav-end">
           <ThemeToggle />
           <LanguagePicker />
-          {(!webPlans || !isPurchasePage) && (
-            <Link className="mk-button mk-nav-download" to={href(webPlans ? "/pricing" : "/download")}>
-              {webPlans ? creemCopy[currentLanguage.code].seePlans : m("nav.download")}
-              <Arrow />
-            </Link>
-          )}
+          {accountAction()}
+          <Link
+            className={`mk-button mk-nav-action${webPlans ? " mk-nav-mobile-only" : ""}`}
+            to={href("/download")}
+          >
+            {m("nav.download")}
+            <Arrow />
+          </Link>
           <button
             id="mk-menu-toggle"
             className="mk-menu-toggle"
@@ -175,6 +238,7 @@ export function MarketingNavigation({ liveMarketing = false }: { liveMarketing?:
           className="mk-mobile-menu"
           aria-label={m("nav.menu")}
         >
+          {accountAction(true)}
           {[
             ...links,
             ["about", "/about"],
@@ -197,8 +261,8 @@ export function MarketingNavigation({ liveMarketing = false }: { liveMarketing?:
     </header>
   );
 }
-export function MarketingFooter({ liveMarketing = false }: { liveMarketing?: boolean }) {
-  const { m, href, t, currentLanguage } = useMarketing();
+export function MarketingFooter() {
+  const { m, href, accountHref, t, currentLanguage } = useMarketing();
   const groups = [
     [
       "footer.product",
@@ -249,28 +313,26 @@ export function MarketingFooter({ liveMarketing = false }: { liveMarketing?: boo
                   {key.startsWith("landing.") ? t(key) : m(key)}
                 </Link>
               ))}
-              {title === "footer.resources" && (
-                <>
-                  {liveMarketing && (
-                    <a href={`${liveAccountOrigin}${href("/account")}`}>
-                      {creemCopy[currentLanguage.code].manageSubscription}
-                    </a>
-                  )}
-                  <a href="mailto:support@anytranslator.app">
-                    <span style={{ overflowWrap: "anywhere" }}>
-                      support@anytranslator.app
-                    </span>
-                  </a>
-                </>
+              {title === "footer.resources" && !sharedAccountEnabled && (
+                <a href={accountHref}>
+                  {creemCopy[currentLanguage.code].manageSubscription}
+                </a>
               )}
             </div>
           ))}
+        </div>
+        <div className="mk-footer-settings">
+          <LanguagePicker full inFooter />
+          <ThemeToggle labelled />
         </div>
         <div className="mk-footer-bottom">
           <span>
             © {new Date().getFullYear()} AnyTranslator. {m("footer.rights")}
           </span>
           <span>Shiny Technology Co., Ltd.</span>
+          <a href="mailto:support@anytranslator.app" dir="ltr">
+            support@anytranslator.app
+          </a>
         </div>
         <FooterMediaCredits language={currentLanguage.code} />
       </div>
@@ -303,9 +365,11 @@ export function Closing({ liveMarketing }: { liveMarketing: boolean }) {
 export default function MarketingShell({
   children,
   close = true,
+  accountSession,
 }: {
   children: ReactNode;
   close?: boolean;
+  accountSession?: AccountNavigationSession;
 }) {
   const { pathname } = useLocation();
   const { t } = useLanguage();
@@ -319,7 +383,7 @@ export default function MarketingShell({
   }, [pathname]);
   return (
     <div className="marketing-site">
-      <MarketingNavigation liveMarketing={liveMarketing} />
+      <MarketingNavigation liveMarketing={liveMarketing} accountSession={accountSession} />
       <main id="main-content" tabIndex={-1}>
         {children}
         {openSupportChat && /^\/support\/?$/i.test(pathname) && (
@@ -332,7 +396,7 @@ export default function MarketingShell({
         )}
         {close && <Closing liveMarketing={liveMarketing} />}
       </main>
-      <MarketingFooter liveMarketing={liveMarketing} />
+      <MarketingFooter />
     </div>
   );
 }

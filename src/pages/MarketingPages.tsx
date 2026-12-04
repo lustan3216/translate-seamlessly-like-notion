@@ -6,11 +6,13 @@ import MarketingShell, {
   Arrow,
   DownloadButtons,
 } from "@/components/marketing/MarketingShell";
+import FaqDetails from "@/components/FaqDetails";
 import SEO from "@/components/SEO";
 import AppScreen, { type ScreenFeature } from "@/components/AppScreen";
 import HugeIcon from "@/components/HugeIcon";
 import PricingPlans from "@/components/marketing/PricingPlans";
 import { sharedAccountPreviewEnabled } from "@/lib/shared-account-preview";
+import { track } from "@/lib/analytics";
 import creemCopy from "@/translations/marketing/creem-preview.json";
 import AppStoreLink from "@/components/AppStoreLink";
 import JsonLd, {
@@ -24,6 +26,7 @@ import { localeForCode } from "@/lib/site-config.mjs";
 import currentPricing from "@/data/main-pricing.json";
 import screenTranslationExample from "@/data/screen-translation-example.json";
 import { ProductStoryPanels } from "@/components/marketing/ProductStoryPanels";
+import { HardLanguages } from "@/components/marketing/HardLanguages";
 import MacDownloadArt from "@/components/marketing/MacDownloadArt";
 import { CustomerRecommendations, AskAiPanel } from "@/components/marketing/CustomerRecommendations";
 import "@/home-scenarios.css";
@@ -240,9 +243,9 @@ export function FAQ({ topics = faqTopics }: {
         <p className="mk-eyebrow">FAQ</p>
         <h2>{m("faq.title")}</h2>
       </div>
-      <div>
+      <div className="mk-faq-list">
         {topics.map((topic) => (
-          <details key={topic}>
+          <FaqDetails key={topic} questionId={topic}>
             <summary>
               {faqText(topic, "Q")}
               <HugeIcon name="arrow-down-01-round" />
@@ -252,7 +255,7 @@ export function FAQ({ topics = faqTopics }: {
                 ? m("download.macNote")
                 : faqText(topic, "A")}
             </p>
-          </details>
+          </FaqDetails>
         ))}
       </div>
     </section>
@@ -260,6 +263,7 @@ export function FAQ({ topics = faqTopics }: {
 }
 export function HomePage() {
   const { m, details, href, currentLanguage, features } = useMarketing();
+  const featureTitle = m("home.featuresTitle").replace("{count}", features.length.toLocaleString(currentLanguage.code));
   const homeScenarioGroups = getHomeScenarioGroups(currentLanguage.code);
   const [selectedDemo, setDemo] = useState<ScreenFeature>("chat");
   const demoIds: ScreenFeature[] = ["chat", "screen-translation", "text", "menu", "document", "voice"];
@@ -327,7 +331,10 @@ export function HomePage() {
               <button
                 aria-pressed={demo === id}
                 key={id}
-                onClick={() => setDemo(id)}
+                onClick={() => {
+                  if (id !== demo) track("feature_demo_select", { feature_id: id });
+                  setDemo(id);
+                }}
               >
                 <HugeIcon name={features.find((x) => x.id === id)!.icon} />
                 {m(`feature.${id}`)}
@@ -336,6 +343,7 @@ export function HomePage() {
           )}
         </div>
       </section>
+      <HardLanguages />
         <>
           <ProductStoryPanels panel="menu" />
           {homeScenarioGroups.map((group) => (
@@ -384,7 +392,7 @@ export function HomePage() {
           <ProductStoryPanels panel="voice" />
           <section className="mk-section mk-wrap">
             <div className="mk-section-heading">
-              <h2>{m("home.featuresTitle")}</h2>
+              <h2>{featureTitle}</h2>
               <p>{m("home.featuresBody")}</p>
             </div>
             <div className="mk-home-feature-index">
@@ -430,14 +438,15 @@ export function HomePage() {
   );
 }
 export function FeaturesPage() {
-  const { m } = useMarketing();
+  const { m, features, currentLanguage } = useMarketing();
+  const body = m("features.body").replace("{count}", features.length.toLocaleString(currentLanguage.code));
   return (
     <MarketingShell>
-      <Head title={m("nav.features")} description={m("features.body")} />
+      <Head title={m("nav.features")} description={body} />
       <PageIntro
         eyebrow="AnyTranslator"
         title={m("features.title")}
-        body={m("features.body")}
+        body={body}
       />
       <section className="mk-wrap mk-section mk-section-first">
         <h2 className="mk-sr-only">{m("nav.features")}</h2>
@@ -486,7 +495,6 @@ export function FeaturePage() {
           className="mk-feature-guide-steps"
           role="list"
           aria-label={steps.title}
-          tabIndex={0}
           data-count={steps.items.length}
           data-text-only={!stepImages[0] || undefined}
         >
@@ -643,10 +651,10 @@ export function DownloadPage() {
             <p>{m(`download.${platform}Note`)}</p>
             <AppStoreLink
               source={`download-page-${platform}`}
-              className="mk-button"
+              className={`mk-button${platform === "ios" ? " mk-button-secondary" : ""}`}
             >
               {m(`download.${platform}`)}
-              <Arrow />
+              {platform === "mac" && <Arrow />}
             </AppStoreLink>
           </article>
         ))}
@@ -680,13 +688,15 @@ export function AboutPage() {
         <div>
           <p className="mk-editorial-large">{m("about.story")}</p>
           <p>Shiny Technology Co., Ltd.</p>
-          <Link to={href("/contact")} className="mk-text-link">
-            {m("nav.contact")}
-            <Arrow />
-          </Link>
-          <Link to={href("/manifesto")} className="mk-text-link">
-            {getCurrentMainCopy(currentLanguage.code).extras.manifesto.aboutAction}<Arrow />
-          </Link>
+          <div className="mk-actions">
+            <Link to={href("/contact")} className="mk-text-link">
+              {m("nav.contact")}
+              <Arrow />
+            </Link>
+            <Link to={href("/manifesto")} className="mk-text-link">
+              {getCurrentMainCopy(currentLanguage.code).extras.manifesto.aboutAction}<Arrow />
+            </Link>
+          </div>
         </div>
       </section>
       <section className="mk-section mk-wrap">
@@ -803,23 +813,27 @@ export function AffiliatePage() {
         {affiliateFaqGroups.map(([group, topics]) => (
           <div className="mk-affiliate-faq-group" key={group}>
             <h3>{affiliateText(`faqGroup.${group}`)}</h3>
-            {topics.map((topic) => (
-              <details name="affiliate-faq" key={topic}>
-                <summary>{affiliateText(`faq${topic}.question`)}<HugeIcon name="arrow-down-01-round" /></summary>
-                <p>
-                  {affiliateText(`faq${topic}.answer`)}
-                  {topic === "Payout" && (
-                    <> <a href={affiliatePayoutGuide} target="_blank" rel="noopener noreferrer">{affiliateText("faqPayout.guide")}</a></>
-                  )}
-                </p>
-              </details>
-            ))}
+            <div className="mk-faq-list">
+              {topics.map((topic) => (
+                <FaqDetails name="affiliate-faq" key={topic} questionId={`affiliate_${topic}`}>
+                  <summary>{affiliateText(`faq${topic}.question`)}<HugeIcon name="arrow-down-01-round" /></summary>
+                  <p>
+                    {affiliateText(`faq${topic}.answer`)}
+                    {topic === "Payout" && (
+                      <> <a href={affiliatePayoutGuide} target="_blank" rel="noopener noreferrer">{affiliateText("faqPayout.guide")}</a></>
+                    )}
+                  </p>
+                </FaqDetails>
+              ))}
+            </div>
           </div>
         ))}
       </section>
     </MarketingShell>
   );
 }
+const contactTopics = ["support", "feedback", "partnership", "privacy"];
+
 export function ContactPage() {
   const { m } = useMarketing();
   const location = useLocation();
@@ -858,6 +872,8 @@ export function ContactPage() {
     const body = encodeURIComponent(
       `${values.name}\n${values.email}\n\n${values.message}`,
     );
+    const topic = contactTopics.find((topic) => topic === values.topic);
+    track("contact_email_prepare", topic ? { topic } : undefined);
     window.location.href = `mailto:support@anytranslator.app?subject=${subject}&body=${body}`;
     setPrepared(true);
   };
@@ -875,7 +891,7 @@ export function ContactPage() {
           <p>{m("contact.note")}</p>
           <p>{m("affiliate.status")}</p>
         </div>
-        <form noValidate onSubmit={submit} className="mk-contact-form">
+        <form noValidate onSubmit={submit} className="mk-contact-form mk-price-card mk-price-pro">
           {["name", "email", "topic", "message"].map((name) => (
             <div key={name} className="mk-field">
               <label htmlFor={`contact-${name}`}>{m(`contact.${name}`)}</label>
@@ -888,7 +904,7 @@ export function ContactPage() {
                     setValues({ ...values, topic: e.target.value });
                   }}
                 >
-                  {["support", "feedback", "partnership", "privacy"].map(
+                  {contactTopics.map(
                     (topic) => (
                       <option key={topic} value={topic}>
                         {m(`contact.${topic}`)}
@@ -970,7 +986,10 @@ export function BlogPage() {
             <button
               key={category}
               aria-pressed={filter === category}
-              onClick={() => setFilter(category)}
+              onClick={() => {
+                if (category !== filter) track("blog_filter_select", { category });
+                setFilter(category);
+              }}
             >
               {m(`blog.${category}`)}
             </button>

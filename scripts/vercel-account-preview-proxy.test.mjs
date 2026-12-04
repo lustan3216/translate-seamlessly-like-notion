@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { Readable } from "node:stream";
 import { test } from "node:test";
-import handler, { liveAccountProxy, liveCatalogProxy } from "./vercel-account-preview-proxy.mjs";
+import handler, { devAccountProxy, liveAccountProxy, liveCatalogProxy } from "./vercel-account-preview-proxy.mjs";
 
 test("account sessions and public billing stay on their assigned origins", async (context) => {
   const env = {
@@ -97,6 +97,16 @@ test("account sessions and public billing stay on their assigned origins", async
   assert.equal(previewCatalog.headers["set-cookie"], undefined);
   assert.equal(request.headers.Cookie, undefined);
 
+  const redemption = await call({
+    url: "/api/account/email-access",
+    body: Buffer.from(JSON.stringify({ token: "A".repeat(43) })),
+  });
+  assert.equal(redemption.statusCode, 200);
+  assert.equal(request.url, `${env.SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN}/v1/account/email-access`);
+  assert.deepEqual(redemption.headers["set-cookie"], [session, clear]);
+  assert.equal(redemption.headers["cache-control"], "private, no-store");
+  assert.equal(redemption.headers["referrer-policy"], "no-referrer");
+
   for (const [options, status] of [
     [{ headers: { host: "www.anytranslator.app", "x-forwarded-host": env.VERCEL_URL } }, 404],
     [{ headers: { origin: "https://other.vercel.app" } }, 403],
@@ -106,8 +116,6 @@ test("account sessions and public billing stay on their assigned origins", async
     [{ url: "/api/account-preview?account_route=session&account_route=delete" }, 404],
     [{ url: "/api/account/session?account_route=delete" }, 404],
     [{ url: "/api/account/pair/start" }, 404],
-    [{ url: "/api/account/email-access" }, 404],
-    [{ url: "/api/account/email-access/request" }, 404],
     [{ method: "GET" }, 405],
     [{ headers: { "content-type": "text/plain" } }, 415],
     [{ body: Buffer.alloc(65_537) }, 413],
@@ -135,7 +143,7 @@ test("account sessions and public billing stay on their assigned origins", async
     assert.deepEqual(response.body, { error: "not_configured" });
   }
   process.env.SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN = env.SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN;
-  assert.equal(upstream.mock.callCount(), 4);
+  assert.equal(upstream.mock.callCount(), 5);
 
   const guestOffer = Buffer.from(JSON.stringify({ attemptId: "local-fixture", offer: offers[1], locale: "zh-tw" }));
   for (const { route, body, status, payload, authenticated } of [
@@ -390,4 +398,300 @@ test("account sessions and public billing stay on their assigned origins", async
   assert.equal((await call(liveAccount)).statusCode, 404);
   assert.equal((await call(liveCatalog)).statusCode, 404);
   assert.equal(upstream.mock.callCount(), accepted);
+});
+
+test("only the live marketing origin can read sessions and log out across origins", async (context) => {
+  const accountHost = "account.anytranslator.app";
+  const marketingOrigin = "https://www.anytranslator.app";
+  const env = {
+    VERCEL_ENV: "production",
+    VERCEL_URL: "account-preview-fixture.vercel.app",
+    SHARED_ACCOUNT_LIVE_PROXY_TOKEN: "fixture-live-proxy-token-1234567890123",
+    SHARED_ACCOUNT_PROXY_TOKEN: "fixture-preview-proxy-token-1234567890123",
+    SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN: "https://fixture-dev.et3216-c0d.workers.dev",
+  };
+  const original = Object.fromEntries(Object.keys(env).map((key) => [key, process.env[key]]));
+  Object.assign(process.env, env);
+  context.after(() => {
+    for (const [key, old] of Object.entries(original)) {
+      if (old === undefined) delete process.env[key];
+      else process.env[key] = old;
+    }
+  });
+
+  const accountCookie = `__Host-at_session=${"s".repeat(43)}`;
+  const clearSession = "__Host-at_session=; Max-Age=0; Path=/; HttpOnly; Secure; SameSite=Strict";
+  const upstream = context.mock.method(globalThis, "fetch", async (url) => url.endsWith("/logout")
+    ? Response.json({ ok: true }, { headers: { "set-cookie": clearSession } })
+    : Response.json({ account: { id: "fixture" }, session: { source: "web" } }));
+
+  async function call(path, method, headers = {}, proxy = liveAccountProxy) {
+    const req = Object.assign(Readable.from([Buffer.from("{}")]), {
+      method, url: `/api/${path}`,
+      headers: {
+        host: accountHost, origin: marketingOrigin, "sec-fetch-site": "same-site",
+        "content-type": "application/json", cookie: `unrelated=discard; ${accountCookie}`, ...headers,
+      },
+    });
+    const res = {
+      headers: {},
+      setHeader(name, value) { this.headers[name.toLowerCase()] = value; },
+      end(body) { this.body = body; },
+    };
+    await proxy(req, res);
+    return res;
+  }
+
+  function assertCors(response) {
+    assert.equal(response.headers["access-control-allow-origin"], marketingOrigin);
+    assert.equal(response.headers["access-control-allow-credentials"], "true");
+    assert.equal(response.headers.vary, "Origin");
+    assert.equal(response.headers["cache-control"], "private, no-store");
+  }
+
+  for (const [route, method] of [["session", "GET"], ["logout", "POST"]]) {
+    const response = await call(`account/${route}`, method);
+    assert.equal(response.statusCode, 200);
+    assertCors(response);
+    assert.equal(response.headers["set-cookie"]?.[0], route === "logout" ? clearSession : undefined);
+    const [url, options] = upstream.mock.calls.at(-1).arguments;
+    assert.equal(url, `https://cloudflare.anytranslator.app/v1/account/${route}`);
+    assert.equal(options.method, method);
+    assert.equal(options.headers.Cookie, accountCookie);
+    assert.equal(options.headers.Origin, `https://${accountHost}`);
+  }
+  for (const [route, method] of [["session", "GET"], ["logout", "POST"]]) {
+    const response = await call(`account/${route}`, method, {
+      origin: `https://${accountHost}`, "sec-fetch-site": "same-origin",
+    });
+    assert.equal(response.statusCode, 200);
+    assert.equal(response.headers.vary, "Origin");
+    assert.equal(response.headers["access-control-allow-origin"], undefined);
+  }
+
+  const accepted = upstream.mock.callCount();
+  const preflightHeaders = {
+    "access-control-request-method": "POST", "access-control-request-headers": "content-type", cookie: undefined,
+  };
+  const response = await call("account-live?account_route=logout", "OPTIONS", preflightHeaders);
+  assert.equal(response.statusCode, 204);
+  assert.equal(response.body, undefined);
+  assertCors(response);
+  assert.equal(response.headers["access-control-allow-methods"], "POST");
+  assert.equal(response.headers["access-control-allow-headers"], "Content-Type");
+  assert.equal(response.headers["set-cookie"], undefined);
+
+  for (const [route, method, headers, status] of [
+    ["account/billing/status", "GET", {}, 403],
+    ["account/delete", "POST", {}, 403],
+    ["account/session", "POST", {}, 405],
+    ["account/logout", "GET", {}, 405],
+    ["account/logout", "POST", { "content-type": "text/plain" }, 415],
+    ["account/session", "OPTIONS", preflightHeaders, 405],
+    ["account/delete", "OPTIONS", preflightHeaders, 405],
+    ["account/logout", "OPTIONS", { ...preflightHeaders, origin: "https://other.anytranslator.app" }, 405],
+    ["account/logout", "OPTIONS", { ...preflightHeaders, "access-control-request-method": "GET" }, 403],
+    ["account/logout", "OPTIONS", { ...preflightHeaders, "access-control-request-headers": "content-type, authorization" }, 403],
+    ...[undefined, "http://www.anytranslator.app", "https://other.anytranslator.app",
+      "https://sub.www.anytranslator.app", "https://www.anytranslator.app.example.test"].flatMap((origin) => [
+      ["account/session", "GET", { origin }, 403],
+      ["account/logout", "POST", { origin }, 403],
+    ]),
+    ...[undefined, "same-origin", "cross-site"].flatMap((fetchSite) => [
+      ["account/session", "GET", { "sec-fetch-site": fetchSite }, 403],
+      ["account/logout", "POST", { "sec-fetch-site": fetchSite }, 403],
+    ]),
+  ]) {
+    const denied = await call(route, method, headers);
+    assert.equal(denied.statusCode, status, `${method} ${route} ${JSON.stringify(headers)}`);
+    // A request from the allowed origin can still get a readable 415.
+    assert.equal(denied.headers["access-control-allow-origin"], status === 415 ? marketingOrigin : undefined);
+  }
+  for (const [proxy, host, environment] of [
+    [devAccountProxy, "account-dev.anytranslator.app", "production"],
+    [handler, env.VERCEL_URL, "preview"],
+  ]) {
+    process.env.VERCEL_ENV = environment;
+    for (const [route, method] of [["session", "GET"], ["logout", "POST"]]) {
+      const denied = await call(`account/${route}`, method, { host }, proxy);
+      assert.equal(denied.statusCode, 403);
+      assert.equal(denied.headers["access-control-allow-origin"], undefined);
+    }
+  }
+  assert.equal(upstream.mock.callCount(), accepted);
+});
+
+test("the fixed Dev host uses the preview Worker and its account rules", async (context) => {
+  const env = {
+    VERCEL_ENV: "production",
+    VERCEL_URL: "account-dev-fixture.vercel.app",
+    SHARED_ACCOUNT_PROXY_TOKEN: "fixture-dev-proxy-token-12345678901234",
+    SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN: "https://fixture-dev.et3216-c0d.workers.dev",
+    SHARED_ACCOUNT_LIVE_PROXY_TOKEN: "fixture-live-proxy-token-1234567890123",
+  };
+  const original = Object.fromEntries(Object.keys(env).map((key) => [key, process.env[key]]));
+  Object.assign(process.env, env);
+  context.after(() => {
+    for (const [key, old] of Object.entries(original)) {
+      if (old === undefined) delete process.env[key];
+      else process.env[key] = old;
+    }
+  });
+
+  const host = "account-dev.anytranslator.app";
+  const origin = `https://${host}`;
+  const accountCookie = `__Host-at_session=${"d".repeat(43)}`;
+  const session = `${accountCookie}; Max-Age=60; Path=/; HttpOnly; Secure; SameSite=Strict`;
+  const upstream = context.mock.method(globalThis, "fetch", async () => Response.json({ account: {} }, {
+    headers: [["set-cookie", session], ["set-cookie", "unrelated=discard"]],
+  }));
+
+  async function call({ url = "/api/account-dev?account_route=session", method = "GET", requestHost = host } = {}) {
+    const req = Object.assign(Readable.from([Buffer.from("{}")]), {
+      method, url,
+      headers: {
+        host: requestHost, origin, "sec-fetch-site": "same-origin", "content-type": "application/json",
+        cookie: `unrelated=discard; ${accountCookie}`,
+        "x-vercel-forwarded-for": "2001:db8::12", "x-at-account-client-ip": "spoofed",
+      },
+    });
+    const headers = {};
+    const res = { setHeader(name, value) { headers[name.toLowerCase()] = value; }, end() {} };
+    await devAccountProxy(req, res);
+    return { status: res.statusCode, headers };
+  }
+
+  const sessionResponse = await call();
+  assert.equal(sessionResponse.status, 200);
+  assert.deepEqual(sessionResponse.headers["set-cookie"], [session]);
+  const [sessionUrl, sessionRequest] = upstream.mock.calls[0].arguments;
+  assert.equal(sessionUrl, `${env.SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN}/v1/account/session`);
+  assert.deepEqual(sessionRequest.headers, {
+    Accept: "application/json", Origin: origin, "X-AT-Account-Proxy-Token": env.SHARED_ACCOUNT_PROXY_TOKEN,
+    Cookie: accountCookie,
+  });
+
+  assert.equal((await call({ method: "POST", url: "/api/account/passkeys/login/options" })).status, 200);
+  const [loginUrl, loginRequest] = upstream.mock.calls[1].arguments;
+  assert.equal(loginUrl, `${env.SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN}/v1/account/passkeys/login/options`);
+  assert.equal(loginRequest.body.toString(), "{}");
+  assert.equal(loginRequest.headers["X-AT-Account-Client-IP"], undefined);
+
+  assert.equal((await call({ requestHost: env.VERCEL_URL })).status, 404);
+  process.env.VERCEL_ENV = "preview";
+  assert.equal((await call()).status, 404);
+  process.env.VERCEL_ENV = env.VERCEL_ENV;
+  process.env.SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN = "https://cloudflare.anytranslator.app";
+  assert.equal((await call()).status, 503);
+  process.env.SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN = env.SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN;
+  delete process.env.SHARED_ACCOUNT_PROXY_TOKEN;
+  assert.equal((await call()).status, 404);
+  assert.equal(upstream.mock.callCount(), 2);
+});
+
+test("email code access is POST-only on Dev, Preview, and live account hosts", async (context) => {
+  const previewHost = "code-preview-fixture.vercel.app";
+  const previewWorker = "https://code-fixture.et3216-c0d.workers.dev";
+  const liveWorker = "https://cloudflare.anytranslator.app";
+  const env = {
+    VERCEL_ENV: "preview",
+    VERCEL_URL: previewHost,
+    SHARED_ACCOUNT_PROXY_TOKEN: "fixture-proxy-token-123456789012345",
+    SHARED_ACCOUNT_PREVIEW_WORKER_ORIGIN: previewWorker,
+    SHARED_ACCOUNT_LIVE_PROXY_TOKEN: "fixture-live-token-1234567890123456",
+  };
+  const original = Object.fromEntries(Object.keys(env).map((key) => [key, process.env[key]]));
+  Object.assign(process.env, env);
+  context.after(() => {
+    for (const [key, old] of Object.entries(original)) {
+      if (old === undefined) delete process.env[key];
+      else process.env[key] = old;
+    }
+  });
+
+  const visitorIp = "2001:db8::42";
+  const accountCookie = `__Host-at_session=${"e".repeat(43)}`;
+  const session = `${accountCookie}; Max-Age=60; Path=/; HttpOnly; Secure; SameSite=Strict`;
+  const account = { id: "account-fixture" };
+  const codes = {
+    410: "creem_web_code_invalid",
+    409: "creem_web_account_conflict",
+  };
+  let verifyStatus = 200;
+  const upstream = context.mock.method(globalThis, "fetch", async (url) => url.endsWith("/request")
+    ? Response.json({ accepted: true })
+    : Response.json(verifyStatus === 200 ? { account } : { error: codes[verifyStatus] }, {
+      status: verifyStatus,
+      headers: [["set-cookie", session], ["set-cookie", "unrelated=discard"]],
+    }));
+
+  for (const [proxy, host, functionName, backend] of [
+    [handler, previewHost, "account-preview", previewWorker],
+    [devAccountProxy, "account-dev.anytranslator.app", "account-dev", previewWorker],
+    [liveAccountProxy, "account.anytranslator.app", "account-live", liveWorker],
+  ]) {
+    process.env.VERCEL_ENV = proxy === handler ? "preview" : "production";
+    const origin = `https://${host}`;
+    for (const [action, payload] of [
+      ["request", { email: "visitor@example.test", locale: "zh-tw" }],
+      ["verify", { email: "visitor@example.test", code: "012345" }],
+    ]) {
+      const route = `email-access/${action}`;
+      async function call({ url = `/api/account/${route}`, method = "POST", headers = {}, invoke = proxy } = {}) {
+        const req = Object.assign(Readable.from([Buffer.from(JSON.stringify(payload))]), {
+          method, url,
+          headers: {
+            host, origin, "sec-fetch-site": "same-origin", "content-type": "application/json",
+            "x-vercel-forwarded-for": visitorIp, "x-at-account-client-ip": "192.0.2.42", ...headers,
+          },
+        });
+        const res = {
+          headers: {},
+          setHeader(name, value) { this.headers[name.toLowerCase()] = value; },
+          end(data) { this.body = JSON.parse(data); },
+        };
+        await invoke(req, res);
+        return res;
+      }
+
+      for (const url of [undefined, `/api/${functionName}?account_route=${encodeURIComponent(route)}`]) {
+        const response = await call({ url, headers: { cookie: "unrelated=discard" } });
+        assert.equal(response.statusCode, 200, `${functionName}/${action}`);
+        assert.deepEqual(response.body, action === "request" ? { accepted: true } : { account });
+        assert.deepEqual(response.headers["set-cookie"], action === "verify" ? [session] : undefined);
+        const [upstreamUrl, request] = upstream.mock.calls.at(-1).arguments;
+        assert.equal(upstreamUrl, `${backend}/v1/account/${route}`);
+        assert.equal(request.headers.Origin, origin);
+        assert.equal(request.headers.Cookie, undefined);
+        assert.equal(request.headers["X-AT-Account-Client-IP"], proxy === liveAccountProxy ? visitorIp : undefined);
+        assert.deepEqual(JSON.parse(request.body), payload);
+      }
+
+      const beforeRejections = upstream.mock.callCount();
+      const get = await call({ method: "GET" });
+      assert.equal(get.statusCode, 405);
+      assert.equal(get.headers.allow, "POST");
+      assert.equal((await call({ headers: { origin: undefined } })).statusCode, 403);
+      assert.equal((await call({ headers: { "sec-fetch-site": "cross-site" } })).statusCode, 403);
+      assert.equal((await call({ headers: { host: "other.example.test" } })).statusCode, 404);
+      if (proxy === liveAccountProxy) {
+        assert.equal((await call({ invoke: liveCatalogProxy, headers: {
+          host: "www.anytranslator.app", origin: "https://www.anytranslator.app",
+        } })).statusCode, 404);
+      }
+      assert.equal(upstream.mock.callCount(), beforeRejections);
+
+      if (action === "verify") {
+        for (const status of [410, 409]) {
+          verifyStatus = status;
+          const response = await call({ headers: { cookie: `unrelated=discard; ${accountCookie}` } });
+          assert.equal(response.statusCode, status);
+          assert.deepEqual(response.body, { error: codes[status] });
+          assert.equal(response.headers["set-cookie"], undefined);
+          assert.equal(upstream.mock.calls.at(-1).arguments[1].headers.Cookie, accountCookie);
+        }
+        verifyStatus = 200;
+      }
+    }
+  }
 });

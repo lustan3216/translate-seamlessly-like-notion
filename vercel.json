@@ -273,6 +273,20 @@
     },
     {
       "src": "^/features/agent/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "^uk$"
+        }
+      ],
+      "headers": {
+        "Location": "/features/chat?lang=uk"
+      },
+      "status": 308
+    },
+    {
+      "src": "^/features/agent/?$",
       "headers": {
         "Location": "/features/chat"
       },
@@ -528,6 +542,20 @@
       "dest": "/_localized/ru/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^//?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -791,6 +819,20 @@
     },
     {
       "src": "^/features/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/features/?$",
       "dest": "/_localized/en/features/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -1046,6 +1088,20 @@
       "dest": "/_localized/ru/features/text/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/features/text/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/text/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -1309,6 +1365,20 @@
     },
     {
       "src": "^/features/photos/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/photos/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/features/photos/?$",
       "dest": "/_localized/en/features/photos/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -1564,6 +1634,20 @@
       "dest": "/_localized/ru/features/voice/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/features/voice/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/voice/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -1827,6 +1911,20 @@
     },
     {
       "src": "^/features/menu/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/menu/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/features/menu/?$",
       "dest": "/_localized/en/features/menu/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -2082,6 +2180,20 @@
       "dest": "/_localized/ru/features/document/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/features/document/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/document/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -2345,6 +2457,20 @@
     },
     {
       "src": "^/features/keyboard/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/keyboard/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/features/keyboard/?$",
       "dest": "/_localized/en/features/keyboard/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -2600,6 +2726,20 @@
       "dest": "/_localized/ru/features/chat/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/features/chat/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/chat/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -2863,6 +3003,20 @@
     },
     {
       "src": "^/features/helper/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/helper/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/features/helper/?$",
       "dest": "/_localized/en/features/helper/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -3118,6 +3272,20 @@
       "dest": "/_localized/ru/features/widget/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/features/widget/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/widget/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -3381,6 +3549,20 @@
     },
     {
       "src": "^/use-cases/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/use-cases/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/use-cases/?$",
       "dest": "/_localized/en/use-cases/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -3636,6 +3818,20 @@
       "dest": "/_localized/ru/use-cases/travel/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/use-cases/travel/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/use-cases/travel/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -3899,6 +4095,20 @@
     },
     {
       "src": "^/use-cases/work/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/use-cases/work/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/use-cases/work/?$",
       "dest": "/_localized/en/use-cases/work/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -4154,6 +4364,20 @@
       "dest": "/_localized/ru/use-cases/dining/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/use-cases/dining/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/use-cases/dining/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -4417,6 +4641,20 @@
     },
     {
       "src": "^/use-cases/study/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/use-cases/study/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/use-cases/study/?$",
       "dest": "/_localized/en/use-cases/study/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -4672,6 +4910,20 @@
       "dest": "/_localized/ru/use-cases/messages/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/use-cases/messages/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/use-cases/messages/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -4935,6 +5187,20 @@
     },
     {
       "src": "^/use-cases/reading/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/use-cases/reading/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/use-cases/reading/?$",
       "dest": "/_localized/en/use-cases/reading/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -5190,6 +5456,20 @@
       "dest": "/_localized/ru/pricing/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/pricing/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/pricing/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -5453,6 +5733,20 @@
     },
     {
       "src": "^/download/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/download/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/download/?$",
       "dest": "/_localized/en/download/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -5708,6 +6002,20 @@
       "dest": "/_localized/ru/about/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/about/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/about/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -5971,6 +6279,20 @@
     },
     {
       "src": "^/affiliate/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/affiliate/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/affiliate/?$",
       "dest": "/_localized/en/affiliate/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -6226,6 +6548,20 @@
       "dest": "/_localized/ru/contact/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/contact/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/contact/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -6489,6 +6825,20 @@
     },
     {
       "src": "^/blog/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/blog/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/blog/?$",
       "dest": "/_localized/en/blog/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -6744,6 +7094,20 @@
       "dest": "/_localized/ru/blog/scan-and-read-documents/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/blog/scan-and-read-documents/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/blog/scan-and-read-documents/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -7007,6 +7371,20 @@
     },
     {
       "src": "^/blog/voice-translation-and-dictation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/blog/voice-translation-and-dictation/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/blog/voice-translation-and-dictation/?$",
       "dest": "/_localized/en/blog/voice-translation-and-dictation/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -7262,6 +7640,20 @@
       "dest": "/_localized/ru/blog/read-a-menu/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/blog/read-a-menu/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/blog/read-a-menu/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -7525,6 +7917,20 @@
     },
     {
       "src": "^/blog/write-across-languages/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/blog/write-across-languages/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/blog/write-across-languages/?$",
       "dest": "/_localized/en/blog/write-across-languages/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -7780,6 +8186,20 @@
       "dest": "/_localized/ru/blog/learn-from-translations/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/blog/learn-from-translations/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/blog/learn-from-translations/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -8043,6 +8463,20 @@
     },
     {
       "src": "^/blog/anytranslator-on-mac/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/blog/anytranslator-on-mac/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/blog/anytranslator-on-mac/?$",
       "dest": "/_localized/en/blog/anytranslator-on-mac/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -8298,6 +8732,20 @@
       "dest": "/_localized/ru/blog/ios-translation-keyboard/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/blog/ios-translation-keyboard/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/blog/ios-translation-keyboard/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -8561,6 +9009,20 @@
     },
     {
       "src": "^/manifesto/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/manifesto/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/manifesto/?$",
       "dest": "/_localized/en/manifesto/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -8820,7 +9282,294 @@
     },
     {
       "src": "^/features/screen-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/screen-translation/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/features/screen-translation/?$",
       "dest": "/_localized/en/features/screen-translation/index.html",
+      "headers": {
+        "Content-Language": "en-US"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ko"
+        }
+      ],
+      "dest": "/_localized/ko/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "ko-KR"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ja"
+        }
+      ],
+      "dest": "/_localized/ja/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "ja-JP"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "fr"
+        }
+      ],
+      "dest": "/_localized/fr/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "fr-FR"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "de"
+        }
+      ],
+      "dest": "/_localized/de/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "de-DE"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "es"
+        }
+      ],
+      "dest": "/_localized/es/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "es-ES"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "it"
+        }
+      ],
+      "dest": "/_localized/it/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "it-IT"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "pt-br"
+        }
+      ],
+      "dest": "/_localized/pt-br/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "pt-BR"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "fi"
+        }
+      ],
+      "dest": "/_localized/fi/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "fi-FI"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "da"
+        }
+      ],
+      "dest": "/_localized/da/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "da-DK"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "nl"
+        }
+      ],
+      "dest": "/_localized/nl/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "nl-NL"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "no"
+        }
+      ],
+      "dest": "/_localized/no/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "nb-NO"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "sv"
+        }
+      ],
+      "dest": "/_localized/sv/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "sv-SE"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "zh-cn"
+        }
+      ],
+      "dest": "/_localized/zh-cn/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "zh-CN"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "zh-tw"
+        }
+      ],
+      "dest": "/_localized/zh-tw/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "zh-TW"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "id"
+        }
+      ],
+      "dest": "/_localized/id/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "id-ID"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "vi"
+        }
+      ],
+      "dest": "/_localized/vi/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "vi-VN"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "th"
+        }
+      ],
+      "dest": "/_localized/th/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "th-TH"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ru"
+        }
+      ],
+      "dest": "/_localized/ru/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/browser-translation/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/features/browser-translation/?$",
+      "dest": "/_localized/en/features/browser-translation/index.html",
       "headers": {
         "Content-Language": "en-US"
       }
@@ -9075,6 +9824,20 @@
       "dest": "/_localized/ru/features/table/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/features/table/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/features/table/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -9338,6 +10101,20 @@
     },
     {
       "src": "^/use-cases/media/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/use-cases/media/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/use-cases/media/?$",
       "dest": "/_localized/en/use-cases/media/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -9593,6 +10370,20 @@
       "dest": "/_localized/ru/blog/chat-language-practice/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/blog/chat-language-practice/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/blog/chat-language-practice/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -9856,6 +10647,20 @@
     },
     {
       "src": "^/blog/translate-other-apps/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/blog/translate-other-apps/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/blog/translate-other-apps/?$",
       "dest": "/_localized/en/blog/translate-other-apps/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -10111,6 +10916,20 @@
       "dest": "/_localized/ru/support/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/support/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/support/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {
@@ -10374,6 +11193,20 @@
     },
     {
       "src": "^/terms-of-service/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/terms-of-service/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
+      }
+    },
+    {
+      "src": "^/terms-of-service/?$",
       "dest": "/_localized/en/terms-of-service/index.html",
       "headers": {
         "Content-Language": "en-US"
@@ -10629,6 +11462,20 @@
       "dest": "/_localized/ru/privacy-policy/index.html",
       "headers": {
         "Content-Language": "ru-RU"
+      }
+    },
+    {
+      "src": "^/privacy-policy/?$",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "uk"
+        }
+      ],
+      "dest": "/_localized/uk/privacy-policy/index.html",
+      "headers": {
+        "Content-Language": "uk-UA"
       }
     },
     {

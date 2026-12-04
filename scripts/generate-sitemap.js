@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import {
   SITE_URL,
+  SITE_LAST_MODIFIED,
   SITE_LOCALES,
   SITE_ROUTES,
   canonicalUrl,
@@ -22,7 +23,7 @@ const entries = SITE_ROUTES.flatMap((route) =>
       })),
       { tag: "x-default", href: canonicalUrl(route, "en") },
     ];
-    return `  <url>\n    <loc>${escapeXml(canonicalUrl(route, code))}</loc>\n${alternates.map(({ tag, href }) => `    <xhtml:link rel="alternate" hreflang="${tag}" href="${escapeXml(href)}" />`).join("\n")}\n  </url>`;
+    return `  <url>\n    <loc>${escapeXml(canonicalUrl(route, code))}</loc>\n    <lastmod>${SITE_LAST_MODIFIED}</lastmod>\n${alternates.map(({ tag, href }) => `    <xhtml:link rel="alternate" hreflang="${tag}" href="${escapeXml(href)}" />`).join("\n")}\n  </url>`;
   }),
 );
 fs.writeFileSync(

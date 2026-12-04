@@ -1,24 +1,72 @@
 .mk-account-page {
   max-width: 700px;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 20px;
   padding-bottom: 72px;
+  overflow-wrap: anywhere;
 }
 
-.mk-account-section {
+.mk-account-page .mk-price-card {
+  padding: 20px;
+  border: 0;
+}
+
+.mk-page-intro.mk-account-login-intro,
+.mk-account-page.mk-account-login {
+  max-width: 440px;
+  overflow-wrap: anywhere;
+}
+
+.mk-page-intro.mk-account-login-intro {
+  padding-block: clamp(36px, 8vw, 64px) 24px;
+}
+
+.mk-account-login-intro .mk-lead {
+  margin-block-start: 12px;
+}
+
+.mk-account-login .mk-account-email-code > .mk-button {
+  width: 100%;
+}
+
+.mk-account-email-code input[name="email"]::placeholder {
+  color: var(--mk-muted);
+  opacity: 1;
+}
+
+.mk-account-page .mk-account-section {
   display: grid;
   gap: 16px;
   align-items: start;
   justify-items: start;
   min-width: 0;
-  border: 1px solid var(--mk-line);
-  border-radius: 24px;
-  padding: 28px;
 }
 
-.marketing-site .mk-account-section :is(h1, h2) {
+.marketing-site .mk-account-section.mk-price-card > :is(h1, h2) {
   font-size: 24px;
-  overflow-wrap: anywhere;
+}
+
+.marketing-site .mk-account-section.mk-price-card > :is(p, .mk-button) {
+  margin-top: 0;
+}
+
+.mk-account-page .mk-account-connect {
+  padding: clamp(20px, 4vw, 32px);
+  background: var(--mk-sky);
+}
+
+.marketing-site .mk-account-connect.mk-price-card > h2 {
+  font-size: clamp(28px, 4vw, 36px);
+}
+
+.marketing-site .mk-account-connect.mk-price-card > p {
+  min-height: 0;
+  color: var(--mk-ink);
+}
+
+.mk-account-section > .mk-button {
+  width: auto;
 }
 
 .mk-account-section form {
@@ -29,17 +77,39 @@
   margin-bottom: 12px;
 }
 
-.mk-account-section button:disabled {
-  opacity: 0.5;
+.mk-account-email-code {
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+
+.mk-account-email-code .mk-field {
+  width: 100%;
+  margin: 0;
+}
+
+.mk-account-email-code input[name="code"] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+}
+
+.mk-account-email-code .mk-text-link:disabled {
+  color: var(--mk-muted);
   cursor: default;
-  transform: none;
+}
+
+.mk-subscription button:not(.mk-button):disabled {
+  color: var(--mk-muted);
+  cursor: default;
 }
 
 .mk-account-notice {
   width: 100%;
   padding: 14px 16px;
-  border-radius: 12px;
+  border-radius: var(--mk-radius-panel);
   background: var(--mk-surface);
+  font-size: 15px;
+  line-height: 1.55;
 }
 
 .mk-account-notice .mk-button {
@@ -53,7 +123,10 @@
 }
 
 .mk-account-code {
-  font-size: 28px;
+  padding: 8px 16px;
+  border-radius: var(--mk-radius-panel);
+  background: var(--mk-bg);
+  font-size: clamp(32px, 5vw, 42px);
   letter-spacing: 0.14em;
   font-variant-numeric: tabular-nums;
 }
@@ -61,8 +134,8 @@
 .mk-account-skeleton {
   width: 100%;
   min-height: 24px;
-  border-radius: 12px;
-  background: var(--mk-surface);
+  border-radius: var(--mk-radius-panel);
+  background: var(--mk-line);
 }
 
 .mk-account-skeleton-title {
@@ -79,25 +152,10 @@
   overflow-wrap: anywhere;
 }
 
-.mk-subscription-current,
-.mk-subscription-benefits,
-.mk-subscription-option {
-  background: var(--mk-surface);
-  border-radius: 16px;
-}
-
-.mk-subscription-current {
-  padding: 16px;
-}
-
-.mk-subscription-current > strong {
-  margin-inline-end: 8px;
-}
-
-.mk-subscription-benefits {
+.mk-subscription .mk-subscription-benefits {
   display: grid;
+  gap: 12px;
   margin: 0;
-  padding: 0 16px;
   list-style: none;
 }
 
@@ -105,7 +163,6 @@
   display: grid;
   grid-template-columns: 20px minmax(0, 1fr);
   gap: 12px;
-  padding-block: 12px;
 }
 
 .mk-subscription-benefits li > div {
@@ -113,47 +170,10 @@
   gap: 2px;
 }
 
-.mk-subscription-benefits li + li {
-  border-block-start: 1px solid var(--mk-line);
-}
-
 .mk-subscription-benefits li > div > span,
-.mk-subscription-option-copy > span:not(.mk-subscription-badges, .mk-subscription-price) {
+.mk-subscription-option-copy > span:not(.mk-subscription-badges, .mk-subscription-badge, .mk-subscription-price) {
   color: var(--mk-muted);
   font-size: 0.9em;
-}
-
-.mk-subscription-tiers {
-  display: flex;
-  justify-self: center;
-  gap: 4px;
-  max-width: 100%;
-  padding: 4px;
-  border-radius: 24px;
-  background: var(--mk-surface);
-}
-
-.mk-subscription-tiers button {
-  min-width: 0;
-  min-height: 44px;
-  padding: 6px 16px;
-  border-radius: 22px;
-  color: var(--mk-muted);
-  overflow-wrap: anywhere;
-}
-
-.mk-subscription-tiers button[aria-pressed="true"] {
-  color: var(--mk-ink);
-  background: var(--mk-bg);
-}
-
-.mk-subscription-options {
-  display: grid;
-  gap: 10px;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
 }
 
 .mk-subscription-option {
@@ -162,15 +182,13 @@
   grid-template-columns: 20px minmax(0, 1fr);
   align-items: start;
   gap: 12px;
-  padding: 16px;
-  border: 1px solid transparent;
+  min-height: 48px;
+  padding: 12px;
+  border-radius: var(--mk-radius-panel);
+  background: transparent;
+  transition: background-color 0.2s, transform 0.2s;
 }
 
-.mk-subscription-option:has(input:checked) {
-  border-color: var(--mk-focus);
-}
-
-.mk-subscription-tiers button:focus-visible,
 .mk-subscription-option:has(input:focus-visible) {
   outline: 2px solid var(--mk-focus);
   outline-offset: 2px;
@@ -197,33 +215,21 @@
   height: 20px;
   margin-block-start: 3px;
   border-radius: 50%;
-  background: var(--mk-line);
-}
-
-.mk-subscription-mark > span {
-  visibility: hidden;
-}
-
-.mk-subscription-option input:checked + .mk-subscription-mark {
-  background: var(--mk-ink);
-  color: var(--mk-bg);
-}
-
-.mk-subscription-option input:checked + .mk-subscription-mark > span {
-  visibility: visible;
-}
-
-.mk-subscription-option-copy {
-  display: grid;
-  gap: 2px;
+  border: 1px solid var(--mk-focus);
 }
 
 .mk-subscription-badge {
   justify-self: start;
   padding: 2px 9px;
-  border-radius: 20px;
+  border-radius: var(--mk-radius-pill);
   background: var(--mk-mint);
   font-size: 0.8em;
+}
+
+.mk-subscription-badge-current {
+  background: var(--mk-ink);
+  color: var(--mk-bg);
+  font-weight: 600;
 }
 
 .mk-subscription-badges {
@@ -250,13 +256,14 @@
   background: var(--mk-bg);
 }
 
-.mk-subscription-primary .mk-button {
+.mk-subscription-primary .mk-button,
+.marketing-site .mk-subscription .mk-button.mk-subscription-cancel-change {
   width: 100%;
   min-height: 52px;
 }
 
-.mk-subscription-secondary .mk-button {
-  min-height: 44px;
+.mk-subscription-primary .mk-button + .mk-button {
+  margin-block-start: 8px;
 }
 
 .mk-subscription-dialog {
@@ -264,7 +271,14 @@
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   overflow-wrap: anywhere;
-  border-radius: 16px;
+  border-radius: var(--mk-radius-panel);
+  color: var(--mk-ink);
+  background: var(--mk-bg);
+  border-color: var(--mk-line);
+}
+
+.mk-subscription-dialog p {
+  color: var(--mk-muted);
 }
 
 .mk-subscription-dialog button {
@@ -275,12 +289,231 @@
   white-space: normal;
 }
 
-.mk-billing-return-page {
-  max-width: 544px;
+.mk-subscription-dialog-charge {
+  border-block-start: 4px solid var(--mk-danger);
+}
+
+.mk-subscription-dialog-charge h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mk-subscription-dialog-charge h2 [aria-hidden] {
+  flex-shrink: 0;
+  color: var(--mk-danger);
+}
+
+/* AlertDialog portals the existing overlay immediately before its content. */
+.fixed.inset-0[data-state]:has(+ .mk-subscription-dialog-charge) {
+  background-color: rgb(0 0 0 / 90%);
+}
+
+.mk-account-management,
+.mk-account-result-page {
+  max-width: 520px;
+}
+
+.mk-account-management {
+  min-height: 100dvh;
+  align-content: start;
+  padding-block: max(24px, env(safe-area-inset-top)) max(40px, env(safe-area-inset-bottom));
+}
+
+.mk-account-management .mk-page-intro {
+  padding-block: 32px 16px;
+}
+
+.mk-account-management .mk-account-management-loading {
+  display: grid;
+  gap: 12px;
+}
+
+.mk-account-management-loading span {
+  display: block;
+  width: 60%;
+  min-height: 14px;
+  border-radius: 8px;
+  background: var(--mk-line);
+}
+
+.mk-account-management-loading span:nth-child(2) {
+  width: 45%;
+  min-height: 32px;
+  margin-bottom: 4px;
+}
+
+.mk-account-management-loading span:last-child {
+  width: 48%;
+}
+
+.mk-subscription-summary .mk-card-top {
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+
+.mk-subscription-summary .mk-card-top h3 {
+  margin: 0;
+}
+
+.mk-subscription-summary .mk-price-details h3 {
+  margin-block-start: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-subscription-summary p {
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.mk-subscription-summary p + p {
+  margin-block-start: 4px;
+}
+
+.mk-subscription .mk-faq {
+  display: block;
+  padding-block: 0;
+}
+
+.mk-subscription .mk-faq summary::after {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  margin-inline: 4px;
+  border-right: 1.5px solid var(--mk-muted);
+  border-bottom: 1.5px solid var(--mk-muted);
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.mk-subscription .mk-faq[open] summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.mk-subscription .mk-faq .mk-subscription-benefits {
+  padding: 0 0 20px;
+}
+
+.mk-account-management .mk-section-heading {
+  margin: 16px 0 0;
+}
+
+.marketing-site .mk-subscription .mk-pricing-periods {
+  margin: 0;
+}
+
+.mk-subscription .mk-pricing-periods button {
+  max-width: 100%;
+}
+
+.mk-account-page .mk-subscription-options {
+  display: grid;
+  align-items: stretch;
+  gap: 4px;
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+}
+
+.mk-subscription-option:has(input:checked) {
+  background: var(--mk-bg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-subscription-option:has(input:hover:not(:disabled)) {
+    background: var(--mk-bg);
+  }
+}
+
+.mk-subscription-option[data-current] {
+  --mk-muted: var(--mk-ink-hover);
+  background: var(--mk-surface-current);
+}
+
+.mk-subscription-option input:checked + .mk-subscription-mark::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--mk-ink);
+}
+
+.mk-account-management .mk-subscription-option[data-current] .mk-subscription-mark {
+  visibility: hidden;
+}
+
+.mk-account-management .mk-subscription-option:not([data-current]):has(input[disabled]) {
+  opacity: 0.55;
+}
+
+.mk-subscription-option-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 8px;
+}
+
+.mk-subscription-option-copy > span:not(.mk-subscription-badge, .mk-subscription-badges) {
+  flex-basis: 100%;
+}
+
+.mk-subscription-option-copy .mk-subscription-price {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-account-management .mk-subscription-primary {
+  position: static;
+  z-index: auto;
+  padding: 0;
+}
+
+.mk-subscription-primary .mk-small {
+  margin-block-start: 8px;
+}
+
+.mk-subscription-primary .mk-small + .mk-button {
+  margin-block-start: 12px;
+}
+
+.mk-account-page .mk-button-danger:not(:disabled) {
+  border-color: var(--mk-danger);
+  color: var(--mk-danger) !important;
+}
+
+.mk-subscription-dialog .mk-button-danger:not(.mk-button-secondary):not(:disabled) {
+  background: var(--mk-danger);
+  border-color: var(--mk-danger);
+  color: var(--mk-bg) !important;
+}
+
+.marketing-site .mk-subscription .mk-pricing-periods button[aria-pressed="true"]:disabled {
+  background: var(--mk-surface);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mk-subscription-option:has(input:active:not(:disabled)) {
+    transform: translateY(1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-subscription-dialog,
+  .mk-subscription-dialog .mk-button {
+    animation: none;
+    transition: none;
+  }
+}
+
+.mk-account-result-page {
   padding-block-start: clamp(32px, 5vw, 60px);
 }
 
-.mk-billing-return {
+.mk-account-page .mk-billing-return {
+  --mk-billing-step-size: 32px;
+  --mk-billing-step-gap: 12px;
+  --mk-billing-step-row-gap: 20px;
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   text-align: center;
@@ -314,8 +547,76 @@
   width: min(100%, 280px);
   height: auto;
   aspect-ratio: 1;
-  border-radius: 12px;
+  border-radius: var(--mk-radius-panel);
   overflow: hidden;
+}
+
+.mk-billing-return .mk-step-list {
+  justify-self: stretch;
+  gap: var(--mk-billing-step-row-gap);
+  margin: 0;
+  padding: 0;
+  text-align: start;
+}
+
+.mk-billing-return .mk-step-list > li {
+  display: grid;
+  grid-template-columns: var(--mk-billing-step-size) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--mk-billing-step-gap);
+}
+
+.mk-billing-return .mk-step-list > li > span {
+  display: grid;
+  place-items: center;
+  block-size: var(--mk-billing-step-size);
+  padding: 0;
+  border-radius: var(--mk-radius-pill);
+  background: var(--mk-ink);
+  color: var(--mk-bg);
+  font-weight: 600;
+}
+
+.mk-billing-return .mk-step-list > li > :is(p, .mk-billing-return-install) {
+  padding-block-start: 2px;
+}
+
+.mk-billing-return-install {
+  display: grid;
+  justify-items: start;
+  gap: 8px;
+}
+
+.mk-billing-return-install-mobile {
+  display: none;
+}
+
+.mk-billing-return-install-desktop > .mk-billing-return-qr {
+  width: min(100%, 176px);
+}
+
+.mk-billing-return-install > .mk-button,
+.mk-billing-return .mk-step-list + .mk-button {
+  max-width: 280px;
+}
+
+.mk-billing-return .mk-step-list + .mk-button {
+  justify-self: stretch;
+  width: auto;
+  margin-inline: calc(var(--mk-billing-step-size) + var(--mk-billing-step-gap)) 0;
+}
+
+.mk-billing-return .mk-step-list > li:not(:last-child) {
+  position: relative;
+}
+
+.mk-billing-return .mk-step-list > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block: var(--mk-billing-step-size) calc(-1 * var(--mk-billing-step-row-gap));
+  inset-inline-start: calc((var(--mk-billing-step-size) - 1px) / 2);
+  inline-size: 1px;
+  background: var(--mk-line);
 }
 
 @media (max-width: 767px) {
@@ -323,19 +624,529 @@
     padding-bottom: 40px;
   }
 
-  .mk-account-section {
-    padding: 20px;
+  .mk-subscription-dialog .mk-account-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .mk-billing-return-page {
+  .mk-account-page .mk-button,
+  .mk-subscription-dialog .mk-button {
+    width: 100%;
+  }
+
+  .mk-account-result-page {
     padding-block-start: 24px;
   }
 
-  .mk-billing-return-qr {
+  /* On a phone, the App Store button opens the download on the same device. */
+  .mk-billing-return-qr,
+  .mk-billing-return-install-desktop {
     display: none;
   }
 
-  .mk-billing-return > .mk-button {
-    width: 100%;
+  .mk-billing-return-install-mobile {
+    display: grid;
+  }
+}
+
+/* Secondary actions use a solid fill on account cards and the primary bar. */
+.mk-account-page {
+  --mk-account-card-button: var(--mk-bg);
+}
+
+:root[data-theme="dark"] .mk-account-page {
+  --mk-account-card-button: var(--mk-line);
+}
+
+.mk-account-page :is(.mk-price-card, .mk-subscription-primary) .mk-button.mk-button-secondary:not(:disabled),
+.mk-account-page .mk-subscription .mk-button.mk-button-secondary.mk-subscription-cancel-change:not(:disabled) {
+  background: var(--mk-account-card-button);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-account-page :is(.mk-price-card, .mk-subscription-primary) .mk-button.mk-button-secondary:not(:disabled):hover,
+  .mk-account-page .mk-subscription .mk-button.mk-button-secondary.mk-subscription-cancel-change:not(:disabled):hover {
+    background: var(--mk-surface-current);
+  }
+}
+
+@font-face {
+  font-family: CeraRound;
+  src: url("../../drafts/landing-page-20261008/fonts/CeraRound-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: CeraRound;
+  src: url("../../drafts/landing-page-20261008/fonts/CeraRound-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* Account settings and subscription surfaces share the App's neutral palette. */
+:is(.mk-subscription-web, .mk-subscription-dialog-paywall, .mk-account-settings, .mk-account-settings-title) {
+  --mk-paywall-surface: var(--mk-bg);
+  --mk-paywall-ink: #111;
+  --mk-paywall-muted: #6e6e6e;
+  --mk-paywall-chip: #f2f2f2;
+  --mk-paywall-divider: #ececec;
+  --mk-paywall-glass: color-mix(in srgb, var(--mk-paywall-surface) 84.3%, transparent);
+  color: var(--mk-paywall-ink);
+  font-family: CeraRound, system-ui, sans-serif;
+}
+
+:root[data-theme="dark"] :is(.mk-subscription-web, .mk-subscription-dialog-paywall, .mk-account-settings, .mk-account-settings-title) {
+  --mk-paywall-surface: #252427;
+  --mk-paywall-ink: #fff;
+  --mk-paywall-muted: #b8b8b8;
+  --mk-paywall-chip: #333236;
+  --mk-paywall-divider: #3a393d;
+}
+
+.mk-account-settings {
+  display: grid;
+  gap: 8px;
+  min-inline-size: 0;
+  margin-block-start: 4px;
+}
+
+.marketing-site .mk-account-settings-title {
+  padding-inline: 16px;
+  color: var(--mk-paywall-ink);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: normal;
+  text-wrap: wrap;
+}
+
+.mk-account-page .mk-account-section:has(> .mk-account-settings-title) {
+  gap: 8px;
+}
+
+.mk-subscription > .mk-account-settings-title {
+  margin-block-end: -8px;
+}
+
+.mk-account-settings-card {
+  overflow: clip;
+  border: 1px solid var(--mk-paywall-divider);
+  border-radius: var(--mk-radius-panel);
+  background: var(--mk-paywall-surface);
+}
+
+.marketing-site .mk-account-settings-row,
+.mk-account-settings-instructions {
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr) 16px;
+  gap: 8px;
+  align-items: center;
+  inline-size: 100%;
+  min-block-size: 44px;
+  padding: 12px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--mk-paywall-ink);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.45;
+  text-align: start;
+}
+
+.mk-account-settings-card > * + :is(.mk-account-settings-row, .mk-account-settings-instructions) {
+  border-block-start: 1px solid var(--mk-paywall-divider);
+}
+
+/* Rows sit flush inside a clipped card: show focus as the row tint, not a ring around the card edge. */
+.marketing-site .mk-account-settings-row:focus-visible {
+  outline: none;
+  background: var(--mk-paywall-chip);
+}
+
+.marketing-site .mk-account-settings-row:active:not(:disabled) {
+  transform: none;
+  background: var(--mk-paywall-chip);
+}
+
+.marketing-site .mk-account-settings-row:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marketing-site .mk-account-settings-row:not(:disabled):hover {
+    background: var(--mk-paywall-chip);
+  }
+}
+
+.mk-account-settings-icon {
+  inline-size: 20px;
+  block-size: 20px;
+  color: var(--mk-paywall-muted);
+}
+
+.mk-account-settings-chevron {
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--mk-paywall-muted);
+}
+
+.mk-account-settings-chevron:dir(rtl) {
+  transform: scaleX(-1);
+}
+
+.mk-account-settings-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.mk-account-settings-help,
+.mk-account-settings-instructions ol {
+  color: var(--mk-paywall-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.mk-account-settings-instructions {
+  grid-template-columns: 20px minmax(0, 1fr);
+  align-items: start;
+}
+
+.mk-account-settings-instructions > .mk-account-settings-icon {
+  margin-block-start: 2px;
+}
+
+.mk-account-settings-instructions-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+
+.marketing-site .mk-account-settings-instructions h3 {
+  color: inherit;
+  font: inherit;
+  letter-spacing: normal;
+  text-wrap: wrap;
+}
+
+.mk-account-settings-instructions ol {
+  display: grid;
+  gap: 4px;
+  margin: 4px 0 0;
+  padding-inline-start: 20px;
+  list-style: decimal;
+}
+
+.mk-account-settings-badge {
+  padding: 4px 8px;
+  border-radius: var(--mk-radius-pill);
+  background: var(--mk-paywall-chip);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.marketing-site .mk-account-settings-feedback {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 16px 12px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--mk-mint);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.mk-account-settings-feedback svg,
+.mk-account-settings-feedback [aria-hidden] {
+  align-self: start;
+  margin-block-start: 2px;
+}
+
+.marketing-site :is(.mk-account-settings-danger, .mk-account-settings-feedback[role="alert"]),
+.mk-account-settings-danger .mk-account-settings-icon {
+  color: var(--mk-danger);
+}
+
+.marketing-site .mk-account-settings-feedback[role="alert"] {
+  background: color-mix(in srgb, var(--mk-danger) 8%, var(--mk-paywall-surface));
+}
+
+.mk-subscription-web .mk-pricing-periods {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-self: center;
+  max-inline-size: 100%;
+  padding: 4px;
+  gap: 0;
+  border-radius: var(--mk-radius-pill);
+  background: var(--mk-paywall-glass);
+  backdrop-filter: blur(24px);
+}
+
+.marketing-site .mk-subscription-web .mk-pricing-periods button {
+  min-inline-size: 44px;
+  min-block-size: 44px;
+  padding: 8px 16px;
+  border: 0;
+  color: var(--mk-paywall-muted);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.marketing-site .mk-subscription-web .mk-pricing-periods button[aria-pressed="true"] {
+  background: var(--mk-paywall-chip);
+  color: var(--mk-paywall-ink);
+}
+
+.mk-account-page .mk-subscription-web .mk-subscription-options {
+  gap: 12px;
+  padding: 0;
+  border-radius: var(--mk-radius-panel);
+  background: transparent;
+}
+
+.mk-subscription-web .mk-subscription-option {
+  padding: 16px;
+  border: 1px solid var(--mk-paywall-divider);
+  background: var(--mk-paywall-surface);
+}
+
+.mk-subscription-web .mk-subscription-option[data-selected] {
+  background: var(--mk-paywall-divider);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mk-subscription-web .mk-subscription-option:has(input:hover:not(:disabled)):not([data-selected]),
+  .marketing-site .mk-subscription-web .mk-pricing-periods button:not(:disabled):hover {
+    background: var(--mk-paywall-chip);
+  }
+}
+
+.mk-subscription-web .mk-subscription-option .mk-subscription-mark {
+  margin-block-start: 2px;
+  border: 0;
+  background: var(--mk-paywall-chip);
+}
+
+.mk-subscription-web .mk-subscription-option[data-selected] .mk-subscription-mark {
+  color: var(--mk-paywall-surface);
+  background: var(--mk-paywall-ink);
+}
+
+.mk-subscription-web .mk-subscription-option input:checked + .mk-subscription-mark::after {
+  content: none;
+}
+
+.mk-subscription-web .mk-subscription-option-copy {
+  gap: 0 8px;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.mk-subscription-web :is(.mk-subscription-option-copy > strong, .mk-subscription-summary .mk-card-top h3) {
+  color: var(--mk-paywall-ink);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.3;
+}
+
+.mk-subscription-web .mk-subscription-badge {
+  padding: 4px 8px;
+  background: var(--mk-paywall-chip);
+  color: var(--mk-paywall-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+
+.mk-subscription-web .mk-subscription-badge-savings {
+  background: var(--mk-paywall-ink);
+  color: var(--mk-paywall-surface);
+  white-space: nowrap;
+}
+
+.mk-subscription-web .mk-subscription-option-copy .mk-subscription-price {
+  margin-block-start: 8px;
+  margin-block-end: 4px;
+  color: var(--mk-paywall-ink);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+  font-variant-numeric: normal;
+}
+
+.mk-subscription-web :is(
+  .mk-subscription-price small,
+  .mk-subscription-option-copy > span:not(.mk-subscription-badges, .mk-subscription-price),
+  .mk-subscription-summary p,
+  .mk-subscription-primary .mk-small
+) {
+  color: var(--mk-paywall-muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.mk-account-page .mk-subscription-web .mk-subscription-summary {
+  padding: 16px;
+  border-radius: var(--mk-radius-panel);
+  background: var(--mk-paywall-divider);
+}
+
+.marketing-site .mk-subscription-web .mk-subscription-updated {
+  padding: 12px 16px;
+  border-radius: var(--mk-radius-panel);
+  background: var(--mk-paywall-chip);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.mk-subscription-web .mk-subscription-primary {
+  background: transparent;
+}
+
+.marketing-site .mk-subscription-web .mk-button {
+  gap: 8px;
+  min-block-size: 48px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: var(--mk-radius-panel);
+  background: var(--mk-paywall-ink);
+  color: var(--mk-paywall-surface) !important;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.mk-subscription-web .mk-subscription-primary > .mk-button:not(.mk-button-secondary) {
+  min-block-size: 52px;
+}
+
+.marketing-site .mk-subscription-web .mk-button-secondary {
+  min-block-size: 44px;
+  padding-inline: 24px;
+  border: 1px solid color-mix(in srgb, var(--mk-paywall-muted) 80%, var(--mk-paywall-surface));
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.mk-account-page .mk-subscription-web .mk-button.mk-button-secondary:not(:disabled) {
+  background: var(--mk-paywall-surface);
+  color: var(--mk-paywall-ink) !important;
+}
+
+.marketing-site .mk-subscription-web .mk-button:disabled {
+  opacity: 0.45;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marketing-site .mk-subscription-web .mk-button:not(.mk-button-secondary):not(:disabled):hover {
+    background: color-mix(in srgb, var(--mk-paywall-ink) 90%, var(--mk-paywall-surface));
+  }
+
+  .mk-account-page .mk-subscription-web .mk-button.mk-button-secondary:not(:disabled):hover {
+    background: var(--mk-paywall-chip);
+  }
+}
+
+.marketing-site.mk-subscription-dialog-paywall {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: min(calc(100% - 64px), 420px);
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--mk-paywall-surface);
+}
+
+.mk-subscription-dialog-paywall h2 {
+  display: block;
+  flex-shrink: 0;
+  padding: 16px 16px 8px;
+  color: var(--mk-paywall-ink);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: normal;
+  line-height: 1.3;
+  text-align: center;
+}
+
+.mk-subscription-dialog-paywall h2 [aria-hidden] {
+  margin-inline-end: 8px;
+  color: inherit;
+}
+
+.mk-subscription-dialog-paywall p {
+  min-block-size: 0;
+  padding: 0 16px 16px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: var(--mk-paywall-ink);
+  font-size: 16px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.mk-subscription-dialog-paywall p > * + * {
+  margin-block-start: 8px;
+}
+
+.mk-subscription-dialog-paywall .mk-account-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex-shrink: 0;
+  gap: 0;
+  border-block-start: 1px solid var(--mk-paywall-divider);
+}
+
+.marketing-site.mk-subscription-dialog-paywall .mk-button {
+  width: 100%;
+  min-block-size: 48px;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 0;
+  background: var(--mk-paywall-surface);
+  color: var(--mk-paywall-ink) !important;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.marketing-site.mk-subscription-dialog-paywall .mk-button + .mk-button {
+  border-inline-start: 1px solid var(--mk-paywall-divider);
+}
+
+.marketing-site.mk-subscription-dialog-paywall .mk-button:disabled {
+  color: var(--mk-paywall-muted) !important;
+}
+
+.mk-subscription-dialog-paywall .mk-button:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .marketing-site.mk-subscription-dialog-paywall .mk-button:not(:disabled):hover {
+    background: var(--mk-paywall-chip);
+  }
+}
+
+.fixed.inset-0[data-state]:has(+ .mk-subscription-dialog-paywall) {
+  background-color: rgb(0 0 0 / 54%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mk-subscription-web :is(.mk-subscription-option, .mk-pricing-periods button, .mk-button) {
+    transition: none;
   }
 }

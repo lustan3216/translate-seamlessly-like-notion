@@ -1,7 +1,10 @@
 /// <reference lib="es2021.intl" />
 import { useEffect, useRef, useState } from "react";
 import AppStoreLink from "@/components/AppStoreLink";
+import HugeIcon from "@/components/HugeIcon";
 import { useSearchParams } from "react-router-dom";
+import { track } from "@/lib/analytics";
+import { trackBeginCheckout, trackCreemOfferList } from "@/lib/checkout-analytics";
 import { formatCreemPrice, useCreemOffer, type BillingPeriod, type CreemOffer } from "@/lib/shared-account-preview";
 import { accountRequest, AccountRequestError, clearStoredCheckoutAttempt, readCheckoutAttempt, visitCreem } from "@/lib/shared-account-client";
 import { sharedAccountCopy } from "@/translations/marketing/shared-account";
@@ -73,6 +76,7 @@ export default function PricingPlans() {
   const [checkoutError, setCheckoutError] = useState<{ id: CreemOffer["id"]; code: string }>();
   const request = useRef<AbortController | null>(null);
   const attempts = useRef(new Map<CreemOffer["id"], string>());
+  const trackedOfferList = useRef(false);
   const catalog = useCreemOffer();
   const plans = (["free", "basic", "voice"] as const).map((id) => {
     const free = id === "free";
@@ -89,6 +93,11 @@ export default function PricingPlans() {
   const snapshot = selectedRegion && snapshotQuote(ascPrices, selectedRegion);
   const live = liveQuotes[selectedRegion];
   const storefront = live && (!snapshot || live.fetchedAt >= snapshot.fetchedAt) ? live : snapshot;
+
+  useEffect(() => {
+    if (trackedOfferList.current || catalog.loading) return;
+    trackedOfferList.current = trackCreemOfferList(plans.flatMap(({ offer }) => offer ? [offer] : []));
+  }, [catalog.loading, plans]);
 
   useEffect(() => {
     if (!needsApplePrices || selectedRegion) return;
@@ -162,6 +171,7 @@ export default function PricingPlans() {
       }, controller.signal);
     }
     try {
+      trackBeginCheckout(offer);
       const { checkoutUrl } = await submit().catch((failure) => {
         if (controller.signal.aborted || !(failure instanceof AccountRequestError)
           || failure.status !== 409 || failure.message !== "creem_checkout_expired") throw failure;
@@ -169,7 +179,7 @@ export default function PricingPlans() {
         return submit();
       });
       if (!controller.signal.aborted) {
-        visitCreem(checkoutUrl, true);
+        visitCreem(checkoutUrl, true, offer.id);
         resetAttempt();
       }
     } catch (failure) {
@@ -216,6 +226,10 @@ export default function PricingPlans() {
       return template.replace("{count}", number.format(count));
     })],
     [m("feature.widget"), plans.map(({ free }) => free ? mainCopy.freeWidget : mainCopy.widgetAllowance)],
+    // Mirrors the App paywall: only Voice plans list shareRecordingLinks in the remote config.
+    [p("shareRecordings"), plans.map(({ id }) => id === "voice"
+      ? <><HugeIcon name="tick-02" className="mk-price-included" /><span className="mk-sr-only">{p("included")}</span></>
+      : "—")],
   ] as const;
 
   return (
@@ -230,6 +244,7 @@ export default function PricingPlans() {
               className={billing === option ? "is-active" : ""}
               disabled={!!submitting}
               onClick={() => {
+                if (option !== billing) track("pricing_period_select", { period: offerPeriods[option], plan: "all" });
                 const next = new URLSearchParams(query);
                 if (option === "month") next.delete("term");
                 else next.set("term", option);
@@ -260,6 +275,7 @@ export default function PricingPlans() {
           const waiting = !free && catalog.loading;
           const period = p(pricePeriods[billing]);
           const errorCode = !free && checkoutError?.id === offerId ? checkoutError.code : undefined;
+          const actionClass = id === "basic" ? "mk-button" : "mk-button mk-button-secondary";
           return (
             <article
               key={id}
@@ -290,14 +306,14 @@ export default function PricingPlans() {
                 : errorCode === "creem_checkout_expired" ? guestCheckoutCopy[locale].checkoutExpired
                 : sharedAccountCopy(locale).error}</p>}
               {waiting ? <div className="mk-price-action-placeholder" aria-hidden="true" /> : offer ? (
-                <button className="mk-button" type="button" disabled={!!submitting}
+                <button className={actionClass} type="button" disabled={!!submitting}
                   aria-busy={submitting === offer.id} onClick={() => void startCheckout(offer)}>
                   {p(id === "basic" ? "subscribeStandard" : "subscribeVoice")}
                   <Arrow />
                 </button>
               ) : (
                 <AppStoreLink source={`pricing-${id}-${billing}`}
-                  className={`mk-button ${free ? "mk-button-secondary" : ""}`}>
+                  className={actionClass}>
                   {free ? m("download.ios") : p("subscribeInApp")}
                   <Arrow />
                 </AppStoreLink>
@@ -307,7 +323,7 @@ export default function PricingPlans() {
         })}
       </section>
       <section className="mk-wrap mk-price-comparison" aria-labelledby="pricing-comparison-heading">
-        <h2 id="pricing-comparison-heading">{m("pricing.compare")}</h2>
+        <h2 id="pricing-comparison-heading" className="mk-section-title">{m("pricing.compare")}</h2>
         <div className="mk-price-comparison-frame">
           <table className="mk-price-comparison-table" aria-labelledby="pricing-comparison-heading">
             <thead>

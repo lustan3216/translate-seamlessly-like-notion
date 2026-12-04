@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { SITE_LOCALES } from '../src/lib/site-config.mjs';
 
 const translationSource = readFileSync(new URL('../src/translations/landing.ts', import.meta.url), 'utf8');
 const translations = JSON.parse(translationSource.slice(translationSource.indexOf('= ') + 2, translationSource.lastIndexOf(';')));
 const languageSource = readFileSync(new URL('../src/contexts/LanguageContext.tsx', import.meta.url), 'utf8');
 const languages = [...languageSource.matchAll(/\{ code: '([^']+)'/g)].map((match) => match[1]);
-assert.equal(languages.length, 19);
+assert.deepEqual(languages, SITE_LOCALES.map(({ code }) => code));
 assert.deepEqual(Object.keys(translations).sort(), languages.sort());
 
 const keys = Object.keys(translations.en).sort();
@@ -32,20 +33,22 @@ for (const [language, copy] of Object.entries(refresh)) {
   }
 }
 const productImages = JSON.parse(readFileSync(new URL('../public/app-preview/product/manifest.json', import.meta.url), 'utf8'));
+// These two manifests verify archived assets from the original landing page.
 assert.equal(productImages.images.length, 171);
+const archivedLocales = [...new Set(productImages.images.map(({ locale }) => locale))].sort();
 for (const image of productImages.images) {
   assert.ok(languages.includes(image.locale));
   const data = readFileSync(new URL(`../public${image.src}`, import.meta.url));
   assert.equal(createHash('sha256').update(data).digest('hex'), image.sha256, `Changed product image: ${image.src}`);
 }
 const screenIndex = JSON.parse(readFileSync(new URL('../src/data/product-screens.json', import.meta.url), 'utf8'));
-assert.deepEqual(Object.keys(screenIndex).sort(), languages.sort());
+assert.deepEqual(Object.keys(screenIndex).sort(), archivedLocales);
 for (const [locale, screens] of Object.entries(screenIndex)) {
   assert.equal(Object.keys(screens).length, 9);
   for (const image of Object.values(screens)) assert.ok(readFileSync(new URL(`../public${image.src}`, import.meta.url)).length, `${locale}: missing product image`);
 }
 const socialImages = JSON.parse(readFileSync(new URL('../public/app-preview/social/manifest.json', import.meta.url), 'utf8'));
-assert.equal(socialImages.images.length, 19);
+assert.deepEqual(socialImages.images.map(({ locale }) => locale).sort(), archivedLocales);
 for (const image of socialImages.images) {
   assert.equal(createHash('sha256').update(readFileSync(new URL(`../public${image.src}`, import.meta.url))).digest('hex'), image.sha256);
 }
@@ -70,4 +73,4 @@ for (const locale of ['en', 'ru']) {
   }
 }
 
-console.log(`Verified 19 locales, ${keys.length} original + ${refreshKeys.length} refreshed keys, 171 localized App images, 19 social images, official icons, and 12 unchanged original screenshots.`);
+console.log(`Verified ${SITE_LOCALES.length} locales, ${keys.length} original + ${refreshKeys.length} refreshed keys, ${productImages.images.length} archived App images, ${socialImages.images.length} archived social images, official icons, and 12 unchanged original screenshots.`);

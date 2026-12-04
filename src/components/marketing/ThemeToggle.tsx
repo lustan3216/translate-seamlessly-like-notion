@@ -3,13 +3,15 @@ import { ThemeProvider, useTheme } from "next-themes";
 import HugeIcon from "@/components/HugeIcon";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { getCurrentMainCopy } from "@/data/current-copy";
+import { track } from "@/lib/analytics";
 
-export function MarketingThemeProvider({ children }: { children: ReactNode }) {
+export function MarketingThemeProvider({ children, forcedTheme }: { children: ReactNode; forcedTheme?: "light" | "dark" }) {
   return (
     <ThemeProvider
       attribute="data-theme"
       storageKey="anytranslator-website-theme"
       defaultTheme="system"
+      forcedTheme={forcedTheme}
       enableSystem
       disableTransitionOnChange
       themes={["light", "dark"]}
@@ -19,7 +21,7 @@ export function MarketingThemeProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export default function ThemeToggle() {
+export default function ThemeToggle({ labelled = false }: { labelled?: boolean }) {
   const { currentLanguage } = useLanguage();
   const { resolvedTheme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -27,17 +29,23 @@ export default function ThemeToggle() {
 
   const copy = getCurrentMainCopy(currentLanguage.code).extras.theme;
   const dark = mounted && resolvedTheme === "dark";
+  const action = dark ? copy.lightAction : copy.darkAction;
   return (
     <button
       type="button"
       className="mk-theme-toggle"
-      data-testid="theme-toggle"
-      aria-label={copy.darkMode}
-      aria-pressed={mounted ? dark : undefined}
-      title={dark ? copy.lightAction : copy.darkAction}
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      data-testid={labelled ? "theme-toggle-footer" : "theme-toggle"}
+      aria-label={labelled ? undefined : copy.darkMode}
+      aria-pressed={!labelled && mounted ? dark : undefined}
+      title={action}
+      onClick={() => {
+        const theme = resolvedTheme === "dark" ? "light" : "dark";
+        setTheme(theme);
+        track("theme_change", { theme });
+      }}
     >
-      <HugeIcon name="moon" className="mk-theme-icon" />
+      <HugeIcon name="moon" className={labelled ? undefined : "mk-theme-icon"} />
+      {labelled && <span>{action}</span>}
     </button>
   );
 }

@@ -14,7 +14,6 @@ const read = (file) =>
   readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 const json = (file) => JSON.parse(read(file));
 const localeCodes = SITE_LOCALES.map(({ code }) => code).sort();
-assert.equal(localeCodes.length, 19);
 
 // These labels are valid native words shared with English, rather than fallback sentences.
 const sharedLabels = {

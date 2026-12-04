@@ -5,12 +5,12 @@
     "nav.manifesto": "Unser Manifest",
     "hero.body": "Speisekarte verstehen, bestellen. Nachricht übersetzen, antworten. Text, Fotos und Video-Untertitel, natürliche KI-Stimmen und Sprechübungen machen Fremdsprachen im Alltag nutzbar.",
     "feature.table": "Tabellen übersetzen",
-    "home.featuresTitle": "11 Werkzeuge zum Übersetzen und Lernen. Immer dabei.",
+    "home.featuresTitle": "{count} Werkzeuge zum Übersetzen und Lernen. Immer dabei.",
     "home.featuresBody": "Speisekarten, Dokumente, Nachrichten und Sprechübungen: alles, was du brauchst, in einer App.",
     "home.blogTitle": "Praktische Anleitungen für bessere Übersetzungen.",
     "download.macNote": "Kompatible Mac-Modelle und Systemanforderungen findest du im App Store. Übersetzungstastatur, Lern-Widget und Übersetzen in jeder App sind für iOS/iPadOS gedacht.",
     "features.title": "Übersetzen, sprechen und lernen. In einer App.",
-    "features.body": "Speisekarten, Dokumente und Tabellen verstehen, Nachrichten beantworten, Videos folgen und mit dem KI-Assistenten sprechen üben. 11 Werkzeuge verbinden Lesen, Schreiben, Hören und Sprechen.",
+    "features.body": "Speisekarten, Dokumente und Tabellen verstehen, Nachrichten beantworten, Videos folgen und mit dem KI-Assistenten sprechen üben. {count} Werkzeuge verbinden Lesen, Schreiben, Hören und Sprechen.",
     "pricing.allowance": "Kostenlose Kontingente findest du in der App",
     "pricing.more": "Wähle Standard oder Sprache passend zu deiner Nutzung",
     "pricing.manage": "Käufe stellst du in der App wieder her; Verlängerung und Kündigung verwaltest du bei Apple. Die Nutzungskarte zeigt Restkontingent und Erneuerungsdatum.",
@@ -90,6 +90,7 @@
     "article.chat": "Dein Sprachcoach für unterwegs: Fotos, Dolmetschen und Sprechübungen",
     "article.learning": "Bring geübte Sätze in deinen Alltag.",
     "feature.screen-translation": "Übersetzen in jeder App",
+    "feature.browser-translation": "Browser-Übersetzung",
     "article.screen": "Untertitel und Webseiten appübergreifend verstehen",
     "case.media.title": "Videos schauen, Webseiten lesen. Die Übersetzung bleibt dabei.",
     "case.media.body": "Das Video läuft, du liest weiter. Vergleiche Untertitel oder sichtbaren Text im Bild-in-Bild-Fenster. Schwierige Sätze kannst du anschließend mit dem KI-Assistenten vertiefen."
@@ -132,7 +133,7 @@
           "items": [
             {
               "title": "Sechs Tonlagen für verschiedene Anlässe",
-              "body": "„Automatisch“ richtet sich nach dem Kontext, „Höflich“ passt zu Bitten und „Humor“ lockert das Gespräch auf. „Brief“ passt zu E-Mails, „Locker“ klingt ungezwungen und „Prägnant“ kürzt den Text."
+              "body": "„Automatisch“ richtet sich nach dem Kontext, „Höflich“ passt zu Bitten und „Humor“ lockert das Gespräch auf. „Formell“ passt zu förmlichen E-Mails, „Locker“ klingt ungezwungen und „Prägnant“ kürzt den Text."
             },
             {
               "title": "Russische und deutsche Grammatik verstehen",
@@ -153,7 +154,7 @@
           "items": [
             {
               "title": "Eine Bitte für die Arbeit formulieren",
-              "body": "Wähle „Höflich“ oder „Brief“ für Bitten an Kollegen oder Kunden."
+              "body": "Wähle „Höflich“ oder „Formell“ für Bitten an Kollegen oder Kunden."
             },
             {
               "title": "Einem Freund antworten",
@@ -747,6 +748,78 @@
         }
       }
     },
+    "browser-translation": {
+      "title": "Any-Browser: Übersetzen beim Surfen.",
+      "summary": "Übersetze Webseiten, Videountertitel und eigene Eingaben im integrierten Browser von AnyTranslator.",
+      "heading": "Lesen, schauen und antworten im selben Browser.",
+      "body": "Öffne eine Website über einen der 24 Schnellzugriffe oder gib eine Webadresse ein. Lies in deiner gewählten Sprache, folge den Untertiteln unterstützter Videos und übersetze Text in kompatiblen Eingabefeldern. Für Übersetzungen gilt das Kontingent deines Tarifs.",
+      "steps": [
+        "Webseiten: zwischen Original und Übersetzung wechseln.",
+        "Videountertitel: Untertitel in einem unterstützten Player einschalten.",
+        "Eingabefelder: den Entwurf vor dem Senden übersetzen."
+      ],
+      "guide": {
+        "steps": {
+          "title": "So funktioniert es",
+          "items": [
+            {
+              "title": "Any-Browser öffnen",
+            "body": "Öffne auf dem iPhone oder iPad den Any-Browser unter „Werkzeuge“. Wähle einen Schnellzugriff oder gib eine Webadresse ein."
+            },
+            {
+              "title": "Lesesprache wählen",
+              "body": "Tippe auf den Pfeil neben der Flagge, um eine Sprache zu wählen. Tippe auf die Flagge, um zwischen Original und Übersetzung zu wechseln."
+            },
+            {
+              "title": "Videountertitel einschalten",
+              "body": "Aktiviere die Untertitel im Videoplayer und lass die übersetzte Seitenansicht eingeschaltet."
+            },
+            {
+              "title": "Eigene Eingaben übersetzen",
+              "body": "Schreibe in ein unterstütztes Feld und tippe auf die Übersetzungstaste über der Tastatur. Tippe erneut darauf, um den ursprünglichen Text wiederherzustellen."
+            }
+          ]
+        },
+        "abilities": {
+          "title": "Das kannst du tun",
+          "items": [
+            {
+              "title": "24 Website-Schnellzugriffe",
+              "body": "Öffne Websites wie Wikipedia, Reddit und BBC News direkt von der Startseite."
+            },
+            {
+              "title": "Webseiten übersetzen",
+              "body": "Lies den übersetzten Text direkt auf der Seite und wechsle bei Bedarf zurück zum Original."
+            },
+            {
+              "title": "Videountertitel",
+              "body": "Übersetze vorhandene Untertitel unterstützter Videos, etwa auf YouTube und TED."
+            },
+            {
+              "title": "Übersetzung im Eingabefeld",
+              "body": "Übersetze deinen Entwurf in einem kompatiblen Eingabefeld und prüfe ihn vor dem Senden."
+            }
+          ]
+        },
+        "situations": {
+          "title": "Wann du es nutzen kannst",
+          "items": [
+            {
+              "title": "Artikel aus dem Ausland lesen",
+              "body": "Öffne einen Artikel und wechsle zum Original, um ein Zitat oder ein Wort nachzulesen."
+            },
+            {
+              "title": "Einem Vortrag oder Tutorial folgen",
+              "body": "Schalte die Untertitel ein und lies die Übersetzung beim Anschauen."
+            },
+            {
+              "title": "Einen Kommentar oder eine Antwort schreiben",
+              "body": "Schreibe in deiner Sprache und übersetze den Entwurf vor dem Posten im selben Feld."
+            }
+          ]
+        }
+      }
+    },
     "screen-translation": {
       "title": "Bildschirmübersetzung für Untertitel und Text.",
       "summary": "Bleib im Video oder auf der Webseite und lies Untertitel und Bildschirmtext per Bild-in-Bild. Vergleiche jederzeit Original und Übersetzung und finde nützliche Sätze im Verlauf wieder.",
@@ -865,7 +938,7 @@
     "menu.tip": "Lies Gerichte und Preise, wähle Menge, Größe oder verfügbare Extras und ergänze Hinweise. Öffne die Originalbestellung, um Gerichte, Optionen und Mengen gemeinsam dem Personal zu zeigen.",
     "menu.limit": "Bekannte Preise werden je Währung addiert; bei unklaren Preisen gibt es keinen verbindlichen Gesamtbetrag. Bestätige Zutaten, Allergene und Zubereitung direkt beim Personal und zeige die Bestellung selbst vor.",
     "work.intro": "Übersetze zunächst, um Russisch oder Deutsch zu verstehen, und wähle dann den Antwortton. Helper erklärt Fälle und Endungen. Für eine Korrektur des Originals bitte den KI-Assistenten ausdrücklich darum.",
-    "work.tip": "Wähle den Ton nach Empfänger: Höflich für berufliche Bitten, Briefstil für E-Mails, Freundschaftlich für Bekannte. Lass Helper schwierige Sätze erklären und gib dem KI-Assistenten Kontext, um Antworten zu vergleichen.",
+    "work.tip": "Wähle den Ton nach Empfänger: Höflich für berufliche Bitten, Formell für förmliche E-Mails, Freundschaftlich für Bekannte. Lass Helper schwierige Sätze erklären und gib dem KI-Assistenten Kontext, um Antworten zu vergleichen.",
     "work.limit": "Automatisch erhält Abschnitte, die bereits vollständig in der Zielsprache sind. Wenn du Fälle, Endungen oder Grammatik ändern möchtest, nutze Helpers Erklärung und bitte den KI-Assistenten ausdrücklich um Korrektur.",
     "mac.intro": "Auch auf dem Mac kannst du Texte übersetzen und die KI fragen. Prüfe zuerst im App Store, ob Modell und System den Download unterstützen.",
     "mac.tip": "Nach dem Download kannst du Texte übersetzen und den KI-Assistenten nutzen. Auf der Fotoseite lassen sich Bilddateien auswählen oder Bilder einfügen. Kompatible Modelle und Systeme stehen auf der Store-Seite des Geräts.",
@@ -920,6 +993,78 @@
     "freeAccess": "Kostenlos testen"
   },
   "extras": {
+    "hardLanguages": {
+      "eyebrow": "Sprachliche Feinheiten",
+      "title": "Komplexe Grammatik.\nNatürlich übersetzt.",
+      "body": "Russische Fälle, koreanische Höflichkeitsformen, der arabische Dual und die finnische Kasusbeugung. AnyTranslator gibt den Sinn so wieder, wie man ihn in der Zielsprache natürlich ausdrücken würde.",
+      "sourceLabel": "Originaltext",
+      "literalLabel": "Wortwörtliche Übersetzung",
+      "naturalLabel": "AnyTranslator",
+      "whyLabel": "Was ist daran schwierig?",
+      "note": "Die Beispiele stammen aus der Textübersetzung von AnyTranslator (getestet im November 2026).",
+      "examples": [
+        {
+          "id": "ru",
+          "lang": "ru",
+          "dir": "ltr",
+          "language": "Russisch",
+          "topic": "Kasus und Verbaspekt",
+          "source": "Ich habe jetzt keine Zeit, ich rufe dich in fünf Minuten zurück.",
+          "literal": "Я сейчас не имею время, после пять минута звоню тебе.",
+          "natural": "У меня сейчас нет времени, я перезвоню тебе через пять минут.",
+          "highlights": [
+            "нет времени",
+            "перезвоню",
+            "пять минут"
+          ],
+          "why": "Nach „нет“ steht das Nomen im Genitiv, nach der Zahl fünf im Genitiv Plural. Für „zurückrufen“ genügt ein einziges Verb im perfektiven Aspekt."
+        },
+        {
+          "id": "ko",
+          "lang": "ko",
+          "dir": "ltr",
+          "language": "Koreanisch",
+          "topic": "Höflichkeitsformen",
+          "source": "Oma, hast du schon gegessen?",
+          "literal": "할머니, 당신은 밥을 먹었어요?",
+          "natural": "할머니, 식사하셨어요?",
+          "highlights": [
+            "식사하셨어요"
+          ],
+          "why": "Gegenüber Älteren vermeidet man „당신“. Für „essen“ verwendet man die respektvolle Form „식사“ und fügt dem Verb die Endung „-시-“ als Zeichen des Respekts hinzu."
+        },
+        {
+          "id": "ar",
+          "lang": "ar",
+          "dir": "rtl",
+          "language": "Arabisch",
+          "topic": "Dual und grammatisches Geschlecht",
+          "source": "Ich habe zwei Töchter, sie sind beide Ärztinnen.",
+          "literal": "عندي اثنان بنات، هم كلهم أطباء.",
+          "natural": "لدي ابنتان، كلتاهما طبيبتان.",
+          "highlights": [
+            "ابنتان",
+            "كلتاهما",
+            "طبيبتان"
+          ],
+          "why": "Der Dual am Nomen drückt „zwei“ ohne Zahlwort aus. „Sie beide“ und „Ärztinnen“ stehen ebenfalls im Dual und sind feminin."
+        },
+        {
+          "id": "fi",
+          "lang": "fi",
+          "dir": "ltr",
+          "language": "Finnisch",
+          "topic": "Kasusbeugung",
+          "source": "Ich habe meinen Schlüssel im Auto vergessen.",
+          "literal": "Minä unohdin avaimet autossa.",
+          "natural": "Unohdin avaimeni autoon.",
+          "highlights": [
+            "autoon"
+          ],
+          "why": "Wenn man im Finnischen sagt, wo man etwas vergessen hat, steht der Ort in der Form autoon, die sonst „ins Auto“ bedeutet. Autossa bedeutet „im Auto“."
+        }
+      ]
+    },
     "homeScenarios": [
       {
         "id": "travel-and-dining",

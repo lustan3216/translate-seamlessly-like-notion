@@ -4,17 +4,18 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { createServer } from "vite";
+import { createPrerenderServer } from "./create-prerender-server.mjs";
 import { readAffiliate } from "../api/plan-quotas.mjs";
 import { SITE_LOCALES, SITE_ROUTES, localesForPath } from "../src/lib/site-config.mjs";
 import { marketingCatalog, features, cases, articles, relatedFeatures } from "../src/data/marketing-content.mjs";
 import { mainSourceCommit, currentMainFeatures, currentMainCases, currentMainArticles, currentMainRelated } from "../src/data/main-current.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const toneLabelSourceCommit = "f4ce7f6b79cd749355150472dbbc0f59d33f79a3";
-const websiteToneChoices = ["自動", "禮貌", "幽默", "書信", "朋友", "精簡"];
+const toneLabelSourceCommit = "40ae885b83aacd313bc233b995dd7771380af67f";
+const websiteToneChoices = ["自動", "禮貌", "幽默", "正式", "朋友", "精簡"];
 const read = (file) => readFileSync(path.join(root, file), "utf8");
 const json = (file) => JSON.parse(read(file));
+const pricingCopy = json("src/translations/marketing/pricing.json");
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const ids = (entries) => entries.map(({ id }) => id).sort();
 const unique = (entries, label) => assert.equal(new Set(entries).size, entries.length, `Duplicate ${label}`);
@@ -185,7 +186,7 @@ export async function checkMainContent() {
   const { snapshot, scan, toneChoices, sourceVerified } = sourceSnapshot();
   const zh = marketingCatalog("zh-tw");
   assert.deepEqual(zh, { features: currentMainFeatures, cases: currentMainCases, articles: currentMainArticles, relatedFeatures: currentMainRelated });
-  assert.equal(zh.features.length, 11);
+  assert.equal(zh.features.length, 12);
   assert.equal(zh.cases.length, 7);
   assert.equal(zh.articles.length, 9);
   unique(ids(zh.features), "main feature");
@@ -205,9 +206,7 @@ export async function checkMainContent() {
   for (const locale of SITE_LOCALES.filter(({ code }) => code !== "zh-tw"))
     assert.deepEqual(marketingCatalog(locale.code), zh, `Current catalogue parity: ${locale.code}`);
 
-  // Match Vite JSXDEV with the React runtime, as in prerender.mjs.
-  process.env.NODE_ENV = "development";
-  const server = await createServer({ root, mode: "production", server: { middlewareMode: true, hmr: false }, appType: "custom", optimizeDeps: { noDiscovery: true, include: [] }, ssr: { noExternal: ["react-helmet-async"] } });
+  const server = await createPrerenderServer(root);
   try {
     const { currentMainCopy: copy } = await server.ssrLoadModule("/src/data/main-zh-copy.ts");
     const { homeScenarioGroups } = await server.ssrLoadModule("/src/data/home-scenarios.ts");
@@ -326,8 +325,9 @@ export async function checkMainContent() {
     const rows = new Map([...table.matchAll(/<th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map((match) => [
       text(match[1]), [...match[2].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => text(cell[1])),
     ]));
-    assert.equal(rows.size, 8, "Current pricing comparison row count");
+    assert.equal(rows.size, 9, "Current pricing comparison row count");
     for (const values of rows.values()) assert.equal(values.length, 3, "Each feature compares all three plans");
+    assert.deepEqual(rows.get(pricingCopy["zh-tw"].shareRecordings), ["—", "—", pricingCopy["zh-tw"].included], "Only Voice shares conversation links with recordings");
     const free = snapshot.plans.free;
     const zhPeriod = free.periodDays === 1 ? "每天" : free.periodDays === 7 ? "每週" :
       free.periodDays === 30 ? "每月" : `每 ${zhNumber.format(free.periodDays)} 天`;
@@ -360,7 +360,7 @@ export async function checkMainContent() {
   } finally {
     await server.close();
   }
-  console.log(`Current-main Chinese content passed: 11 features, 7 workflows, 9 articles, actual rendered adapters, pricing/icon snapshots${sourceVerified ? " verified against pinned App Git objects" : " checked for schema/local output only"}; localized content parity is checked separately. Native screenshot coverage is checked separately.`);
+  console.log(`Current-main Chinese content passed: 12 features, 7 workflows, 9 articles, actual rendered adapters, pricing/icon snapshots${sourceVerified ? " verified against pinned App Git objects" : " checked for schema/local output only"}; localized content parity is checked separately. Native screenshot coverage is checked separately.`);
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await checkMainContent();

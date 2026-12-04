@@ -5,12 +5,12 @@
     "nav.manifesto": "Điều chúng tôi tin",
     "hero.body": "Hiểu thực đơn để gọi món, dịch tin nhắn để trả lời. Văn bản, ảnh, phụ đề video, giọng AI tự nhiên và luyện hội thoại—đưa ngoại ngữ vào cuộc sống.",
     "feature.table": "Dịch bảng",
-    "home.featuresTitle": "11 công cụ dịch và học, luôn bên bạn.",
+    "home.featuresTitle": "{count} công cụ dịch và học, luôn bên bạn.",
     "home.featuresBody": "Đọc thực đơn, xem tài liệu, trả lời tin nhắn, luyện nói. Đủ công cụ trong một ứng dụng.",
     "home.blogTitle": "Hướng dẫn thực tế để dịch hiệu quả hơn.",
     "download.macNote": "Xem mẫu Mac tương thích và yêu cầu hệ thống trên App Store. Bàn phím dịch, Widget học tập và dịch trong ứng dụng khác dành cho iOS／iPadOS.",
     "features.title": "Dịch, trò chuyện và học trong cùng một ứng dụng.",
-    "features.body": "Hiểu thực đơn, tài liệu và bảng; trả lời tin nhắn, theo dõi video, rồi luyện nói với Trợ lý AI. 11 công cụ kết nối đọc, viết, nghe và nói.",
+    "features.body": "Hiểu thực đơn, tài liệu và bảng; trả lời tin nhắn, theo dõi video, rồi luyện nói với Trợ lý AI. {count} công cụ kết nối đọc, viết, nghe và nói.",
     "pricing.allowance": "Xem hạn mức miễn phí trong ứng dụng",
     "pricing.more": "Chọn gói Tiêu chuẩn hoặc Giọng nói theo nhu cầu",
     "pricing.manage": "Khôi phục giao dịch trong ứng dụng; quản lý gia hạn và hủy qua Apple. Thẻ mức sử dụng hiển thị số dư và ngày làm mới.",
@@ -90,6 +90,7 @@
     "article.chat": "Huấn luyện viên ngoại ngữ bỏ túi: ảnh, phiên dịch và luyện nói",
     "article.learning": "Đưa những câu đã luyện vào đời thường.",
     "feature.screen-translation": "Dịch trong ứng dụng khác",
+    "feature.browser-translation": "Dịch trong trình duyệt",
     "article.screen": "Đọc phụ đề và trang web xuyên ứng dụng",
     "case.media.title": "Xem video, đọc web, hiểu liền mạch.",
     "case.media.body": "Video vẫn phát, trang web vẫn mở. Đối chiếu phụ đề hoặc chữ đang thấy qua Hình trong hình; gặp câu muốn tìm hiểu thêm, hãy hỏi Trợ lý AI."
@@ -132,7 +133,7 @@
           "items": [
             {
               "title": "Sáu giọng điệu cho từng tình huống",
-              "body": "“Tự động” theo ngữ cảnh, “Lịch sự” hợp với lời đề nghị và “Hài hước” giúp cuộc trò chuyện nhẹ nhàng hơn. “Thư” hợp với email, “Thân mật” hợp khi trò chuyện với người quen và “Ngắn gọn” giúp rút gọn câu chữ."
+              "body": "“Tự động” theo ngữ cảnh, “Lịch sự” hợp với lời đề nghị và “Hài hước” giúp cuộc trò chuyện nhẹ nhàng hơn. “Trang trọng” hợp với email trang trọng, “Thân mật” hợp khi trò chuyện với người quen và “Ngắn gọn” giúp rút gọn câu chữ."
             },
             {
               "title": "Hiểu ngữ pháp tiếng Nga và tiếng Đức",
@@ -153,7 +154,7 @@
           "items": [
             {
               "title": "Viết lời đề nghị trong công việc",
-              "body": "Dùng “Lịch sự” hoặc “Thư” khi gửi lời đề nghị cho đồng nghiệp hay khách hàng."
+              "body": "Dùng “Lịch sự” hoặc “Trang trọng” khi gửi lời đề nghị cho đồng nghiệp hay khách hàng."
             },
             {
               "title": "Trả lời bạn bè",
@@ -747,6 +748,78 @@
         }
       }
     },
+    "browser-translation": {
+      "title": "Trình duyệt Any: vừa lướt web vừa dịch.",
+      "summary": "Dịch trang web, phụ đề video và nội dung bạn nhập ngay trong trình duyệt tích hợp của AnyTranslator.",
+      "heading": "Đọc, xem và trả lời trong cùng một trình duyệt.",
+      "body": "Mở trang web từ một trong 24 lối tắt hoặc nhập địa chỉ web. Đọc bằng ngôn ngữ bạn chọn, theo dõi phụ đề trên video được hỗ trợ và dịch nội dung trong ô nhập tương thích. Bản dịch được tính vào hạn mức của gói bạn dùng.",
+      "steps": [
+        "Trang web: chuyển đổi giữa bản gốc và bản dịch.",
+        "Phụ đề video: bật phụ đề trong trình phát được hỗ trợ.",
+        "Ô nhập: dịch bản nháp trước khi gửi."
+      ],
+      "guide": {
+        "steps": {
+          "title": "Cách dùng",
+          "items": [
+            {
+              "title": "Mở Trình duyệt Any",
+              "body": "Trên iPhone hoặc iPad, mở Trình duyệt Any từ mục Công cụ. Chọn một lối tắt hoặc nhập địa chỉ web."
+            },
+            {
+              "title": "Chọn ngôn ngữ để đọc",
+              "body": "Chạm vào mũi tên cạnh lá cờ để chọn ngôn ngữ. Chạm vào lá cờ để chuyển giữa bản gốc và bản dịch."
+            },
+            {
+              "title": "Bật phụ đề video",
+              "body": "Bật phụ đề trong trình phát và giữ trang ở chế độ hiển thị bản dịch."
+            },
+            {
+              "title": "Dịch nội dung bạn nhập",
+              "body": "Nhập văn bản vào ô được hỗ trợ rồi chạm nút dịch phía trên bàn phím. Chạm lại để khôi phục văn bản gốc."
+            }
+          ]
+        },
+        "abilities": {
+          "title": "Tính năng chính",
+          "items": [
+            {
+              "title": "24 lối tắt đến các trang web",
+              "body": "Mở các trang như Wikipedia, Reddit và BBC News ngay từ trang bắt đầu."
+            },
+            {
+              "title": "Dịch trang web",
+              "body": "Đọc bản dịch ngay trên trang và chuyển về bản gốc khi cần."
+            },
+            {
+              "title": "Phụ đề video",
+              "body": "Dịch phụ đề có sẵn của các video được hỗ trợ, bao gồm video trên YouTube và TED."
+            },
+            {
+              "title": "Dịch trong ô nhập",
+              "body": "Dịch bản nháp trong ô nhập tương thích trên trang web rồi đọc lại trước khi gửi."
+            }
+          ]
+        },
+        "situations": {
+          "title": "Khi nào nên dùng",
+          "items": [
+            {
+              "title": "Đọc bài viết nước ngoài",
+              "body": "Mở bài viết và chuyển về bản gốc để kiểm tra một câu trích dẫn hoặc từ ngữ."
+            },
+            {
+              "title": "Theo dõi bài nói hoặc video hướng dẫn",
+              "body": "Bật phụ đề và đọc bản dịch khi xem."
+            },
+            {
+              "title": "Viết bình luận hoặc trả lời",
+              "body": "Soạn nháp bằng ngôn ngữ của bạn rồi dịch ngay trong ô đó trước khi đăng."
+            }
+          ]
+        }
+      }
+    },
     "screen-translation": {
       "title": "Dịch màn hình, hiểu phụ đề và chữ.",
       "summary": "Ở lại video hoặc trang web đang xem, đọc phụ đề và chữ qua Hình trong hình. Đối chiếu bản gốc, xem lại câu hữu ích trong lịch sử.",
@@ -865,7 +938,7 @@
     "menu.tip": "Đọc món và giá, chọn số lượng, cỡ hoặc món thêm có sẵn rồi thêm ghi chú. Mở đơn gốc để cùng hiển thị món, lựa chọn và số lượng cho nhân viên.",
     "menu.limit": "Giá đã biết được cộng riêng theo tiền tệ; giá chưa rõ sẽ không có tổng chắc chắn. Xác nhận nguyên liệu, chất gây dị ứng và cách nấu trực tiếp với nhân viên trước khi đưa đơn.",
     "work.intro": "Dịch tiếng Nga, Đức để hiểu trước, rồi chọn giọng điệu trả lời. Helper giải thích cách và đuôi từ; muốn hiệu đính câu gốc, hãy yêu cầu rõ với Trợ lý AI.",
-    "work.tip": "Chọn theo người nhận: yêu cầu công việc dùng Lịch sự, email dùng Thư từ, người quen dùng Bạn bè. Câu khó nhờ Helper giải thích rồi đưa bối cảnh để Trợ lý AI so sánh câu trả lời.",
+    "work.tip": "Chọn theo người nhận: yêu cầu công việc dùng Lịch sự, email trang trọng dùng Trang trọng, người quen dùng Bạn bè. Câu khó nhờ Helper giải thích rồi đưa bối cảnh để Trợ lý AI so sánh câu trả lời.",
     "work.limit": "Giọng Tự động giữ nguyên văn bản nếu toàn bộ đã ở ngôn ngữ đích. Muốn sửa cách, đuôi từ hoặc ngữ pháp, dùng Helper hiểu lý do rồi yêu cầu Trợ lý AI hiệu đính rõ ràng.",
     "mac.intro": "Trên Mac cũng có thể dịch văn bản, hỏi AI. Trước tiên xem mẫu máy và hệ thống có hỗ trợ trên App Store.",
     "mac.tip": "Sau khi tải, dùng dịch văn bản và Trợ lý AI; trong trang Ảnh có thể chọn tệp ảnh hoặc dán ảnh. Xem mẫu máy tương thích và yêu cầu hệ thống trên trang cửa hàng của thiết bị.",
@@ -920,6 +993,78 @@
     "freeAccess": "Trải nghiệm miễn phí"
   },
   "extras": {
+    "hardLanguages": {
+      "eyebrow": "Sắc thái ngôn ngữ",
+      "title": "Ngữ pháp dù phức tạp,\nbản dịch vẫn tự nhiên.",
+      "body": "Các cách của danh từ tiếng Nga, kính ngữ trong tiếng Hàn, số đôi trong tiếng Ả Rập và biến cách trong tiếng Phần Lan. AnyTranslator diễn đạt lại ý theo cách nói tự nhiên của từng ngôn ngữ.",
+      "sourceLabel": "Văn bản gốc",
+      "literalLabel": "Dịch từng từ",
+      "naturalLabel": "AnyTranslator",
+      "whyLabel": "Khó ở đâu?",
+      "note": "Các ví dụ là kết quả thực tế từ tính năng dịch văn bản của AnyTranslator (thử nghiệm tháng 11 năm 2026).",
+      "examples": [
+        {
+          "id": "ru",
+          "lang": "ru",
+          "dir": "ltr",
+          "language": "Tiếng Nga",
+          "topic": "Cách của danh từ và thể động từ",
+          "source": "Tôi hiện không có thời gian, năm phút nữa tôi sẽ gọi lại cho bạn.",
+          "literal": "Я сейчас не имею время, после пять минута звоню тебе.",
+          "natural": "У меня сейчас нет времени, через пять минут я перезвоню вам.",
+          "highlights": [
+            "нет времени",
+            "перезвоню",
+            "пять минут"
+          ],
+          "why": "Sau нет (“không có”), danh từ dùng cách 2, còn sau số 5 thì dùng cách 2 số nhiều. Ý “gọi lại” được diễn đạt bằng một động từ thể hoàn thành."
+        },
+        {
+          "id": "ko",
+          "lang": "ko",
+          "dir": "ltr",
+          "language": "Tiếng Hàn",
+          "topic": "Kính ngữ",
+          "source": "Bà ơi, bà đã ăn cơm chưa ạ?",
+          "literal": "할머니, 당신은 밥을 먹었어요?",
+          "natural": "할머니, 식사하셨어요?",
+          "highlights": [
+            "식사하셨어요"
+          ],
+          "why": "Khi nói với người lớn tuổi, tránh gọi họ là 당신. Để nói “ăn cơm” một cách lễ phép, dùng cách nói có 식사 và thêm dấu hiệu kính ngữ -시- vào động từ."
+        },
+        {
+          "id": "ar",
+          "lang": "ar",
+          "dir": "rtl",
+          "language": "Tiếng Ả Rập",
+          "topic": "Số đôi và giống",
+          "source": "Tôi có hai con gái, cả hai đều là bác sĩ.",
+          "literal": "عندي اثنان بنات، هم كلهم أطباء.",
+          "natural": "لدي ابنتان، وكلتاهما طبيبتان.",
+          "highlights": [
+            "ابنتان",
+            "كلتاهما",
+            "طبيبتان"
+          ],
+          "why": "Danh từ “con gái” chuyển sang dạng số đôi, tự nó đã chỉ hai người. “Cả hai” và “bác sĩ” cũng dùng dạng số đôi giống cái."
+        },
+        {
+          "id": "fi",
+          "lang": "fi",
+          "dir": "ltr",
+          "language": "Tiếng Phần Lan",
+          "topic": "Biến cách",
+          "source": "Tôi đã để quên chìa khóa trong xe rồi.",
+          "literal": "Minä unohdin avaimet autossa.",
+          "natural": "Unohdin avaimet autoon.",
+          "highlights": [
+            "autoon"
+          ],
+          "why": "Khi nói để quên đồ ở đâu, tiếng Phần Lan dùng dạng chỉ hướng vào trong (autoon). Dạng autossa chỉ vị trí ở bên trong."
+        }
+      ]
+    },
     "homeScenarios": [
       {
         "id": "travel-and-dining",

@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
+import FaqDetails from "@/components/FaqDetails";
 import HugeIcon from "@/components/HugeIcon";
 import { useMarketing } from "@/components/marketing/MarketingShell";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
   AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
+import { track } from "@/lib/analytics";
+import { trackBeginCheckout, trackCreemOfferList } from "@/lib/checkout-analytics";
 import {
   accountRequest, AccountRequestError, readAccountPlanQuotas, visitCreem,
   readBillingAttempt, saveBillingAttempt, type BillingAttempt, type SubscriptionAction,
@@ -13,10 +16,10 @@ import {
 } from "@/lib/shared-account-client";
 import { formatCreemPrice, type BillingPeriod, type BillingPlan, type CreemOffer, type useCreemOffer } from "@/lib/shared-account-preview";
 import { sharedAccountCopy } from "@/translations/marketing/shared-account";
-import { subscriptionCopy } from "@/translations/marketing/shared-account-subscription";
+import { subscriptionCopy, subscriptionTabLabels } from "@/translations/marketing/shared-account-subscription";
 import pricingCopy from "@/translations/marketing/pricing.json";
 import creemCopy from "@/translations/marketing/creem-preview.json";
-import { planChangeTiming } from "./account-subscription-policy";
+import { appAllowsPlanAction, appNextCharge, appPlanChangeTiming, appPlanOffers, planChangeTiming } from "./account-subscription-policy";
 
 const tiers = ["standard", "voice"] as const;
 const periods = ["weekly", "monthly", "yearly"] as const;
@@ -24,7 +27,7 @@ const priceUnit = { weekly: "perWeek", monthly: "perMonth", yearly: "perYear" } 
 const states = { active: "inUse", scheduled_cancel: "scheduledCancel", grace: "grace", expired: "expired" } as const;
 const billingConflicts = new Set([
   "creem_same_plan", "creem_billing_operation_pending", "creem_subscription_inactive",
-  "creem_subscription_changed", "creem_subscription_cancel_scheduled", "creem_subscription_not_scheduled",
+  "creem_subscription_changed", "creem_subscription_cancel_scheduled",
   "creem_no_pending_plan_change", "creem_plan_change_already_pending",
 ]);
 
@@ -35,9 +38,35 @@ type Props = {
   busy: boolean;
   allowCheckout: boolean;
   allowActions: boolean;
+  appPage?: boolean;
+  secondaryActions?: ReactNode;
   run: (action: () => Promise<void>) => Promise<void>;
   onBillingChange: (status: AccountBilling) => void;
 };
+
+export function AccountSettingsGroup({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} className="mk-account-settings" aria-labelledby={`${id}-title`}>
+      <h2 id={`${id}-title`} className="mk-account-settings-title">{title}</h2>
+      <div className="mk-account-settings-card">{children}</div>
+    </section>
+  );
+}
+
+export function AccountSettingsRowContent({ id, icon, title, description }: {
+  id: string; icon: string; title: string; description: string;
+}) {
+  return (
+    <>
+      <HugeIcon name={icon} className="mk-account-settings-icon" />
+      <span className="mk-account-settings-copy">
+        <span id={`${id}-label`}>{title}</span>
+        <span id={`${id}-help`} className="mk-account-settings-help">{description}</span>
+      </span>
+      <HugeIcon name="arrow-right-01-round" className="mk-account-settings-chevron" />
+    </>
+  );
+}
 
 function planState(entitlement: AccountBilling["entitlement"]) {
   if (!entitlement) return null;
@@ -49,12 +78,22 @@ function planState(entitlement: AccountBilling["entitlement"]) {
   return null;
 }
 
+function billingShowsCompletion(attempt: BillingAttempt, { subscription }: AccountBilling) {
+  if (!subscription) return false;
+  if (attempt.action === "cancel-pending-change") {
+    return subscription.state !== "expired" && subscription.pendingChange === null;
+  }
+  const offerId = attempt.offer?.id;
+  return !!offerId && (subscription.offerId === offerId || subscription.pendingChange?.offerId === offerId);
+}
+
 export default function AccountSubscription({
-  accountId, billing, catalog, busy, allowCheckout, allowActions, run, onBillingChange,
+  accountId, billing, catalog, busy, allowCheckout, allowActions, appPage = false, secondaryActions, run, onBillingChange,
 }: Props) {
   const { currentLanguage, copy: marketing, m } = useMarketing();
   const locale = currentLanguage.code;
   const copy = subscriptionCopy[locale];
+  const { planCard } = copy;
   const messages = sharedAccountCopy(locale);
   const pricing = pricingCopy[locale];
   const quotaQuery = useQuery({
@@ -66,26 +105,65 @@ export default function AccountSubscription({
   const { entitlement, subscription } = billing;
   const state = subscription ? states[subscription.state] : planState(entitlement);
   const currentOfferId = subscription?.offerId ?? entitlement?.offerId;
+  const [chosenTier, setChosenTier] = useState<BillingPlan>();
   const [selection, setSelection] = useState<CreemOffer["id"]>();
   const [updated, setUpdated] = useState<SubscriptionAction>();
-  const [pending, setPending] = useState(() => readBillingAttempt(accountId));
+  const trackedOfferList = useRef(false);
+  const stopStatusPoll = useRef<() => void>();
+  const attemptScope = appPage ? `app.${accountId}` : accountId;
+  const [savedAttempt, setPending] = useState(() => {
+    const attempt = readBillingAttempt(attemptScope);
+    return appPage && attempt?.action === "change-plan" && !appAllowsPlanAction(attempt.timing) ? undefined : attempt;
+  });
+  const completedAttempt = savedAttempt && billingShowsCompletion(savedAttempt, billing)
+    ? savedAttempt : undefined;
+  const pending = completedAttempt ? undefined : savedAttempt;
+  const finishAttempt = useCallback((action?: SubscriptionAction) => {
+    saveBillingAttempt(attemptScope, undefined);
+    setPending(undefined);
+    if (action) setUpdated(action);
+  }, [attemptScope]);
+
+  useEffect(() => {
+    if (completedAttempt) finishAttempt(completedAttempt.action);
+  }, [completedAttempt, finishAttempt]);
+
+  useEffect(() => {
+    if (!pending || busy) return;
+    const controller = new AbortController();
+    let nextCheck: number | undefined;
+    const deadline = window.setTimeout(stop, 120_000);
+
+    function stop() {
+      controller.abort();
+      window.clearTimeout(nextCheck);
+      window.clearTimeout(deadline);
+    }
+
+    async function checkStatus() {
+      try {
+        const status = await accountRequest<AccountBilling>("/billing/status", undefined, controller.signal);
+        if (!controller.signal.aborted && status && "subscription" in status) onBillingChange(status);
+      } catch {
+        // Keep the last confirmed state while retrying a failed read.
+      }
+      if (!controller.signal.aborted) nextCheck = window.setTimeout(checkStatus, 3_000);
+    }
+
+    stopStatusPoll.current = stop;
+    nextCheck = window.setTimeout(checkStatus, 3_000);
+    return () => {
+      stop();
+      stopStatusPoll.current = undefined;
+    };
+  }, [pending, busy, onBillingChange]);
 
   const offers = catalog.offers ?? [];
   const currentOffer = offers.find(({ id }) => currentOfferId === id);
   const currentDefinition = currentOffer ?? (subscription?.offerId && quotaQuery.data?.billingOffers[subscription.offerId]);
   const currentTier = currentDefinition?.plan ?? tiers.find((tier) => tier === entitlement?.plan);
   const currentPeriod = currentDefinition?.period ?? periods.find((period) => period === entitlement?.period);
-  const selectionTier = offers.find(({ id }) => id === selection)?.plan;
-  const availableTiers = tiers.filter((tab) => offers.some(({ plan }) => plan === tab));
-  const initialTier = currentTier && availableTiers.includes(currentTier) ? currentTier : availableTiers[0];
-  const tier = selectionTier ?? initialTier ?? "standard";
-  const options = periods.flatMap((period) => {
-    const offer = offers.find((entry) => entry.plan === tier && entry.period === period);
-    return offer ? [offer] : [];
-  });
-  const selected = options.find(({ id }) => id === selection) ?? options.find(({ id }) => id === currentOfferId)
-    ?? options.find(({ period }) => period === "monthly") ?? options.at(-1);
-  const quota = (offerId: CreemOffer["id"]) => {
+  const quota = (offerId: string) => {
     const definitions = quotaQuery.data;
     const productId = definitions?.billingOffers[offerId]?.productId;
     return productId ? definitions?.plans[productId] : undefined;
@@ -96,33 +174,87 @@ export default function AccountSubscription({
     return period ? [copy.names[plan], copy.names[period]].join(copy.names.separator) : copy.names[plan];
   }
   function selectTier(next: BillingPlan) {
+    if (next === tier) return;
+    track("pricing_period_select", { period: "all", plan: next });
     setUpdated(undefined);
-    const available = offers.filter(({ plan }) => plan === next);
-    setSelection((available.find(({ period }) => period === selected?.period)
-      ?? [...periods].reverse().map((term) => available.find(({ period }) => period === term)).find(Boolean))?.id);
+    setChosenTier(next);
+    setSelection(undefined);
   }
 
   function allowance(amount: number, period: AccountPlanQuota["quotaPeriod"]) {
     return amount === -1 ? pricing.unlimited : `${number.format(amount)} ${pricing.minutes} ${pricing[period === "week" ? "perWeek" : "perMonth"]}`;
   }
 
+  function planCardQuota(feature: "audio" | "agent", amount: number, period: AccountPlanQuota["quotaPeriod"]) {
+    if (amount < 0) return feature === "audio" ? planCard.unlimitedAudio : `${planCard.agent} · ${planCard.unlimited}`;
+    const template = period === "week" ? planCard.quotaPerWeek : planCard.quotaPerMonth;
+    const [before, after] = template.replace("{feature}", planCard[feature]).split("{minutes}");
+    return <>{before}<strong><bdi>{number.format(amount)}</bdi></strong>{after}</>;
+  }
+
   const isCreem = entitlement?.source === "creem_live" || entitlement?.source === "creem_test";
   const hasPlan = state !== "expired" && (entitlement !== null || subscription != null);
   const canManage = allowActions && !pending && isCreem && subscription != null;
-  const canCancel = canManage && (state === "inUse" || state === "grace");
-  const showChange = canCancel && !!subscription?.offerId && !!selected;
-  const changesCurrent = showChange && selected.id !== currentOfferId;
-  const timing = changesCurrent ? planChangeTiming(
-    { groupLevel: quota(subscription.offerId)?.groupLevel, period: currentPeriod },
-    { groupLevel: quota(selected.id)?.groupLevel, period: selected.period },
-  ) : undefined;
+  const canChangeActive = canManage && (state === "inUse" || state === "grace");
+  const canChangeCanceled = canManage && state === "scheduledCancel";
+  function timingFor(offer: CreemOffer, status = billing, crossPeriodAtRenewal = status.subscription?.crossPeriodAtRenewal) {
+    const fromOfferId = status.subscription?.offerId;
+    if (!fromOfferId || offer.id === fromOfferId) return;
+    const definition = offers.find(({ id }) => id === fromOfferId) ?? quotaQuery.data?.billingOffers[fromOfferId];
+    const fromPeriod = definition?.period ?? periods.find((period) => period === status.entitlement?.period);
+    return planChangeTiming(
+      { groupLevel: quota(fromOfferId)?.groupLevel, period: fromPeriod },
+      { groupLevel: quota(offer.id)?.groupLevel, period: offer.period },
+      crossPeriodAtRenewal,
+    );
+  }
   const confirmedChange = subscription?.pendingChange;
+  const canCancelChange = canChangeActive && !!confirmedChange;
+  const canCheckout = allowActions && allowCheckout && !pending && !hasPlan && billing.enabled === true
+    && (!appPage || appAllowsPlanAction("checkout"));
+  const visibleOffers = !appPage || canCheckout || canChangeActive ? offers : [];
+  const selectableOffers = appPage && canChangeActive
+    ? appPlanOffers(visibleOffers, timingFor, subscription) : visibleOffers;
+  const blockedByScheduledChange = appPage && canChangeActive && confirmedChange
+    && appPlanOffers(visibleOffers, timingFor, { ...subscription, pendingChange: null }).length > selectableOffers.length;
+  const availableTiers = tiers.filter((tab) => visibleOffers.some(({ plan }) => plan === tab));
+  const initialTier = currentTier && availableTiers.includes(currentTier) ? currentTier : availableTiers[0];
+  const tier = chosenTier && availableTiers.includes(chosenTier) ? chosenTier : (initialTier ?? "standard");
+  const options = periods.flatMap((period) => {
+    const offer = visibleOffers.find((entry) => entry.plan === tier && entry.period === period);
+    return offer ? [offer] : [];
+  });
+  const monthlyOffer = options.find(({ period }) => period === "monthly");
+  function annualSavings(offer: CreemOffer) {
+    if (!monthlyOffer || offer.period !== "yearly" || monthlyOffer.amount <= 0 ||
+      offer.currency !== monthlyOffer.currency || offer.taxMode !== monthlyOffer.taxMode) return undefined;
+    const savings = Math.round(100 * (1 - offer.amount / (12 * monthlyOffer.amount)));
+    return savings >= 5 ? savings : undefined;
+  }
+
+  useEffect(() => {
+    if (trackedOfferList.current || catalog.loading) return;
+    trackedOfferList.current = trackCreemOfferList(options);
+  }, [catalog.loading, options]);
+  const selected = options.find((offer) => offer.id === selection && (!hasPlan || offer.id !== currentOfferId)
+    && selectableOffers.includes(offer));
+  const previewOffer = selected ?? options.find(({ id }) => id === currentOfferId)
+    ?? monthlyOffer ?? options.at(-1);
+  const showChange = (canChangeActive || canChangeCanceled) && !!subscription?.offerId && options.length > 0;
+  const changesCurrent = showChange && !!selected;
+  const timing = changesCurrent ? timingFor(selected) : undefined;
   const canChange = changesCurrent && !!timing && selected.id !== confirmedChange?.offerId
     && !(timing === "deferred" && confirmedChange);
-  const canCancelChange = canCancel && !!confirmedChange;
-  const canCheckout = allowActions && allowCheckout && !pending && !hasPlan && billing.enabled === true;
-  const canResume = canManage && state === "scheduledCancel";
-  const showPortal = billing.hasPortal ?? isCreem;
+  const resumesRenewalOnChange = !appPage && canChangeCanceled && canChange;
+  const immediateChange = timing === "immediate";
+  const crossPeriodDeferred = subscription?.crossPeriodAtRenewal && timing === "deferred" && selected
+    && timingFor(selected, billing, false) === "immediate";
+  const changeLabel = immediateChange ? copy.switchNow
+    : timing === "deferred" ? copy.switchAtRenewal : copy.changePlan;
+  const changeHelp = resumesRenewalOnChange
+    ? (immediateChange ? copy.changeResumesNow : copy.changeResumesAtRenewal)
+    : (immediateChange ? copy.proration : copy.afterRenewal);
+  const showPortal = billing.hasPortal ?? (isCreem || subscription != null);
   const formatter = new Intl.DateTimeFormat(locale, { dateStyle: "medium" });
   function displayDate(value?: string | null) {
     const date = value ? Date.parse(value) : NaN;
@@ -131,12 +263,15 @@ export default function AccountSubscription({
   const periodEnd = displayDate(subscription?.periodEndsAt ?? entitlement?.periodEndsAt
     ?? (!subscription ? entitlement?.expiresAt : undefined));
   const accessEnd = displayDate(subscription?.expiresAt ?? entitlement?.expiresAt);
+  const paidUntil = appPage ? accessEnd : state === "inUse" ? periodEnd : undefined;
   const currentNote = state === "scheduledCancel"
     ? periodEnd ? copy.endsOn.replace("{date}", periodEnd) : copy.endsAtPeriodEnd
     : state === "grace"
-      ? accessEnd ? copy.graceUntil.replace("{date}", accessEnd) : copy.gracePayment
-      : state === "inUse" && periodEnd ? messages.paidUntil.replace("{date}", periodEnd) : undefined;
-  const currentShown = !!currentOffer && currentOffer.plan === tier && state !== "expired";
+      ? !appPage && (accessEnd ? copy.graceUntil.replace("{date}", accessEnd) : copy.gracePayment)
+      : paidUntil ? messages.paidUntil.replace("{date}", paidUntil) : undefined;
+  const currentShown = !appPage && !!currentOffer && currentOffer.plan === tier && state !== "expired";
+  const showSummary = (entitlement || subscription) && !currentShown;
+  const nextCharge = appPage ? appNextCharge(subscription, offers) : undefined;
 
   const nextOffer = confirmedChange && (quotaQuery.data?.billingOffers[confirmedChange.offerId]
     ?? offers.find(({ id }) => id === confirmedChange.offerId));
@@ -150,29 +285,57 @@ export default function AccountSubscription({
 
   function submitPlanChange(action: SubscriptionAction, offer?: CreemOffer) {
     return run(async () => {
+      stopStatusPoll.current?.();
       setUpdated(undefined);
-      const attempt: BillingAttempt = pending ?? { key: crypto.randomUUID(), action, offer };
-      saveBillingAttempt(accountId, attempt);
-      setPending(attempt);
-      function finish() {
-        saveBillingAttempt(accountId, undefined);
-        setPending(undefined);
+      let attempt: BillingAttempt = pending ?? { key: crypto.randomUUID(), action, offer };
+      const appOffer = appPage && attempt.action === "change-plan" ? attempt.offer : undefined;
+      if (pending || appOffer) {
+        const latest = await accountRequest<AccountBilling>("/billing/status");
+        if (pending && billingShowsCompletion(attempt, latest)) {
+          onBillingChange(latest);
+          finishAttempt(attempt.action);
+          return;
+        }
+        if (appOffer) {
+          const latestTiming = appPlanChangeTiming(latest.subscription, appOffer.id, timingFor(appOffer, latest));
+          if (!latestTiming || latestTiming !== (pending ? pending.timing : timing)) {
+            onBillingChange(latest);
+            finishAttempt();
+            throw new Error("creem_subscription_changed");
+          }
+          attempt = { ...attempt, timing: latestTiming };
+        }
       }
+      saveBillingAttempt(attemptScope, attempt);
+      setPending(attempt);
       try {
         const result = await accountRequest<AccountBilling>(`/billing/${attempt.action}`,
           attempt.offer ? { offer: attempt.offer } : {}, undefined, attempt.key);
         if (!result || !("subscription" in result)) throw new Error("request_failed");
         onBillingChange(result);
         if (!result.operationPending) {
-          finish();
-          if (attempt.action !== "change-plan" || !result.subscription?.pendingChange) setUpdated(attempt.action);
+          track("subscription_change", {
+            action: attempt.action,
+            from_offer: currentOfferId,
+            to_offer: attempt.offer?.id ?? result.subscription?.offerId,
+          });
+          finishAttempt(attempt.action);
         }
       } catch (error) {
         if (error instanceof AccountRequestError && error.status >= 400 && error.status < 500
-          && ![401, 429].includes(error.status)) finish();
+          && ![401, 429].includes(error.status)) finishAttempt();
         if (error instanceof AccountRequestError && billingConflicts.has(error.message)) {
-          const latest = await accountRequest<AccountBilling>("/billing/status").catch(() => undefined);
-          if (latest) onBillingChange(latest);
+          const latest = await accountRequest<AccountBilling>("/billing/status").catch((failure) => {
+            if (appPage && failure instanceof AccountRequestError && failure.status === 401) throw failure;
+            return undefined;
+          });
+          if (latest) {
+            onBillingChange(latest);
+            if (billingShowsCompletion(attempt, latest)) {
+              finishAttempt(attempt.action);
+              return;
+            }
+          }
         }
         if (error instanceof AccountRequestError && ["creem_quote_changed", "creem_invalid_offer"].includes(error.message)) {
           await catalog.refetch();
@@ -186,8 +349,9 @@ export default function AccountSubscription({
     setUpdated(undefined);
     return run(async () => {
       try {
+        trackBeginCheckout(offer);
         const { checkoutUrl } = await accountRequest<{ checkoutUrl: string }>("/billing/checkout", { offer, locale });
-        visitCreem(checkoutUrl, "account");
+        visitCreem(checkoutUrl, "account", offer.id);
       } catch (error) {
         if (error instanceof AccountRequestError && error.message === "creem_quote_changed") await catalog.refetch();
         throw error;
@@ -195,129 +359,225 @@ export default function AccountSubscription({
     });
   }
 
-  const selectedQuota = selected ? quota(selected.id) : undefined;
-  const benefits = copy.benefits;
-  const featureCopy: Record<string, { title: string; description: string; icon: string }> = {
-    translation: {
-      title: m("feature.text"),
-      description: selectedQuota?.translateCount === -1 ? benefits.translation : "",
-      icon: "language-square",
-    },
-    smartScan: { title: benefits.scanTitle, description: benefits.scan, icon: "file-search" },
-    liveTranslation: { title: marketing.pricing.voiceLabel, description: benefits.voice, icon: "mic-01" },
-    saveRecordings: { title: copy.recordingsTitle, description: benefits.recordings, icon: "mic-01" },
-    shareRecordingLinks: { title: copy.sharingTitle, description: benefits.sharing, icon: "link-01" },
-    multilingualSubtitles: { title: copy.subtitlesTitle, description: benefits.subtitles, icon: "closed-caption" },
-    voiceAgent: { title: marketing.pricing.chatVoiceLabel, description: benefits.agent, icon: "bot" },
-    screenTranslation: { title: m("feature.screen-translation"), description: benefits.screen, icon: "closed-caption" },
-    learningWidget: { title: m("feature.widget"), description: benefits.widget, icon: "book" },
-    customHelpers: { title: pricing.profiles, description: benefits.helper, icon: "bubble-chat-question" },
-  };
-  function badges() {
-    if (!state) return null;
+  function openPortal() {
+    return run(async () => {
+      const { portalUrl } = await accountRequest<{ portalUrl: string }>("/billing/portal", {});
+      visitCreem(portalUrl);
+      track("billing_portal_open");
+    });
+  }
+
+  function confirmControl({ label, description, onConfirm, disabled = false, charge = false }: {
+    label: string;
+    description: ReactNode;
+    onConfirm: () => void;
+    disabled?: boolean;
+    charge?: boolean;
+  }) {
+    return (
+      <AlertDialog>
+        <AlertDialogTrigger asChild>
+          <button className="mk-button" type="button" disabled={busy || disabled}>{label}</button>
+        </AlertDialogTrigger>
+        <AlertDialogContent className={`marketing-site mk-subscription-dialog${charge
+          ? appPage ? " mk-subscription-dialog-charge" : " mk-subscription-dialog-charge mk-subscription-dialog-paywall"
+          : ""}`}>
+          <AlertDialogTitle>
+            {charge ? <><HugeIcon name="credit-card" className="h-5 w-5" />{copy.confirmSwitchTitle}</> : label}
+          </AlertDialogTitle>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
+          <div className="mk-account-actions">
+            <AlertDialogCancel className="mk-button mk-button-secondary">{messages.cancel}</AlertDialogCancel>
+            <AlertDialogAction className={charge && appPage ? "mk-button mk-button-danger" : "mk-button"}
+              disabled={busy || disabled} onClick={onConfirm}>{charge ? copy.confirmSwitchAction : label}</AlertDialogAction>
+          </div>
+        </AlertDialogContent>
+      </AlertDialog>
+    );
+  }
+
+  function planBenefits(selectedQuota: AccountPlanQuota | undefined) {
+    if (!selectedQuota?.features?.length) return null;
+    const benefits = copy.benefits;
+    const featureCopy: Record<string, { title: string; description: string; icon: string }> = {
+      translation: {
+        title: m("feature.text"),
+        description: selectedQuota?.translateCount === -1 ? benefits.translation : "",
+        icon: "language-square",
+      },
+      smartScan: { title: benefits.scanTitle, description: benefits.scan, icon: "file-search" },
+      liveTranslation: { title: marketing.pricing.voiceLabel, description: benefits.voice, icon: "mic-01" },
+      saveRecordings: { title: copy.recordingsTitle, description: benefits.recordings, icon: "mic-01" },
+      shareRecordingLinks: { title: copy.sharingTitle, description: benefits.sharing, icon: "link-01" },
+      multilingualSubtitles: { title: copy.subtitlesTitle, description: benefits.subtitles, icon: "closed-caption" },
+      voiceAgent: { title: marketing.pricing.chatVoiceLabel, description: benefits.agent, icon: "bot" },
+      screenTranslation: { title: m("feature.screen-translation"), description: benefits.screen, icon: "closed-caption" },
+      learningWidget: { title: m("feature.widget"), description: benefits.widget, icon: "book" },
+      customHelpers: { title: pricing.profiles, description: benefits.helper, icon: "bubble-chat-question" },
+    };
+    return (
+      <ul className="mk-subscription-benefits" aria-label={m("nav.features")}>
+        {selectedQuota.features.map(({ id, quotaKey, maxPhotosPerBatch, maxLanguages }) => {
+          const feature = featureCopy[id];
+          if (!Object.prototype.hasOwnProperty.call(featureCopy, id)) return null;
+          const amount = quotaKey && selectedQuota[quotaKey];
+          const count = maxPhotosPerBatch ?? maxLanguages ?? (id === "customHelpers" ? amount : undefined);
+          const description = feature.description.includes("{count}")
+            ? typeof count === "number" && count >= 0 ? feature.description.replace("{count}", number.format(count))
+              : count === -1 ? pricing.unlimited : undefined
+            : feature.description;
+          const usage = quotaKey === "audioMinutes" || quotaKey === "voiceAgentMinutes"
+            ? allowance(selectedQuota[quotaKey], selectedQuota.quotaPeriod)
+            : id === "translation" && typeof amount === "number" && amount >= 0
+              ? `${number.format(amount)} ${pricing[selectedQuota.quotaPeriod === "week" ? "perWeek" : "perMonth"]}`
+              : null;
+          return (
+            <li key={id}>
+              <HugeIcon name={feature.icon} className="h-5 w-5" />
+              <div>
+                <strong>{feature.title}</strong>
+                {description && <span>{description}</span>}
+                {usage && <span>{usage}</span>}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    );
+  }
+
+  function badges(inUseOnly = false) {
+    if (!state && !inUseOnly) return null;
     return (
       <span className="mk-subscription-badges">
-        {state !== "inUse" && state !== "expired" && <span className="mk-subscription-badge">{copy.inUse}</span>}
-        <span className="mk-subscription-badge">{copy[state]}</span>
+        {(inUseOnly || state !== "expired") && (
+          <span className="mk-subscription-badge mk-subscription-badge-current">{copy.inUse}</span>
+        )}
+        {!inUseOnly && state && state !== "inUse" && <span className="mk-subscription-badge">{copy[state]}</span>}
       </span>
     );
   }
+
+  const operationNote = updated === "cancel-pending-change" ? copy.changeCanceled : copy.updated;
+  const scheduledChangeContent = confirmedChange && (nextPlanNote || canCancelChange) && (
+    <>
+      {nextPlanNote && <p role="status">{nextPlanNote}</p>}
+      {canCancelChange && <button className="mk-button mk-button-secondary mk-subscription-cancel-change"
+        type="button" disabled={busy} onClick={() => void submitPlanChange("cancel-pending-change")}>{copy.cancelChange}</button>}
+    </>
+  );
+  const benefits = !appPage && previewOffer && planBenefits(quota(previewOffer.id));
+  const quotaProblem = appPage ? quotaQuery.isError && !quotaQuery.data
+    : quotaQuery.isError || (!quotaQuery.isPending && changesCurrent && !timing);
+  const catalogUnavailable = !catalog.loading && !catalog.offers;
+  const showAppSubscriptionHeading = appPage && (entitlement || subscription || updated || pending || quotaProblem
+    || catalog.loading || catalogUnavailable || visibleOffers.length > 0);
+  const SummaryTitle = appPage ? "h2" : "h3";
   return (
-    <div className="mk-subscription">
-      {(entitlement || subscription) && !currentShown && (
-        <div className="mk-subscription-current">
-          {currentTier && <strong>{planTitle(currentTier, currentPeriod)}</strong>}
-          {badges()}
+    <div className={appPage ? "mk-subscription" : "mk-subscription mk-subscription-web"}>
+      {showAppSubscriptionHeading && <h2 className="mk-account-settings-title">{copy.sectionTitle}</h2>}
+      {showSummary && (
+        <div className="mk-price-card mk-price-pro mk-subscription-summary">
+          <div className="mk-card-top">
+            {currentTier && <SummaryTitle>{planTitle(currentTier, currentPeriod)}</SummaryTitle>}
+            {badges()}
+          </div>
+          {appPage && currentOffer && (
+            <div className="mk-price-details">
+              <h3><bdi>{formatCreemPrice(locale, currentOffer)}</bdi> <span className="mk-price-period">{pricing[priceUnit[currentOffer.period]]}</span></h3>
+            </div>
+          )}
+          {nextCharge && <p>{copy.nextCharge.replace("{date}", formatter.format(nextCharge.date))
+            .replace("{amount}", formatCreemPrice(locale, nextCharge.offer))}</p>}
           {currentNote && <p>{currentNote}</p>}
+          {scheduledChangeContent}
         </div>
       )}
 
-      {confirmedChange && (nextPlanNote || canCancelChange) && (
-        <div className="mk-account-notice">
-          {nextPlanNote && <p role="status">{nextPlanNote}</p>}
-          {canCancelChange && <button className="mk-button mk-button-secondary" type="button" disabled={busy}
-            onClick={() => void submitPlanChange("cancel-pending-change")}>{copy.cancelChange}</button>}
-        </div>
+      {appPage && state === "grace" && <p className="mk-account-notice" role="alert">{copy.appGracePayment}</p>}
+
+      {!showSummary && scheduledChangeContent && (
+        <div className="mk-account-notice">{scheduledChangeContent}</div>
       )}
 
-      {!!selectedQuota?.features?.length && (
-        <ul className="mk-subscription-benefits" aria-label={m("nav.features")}>
-          {selectedQuota.features.map(({ id, quotaKey, maxPhotosPerBatch, maxLanguages }) => {
-            const feature = featureCopy[id];
-            if (!Object.prototype.hasOwnProperty.call(featureCopy, id)) return null;
-            const amount = quotaKey && selectedQuota[quotaKey];
-            const count = maxPhotosPerBatch ?? maxLanguages ?? (id === "customHelpers" ? amount : undefined);
-            const description = feature.description.includes("{count}")
-              ? typeof count === "number" && count >= 0 ? feature.description.replace("{count}", number.format(count))
-                : count === -1 ? pricing.unlimited : undefined
-              : feature.description;
-            const usage = quotaKey === "audioMinutes" || quotaKey === "voiceAgentMinutes"
-              ? allowance(selectedQuota[quotaKey], selectedQuota.quotaPeriod)
-              : id === "translation" && typeof amount === "number" && amount >= 0
-                ? `${number.format(amount)} ${pricing[selectedQuota.quotaPeriod === "week" ? "perWeek" : "perMonth"]}`
-                : null;
-            return (
-              <li key={id}>
-                <HugeIcon name={feature.icon} className="h-5 w-5" />
-                <div>
-                  <strong>{feature.title}</strong>
-                  {description && <span>{description}</span>}
-                  {usage && <span>{usage}</span>}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
+      {benefits && (
+        <FaqDetails questionId="subscription_quota" className="mk-price-card mk-price-pro mk-faq">
+          <summary>{m("nav.features")}</summary>
+          {benefits}
+        </FaqDetails>
       )}
 
-      {(quotaQuery.isError || (!quotaQuery.isPending && changesCurrent && !timing) || !catalog.loading && !catalog.offers) && (
+      {(quotaProblem || catalogUnavailable) && (
         <div className="mk-account-notice">
           <p role="alert">{messages.error}</p>
-          <button type="button" className="mk-button mk-button-secondary" disabled={busy} onClick={() => {
-            if (quotaQuery.isError || changesCurrent && !timing) void quotaQuery.refetch();
-            if (!catalog.offers) void catalog.refetch();
-          }}>{messages.retry}</button>
+          <button type="button" className="mk-button mk-button-secondary"
+            disabled={busy || (appPage && quotaProblem && quotaQuery.isFetching)} onClick={() => {
+              if (quotaProblem) void quotaQuery.refetch();
+              if (!catalog.offers) void catalog.refetch();
+            }}>{messages.retry}</button>
         </div>
       )}
 
       {catalog.loading ? <div aria-hidden="true" className="mk-account-skeleton" />
-        : offers.length > 0 && (
+        : visibleOffers.length > 0 && (
           <>
-            <div className="mk-subscription-tiers" role="group" aria-label={messages.choosePlan}>
+            {appPage && <div className="mk-section-heading"><h2>{messages.choosePlan}</h2></div>}
+            <div className="mk-blog-filters mk-pricing-periods" role="group" aria-label={messages.choosePlan}>
               {availableTiers.map((tab) => (
                 <button key={tab} type="button" aria-pressed={tier === tab} disabled={busy}
-                  onClick={() => selectTier(tab)}>{copy.names[tab]}</button>
+                  onClick={() => selectTier(tab)}>
+                  {(!appPage && subscriptionTabLabels[locale]?.[tab]) || copy.names[tab]}
+                </button>
               ))}
             </div>
-            <fieldset className="mk-subscription-options" disabled={busy}>
+            <fieldset className="mk-price-card mk-price-pro mk-subscription-options" disabled={busy}>
               <legend className="mk-sr-only">{pricing.billing}</legend>
               {options.map((offer) => {
-                const current = currentShown && offer.id === currentOfferId;
+                const current = hasPlan && offer.id === currentOfferId;
+                const disabled = current || !selectableOffers.includes(offer);
                 const data = quota(offer.id);
+                const checked = offer.id === selected?.id;
+                const marked = !appPage && checked;
+                const savings = !appPage && !current ? annualSavings(offer) : undefined;
                 return (
-                  <label className="mk-subscription-option" key={offer.id}>
-                    <input type="radio" name="account-offer" value={offer.id} checked={offer.id === selected?.id}
-                      onChange={() => { setSelection(offer.id); setUpdated(undefined); }} />
-                    <span aria-hidden="true" className="mk-subscription-mark"><HugeIcon name="tick-02" /></span>
+                  <label className="mk-subscription-option" data-current={current || undefined}
+                    data-selected={marked || undefined} key={offer.id}>
+                    <input type="radio" name="account-offer" value={offer.id} checked={checked} disabled={disabled}
+                      onChange={disabled ? undefined : () => {
+                        track("pricing_period_select", { period: offer.period, plan: offer.plan });
+                        setSelection(offer.id);
+                        setUpdated(undefined);
+                      }} />
+                    <span aria-hidden="true" className="mk-subscription-mark">
+                      {marked && <HugeIcon name="tick-02" className="h-5 w-5" />}
+                    </span>
                     <span className="mk-subscription-option-copy">
                       <strong>{planTitle(offer.plan, offer.period)}</strong>
-                      {current && badges()}
-                      {!current && <span className="mk-subscription-price"><bdi>{formatCreemPrice(locale, offer)}</bdi> <small>{pricing[priceUnit[offer.period]]}</small></span>}
+                      {savings !== undefined && <bdi dir="ltr" className="mk-subscription-badge mk-subscription-badge-savings">-{savings}%</bdi>}
+                      {current && badges(appPage)}
+                      <span className="mk-subscription-price"><bdi>{formatCreemPrice(locale, offer)}</bdi>{" "}
+                        <small>{(appPage ? pricing : planCard)[priceUnit[offer.period]]}</small>
+                      </span>
                       {data && <>
-                        <span>{marketing.pricing.voiceLabel} · {allowance(data.audioMinutes, data.quotaPeriod)}</span>
-                        <span>{marketing.pricing.chatVoiceLabel} · {allowance(data.voiceAgentMinutes, data.quotaPeriod)}</span>
+                        <span>{appPage
+                          ? <>{marketing.pricing.voiceLabel} · {allowance(data.audioMinutes, data.quotaPeriod)}</>
+                          : planCardQuota("audio", data.audioMinutes, data.quotaPeriod)}</span>
+                        <span>{appPage
+                          ? <>{marketing.pricing.chatVoiceLabel} · {allowance(data.voiceAgentMinutes, data.quotaPeriod)}</>
+                          : planCardQuota("agent", data.voiceAgentMinutes, data.quotaPeriod)}</span>
                       </>}
-                      {current && currentNote && <span>{currentNote}</span>}
+                      {current && !appPage && currentNote && <span>{currentNote}</span>}
                     </span>
                   </label>
                 );
               })}
             </fieldset>
+            {blockedByScheduledChange && <p className="mk-small">{copy.cancelBeforeScheduling}</p>}
             {canCheckout && selected?.taxMode === "exclusive" && <p className="mk-small">{creemCopy[locale].taxAtCheckout}</p>}
           </>
         )}
 
-      {updated && <p role="status">{updated === "cancel-pending-change" ? copy.changeCanceled : copy.updated}</p>}
+      {updated && <p className="mk-subscription-updated" role="status">{operationNote}</p>}
       {pending && (
         <div className="mk-account-notice">
           <p role="status">{copy.pending}</p>
@@ -325,47 +585,47 @@ export default function AccountSubscription({
             onClick={() => void submitPlanChange(pending.action, pending.offer)}>{messages.retry}</button>}
         </div>
       )}
-      {selected && (canCheckout || showChange) && (
+      {(canCheckout || showChange) && (
         <div className="mk-subscription-primary">
-          <button className="mk-button" type="button" disabled={busy || (!canChange && !canCheckout)}
-            onClick={() => void (canCheckout ? checkout(selected) : submitPlanChange("change-plan", selected))}>
-            {canCheckout ? pricing[selected.plan === "standard" ? "subscribeStandard" : "subscribeVoice"]
-              : timing === "immediate" ? copy.switchNow : timing === "deferred" ? copy.switchAtRenewal : copy.changePlan}
-          </button>
-          {canChange && <p className="mk-small">{timing === "immediate" ? copy.proration : copy.afterRenewal}</p>}
-          {timing === "deferred" && confirmedChange && selected.id !== confirmedChange.offerId &&
+          {canCheckout ? (
+            <button className="mk-button" type="button" disabled={busy || !selected}
+              onClick={() => selected && void checkout(selected)}>
+              {!appPage && <HugeIcon name="crown" className="h-5 w-5" />}
+              {pricing[tier === "standard" ? "subscribeStandard" : "subscribeVoice"]}
+            </button>
+          ) : showChange && confirmControl({
+            label: changeLabel,
+            charge: immediateChange,
+            description: selected && <>
+              <strong className="block">{planTitle(selected.plan, selected.period)}</strong>
+              {immediateChange ? <>
+                <span className="block">{copy.confirmSwitchCharge}</span>
+                {resumesRenewalOnChange && <span className="block">{copy.changeResumesNow}</span>}
+              </> : changeHelp}
+            </>,
+            disabled: !canChange,
+            onConfirm: () => {
+              if (!canChange || !selected || busy) return;
+              setSelection(undefined);
+              void submitPlanChange("change-plan", selected);
+            },
+          })}
+          {canChange && <p className="mk-small">{crossPeriodDeferred ? copy.crossPeriodAtRenewal : changeHelp}</p>}
+          {!appPage && timing === "deferred" && confirmedChange && selected.id !== confirmedChange.offerId &&
             <p className="mk-small">{copy.cancelBeforeScheduling}</p>}
         </div>
       )}
 
-      {(canCancel || canResume || showPortal) && (
-        <div className="mk-account-actions mk-subscription-secondary">
-          {canCancel && (
-            <AlertDialog>
-              <AlertDialogTrigger asChild>
-                <button className="mk-button mk-button-secondary" type="button" disabled={busy}>{copy.cancelSubscription}</button>
-              </AlertDialogTrigger>
-              <AlertDialogContent className="mk-subscription-dialog">
-                <AlertDialogTitle>{copy.cancelSubscription}</AlertDialogTitle>
-                <AlertDialogDescription>{copy.cancelHelp}</AlertDialogDescription>
-                <div className="mk-account-actions">
-                  <AlertDialogCancel>{messages.cancel}</AlertDialogCancel>
-                  <AlertDialogAction onClick={() => void submitPlanChange("cancel")}>{copy.cancelSubscription}</AlertDialogAction>
-                </div>
-              </AlertDialogContent>
-            </AlertDialog>
-          )}
-          {canResume && <button className="mk-button mk-button-secondary" type="button"
-            disabled={busy} onClick={() => void submitPlanChange("resume")}>{copy.resumeSubscription}</button>}
-          {showPortal && (
-            <button className="mk-button mk-button-secondary" type="button" disabled={busy}
-              onClick={() => void run(async () => {
-                const { portalUrl } = await accountRequest<{ portalUrl: string }>("/billing/portal", {});
-                visitCreem(portalUrl);
-              })}>{state === "grace" ? copy.updatePayment : `Creem Portal · ${copy.portalDetails}`}</button>
-          )}
-        </div>
+      {showPortal && (
+        <AccountSettingsGroup id="subscription-billing" title={copy.billingSectionTitle}>
+          <button className="mk-account-settings-row" type="button" disabled={busy} aria-labelledby="subscription-portal-label"
+            aria-describedby="subscription-portal-help" onClick={() => void openPortal()}>
+            <AccountSettingsRowContent id="subscription-portal" icon="credit-card" title={copy.manageBilling}
+              description={copy.manageBillingHelp} />
+          </button>
+        </AccountSettingsGroup>
       )}
+      {secondaryActions}
     </div>
   );
 }
