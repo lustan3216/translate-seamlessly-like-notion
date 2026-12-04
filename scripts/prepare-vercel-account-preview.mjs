@@ -92,7 +92,6 @@ try {
   }
   // The isolated page uses only same-origin resources under its existing CSP.
   await writeFile(indexFile, previewHtml
-    .replace(/<!-- Crisp Chat Support -->\s*<script\b[^>]*>[\s\S]*?<\/script>/, "")
     .replace(/<link\b[^>]*\bhref="https:\/\/[^\"]+"[^>]*>\s*/g, ""));
   await copyPresentationAssets();
   await cp(path.join(production, quotaFunction), path.join(output, quotaFunction), {

@@ -7,8 +7,9 @@ import { Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 import { MarketingThemeProvider } from "./components/marketing/ThemeToggle";
+import SupportChat from "./components/support/SupportChat";
 import { accountClaimPath } from "./lib/creem-app-claim.mjs";
-import { isLiveAccountHost, sharedAccountEnabled, sharedAccountLiveAccountEnabled } from "./lib/shared-account-preview";
+import { isLiveAccountHost, sharedAccountEnabled, sharedAccountLiveAccountEnabled, sharedAccountPreviewEnabled } from "./lib/shared-account-preview";
 
 import {
   HomePage,
@@ -46,31 +47,33 @@ const App = ({ helmetContext = {} }: { helmetContext?: object }) => (
         <TooltipProvider>
           <Toaster />
           <Sonner />
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/features" element={<FeaturesPage />} />
-            <Route path="/features/:id" element={<FeaturePage />} />
-            <Route path="/use-cases" element={<UseCasesPage />} />
-            <Route path="/use-cases/:id" element={<UseCasePage />} />
-            <Route path="/pricing" element={<PricingPage />} />
-            <Route path="/download" element={<DownloadPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/manifesto" element={<ManifestoPage />} />
-            <Route path="/affiliate" element={<AffiliatePage />} />
-            <Route path="/contact" element={<ContactPage />} />
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/:slug" element={<ArticlePage />} />
-            <Route path="/terms-of-service" element={<TermsOfService />} />
-            <Route path="/privacy-policy" element={<PrivacyPolicy />} />
-            <Route path="/support" element={<HelpPage />} />
-            {SharedAccountPage && (!sharedAccountLiveAccountEnabled || isLiveAccountHost()) && (
-              <Route path="/account" element={<Suspense fallback={null}><SharedAccountPage /></Suspense>} />
-            )}
-            {AppClaimPage && isLiveAccountHost() && (
-              <Route path={accountClaimPath} element={<Suspense fallback={null}><AppClaimPage /></Suspense>} />
-            )}
-            <Route path="*" element={<MissingPage />} />
-          </Routes>
+          <SupportChat enabled={!sharedAccountPreviewEnabled && !sharedAccountLiveAccountEnabled}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/features" element={<FeaturesPage />} />
+              <Route path="/features/:id" element={<FeaturePage />} />
+              <Route path="/use-cases" element={<UseCasesPage />} />
+              <Route path="/use-cases/:id" element={<UseCasePage />} />
+              <Route path="/pricing" element={<PricingPage />} />
+              <Route path="/download" element={<DownloadPage />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/manifesto" element={<ManifestoPage />} />
+              <Route path="/affiliate" element={<AffiliatePage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/blog" element={<BlogPage />} />
+              <Route path="/blog/:slug" element={<ArticlePage />} />
+              <Route path="/terms-of-service" element={<TermsOfService />} />
+              <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+              <Route path="/support" element={<HelpPage />} />
+              {SharedAccountPage && (!sharedAccountLiveAccountEnabled || isLiveAccountHost()) && (
+                <Route path="/account" element={<Suspense fallback={null}><SharedAccountPage /></Suspense>} />
+              )}
+              {AppClaimPage && isLiveAccountHost() && (
+                <Route path={accountClaimPath} element={<Suspense fallback={null}><AppClaimPage /></Suspense>} />
+              )}
+              <Route path="*" element={<MissingPage />} />
+            </Routes>
+          </SupportChat>
         </TooltipProvider>
       </LanguageProvider>
     </QueryClientProvider>

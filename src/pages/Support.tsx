@@ -4,28 +4,13 @@ import Footer from "@/components/Footer";
 import SEO from "@/components/SEO";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { MessageCircle, Mail } from "lucide-react";
-
-declare global {
-  interface Window {
-    $crisp: any;
-  }
-}
+import { Mail } from "lucide-react";
+import HugeIcon from "@/components/HugeIcon";
+import { useOpenSupportChat } from "@/components/support/SupportChat";
 
 const Support = () => {
   const { t } = useLanguage();
-
-  const openCrispChat = () => {
-    if (window.$crisp) {
-      window.$crisp.push(["do", "chat:open"]);
-    } else {
-      // Fallback: try to find and click the crisp chat button
-      const crispButton = document.querySelector('.crisp-client');
-      if (crispButton) {
-        (crispButton as HTMLElement).click();
-      }
-    }
-  };
+  const openSupportChat = useOpenSupportChat();
 
   const openEmailClient = () => {
     window.location.href = `mailto:${t('support.email.address')}`;
@@ -51,10 +36,10 @@ const Support = () => {
           </div>
 
           <div className="grid md:grid-cols-2 gap-8">
-            <Card className="hover:shadow-lg transition-shadow flex flex-col">
+            {openSupportChat && <Card className="hover:shadow-lg transition-shadow flex flex-col">
               <CardHeader className="text-center">
                 <div className="mx-auto w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
-                  <MessageCircle className="w-8 h-8 text-primary" />
+                  <HugeIcon name="bubble-chat-question" className="w-8 h-8 text-primary" />
                 </div>
                 <CardTitle className="text-xl font-semibold">
                   {t('support.chat.title')}
@@ -65,15 +50,16 @@ const Support = () => {
               </CardHeader>
               <CardContent className="text-center flex-grow flex flex-col justify-end">
                 <Button 
-                  onClick={openCrispChat}
+                  aria-haspopup="dialog"
+                  onClick={(event) => openSupportChat(event.currentTarget)}
                   className="w-full text-white"
                   size="lg"
                 >
-                  <MessageCircle className="w-4 h-4 mr-2" />
+                  <HugeIcon name="bubble-chat-question" className="w-4 h-4 mr-2" />
                   {t('support.chat.button')}
                 </Button>
               </CardContent>
-            </Card>
+            </Card>}
 
             <Card className="hover:shadow-lg transition-shadow flex flex-col">
               <CardHeader className="text-center">

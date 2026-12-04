@@ -4,6 +4,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import { localizedPath, SITE_URL } from "@/lib/site-config.mjs";
 import { liveAccountOrigin, sharedAccountLiveAccountEnabled, sharedAccountLiveEnabled, sharedAccountPreviewEnabled } from "@/lib/shared-account-preview";
 import HugeIcon from "@/components/HugeIcon";
+import { useOpenSupportChat } from "@/components/support/SupportChat";
 import AppStoreLink from "@/components/AppStoreLink";
 import LanguagePicker from "./LanguagePicker";
 import ThemeToggle from "./ThemeToggle";
@@ -307,6 +308,8 @@ export default function MarketingShell({
   close?: boolean;
 }) {
   const { pathname } = useLocation();
+  const { t } = useLanguage();
+  const openSupportChat = useOpenSupportChat();
   const [liveMarketing, setLiveMarketing] = useState(false);
   useEffect(() => {
     setLiveMarketing(sharedAccountLiveEnabled && !sharedAccountLiveAccountEnabled && window.location.origin === SITE_URL);
@@ -319,6 +322,14 @@ export default function MarketingShell({
       <MarketingNavigation liveMarketing={liveMarketing} />
       <main id="main-content" tabIndex={-1}>
         {children}
+        {openSupportChat && /^\/support\/?$/i.test(pathname) && (
+          <div className="mk-wrap">
+            <button type="button" className="mk-button" aria-haspopup="dialog" onClick={(event) => openSupportChat(event.currentTarget)}>
+              <HugeIcon name="bubble-chat-question" />
+              {t("support.chat.button")}
+            </button>
+          </div>
+        )}
         {close && <Closing liveMarketing={liveMarketing} />}
       </main>
       <MarketingFooter liveMarketing={liveMarketing} />
