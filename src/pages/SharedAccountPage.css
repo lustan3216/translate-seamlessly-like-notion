@@ -1023,7 +1023,7 @@
 }
 
 .mk-subscription-web .mk-subscription-primary {
-  background: var(--mk-paywall-surface);
+  background: transparent;
 }
 
 .marketing-site .mk-subscription-web .mk-button {
