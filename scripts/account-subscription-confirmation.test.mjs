@@ -366,10 +366,9 @@ test("the web and App entry use the same billing management button in every subs
       if (state === "scheduled_cancel") {
         const date = new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(periodEndsAt));
         assert.ok(find(tree, (node) => node.props.children === copy.endsOn.replace("{date}", date)));
-        if (appPage) {
-          assert.equal(primary(tree), undefined);
-          assert.ok(find(tree, (node) => node.props.type === "radio"));
-        }
+        const trigger = find(primary(tree), (node) => node.type === "AlertDialogTrigger");
+        assert.equal(trigger.props.children.props.disabled, true);
+        assert.ok(find(tree, (node) => node.props.type === "radio"));
       }
       button.props.onClick();
       await fixture.operation();
@@ -385,7 +384,7 @@ test("every website locale has localized confirmation, billing management, and a
   for (const { code } of SITE_LOCALES) {
     for (const key of ["confirmSwitchTitle", "confirmSwitchCharge", "confirmSwitchAction", "crossPeriodAtRenewal",
       "manageBilling", "manageBillingHelp", "sectionTitle", "billingSectionTitle", "accountSectionTitle",
-      "supportSectionTitle", "deleteAccountSummary", "supportSummary", "resumeBeforeChanging"]) {
+      "supportSectionTitle", "deleteAccountSummary", "supportSummary", "changeResumesNow", "changeResumesAtRenewal"]) {
       const value = subscriptionCopy[code]?.[key]?.trim();
       assert.ok(value, `${code}.${key}`);
       // Italian and Dutch use the same spelling for the noun “account”.
@@ -396,24 +395,25 @@ test("every website locale has localized confirmation, billing management, and a
   }
 });
 
-test("the App displays both tiers with every offer disabled until renewal resumes", () => {
-  const { billing, current, render } = mountSubscription(true);
-  const scheduled = withSubscription(billing, { state: "scheduled_cancel", cancelAtPeriodEnd: true });
-  let tree = render(scheduled);
-  const currentRow = find(tree, (node) => node.type === "label" && !!offerRadio(node, current.id));
-  assert.ok(find(currentRow, (node) => node.props.children === copy.inUse));
-
-  for (const tier of ["voice", "standard"]) {
-    namedButton(tree, copy.names[tier]).props.onClick();
-    tree = render(scheduled);
-    for (const { id } of offers.filter(({ plan }) => plan === tier)) {
-      const radio = offerRadio(tree, id);
-      assert.equal(radio.props.disabled, true, id);
-      assert.equal(radio.props.onChange, undefined, id);
-    }
-    assert.ok(find(tree, (node) => node.props.className === "mk-small" && node.props.children === copy.resumeBeforeChanging));
-    assert.equal(primary(tree), undefined);
-    assert.ok(billingButton(tree));
+test("the App lets subscribers scheduled to cancel choose and confirm a plan change that resumes renewal", async () => {
+  for (const [id, label, help, changedSubscription] of [
+    ["standard-weekly", copy.switchAtRenewal, copy.changeResumesAtRenewal, { pendingChange: { offerId: "standard-weekly" } }],
+    ["voice-yearly", copy.switchNow, copy.changeResumesNow, { offerId: "voice-yearly" }],
+  ]) {
+    const fixture = mountSubscription(true, { currentId: "standard-monthly", respond: ({ path }, billing) =>
+      path === "/billing/status" ? scheduled : withSubscription(billing, { cancelAtPeriodEnd: false, ...changedSubscription }) });
+    const scheduled = withSubscription(fixture.billing, { state: "scheduled_cancel", cancelAtPeriodEnd: true });
+    const render = () => fixture.render(scheduled);
+    assert.equal(offerRadio(render(), fixture.current.id).props.disabled, true);
+    const tree = chooseOffer(render, id);
+    assert.equal(offerRadio(tree, id).props.checked, true);
+    assertChangeCopy(tree, label, help);
+    assert.deepEqual(fixture.requests, []);
+    changeAction(tree).props.onClick();
+    await fixture.operation();
+    assert.deepEqual(fixture.requests.map(({ path }) => path), ["/billing/status", "/billing/change-plan"]);
+    assert.deepEqual(fixture.requests[1].body, { offer: offers.find((offer) => offer.id === id) });
+    assert.ok(find(fixture.render(), (node) => node.props.role === "status" && node.props.children === copy.updated));
   }
 });
 
@@ -775,7 +775,7 @@ test("the App refreshes billing and drops returned attempts that already applied
   for (const [fields, completed] of [
     [{ offerId: offer.id }, true],
     [{ offerId: "voice-yearly" }, false],
-    [{ state: "scheduled_cancel", cancelAtPeriodEnd: true }, false],
+    [{ state: "expired" }, false],
     [{ state: "grace" }, false],
   ]) {
     const attempt = { action: "change-plan", key: crypto.randomUUID(), offer, timing: "immediate" };

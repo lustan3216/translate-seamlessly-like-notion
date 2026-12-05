@@ -14,7 +14,8 @@ export function appAllowsPlanAction(timing?: PlanChangeTiming | "checkout") {
 export function appPlanChangeTiming(subscription: AccountBilling["subscription"], offerId: CreemOffer["id"], timing: PlanChangeTiming | undefined) {
   if (!appAllowsPlanAction(timing) || offerId === subscription?.pendingChange?.offerId
     || (timing === "deferred" && subscription?.pendingChange)) return;
-  if (subscription?.state === "active" || (subscription?.state === "grace" && timing === "deferred")) return timing;
+  const state = subscription?.state;
+  if (state === "active" || state === "scheduled_cancel" || (state === "grace" && timing === "deferred")) return timing;
 }
 
 export function appPlanOffers(offers: readonly CreemOffer[], timingFor: (offer: CreemOffer) => PlanChangeTiming | undefined,

@@ -221,8 +221,8 @@ export default function AccountSubscription({
   const hasPlan = state !== "expired" && (entitlement !== null || subscription != null);
   const canManage = allowActions && !pending && isCreem && subscription != null;
   const canChangeActive = canManage && (state === "inUse" || state === "grace");
-  const needsRenewal = appPage && state === "scheduledCancel";
-  const canChangeCanceled = !appPage && canManage && state === "scheduledCancel";
+  const canChangeCanceled = canManage && state === "scheduledCancel";
+  const canChoosePlan = canChangeActive || canChangeCanceled;
   function timingFor(offer: CreemOffer, status = billing, crossPeriodAtRenewal = status.subscription?.crossPeriodAtRenewal) {
     const fromOfferId = status.subscription?.offerId;
     if (!fromOfferId || offer.id === fromOfferId) return;
@@ -240,10 +240,10 @@ export default function AccountSubscription({
   const switching = runningAction === "switchNow" || runningAction === "switchAtRenewal";
   const canCheckout = allowActions && allowCheckout && !pending && !hasPlan && billing.enabled === true
     && (!appPage || appAllowsPlanAction("checkout"));
-  const visibleOffers = !appPage || canCheckout || canChangeActive || needsRenewal || switching || cancelingChange ? offers : [];
-  const selectableOffers = needsRenewal ? [] : appPage && canChangeActive
+  const visibleOffers = !appPage || canCheckout || canChoosePlan || switching || cancelingChange ? offers : [];
+  const selectableOffers = appPage && canChoosePlan
     ? appPlanOffers(visibleOffers, timingFor, subscription) : visibleOffers;
-  const blockedByScheduledChange = appPage && canChangeActive && confirmedChange
+  const blockedByScheduledChange = appPage && canChoosePlan && confirmedChange
     && appPlanOffers(visibleOffers, timingFor, { ...subscription, pendingChange: null }).length > selectableOffers.length;
   const availableTiers = tiers.filter((tab) => visibleOffers.some(({ plan }) => plan === tab));
   const initialTier = currentTier && availableTiers.includes(currentTier) ? currentTier : availableTiers[0];
@@ -268,12 +268,12 @@ export default function AccountSubscription({
     && selectableOffers.includes(offer));
   const previewOffer = selected ?? options.find(({ id }) => id === currentOfferId)
     ?? monthlyOffer ?? options.at(-1);
-  const showChange = (canChangeActive || canChangeCanceled) && !!subscription?.offerId && options.length > 0;
+  const showChange = canChoosePlan && !!subscription?.offerId && options.length > 0;
   const changesCurrent = showChange && !!selected;
   const timing = changesCurrent ? timingFor(selected) : undefined;
   const canChange = changesCurrent && !!timing && selected.id !== confirmedChange?.offerId
     && !(timing === "deferred" && confirmedChange);
-  const resumesRenewalOnChange = !appPage && canChangeCanceled && canChange;
+  const resumesRenewalOnChange = canChangeCanceled && canChange;
   const immediateChange = timing === "immediate";
   const crossPeriodDeferred = subscription?.crossPeriodAtRenewal && timing === "deferred" && selected
     && timingFor(selected, billing, false) === "immediate";
@@ -608,7 +608,6 @@ export default function AccountSubscription({
               })}
             </fieldset>
             {blockedByScheduledChange && <p className="mk-small">{copy.cancelBeforeScheduling}</p>}
-            {needsRenewal && <p className="mk-small">{copy.resumeBeforeChanging}</p>}
             {canCheckout && selected?.taxMode === "exclusive" && <p className="mk-small">{creemCopy[locale].taxAtCheckout}</p>}
           </>
         )}
