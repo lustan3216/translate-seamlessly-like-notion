@@ -55,6 +55,8 @@ function renderShell({
       sharedAccountEnabled: preview || accountHost,
     },
     "@/components/HugeIcon": { default: () => null },
+    // No SupportChat provider in these renders, same as the account site: the hook returns null.
+    "@/components/support/SupportChat": { useOpenSupportChat: () => null },
     "@/components/AppStoreLink": { default: ({ source }) => react.createElement("a", { "data-source": source }) },
     "./LanguagePicker": { default: () => null },
     "./ThemeToggle": { default: () => null },

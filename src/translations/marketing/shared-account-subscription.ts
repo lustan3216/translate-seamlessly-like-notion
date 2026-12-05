@@ -1009,7 +1009,7 @@ const copy = {
     cancelChange: "取消变更",
     changeCanceled: "已取消变更。",
     cancelBeforeScheduling: "请先取消已安排的变更。",
-    resumeBeforeChanging: "需先取消「到期取消」：到「管理订阅和账单」恢复续订。",
+    resumeBeforeChanging: "需先取消“到期取消”：到“管理订阅和账单”恢复续订。",
     changeResumesNow: "换方案会恢复自动续订，立即生效，应付差额按剩余时间折算并立即扣款。",
     changeResumesAtRenewal: "换方案会恢复自动续订，下次续订时生效。",
     endsOn: "{date} 到期，不续订。",

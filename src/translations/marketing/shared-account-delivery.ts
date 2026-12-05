@@ -194,7 +194,7 @@ export const accountDeliveryCopy = {
   "zh-cn": {
     sectionTitle: "关联应用",
     bindSteps: [
-      "在 AnyTranslator 的「账户」中点按「登录」。",
+      "在 AnyTranslator 的“账户”中点按“登录”。",
       "在浏览器用订阅邮箱和发来的 6 位验证码登录。",
       "代码一致即可批准关联。",
     ],

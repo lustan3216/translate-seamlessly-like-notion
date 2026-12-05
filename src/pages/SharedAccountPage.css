@@ -452,6 +452,14 @@
   opacity: 0.55;
 }
 
+/* Notes under the plan list line up with the plan text (8px list + 12px row inset) and read like the card notes. */
+.mk-account-management .mk-subscription-options ~ .mk-small {
+  margin-block-start: 8px;
+  padding-inline: 20px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
 .mk-subscription-option-copy {
   display: flex;
   flex-wrap: wrap;
