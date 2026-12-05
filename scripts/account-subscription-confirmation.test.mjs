@@ -71,6 +71,7 @@ function mountSubscription(appPage, { currentId = "voice-yearly", levels = {}, s
   let latestBilling = billing;
   let hook = 0;
   let operation;
+  let runningAction;
   let commit = [];
   const sameDependencies = (previous, next) => previous?.length === next.length &&
     next.every((dependency, index) => Object.is(dependency, previous[index]));
@@ -89,8 +90,12 @@ function mountSubscription(appPage, { currentId = "voice-yearly", levels = {}, s
       removeItem: (key) => storage.delete(scopeFor(key)),
     },
   });
+  const exports = {};
+  const renderJsx = (factory) => (type, props, key) => type === exports.AccountActionButton
+    ? type(props, null) : factory(type, props, key);
   const modules = {
     react: {
+      forwardRef: (render) => render,
       useState(initial) {
         const index = hook++;
         if (!(index in state)) state[index] = typeof initial === "function" ? initial() : initial;
@@ -116,7 +121,7 @@ function mountSubscription(appPage, { currentId = "voice-yearly", levels = {}, s
         });
       },
     },
-    "react/jsx-runtime": jsxRuntime,
+    "react/jsx-runtime": { ...jsxRuntime, jsx: renderJsx(jsxRuntime.jsx), jsxs: renderJsx(jsxRuntime.jsxs) },
     "@tanstack/react-query": { useQuery: () => quotaQuery },
     "@/components/FaqDetails": { default: "details" },
     "@/components/HugeIcon": { default: "HugeIcon" },
@@ -150,7 +155,6 @@ function mountSubscription(appPage, { currentId = "voice-yearly", levels = {}, s
     "./account-subscription-policy": policy,
   };
   let quotaQuery;
-  const exports = {};
   const window = {
     setTimeout(callback, delay) {
       const id = Symbol();
@@ -170,8 +174,12 @@ function mountSubscription(appPage, { currentId = "voice-yearly", levels = {}, s
       commit = [];
       quotaQuery = quotas;
       const tree = exports.default({
-        appPage, billing: currentBilling, accountId: "test-account", catalog: { offers: catalogOffers }, busy: false, allowActions: true, allowCheckout: true,
-        run: (action) => { operation = action(); return operation; }, onBillingChange: updateBilling,
+        appPage, billing: currentBilling, accountId: "test-account", catalog: { offers: catalogOffers }, runningAction, allowActions: true, allowCheckout: true,
+        run: (action, request) => {
+          runningAction = action;
+          operation = request().finally(() => { runningAction = undefined; });
+          return operation;
+        }, onBillingChange: updateBilling,
       });
       for (const effect of commit) effect();
       return tree;
@@ -349,18 +357,18 @@ test("the web and App entry use the same billing management button in every subs
       assert.equal(find(section, (node) => node.props.id === section.props["aria-labelledby"]).props.children, copy.billingSectionTitle);
       const button = billingButton(section);
       assert.equal(find(section, (node) => node.type === "AlertDialog"), undefined);
-      const row = button.props.children;
+      const row = find(button, (node) => node.props.id === "subscription-portal");
       const content = row.type(row.props);
       assert.equal(find(content, (node) => node.props.id === button.props["aria-labelledby"]).props.children,
-        "Manage subscription & billing");
+        "Subscription & billing");
       assert.equal(find(content, (node) => node.props.id === button.props["aria-describedby"]).props.children,
-        "Cancel or resume renewal, update your card, and download invoices.");
+        "Stop or resume renewal, update your card, and download invoices.");
       if (state === "scheduled_cancel") {
         const date = new Intl.DateTimeFormat("en", { dateStyle: "medium" }).format(new Date(periodEndsAt));
         assert.ok(find(tree, (node) => node.props.children === copy.endsOn.replace("{date}", date)));
         if (appPage) {
           assert.equal(primary(tree), undefined);
-          assert.equal(find(tree, (node) => node.props.type === "radio"), undefined);
+          assert.ok(find(tree, (node) => node.props.type === "radio"));
         }
       }
       button.props.onClick();
@@ -377,7 +385,7 @@ test("every website locale has localized confirmation, billing management, and a
   for (const { code } of SITE_LOCALES) {
     for (const key of ["confirmSwitchTitle", "confirmSwitchCharge", "confirmSwitchAction", "crossPeriodAtRenewal",
       "manageBilling", "manageBillingHelp", "sectionTitle", "billingSectionTitle", "accountSectionTitle",
-      "supportSectionTitle", "deleteAccountSummary", "supportSummary"]) {
+      "supportSectionTitle", "deleteAccountSummary", "supportSummary", "resumeBeforeChanging"]) {
       const value = subscriptionCopy[code]?.[key]?.trim();
       assert.ok(value, `${code}.${key}`);
       // Italian and Dutch use the same spelling for the noun “account”.
@@ -386,6 +394,64 @@ test("every website locale has localized confirmation, billing management, and a
       }
     }
   }
+});
+
+test("the App displays both tiers with every offer disabled until renewal resumes", () => {
+  const { billing, current, render } = mountSubscription(true);
+  const scheduled = withSubscription(billing, { state: "scheduled_cancel", cancelAtPeriodEnd: true });
+  let tree = render(scheduled);
+  const currentRow = find(tree, (node) => node.type === "label" && !!offerRadio(node, current.id));
+  assert.ok(find(currentRow, (node) => node.props.children === copy.inUse));
+
+  for (const tier of ["voice", "standard"]) {
+    namedButton(tree, copy.names[tier]).props.onClick();
+    tree = render(scheduled);
+    for (const { id } of offers.filter(({ plan }) => plan === tier)) {
+      const radio = offerRadio(tree, id);
+      assert.equal(radio.props.disabled, true, id);
+      assert.equal(radio.props.onChange, undefined, id);
+    }
+    assert.ok(find(tree, (node) => node.props.className === "mk-small" && node.props.children === copy.resumeBeforeChanging));
+    assert.equal(primary(tree), undefined);
+    assert.ok(billingButton(tree));
+  }
+});
+
+test("the confirmed plan button keeps its label and spins while the billing request is pending", async () => {
+  for (const appPage of [true, false]) {
+    for (const [offerId, label] of [["standard-yearly", copy.switchNow], ["standard-weekly", copy.switchAtRenewal]]) {
+      const result = Promise.withResolvers();
+      const fixture = mountSubscription(appPage, { currentId: "standard-monthly", respond: ({ path }, billing) =>
+        path === "/billing/status" ? billing : result.promise });
+      const tree = chooseOffer(fixture.render, offerId);
+      changeAction(tree).props.onClick();
+      await Promise.resolve();
+      const waiting = fixture.render();
+      const button = find(primary(waiting), (node) => node.type === "button" && node.props["aria-busy"]);
+      assert.equal(button.props["aria-disabled"], true);
+      assert.equal(button.props.children.props.children[1], label);
+      assert.ok(find(button, (node) => node.type === "HugeIcon" && node.props.name === "loading-03"));
+      assert.equal(billingButton(waiting).props["aria-busy"], undefined);
+      result.resolve(fixture.billing);
+      await fixture.operation();
+      assert.equal(find(fixture.render(), (node) => node.type === "button" && node.props["aria-busy"]), undefined);
+    }
+  }
+});
+
+test("the cancel change button keeps spinning when the scheduled offer is absent from the catalog", async () => {
+  const result = Promise.withResolvers();
+  const fixture = mountSubscription(true, { respond: () => result.promise });
+  const scheduled = withSubscription(fixture.billing, { pendingChange: { offerId: "retired-offer" } });
+  namedButton(fixture.render(scheduled), copy.cancelChange).props.onClick();
+  const waiting = fixture.render(scheduled);
+  const button = find(waiting, (node) => node.type === "button" && node.props["aria-busy"]);
+  assert.match(button.props.className, /\bmk-subscription-cancel-change\b/);
+  assert.equal(button.props["aria-disabled"], true);
+  assert.ok(find(button, (node) => node.type === "HugeIcon" && node.props.name === "loading-03"));
+  result.resolve(withSubscription(fixture.billing, { pendingChange: null }));
+  await fixture.operation();
+  assert.equal(find(fixture.render(), (node) => node.type === "button" && node.props["aria-busy"]), undefined);
 });
 
 test("only newly deferred cross-period changes explain the current-period restriction", () => {

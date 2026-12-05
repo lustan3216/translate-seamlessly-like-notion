@@ -98,6 +98,11 @@
   cursor: default;
 }
 
+.marketing-site .mk-account-page .mk-button[aria-busy="true"] {
+  gap: 8px;
+  cursor: progress;
+}
+
 .mk-subscription button:not(.mk-button):disabled {
   color: var(--mk-muted);
   cursor: default;

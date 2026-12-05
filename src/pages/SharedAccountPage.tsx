@@ -18,7 +18,9 @@ import { guestCheckoutCopy } from "@/translations/marketing/shared-account-guest
 import appClaimCopy from "@/translations/marketing/app-claim.json";
 import creemCopy from "@/translations/marketing/creem-preview.json";
 import BillingReturnPage from "./BillingReturnPage";
-import AccountSubscription, { AccountSettingsGroup, AccountSettingsRowContent } from "./AccountSubscription";
+import AccountSubscription, {
+  AccountActionButton, AccountSettingsGroup, AccountSettingsRowContent, type AccountAction, type RunAccountAction,
+} from "./AccountSubscription";
 import {
   AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
@@ -62,13 +64,14 @@ function secondsUntil(deadline: number) {
   return Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
 }
 
-function EmailAccessForm({ locale, disabled, run, onAuthenticated, signIn = false }: {
+function EmailAccessForm({ locale, runningAction, run, onAuthenticated, signIn = false }: {
   locale: keyof typeof emailCodeCopy;
-  disabled: boolean;
-  run: (action: () => Promise<void>) => Promise<void>;
+  runningAction: AccountAction | undefined;
+  run: RunAccountAction;
   onAuthenticated: (account: Account) => void;
   signIn?: boolean;
 }) {
+  const disabled = runningAction !== undefined;
   const copy = emailCodeCopy[locale];
   const fieldId = useId();
   const field = useRef<HTMLInputElement>(null);
@@ -115,7 +118,7 @@ function EmailAccessForm({ locale, disabled, run, onAuthenticated, signIn = fals
       if (!challenge) showChallenge(existing);
       return;
     }
-    return run(async () => {
+    return run(challenge ? "resend-code" : "send-code", async () => {
       const result = await accountRequest<{ accepted: boolean }>("/email-access/request", { email: address, locale });
       if (result?.accepted !== true) throw new Error("request_failed");
       const deadline = Date.now() + emailResendCooldownMs;
@@ -134,7 +137,7 @@ function EmailAccessForm({ locale, disabled, run, onAuthenticated, signIn = fals
     event.preventDefault();
     if (disabled || !challenge || !/^[0-9]{6}$/.test(code)) return;
     setInvalid(false);
-    return run(async () => {
+    return run("verify-code", async () => {
       try {
         const { account } = await accountRequest<{ account: Account }>("/email-access/verify", { email: challenge.address, code });
         if (!account?.id) throw new Error("request_failed");
@@ -176,11 +179,13 @@ function EmailAccessForm({ locale, disabled, run, onAuthenticated, signIn = fals
             }} />
           {invalid && <p role="alert" className="mk-error" id={`${fieldId}-error`}>{copy.invalidCode}</p>}
         </div>
-        <button className="mk-button" type="submit" disabled={disabled || code.length !== 6}>{copy.signIn}</button>
-        <button className="mk-text-link" type="button" disabled={disabled || remaining > 0}
-          onClick={() => requestCode(challenge.address)}>
+        <AccountActionButton className="mk-button" type="submit" disabled={disabled || code.length !== 6} pending={runningAction === "verify-code"}>
+          {copy.signIn}
+        </AccountActionButton>
+        <AccountActionButton className="mk-text-link" type="button" disabled={disabled || remaining > 0}
+          pending={runningAction === "resend-code"} onClick={() => requestCode(challenge.address)}>
           {remaining > 0 ? copy.resendCountdown.replace("{time}", countdown) : copy.resend}
-        </button>
+        </AccountActionButton>
         <button className="mk-text-link" type="button" disabled={disabled} onClick={() => {
           focusField.current = true;
           setChallenge(undefined);
@@ -200,7 +205,9 @@ function EmailAccessForm({ locale, disabled, run, onAuthenticated, signIn = fals
         <input ref={field} id={fieldId} name="email" type="email" autoComplete="email" maxLength={254} required dir="ltr"
           placeholder={signIn ? "name@example.com" : undefined} />
       </div>
-      <button className="mk-button" type="submit" disabled={disabled}>{copy.sendCode}</button>
+      <AccountActionButton className="mk-button" type="submit" disabled={disabled} pending={runningAction === "send-code"}>
+        {copy.sendCode}
+      </AccountActionButton>
     </form>
   );
 }
@@ -242,7 +249,8 @@ function AccountManagement() {
   const [emailReauthentication, setEmailReauthentication] = useState(false);
   const [error, setError] = useState("");
   const [feedback, setFeedback] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [runningAction, setRunningAction] = useState<AccountAction>();
+  const busy = runningAction !== undefined;
   const [refresh, setRefresh] = useState(0);
   const lock = useRef(false);
   const handlingEmailFragment = useRef(false);
@@ -369,21 +377,21 @@ function AccountManagement() {
     setRefresh((value) => value + 1);
   }
 
-  async function run(action: () => Promise<void>) {
+  const run: RunAccountAction = async (action, request) => {
     if (lock.current) return;
     lock.current = true;
-    setBusy(true);
+    setRunningAction(action);
     setError("");
     setFeedback("");
-    try { await action(); }
+    try { await request(); }
     catch (failure) {
       if (failure instanceof DOMException && failure.name === "NotAllowedError") setError("passkey_cancelled");
       else setError(failure instanceof Error ? failure.message : "request_failed");
     } finally {
       lock.current = false;
-      setBusy(false);
+      setRunningAction(undefined);
     }
-  }
+  };
 
   async function authenticate(kind: "register" | "login") {
     const prefix = `/passkeys/${kind}`;
@@ -399,7 +407,7 @@ function AccountManagement() {
   }
 
   function deleteAccount() {
-    return run(async () => {
+    return run("delete", async () => {
       try {
         await accountRequest("/delete", {});
       } catch (failure) {
@@ -416,14 +424,14 @@ function AccountManagement() {
   }
 
   function approvePair() {
-    return run(async () => {
+    return run("pair", async () => {
       await accountRequest("/pair/approve", { code: pairCode });
       setPairApproved(true);
     });
   }
 
   function resendAppLink() {
-    return run(async () => {
+    return run("resend-app-link", async () => {
       try {
         await accountRequest("/billing/app-link", { locale: currentLanguage.code });
       } catch (failure) {
@@ -431,7 +439,8 @@ function AccountManagement() {
           && failure.status === 429 && failure.message === "creem_app_link_recent";
         if (!recentlySent) {
           setFeedback("app_link_failed");
-          setRefresh((value) => value + 1);
+          const latest = await accountRequest<AccountBilling>("/billing/status").catch(() => undefined);
+          if (latest) setBilling(latest);
           return;
         }
       }
@@ -466,7 +475,7 @@ function AccountManagement() {
     <MarketingShell close={false} accountSession={{
       signedIn: !!account && !emailAccessPending && !sessionError,
       busy,
-      signOut: () => run(signOut),
+      signOut: () => run("sign-out", signOut),
     }}>
       <Helmet>
         <title>{sessionLoading ? "AnyTranslator" : `${messages.title} | AnyTranslator`}</title>
@@ -478,8 +487,8 @@ function AccountManagement() {
         {showSignInIntro && <p className="mk-lead">{confirmDeletion ? messages.deleteAccount : guest.emailSignIn}</p>}
       </header>
       <div className={showSignInIntro ? "mk-wrap mk-account-page mk-account-login" : "mk-wrap mk-account-page"}
-        aria-busy={busy || sessionLoading || signInLoading}>
-        {(busy || emailAccessPending) && <AccountSkeleton />}
+        aria-busy={sessionLoading || signInLoading}>
+        {emailAccessPending && <AccountSkeleton />}
         {error && !(account && confirmDeletion) && <p role="alert" className="mk-account-notice">{errorText}</p>}
         {feedback === "deleted" && <p role="status" className="mk-account-notice">{messages.deleted}</p>}
         {guestReturning && account === null && !emailAccessPending && (
@@ -487,7 +496,7 @@ function AccountManagement() {
         )}
         {signedOut && (signInLoading ? <AccountSkeleton />
           : webEmailAccessEnabled ? (
-            <EmailAccessForm locale={currentLanguage.code} disabled={busy} run={run} onAuthenticated={completeEmailAccess} signIn />
+            <EmailAccessForm locale={currentLanguage.code} runningAction={runningAction} run={run} onAuthenticated={completeEmailAccess} signIn />
           ) : (
             <div className="mk-account-notice">
               <p role="alert">{messages.error}</p>
@@ -508,7 +517,8 @@ function AccountManagement() {
                 <>
                   <p>{messages.pairHelp}</p>
                   <strong className="mk-account-code" dir="ltr">{pair.confirmation_code}</strong>
-                  {account && <button type="button" className="mk-button" disabled={busy} onClick={() => void approvePair()}>{messages.approve}</button>}
+                  {account && <AccountActionButton type="button" className="mk-button" disabled={busy}
+                    pending={runningAction === "pair"} onClick={() => void approvePair()}>{messages.approve}</AccountActionButton>}
                 </>
               ) : <AccountSkeleton />}
           </AccountSection>
@@ -535,11 +545,13 @@ function AccountManagement() {
                         {allowAccountUse && billingReturn && !billing.entitlement && (
                           <>
                             <p role="status">{delivery.paymentPending}</p>
-                            <button type="button" className="mk-button mk-button-secondary" disabled={busy}
-                              onClick={retryAccount}>{messages.retry}</button>
+                            <AccountActionButton type="button" className="mk-button mk-button-secondary" disabled={busy}
+                              pending={runningAction === "retry-payment"} onClick={() => void run("retry-payment", async () => {
+                                setBilling(await accountRequest<AccountBilling>("/billing/status"));
+                              })}>{messages.retry}</AccountActionButton>
                           </>
                         )}
-                        <AccountSubscription key={account.id} accountId={account.id} billing={billing} catalog={catalog} busy={busy}
+                        <AccountSubscription key={account.id} accountId={account.id} billing={billing} catalog={catalog} runningAction={runningAction}
                           allowActions={allowAccountUse} allowCheckout={!billingReturn} run={run} onBillingChange={setBilling} />
                       </>
                     )}
@@ -549,10 +561,11 @@ function AccountManagement() {
                   {showPreviewAppDelivery && <AppDeliverySteps title={messages.pairTitle} steps={delivery.bindSteps} badge={webPricing.testMode} />}
                   {(canResendAppLink || appLinkFailed) && <AppDeliverySteps title={email.title} steps={delivery.activationSteps} />}
                   {canResendAppLink && (
-                    <button type="button" className="mk-account-settings-row" disabled={busy} aria-labelledby="account-resend-label"
-                      aria-describedby="account-resend-help" onClick={() => void resendAppLink()}>
-                      <AccountSettingsRowContent id="account-resend" icon="mail-setting-01" title={email.resend} description={delivery.resendSummary} />
-                    </button>
+                    <AccountActionButton type="button" className="mk-account-settings-row" disabled={busy}
+                      pending={runningAction === "resend-app-link"} icon={{ name: "mail-setting-01", className: "mk-account-settings-icon" }}
+                      aria-labelledby="account-resend-label" aria-describedby="account-resend-help" onClick={() => void resendAppLink()}>
+                      <AccountSettingsRowContent id="account-resend" title={email.resend} description={delivery.resendSummary} />
+                    </AccountActionButton>
                   )}
                   {canResendAppLink && feedback === "app_link_requested" && (
                     <p role="status" className="mk-account-settings-feedback">
@@ -587,13 +600,17 @@ function AccountManagement() {
                     <div className="mk-account-actions">
                       <AlertDialogCancel className="mk-button mk-button-secondary" disabled={busy}>{messages.cancel}</AlertDialogCancel>
                       {/* A plain button, not AlertDialogAction: the dialog stays open so a failed delete can ask to sign in again. */}
-                      <button className="mk-button mk-button-danger" type="button" disabled={busy} onClick={() => void deleteAccount()}>{messages.deleteConfirm}</button>
+                      <AccountActionButton className="mk-button mk-button-danger" type="button" disabled={busy}
+                        pending={runningAction === "delete"} onClick={() => void deleteAccount()}>{messages.deleteConfirm}</AccountActionButton>
                     </div>
-                    {error === "recent_passkey_required" && (
-                      <button className="mk-button mk-button-secondary" type="button" disabled={busy || !hasPasskeys} onClick={() => void run(() => authenticate("login"))}>{messages.signIn}</button>
+                    {(error === "recent_passkey_required" || runningAction === "passkey") && (
+                      <AccountActionButton className="mk-button mk-button-secondary" type="button" disabled={busy || !hasPasskeys}
+                        pending={runningAction === "passkey"} onClick={() => void run("passkey", () => authenticate("login"))}>
+                        {messages.signIn}
+                      </AccountActionButton>
                     )}
                     {emailReauthentication && (
-                      <EmailAccessForm locale={currentLanguage.code} disabled={busy} run={run} onAuthenticated={completeEmailAccess} />
+                      <EmailAccessForm locale={currentLanguage.code} runningAction={runningAction} run={run} onAuthenticated={completeEmailAccess} />
                     )}
                   </AlertDialogContent>
                 </AlertDialog>

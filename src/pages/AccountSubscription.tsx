@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { forwardRef, useCallback, useEffect, useRef, useState, type ComponentPropsWithoutRef, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import FaqDetails from "@/components/FaqDetails";
 import HugeIcon from "@/components/HugeIcon";
@@ -31,18 +31,42 @@ const billingConflicts = new Set([
   "creem_no_pending_plan_change", "creem_plan_change_already_pending",
 ]);
 
+export type AccountAction = "cancel-pending-change" | "switchNow" | "switchAtRenewal" | "retry-change" | "checkout" | "portal"
+  | "send-code" | "resend-code" | "verify-code" | "delete" | "pair" | "resend-app-link" | "passkey" | "retry-payment" | "sign-out";
+
+export type RunAccountAction = (action: AccountAction, request: () => Promise<void>) => Promise<void>;
+
 type Props = {
   billing: AccountBilling;
   accountId: string;
   catalog: ReturnType<typeof useCreemOffer>;
-  busy: boolean;
+  runningAction: AccountAction | undefined;
   allowCheckout: boolean;
   allowActions: boolean;
   appPage?: boolean;
   secondaryActions?: ReactNode;
-  run: (action: () => Promise<void>) => Promise<void>;
+  run: RunAccountAction;
   onBillingChange: (status: AccountBilling) => void;
 };
+
+type ActionButtonProps = ComponentPropsWithoutRef<"button"> & {
+  pending: boolean;
+  icon?: { name: string; className: string };
+};
+
+export const AccountActionButton = forwardRef<HTMLButtonElement, ActionButtonProps>(function AccountActionButton(
+  { pending, icon, children, disabled, onClick, ...props }, ref,
+) {
+  const leading = pending ? <HugeIcon name="loading-03" className={`${icon?.className ?? "h-5 w-5"} motion-safe:animate-spin`} />
+    : icon && <HugeIcon {...icon} />;
+  return (
+    // The running button keeps its enabled look; aria-disabled plus a swallowed click stop a second submit.
+    <button {...props} ref={ref} disabled={pending ? undefined : disabled} aria-disabled={pending || undefined}
+      aria-busy={pending || undefined} onClick={pending ? (event) => event.preventDefault() : onClick}>
+      {leading ? <>{leading}{children}</> : children}
+    </button>
+  );
+});
 
 export function AccountSettingsGroup({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
@@ -54,11 +78,11 @@ export function AccountSettingsGroup({ id, title, children }: { id: string; titl
 }
 
 export function AccountSettingsRowContent({ id, icon, title, description }: {
-  id: string; icon: string; title: string; description: string;
+  id: string; icon?: string; title: string; description: string;
 }) {
   return (
     <>
-      <HugeIcon name={icon} className="mk-account-settings-icon" />
+      {icon && <HugeIcon name={icon} className="mk-account-settings-icon" />}
       <span className="mk-account-settings-copy">
         <span id={`${id}-label`}>{title}</span>
         <span id={`${id}-help`} className="mk-account-settings-help">{description}</span>
@@ -88,8 +112,9 @@ function billingShowsCompletion(attempt: BillingAttempt, { subscription }: Accou
 }
 
 export default function AccountSubscription({
-  accountId, billing, catalog, busy, allowCheckout, allowActions, appPage = false, secondaryActions, run, onBillingChange,
+  accountId, billing, catalog, runningAction, allowCheckout, allowActions, appPage = false, secondaryActions, run, onBillingChange,
 }: Props) {
+  const busy = runningAction !== undefined;
   const { currentLanguage, copy: marketing, m } = useMarketing();
   const locale = currentLanguage.code;
   const copy = subscriptionCopy[locale];
@@ -196,7 +221,8 @@ export default function AccountSubscription({
   const hasPlan = state !== "expired" && (entitlement !== null || subscription != null);
   const canManage = allowActions && !pending && isCreem && subscription != null;
   const canChangeActive = canManage && (state === "inUse" || state === "grace");
-  const canChangeCanceled = canManage && state === "scheduledCancel";
+  const needsRenewal = appPage && state === "scheduledCancel";
+  const canChangeCanceled = !appPage && canManage && state === "scheduledCancel";
   function timingFor(offer: CreemOffer, status = billing, crossPeriodAtRenewal = status.subscription?.crossPeriodAtRenewal) {
     const fromOfferId = status.subscription?.offerId;
     if (!fromOfferId || offer.id === fromOfferId) return;
@@ -210,10 +236,12 @@ export default function AccountSubscription({
   }
   const confirmedChange = subscription?.pendingChange;
   const canCancelChange = canChangeActive && !!confirmedChange;
+  const cancelingChange = runningAction === "cancel-pending-change";
+  const switching = runningAction === "switchNow" || runningAction === "switchAtRenewal";
   const canCheckout = allowActions && allowCheckout && !pending && !hasPlan && billing.enabled === true
     && (!appPage || appAllowsPlanAction("checkout"));
-  const visibleOffers = !appPage || canCheckout || canChangeActive ? offers : [];
-  const selectableOffers = appPage && canChangeActive
+  const visibleOffers = !appPage || canCheckout || canChangeActive || needsRenewal || switching || cancelingChange ? offers : [];
+  const selectableOffers = needsRenewal ? [] : appPage && canChangeActive
     ? appPlanOffers(visibleOffers, timingFor, subscription) : visibleOffers;
   const blockedByScheduledChange = appPage && canChangeActive && confirmedChange
     && appPlanOffers(visibleOffers, timingFor, { ...subscription, pendingChange: null }).length > selectableOffers.length;
@@ -283,8 +311,8 @@ export default function AccountSubscription({
     : nextDate ? copy.changeScheduledFor.replace("{date}", nextDate).replace("{plan}", nextPlan)
       : copy.changeAfterPayment.replace("{plan}", nextPlan));
 
-  function submitPlanChange(action: SubscriptionAction, offer?: CreemOffer) {
-    return run(async () => {
+  function submitPlanChange(button: AccountAction, action: SubscriptionAction, offer?: CreemOffer) {
+    return run(button, async () => {
       stopStatusPoll.current?.();
       setUpdated(undefined);
       let attempt: BillingAttempt = pending ?? { key: crypto.randomUUID(), action, offer };
@@ -347,7 +375,7 @@ export default function AccountSubscription({
 
   function checkout(offer: CreemOffer) {
     setUpdated(undefined);
-    return run(async () => {
+    return run("checkout", async () => {
       try {
         trackBeginCheckout(offer);
         const { checkoutUrl } = await accountRequest<{ checkoutUrl: string }>("/billing/checkout", { offer, locale });
@@ -360,7 +388,7 @@ export default function AccountSubscription({
   }
 
   function openPortal() {
-    return run(async () => {
+    return run("portal", async () => {
       const { portalUrl } = await accountRequest<{ portalUrl: string }>("/billing/portal", {});
       visitCreem(portalUrl);
       track("billing_portal_open");
@@ -377,7 +405,9 @@ export default function AccountSubscription({
     return (
       <AlertDialog>
         <AlertDialogTrigger asChild>
-          <button className="mk-button" type="button" disabled={busy || disabled}>{label}</button>
+          <AccountActionButton className="mk-button" type="button" disabled={busy || disabled} pending={switching}>
+            {label}
+          </AccountActionButton>
         </AlertDialogTrigger>
         <AlertDialogContent className={`marketing-site mk-subscription-dialog${charge
           ? appPage ? " mk-subscription-dialog-charge" : " mk-subscription-dialog-charge mk-subscription-dialog-paywall"
@@ -459,11 +489,16 @@ export default function AccountSubscription({
   }
 
   const operationNote = updated === "cancel-pending-change" ? copy.changeCanceled : copy.updated;
-  const scheduledChangeContent = confirmedChange && (nextPlanNote || canCancelChange) && (
+  const scheduledChangeContent = (nextPlanNote || canCancelChange || cancelingChange) && (
     <>
       {nextPlanNote && <p role="status">{nextPlanNote}</p>}
-      {canCancelChange && <button className="mk-button mk-button-secondary mk-subscription-cancel-change"
-        type="button" disabled={busy} onClick={() => void submitPlanChange("cancel-pending-change")}>{copy.cancelChange}</button>}
+      {(canCancelChange || cancelingChange) && (
+        <AccountActionButton className="mk-button mk-button-secondary mk-subscription-cancel-change" type="button"
+          disabled={busy} pending={cancelingChange}
+          onClick={() => void submitPlanChange("cancel-pending-change", "cancel-pending-change")}>
+          {copy.cancelChange}
+        </AccountActionButton>
+      )}
     </>
   );
   const benefits = !appPage && previewOffer && planBenefits(quota(previewOffer.id));
@@ -573,28 +608,30 @@ export default function AccountSubscription({
               })}
             </fieldset>
             {blockedByScheduledChange && <p className="mk-small">{copy.cancelBeforeScheduling}</p>}
+            {needsRenewal && <p className="mk-small">{copy.resumeBeforeChanging}</p>}
             {canCheckout && selected?.taxMode === "exclusive" && <p className="mk-small">{creemCopy[locale].taxAtCheckout}</p>}
           </>
         )}
 
       {updated && <p className="mk-subscription-updated" role="status">{operationNote}</p>}
-      {pending && (
+      {pending && (!busy || runningAction === "retry-change") && (
         <div className="mk-account-notice">
           <p role="status">{copy.pending}</p>
-          {allowActions && <button className="mk-button mk-button-secondary" type="button" disabled={busy}
-            onClick={() => void submitPlanChange(pending.action, pending.offer)}>{messages.retry}</button>}
+          {allowActions && <AccountActionButton className="mk-button mk-button-secondary" type="button" disabled={busy}
+            pending={runningAction === "retry-change"} onClick={() => void submitPlanChange("retry-change", pending.action, pending.offer)}>
+            {messages.retry}
+          </AccountActionButton>}
         </div>
       )}
-      {(canCheckout || showChange) && (
+      {(canCheckout || showChange || switching) && (
         <div className="mk-subscription-primary">
           {canCheckout ? (
-            <button className="mk-button" type="button" disabled={busy || !selected}
-              onClick={() => selected && void checkout(selected)}>
-              {!appPage && <HugeIcon name="crown" className="h-5 w-5" />}
+            <AccountActionButton className="mk-button" type="button" disabled={busy || !selected} pending={runningAction === "checkout"}
+              onClick={() => selected && void checkout(selected)} icon={appPage ? undefined : { name: "crown", className: "h-5 w-5" }}>
               {pricing[tier === "standard" ? "subscribeStandard" : "subscribeVoice"]}
-            </button>
-          ) : showChange && confirmControl({
-            label: changeLabel,
+            </AccountActionButton>
+          ) : confirmControl({
+            label: switching ? copy[runningAction] : changeLabel,
             charge: immediateChange,
             description: selected && <>
               <strong className="block">{planTitle(selected.plan, selected.period)}</strong>
@@ -607,7 +644,7 @@ export default function AccountSubscription({
             onConfirm: () => {
               if (!canChange || !selected || busy) return;
               setSelection(undefined);
-              void submitPlanChange("change-plan", selected);
+              void submitPlanChange(immediateChange ? "switchNow" : "switchAtRenewal", "change-plan", selected);
             },
           })}
           {canChange && <p className="mk-small">{crossPeriodDeferred ? copy.crossPeriodAtRenewal : changeHelp}</p>}
@@ -618,11 +655,11 @@ export default function AccountSubscription({
 
       {showPortal && (
         <AccountSettingsGroup id="subscription-billing" title={copy.billingSectionTitle}>
-          <button className="mk-account-settings-row" type="button" disabled={busy} aria-labelledby="subscription-portal-label"
+          <AccountActionButton className="mk-account-settings-row" type="button" disabled={busy} pending={runningAction === "portal"}
+            icon={{ name: "credit-card", className: "mk-account-settings-icon" }} aria-labelledby="subscription-portal-label"
             aria-describedby="subscription-portal-help" onClick={() => void openPortal()}>
-            <AccountSettingsRowContent id="subscription-portal" icon="credit-card" title={copy.manageBilling}
-              description={copy.manageBillingHelp} />
-          </button>
+            <AccountSettingsRowContent id="subscription-portal" title={copy.manageBilling} description={copy.manageBillingHelp} />
+          </AccountActionButton>
         </AccountSettingsGroup>
       )}
       {secondaryActions}

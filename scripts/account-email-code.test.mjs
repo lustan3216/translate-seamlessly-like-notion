@@ -17,6 +17,21 @@ const creemCopy = JSON.parse(await readFile(new URL("../src/translations/marketi
 const { outputText } = ts.transpileModule(`${source}\nexport { AccountManagement, EmailAccessForm };`, {
   compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
 });
+const subscriptionSource = await readFile(new URL("../src/pages/AccountSubscription.tsx", import.meta.url), "utf8");
+const subscriptionModule = ts.transpileModule(subscriptionSource, {
+  compilerOptions: { module: ts.ModuleKind.CommonJS, jsx: ts.JsxEmit.ReactJSX, target: ts.ScriptTarget.ES2022 },
+});
+const subscriptionExports = {};
+runInNewContext(subscriptionModule.outputText, {
+  exports: subscriptionExports,
+  require: (name) => ({
+    react: { forwardRef: (render) => render },
+    "react/jsx-runtime": jsxRuntime,
+    "@/components/HugeIcon": { default: "HugeIcon" },
+  })[name] ?? {},
+});
+const renderJsx = (factory) => (type, props, key) => type === subscriptionExports.AccountActionButton
+  ? type(props, null) : factory(type, props, key);
 
 class AccountRequestError extends Error {
   constructor(status, code) {
@@ -82,7 +97,7 @@ function setup({ reply, hash = "", preview = false, live = false, catalog = { we
   const exports = {};
   const modules = {
     react,
-    "react/jsx-runtime": jsxRuntime,
+    "react/jsx-runtime": { ...jsxRuntime, jsx: renderJsx(jsxRuntime.jsx), jsxs: renderJsx(jsxRuntime.jsxs) },
     "@/components/HugeIcon": { default: "HugeIcon" },
     "react-helmet-async": { Helmet: "Helmet" },
     "react-router-dom": { useLocation: () => location, useNavigate: () => () => { location.hash = ""; } },
@@ -128,20 +143,20 @@ function setup({ reply, hash = "", preview = false, live = false, catalog = { we
     "@/lib/shared-account-preview": { sharedAccountPreviewEnabled: preview, isLiveAccountHost: () => live, useCreemOffer: () => catalog },
     "@/translations/marketing/shared-account": { sharedAccountCopy: () => ({
       title: "Your account", signIn: "Sign in with a passkey", create: "Create account with a passkey",
-      error: "Something went wrong. Try again.", retry: "Try again", approve: "Approve connection",
+      error: "Something went wrong. Retry.", retry: "Retry", approve: "Approve",
       pairDone: "Approved. Return to AnyTranslator.", pairTitle: "Connect AnyTranslator",
     }) },
     "@/translations/marketing/shared-account-subscription": { subscriptionCopy },
     "@/translations/marketing/shared-account-delivery": { accountDeliveryCopy },
     "@/translations/marketing/shared-account-email-code": { emailCodeCopy },
     "@/translations/marketing/shared-account-guest": {
-      guestCheckoutCopy: { en: { emailSignIn: "Sign in by email", purchaseEmail: "Email used at checkout" } },
+      guestCheckoutCopy: { en: { emailSignIn: "Email sign-in", purchaseEmail: "Checkout email" } },
     },
     "@/translations/marketing/app-claim.json": { default: appClaimCopy },
     "@/translations/marketing/creem-preview.json": { default: creemCopy },
     "./BillingReturnPage": { default: "BillingReturnPage" },
     "./AccountSubscription": { default: "AccountSubscription", AccountSettingsGroup: "AccountSettingsGroup",
-      AccountSettingsRowContent: "AccountSettingsRowContent" },
+      AccountSettingsRowContent: "AccountSettingsRowContent", AccountActionButton: subscriptionExports.AccountActionButton },
     "./SharedAccountPage.css": {},
   };
   runInNewContext(outputText, {
@@ -196,7 +211,7 @@ test("account email sign-in waits for accepted send, accepts pasted codes and op
   renderPage();
   await Promise.resolve();
   const signedOut = renderPage();
-  assert.match(text(signedOut), /Sign in by email/);
+  assert.match(text(signedOut), /Email sign-in/);
   assert.doesNotMatch(text(signedOut), /passkey/);
   assert.equal([...descendants(signedOut)].filter((node) => node.type === session.formType).length, 1);
   const emailForm = renderForm();
@@ -206,7 +221,11 @@ test("account email sign-in waits for accepted send, accepts pasted codes and op
   assert.equal(input(emailForm).props.placeholder, "name@example.com");
   assert.equal([...descendants(emailForm)].filter((node) => node.props.type === "submit").length, 1);
   const sending = submit(renderForm(), "person@example.test");
-  assert.equal(button(renderForm(), copy.sendCode).props.disabled, true);
+  const sendingButton = button(renderForm(), copy.sendCode);
+  assert.equal(sendingButton.props["aria-disabled"], true);
+  assert.equal(sendingButton.props["aria-busy"], true);
+  assert.ok(find(sendingButton, (node) => node.props.name === "loading-03"));
+  assert.equal(find(renderPage(), (node) => node.type?.name === "AccountSkeleton"), undefined);
   send.resolve({ accepted: true });
   await sending;
 
@@ -233,7 +252,7 @@ test("account email sign-in waits for accepted send, accepts pasted codes and op
   await Promise.resolve();
   const signedIn = renderPage();
   assert.equal(find(signedIn, (node) => node.type === "AccountSubscription").props.accountId, account.id);
-  assert.doesNotMatch(text(signedIn), /Sign in by email/);
+  assert.doesNotMatch(text(signedIn), /Email sign-in/);
   assert.equal(session.cleared(), 1);
   assert.equal(JSON.stringify(session.calls[1].body), JSON.stringify({ email: "person@example.test", locale: "en" }));
   assert.equal(JSON.stringify(session.calls[2].body), JSON.stringify({ email: "person@example.test", code: "000123" }));
@@ -242,7 +261,7 @@ test("account email sign-in waits for accepted send, accepts pasted codes and op
   assert.equal(session.calls.filter(({ path }) => path === "/logout").length, 1);
   const loggedOut = renderPage();
   assert.equal(loggedOut.props.accountSession.signedIn, false);
-  assert.match(text(loggedOut), /Sign in by email/);
+  assert.match(text(loggedOut), /Email sign-in/);
   assert.equal(find(loggedOut, (node) => node.type === "AccountSubscription"), undefined);
 });
 
@@ -257,12 +276,12 @@ test("signed-out email login handles an unavailable catalog and can retry it", a
   const loading = renderPage();
   assert.equal(find(loading, (node) => node.type === "div" && node.props["aria-busy"]).props["aria-busy"], true);
   assert.equal(find(loading, (node) => node.type === session.formType), undefined);
-  assert.equal(button(loading, "Try again"), undefined);
+  assert.equal(button(loading, "Retry"), undefined);
   catalog.loading = false;
   const unavailable = renderPage();
-  assert.equal(text(find(unavailable, (node) => node.props.role === "alert")), "Something went wrong. Try again.");
+  assert.equal(text(find(unavailable, (node) => node.props.role === "alert")), "Something went wrong. Retry.");
   assert.doesNotMatch(text(unavailable), /passkey/);
-  button(unavailable, "Try again").props.onClick();
+  button(unavailable, "Retry").props.onClick();
   assert.equal(retries, 1);
   catalog.webEmailAccessEnabled = true;
   assert.ok(find(renderPage(), (node) => node.type === session.formType));
@@ -283,11 +302,11 @@ test("preview pairing can be approved after signing in with an email code", asyn
   renderPage();
   await setImmediate();
   assert.match(text(renderPage()), /123456/);
-  assert.equal(button(renderPage(), "Approve connection"), undefined);
+  assert.equal(button(renderPage(), "Approve"), undefined);
   await submit(renderForm(), "person@example.test");
   input(renderForm()).props.onChange({ currentTarget: { value: "123456" } });
   await submit(renderForm());
-  button(renderPage(), "Approve connection").props.onClick();
+  button(renderPage(), "Approve").props.onClick();
   await setImmediate();
   assert.match(text(renderPage()), /Approved\. Return to AnyTranslator\./);
   assert.equal(session.calls.at(-1).path, "/pair/approve");
@@ -301,7 +320,7 @@ test("invalid or conflicting codes show the same error and stay on the code step
   } });
   t.after(session.dispose);
   const render = () => session.render("EmailAccessForm", {
-    locale: "en", disabled: false, run: (action) => action(), onAuthenticated: () => assert.fail("must stay signed out"),
+    locale: "en", run: (_action, request) => request(), onAuthenticated: () => assert.fail("must stay signed out"),
   });
   await submit(render(), "person@example.test");
   for (const value of ["000001", "000002"]) {
@@ -318,7 +337,7 @@ test("resend waits five minutes even after returning to the same email", async (
   const session = setup();
   t.after(session.dispose);
   const render = (locale = "en") => session.render("EmailAccessForm", {
-    locale, disabled: false, run: (action) => action(), onAuthenticated: () => assert.fail("must stay signed out"),
+    locale, run: (_action, request) => request(), onAuthenticated: () => assert.fail("must stay signed out"),
   });
   await submit(render(), "person@example.test");
   assert.equal(text(button(render(), copy.resend)), `${copy.resend} (5:00)`);
@@ -350,7 +369,7 @@ test("resend is available if the tab was inactive before the countdown was mount
   const session = setup();
   t.after(session.dispose);
   const render = () => session.render("EmailAccessForm", {
-    locale: "en", disabled: false, run: (action) => action(), onAuthenticated: () => assert.fail("must stay signed out"),
+    locale: "en", run: (_action, request) => request(), onAuthenticated: () => assert.fail("must stay signed out"),
   });
   await submit(render(), "person@example.test");
   session.advance(300_000);
@@ -434,7 +453,7 @@ test("activation resend failures stay in the delivery section with localized tex
   assert.equal(initialSection.props.title, activationUI.sectionTitle);
   assert.deepEqual(find(initialSection, (node) => node.props.steps).props.steps, activationUI.activationSteps);
   assert.equal(find(initialSection, (node) => node.props.badge), undefined);
-  assert.equal(resendButton(initialSection).props.children.props.title, activation.resend);
+  assert.equal(find(resendButton(initialSection), (node) => node.type === "AccountSettingsRowContent").props.title, activation.resend);
 
   for (const result of [undefined, new AccountRequestError(429, "creem_app_link_recent")]) {
     failure = result;

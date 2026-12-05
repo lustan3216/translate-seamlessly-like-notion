@@ -9,7 +9,7 @@ import { localeForCode } from "@/lib/site-config.mjs";
 import { sharedAccountCopy } from "@/translations/marketing/shared-account";
 import { subscriptionCopy } from "@/translations/marketing/shared-account-subscription";
 import creemCopy from "@/translations/marketing/creem-preview.json";
-import AccountSubscription, { AccountSettingsGroup, AccountSettingsRowContent } from "./AccountSubscription";
+import AccountSubscription, { AccountSettingsGroup, AccountSettingsRowContent, type AccountAction, type RunAccountAction } from "./AccountSubscription";
 import "./SharedAccountPage.css";
 
 const defaultLaunch: AccountAppLaunch = { locale: localeForCode().code };
@@ -91,16 +91,16 @@ function AppBilling({ account, initialBilling, support, onSessionExpired }: {
   const catalog = useCreemOffer();
   const [billing, setBilling] = useState(initialBilling);
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [runningAction, setRunningAction] = useState<AccountAction>();
   const lock = useRef(false);
 
-  async function run(action: () => Promise<void>) {
+  const run: RunAccountAction = async (action, request) => {
     if (lock.current) return;
     lock.current = true;
-    setBusy(true);
+    setRunningAction(action);
     setError("");
     try {
-      await action();
+      await request();
     } catch (failure) {
       if (failure instanceof AccountRequestError && failure.status === 401) {
         onSessionExpired();
@@ -110,14 +110,14 @@ function AppBilling({ account, initialBilling, support, onSessionExpired }: {
       }
     } finally {
       lock.current = false;
-      setBusy(false);
+      setRunningAction(undefined);
     }
-  }
+  };
 
   return (
-    <div className="mk-subscription" aria-busy={busy}>
+    <div className="mk-subscription">
       {error && <p className="mk-account-notice" role="alert">{error}</p>}
-      <AccountSubscription accountId={account.id} billing={billing} catalog={catalog} busy={busy} allowActions allowCheckout
+      <AccountSubscription accountId={account.id} billing={billing} catalog={catalog} runningAction={runningAction} allowActions allowCheckout
         appPage secondaryActions={support} run={run} onBillingChange={setBilling} />
     </div>
   );
