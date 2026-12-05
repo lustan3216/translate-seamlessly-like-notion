@@ -242,7 +242,7 @@ function SupportChatHost({ children }: { children: ReactNode }) {
                 <Dialog.Title className="at-support-title">{t("supportChat.title")}</Dialog.Title>
                 <Dialog.Description className="at-support-subtitle mk-small">{t("supportChat.subtitle")}</Dialog.Description>
               </div>
-              <Dialog.Close type="button" className="at-support-icon-button at-support-close" aria-label={t("supportChat.close")}>
+              <Dialog.Close type="button" className="mk-theme-toggle" aria-label={t("supportChat.close")}>
                 <HugeIcon name="cancel-01" className="at-support-icon" />
               </Dialog.Close>
             </header>
@@ -259,7 +259,7 @@ function SupportChatHost({ children }: { children: ReactNode }) {
               }}
             >
               {!conversation.rows.length && !attempt && (
-                <p className="at-support-empty mk-small">
+                <p className={loading ? "at-support-empty mk-small" : "at-support-empty"}>
                   {loading ? t("supportChat.loading") : t("supportChat.empty")}
                 </p>
               )}
@@ -381,7 +381,7 @@ function SupportChatHost({ children }: { children: ReactNode }) {
                   />
                   <button
                     type="button"
-                    className="at-support-icon-button at-support-add"
+                    className="mk-button mk-button-secondary"
                     aria-label={t("supportChat.addImages")}
                     disabled={Boolean(attempt) || preparing || draftImages.length >= maxImages}
                     onClick={() => picker.current?.click()}
@@ -403,10 +403,8 @@ function SupportChatHost({ children }: { children: ReactNode }) {
                       submit();
                     }}
                   />
-                  <button type="submit" className="at-support-icon-button at-support-send" disabled={!canSend} aria-label={t("supportChat.send")}>
-                    <span className="at-support-send-mark">
-                      <HugeIcon name="sent" className="at-support-icon" />
-                    </span>
+                  <button type="submit" className="mk-button" disabled={!canSend} aria-label={t("supportChat.send")}>
+                    <HugeIcon name="sent" className="at-support-icon" />
                   </button>
                 </div>
               </div>
@@ -436,8 +434,8 @@ function SendFeedback({ message, retry, retryDisabled = false }: {
         <span>{message}</span>
       </p>
       {retry && (
-        <button type="button" className="at-support-link" disabled={retryDisabled} onClick={retry}>
-          <span>{t("supportChat.retry")}</span>
+        <button type="button" className="mk-button mk-button-secondary" disabled={retryDisabled} onClick={retry}>
+          {t("supportChat.retry")}
         </button>
       )}
     </div>
