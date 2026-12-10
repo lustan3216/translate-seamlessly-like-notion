@@ -52,7 +52,7 @@ const legalPacks = Object.fromEntries(SITE_LOCALES.map(({ code }) => {
   const copy = readJson(`src/translations/legal/${code}.json`);
   compare(copy, legalSource, `${code}.legal`);
   for (const page of ["terms", "privacy"]) {
-    assert.equal(Object.keys(copy[page].nodes).length, page === "terms" ? 55 : 79);
+    assert.equal(Object.keys(copy[page].nodes).length, page === "terms" ? 58 : 79);
     assert.equal(copy[page].nodes.t001, copy[page].title, `Consistent legal title: ${code}/${page}`);
     assert.equal(Object.values(copy[page].nodes).filter((value) => value === "support@anytranslator.app").length, 1, `Preserve legal contact: ${code}/${page}`);
   }

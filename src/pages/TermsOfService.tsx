@@ -26,7 +26,7 @@ const TermsOfService = () => {
         url="/terms-of-service"
         type="article"
         publishedTime="2026-09-02T00:00:00Z"
-        modifiedTime="2026-11-21T00:00:00Z"
+        modifiedTime="2026-12-10T00:00:00Z"
       />
       <JsonLd data={createBreadcrumbSchema(breadcrumbItems)} />
 
@@ -60,6 +60,9 @@ const TermsOfService = () => {
             <li>{" "}{l("t016")}{" "}</li>
           </ul>
           <p>{" "}{l("t017")}{" "}</p>
+          <h3 id="invite-rewards">{l("inviteRewardsTitle")}</h3>
+          <p>{l("inviteRewardsAbuse")}</p>
+          <p>{l("inviteRewardsChanges")}</p>
           <h3 id="web-subscriptions">{l("webSubscriptionTitle")}</h3>
           <p>{l("webSubscriptionMerchant")}</p>
           <p>{l("webSubscriptionRenewal")}</p>
