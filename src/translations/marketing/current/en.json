@@ -3,7 +3,7 @@
     "hero.title": "The world is wide.",
     "hero.accent": "Don't let language get in the way.",
     "nav.manifesto": "Our manifesto",
-    "hero.body": "Read the menu. Send the reply. Text, photos and video subtitles meet natural AI speech and conversation practice, so you can put another language to use.",
+    "hero.body": "Natural translations, even across languages with very different grammar and word order. Translate text, photos and video subtitles, and practice with natural AI speech.",
     "feature.table": "Table translation",
     "home.featuresTitle": "{count} translation and learning tools. Take them everywhere.",
     "home.featuresBody": "Read menus and documents, reply to messages and practise speaking—all in one App.",
@@ -98,7 +98,7 @@
   "features": {
     "text": {
       "title": "Text translation: the right meaning, in the right tone.",
-      "summary": "Messages and email in six tones to suit the reader. Use Helper to understand Russian and German endings, then ask the AI assistant to proofread your source text.",
+      "summary": "Translate complex sentences into natural wording, with six tones for messages and email. Helper explains Russian and German case endings, and the AI assistant can proofread your original.",
       "heading": "Match your tone to the person you're writing to.",
       "body": "Make work requests polite, chats friendly and long messages concise. Listen to AI pronunciation and save useful phrases. Let Helper explain Russian and German grammar, or ask the AI assistant to proofread.",
       "steps": [

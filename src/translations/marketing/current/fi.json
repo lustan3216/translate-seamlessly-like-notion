@@ -3,7 +3,7 @@
     "hero.title": "Maailma on suuri.",
     "hero.accent": "Älä anna kielen olla este.",
     "nav.manifesto": "Manifestimme",
-    "hero.body": "Ymmärrä ruokalista ja tilaa, käännä viesti ja vastaa. Teksti, kuvat ja videoiden tekstitykset sekä luonnollinen tekoälypuhe ja keskusteluharjoittelu auttavat käyttämään vierasta kieltä arjessa.",
+    "hero.body": "Luontevia käännöksiä myös silloin, kun kielioppi on monimutkaista ja sanajärjestys vaihtelee paljon kielten välillä. Käännä tekstejä, kuvia ja videoiden tekstityksiä ja harjoittele keskustelua luonnollisesti puhuvan tekoälyn kanssa.",
     "feature.table": "Taulukoiden kääntäminen",
     "home.featuresTitle": "{count} käännös- ja oppimistyökalua aina mukana.",
     "home.featuresBody": "Lue ruokalistoja ja asiakirjoja, vastaa viesteihin ja harjoittele puhumista. Kaikki tarvittava yhdessä.",
@@ -98,7 +98,7 @@
   "features": {
     "text": {
       "title": "Tekstikäännös: selkeä merkitys ja sopiva sävy.",
-      "summary": "Kuusi sävyä viesteihin ja sähköposteihin vastaanottajan mukaan. Ymmärrä venäjän ja saksan taivutus Helperin avulla ja pyydä tekoälyavustajaa oikolukemaan alkuperäinen lause.",
+      "summary": "Käännä monimutkaiset lauseet luontevalle kielelle. Valitse kuudesta sävystä viesteihin ja sähköposteihin sopiva. Helper selittää venäjän ja saksan sijapäätteet, ja tekoälyavustaja voi oikolukea alkuperäisen lauseen.",
       "heading": "Valitse vastaanottajalle sopiva sävy.",
       "body": "Kirjoita työpyynnöt kohteliaasti ja ystäville luontevasti tai tiivistä pitkä viesti. Kuuntele käännöksen tekoälyääntämys ja tallenna hyvät lauseet. Helper selittää venäjän ja saksan sijamuodot ja päätteet, tekoälyavustaja auttaa oikoluvussa.",
       "steps": [

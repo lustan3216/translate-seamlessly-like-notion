@@ -3,7 +3,7 @@
     "hero.title": "Dunia begitu luas.",
     "hero.accent": "Jangan biarkan bahasa membatasi.",
     "nav.manifesto": "Yang kami yakini",
-    "hero.body": "Pahami menu, lalu pesan. Terjemahkan pesan, lalu balas. Teks, foto, subtitel video, suara AI alami, dan latihan percakapan—agar bahasa asing benar-benar berguna.",
+    "hero.body": "Terjemahan tetap terdengar alami, bahkan untuk bahasa dengan tata bahasa rumit dan susunan kata yang jauh berbeda. Terjemahkan teks, foto, dan subtitel video, lalu berlatih percakapan dengan suara AI yang alami.",
     "feature.table": "Terjemahan tabel",
     "home.featuresTitle": "{count} alat penerjemahan dan belajar, selalu siap dibawa.",
     "home.featuresBody": "Baca menu dan dokumen, balas pesan, latih percakapan. Semua alat yang Anda butuhkan.",
@@ -98,7 +98,7 @@
   "features": {
     "text": {
       "title": "Terjemahan teks: makna jelas, nada pas.",
-      "summary": "Pesan dan email dengan enam pilihan nada. Pahami deklinasi Rusia/Jerman bersama Helper, lalu minta Asisten AI mengoreksi kalimat asli.",
+      "summary": "Terjemahkan kalimat rumit dengan ungkapan yang alami. Pilih satu dari enam nada untuk pesan dan email. Helper menjelaskan akhiran kata menurut kasus gramatikal dalam bahasa Rusia dan Jerman. Asisten AI dapat mengoreksi kalimat asli.",
       "heading": "Pilih nada yang pas untuk penerimanya.",
       "body": "Permintaan kerja yang sopan, obrolan teman yang alami, atau pesan panjang yang ringkas. Dengarkan pelafalan AI dan simpan kalimat pilihan. Gunakan Helper atau koreksi Asisten AI untuk kasus dan akhiran Rusia/Jerman.",
       "steps": [

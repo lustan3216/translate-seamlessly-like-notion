@@ -3,7 +3,7 @@
     "hero.title": "Verden er stor.",
     "hero.accent": "Ikke la språket stå i veien.",
     "nav.manifesto": "Manifestet vårt",
-    "hero.body": "Forstå menyen og bestill. Oversett meldingen og svar. Tekst, bilder og videoteksting sammen med naturlig KI-stemme og samtaleøvelser gjør fremmedspråk nyttige i hverdagen.",
+    "hero.body": "Naturlige oversettelser, også mellom språk med komplisert grammatikk og svært ulik ordstilling. Oversett tekst, bilder og undertekster til videoer, og øv på samtaler med en naturlig KI-stemme.",
     "feature.table": "Tabelloversettelse",
     "home.featuresTitle": "{count} verktøy for oversettelse og læring, alltid med deg.",
     "home.featuresBody": "Les menyer og dokumenter, svar på meldinger og øv på å snakke. Alt du trenger samlet.",
@@ -98,7 +98,7 @@
   "features": {
     "text": {
       "title": "Tekstoversettelse: tydelig mening og riktig tone.",
-      "summary": "Seks toner til meldinger og e-post etter mottakeren. Forstå russisk og tysk bøying med Helper, og la KI-assistenten korrekturlese originalen.",
+      "summary": "Oversett kompliserte setninger til naturlige formuleringer. Velg mellom seks toner for meldinger og e-post. Helper forklarer kasusendelser på russisk og tysk, og KI-assistenten kan korrekturlese originalsetningen.",
       "heading": "Velg en tone som passer mottakeren.",
       "body": "Skriv høflige jobbforespørsler, snakk naturlig med venner eller kort ned lange meldinger. Lytt til KI-uttale og lagre gode setninger. Helper forklarer russiske og tyske kasus og endelser; KI-assistenten hjelper med korrektur.",
       "steps": [

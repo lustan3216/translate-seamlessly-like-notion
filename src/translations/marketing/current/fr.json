@@ -3,7 +3,7 @@
     "hero.title": "Le monde est vaste.",
     "hero.accent": "Ne laissez pas la langue vous arrêter.",
     "nav.manifesto": "Notre manifeste",
-    "hero.body": "Comprenez le menu, commandez. Traduisez un message, répondez. Texte, photos et sous-titres, voix IA naturelle et entraînement : les langues deviennent utiles au quotidien.",
+    "hero.body": "Des traductions naturelles, même entre des langues aux grammaires complexes et à l’ordre des mots très différent. Traduisez du texte, des photos et des sous-titres vidéo, puis entraînez-vous à converser avec une voix IA naturelle.",
     "feature.table": "Traduction de tableaux",
     "home.featuresTitle": "{count} outils de traduction et d’apprentissage à emporter partout.",
     "home.featuresBody": "Menus, documents, messages et pratique orale : tous les outils dont vous avez besoin, réunis.",
@@ -98,7 +98,7 @@
   "features": {
     "text": {
       "title": "Traduction de texte : le sens juste, le ton adapté.",
-      "summary": "Messages et e-mails : six tons selon votre destinataire. Helper explique les déclinaisons russes et allemandes ; l’assistant IA peut relire la phrase originale.",
+      "summary": "Traduisez les phrases complexes avec des formulations naturelles. Choisissez parmi six tons pour vos messages et vos e-mails. Helper explique les déclinaisons en russe et en allemand, et l’assistant IA peut relire la phrase originale.",
       "heading": "À chaque destinataire, le bon ton.",
       "body": "Une demande polie au travail, un échange naturel entre amis, un long message plus concis. Après traduction, écoutez la voix IA et enregistrez les bonnes phrases. Helper explique les cas et terminaisons ; l’assistant IA peut les corriger.",
       "steps": [

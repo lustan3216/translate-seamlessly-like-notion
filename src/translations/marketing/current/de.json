@@ -3,7 +3,7 @@
     "hero.title": "Die Welt ist groß.",
     "hero.accent": "Lass Sprache nicht im Weg stehen.",
     "nav.manifesto": "Unser Manifest",
-    "hero.body": "Speisekarte verstehen, bestellen. Nachricht übersetzen, antworten. Text, Fotos und Video-Untertitel, natürliche KI-Stimmen und Sprechübungen machen Fremdsprachen im Alltag nutzbar.",
+    "hero.body": "Natürlich übersetzt, auch bei komplexer Grammatik und sehr unterschiedlicher Wortstellung. Übersetze Texte, Fotos und Videountertitel und übe Gespräche mit einer natürlichen KI-Stimme.",
     "feature.table": "Tabellen übersetzen",
     "home.featuresTitle": "{count} Werkzeuge zum Übersetzen und Lernen. Immer dabei.",
     "home.featuresBody": "Speisekarten, Dokumente, Nachrichten und Sprechübungen: alles, was du brauchst, in einer App.",
@@ -98,7 +98,7 @@
   "features": {
     "text": {
       "title": "Textübersetzung: klarer Sinn, passender Ton.",
-      "summary": "Für Nachrichten und E-Mails stehen sechs Tonlagen bereit. Helper erklärt russische und deutsche Deklinationen; der KI-Assistent prüft auf Wunsch den Originalsatz.",
+      "summary": "Übersetze komplexe Sätze in natürliche Formulierungen. Wähle aus sechs Tonlagen für Nachrichten und E-Mails. Helper erklärt die Kasusendungen im Russischen und Deutschen, und der KI-Assistent kann den Originalsatz Korrektur lesen.",
       "heading": "Für jeden Empfänger der passende Ton.",
       "body": "Berufliche Anfragen höflich, unter Freunden natürlich, lange Nachrichten kürzer. Hör dir die KI-Aussprache an und speichere gute Sätze. Russische und deutsche Fälle und Endungen erklärt Helper; der KI-Assistent kann das Original korrigieren.",
       "steps": [

@@ -3,7 +3,7 @@
     "hero.title": "Verden er stor.",
     "hero.accent": "Lad ikke sproget stå i vejen.",
     "nav.manifesto": "Vores manifest",
-    "hero.body": "Forstå menuen og bestil. Oversæt beskeden og svar. Tekst, billeder og videoundertekster sammen med naturlig AI-stemme og samtaletræning gør fremmedsprog brugbare i hverdagen.",
+    "hero.body": "Naturlige oversættelser på tværs af sprog, selv når grammatikken er kompleks, og ordstillingen er meget forskellig. Oversæt tekst, billeder og videoundertekster, og øv samtaler med en naturlig AI-stemme.",
     "feature.table": "Tabeloversættelse",
     "home.featuresTitle": "{count} værktøjer til oversættelse og læring, lige ved hånden.",
     "home.featuresBody": "Læs menuer og dokumenter, besvar beskeder og øv dig i at tale. Alt samlet ét sted.",
@@ -98,7 +98,7 @@
   "features": {
     "text": {
       "title": "Tekstoversættelse: klar mening og den rette tone.",
-      "summary": "Seks toner til beskeder og e-mails efter modtageren. Forstå russisk og tysk bøjning med Helper, og lad AI-assistenten korrekturlæse originalen.",
+      "summary": "Oversæt komplekse sætninger, så de lyder naturlige. Vælg mellem seks toner til beskeder og e-mails. Helper forklarer kasusendelser på russisk og tysk, og AI-assistenten kan korrekturlæse originalen.",
       "heading": "Vælg tonen efter modtageren.",
       "body": "Skriv høflige arbejdsanmodninger, tal naturligt med venner, eller forkort lange beskeder. Lyt til AI-udtalen og gem gode sætninger. Helper forklarer russiske og tyske kasus og endelser; AI-assistenten kan korrekturlæse.",
       "steps": [

@@ -287,12 +287,15 @@ export async function checkMainContent() {
       assert.doesNotMatch(result.html + result.head, /98\.3|開發者自述|data-developer-accuracy|mk-developer-accuracy/, `Removed public benchmark panel: ${url}`);
       return result.html;
     };
-    checkRendered("/?lang=zh-tw", zh.features.map(({ id }) => marketing[`feature.${id}`]));
+    const currentZhCopy = json("src/translations/marketing/current/zh-tw.json");
+    checkRendered("/?lang=zh-tw", [currentZhCopy.marketing["hero.body"], ...zh.features.map(({ id }) => marketing[`feature.${id}`])]);
     for (const feature of zh.features) {
       const { guide, ...detail } = featureDetails["zh-tw"].features[feature.id];
-      assert.deepEqual(detail, copy.features[feature.id], `Feature adapter: ${feature.id}`);
+      const expected = { ...copy.features[feature.id] };
+      if (feature.id === "text") expected.summary = currentZhCopy.features.text.summary;
+      assert.deepEqual(detail, expected, `Feature adapter: ${feature.id}`);
       assert.ok(guide?.steps?.items.length, `Missing guided layout: ${feature.id}`);
-      checkRendered(`/features/${feature.id}?lang=zh-tw`, [detail.title, detail.body]);
+      checkRendered(`/features/${feature.id}?lang=zh-tw`, [detail.title, detail.summary, detail.body]);
     }
     const chatGuide = strings(featureDetails["zh-tw"].features.chat.guide).join(" ");
     for (const term of ["開口", "對話", "口譯", "照片", "重點", "下一步"])

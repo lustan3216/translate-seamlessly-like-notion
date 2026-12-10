@@ -3,7 +3,7 @@
     "hero.title": "De wereld is groot.",
     "hero.accent": "Laat taal je niet tegenhouden.",
     "nav.manifesto": "Ons manifest",
-    "hero.body": "Begrijp de menukaart en bestel. Vertaal een bericht en antwoord. Tekst, foto's en video-ondertitels, met natuurlijke AI-spraak en gespreksoefeningen, maken een vreemde taal bruikbaar in het dagelijks leven.",
+    "hero.body": "Natuurlijke vertalingen, ook tussen talen met een ingewikkelde grammatica en een heel andere woordvolgorde. Vertaal tekst, foto's en video-ondertitels en oefen gesprekken met een natuurlijke AI-stem.",
     "feature.table": "Tabellen vertalen",
     "home.featuresTitle": "{count} vertaal- en leerhulpmiddelen, altijd bij je.",
     "home.featuresBody": "Lees menu's en documenten, beantwoord berichten en oefen spreken. Alles wat je nodig hebt bij elkaar.",
@@ -98,7 +98,7 @@
   "features": {
     "text": {
       "title": "Tekstvertaling: duidelijke betekenis, passende toon.",
-      "summary": "Zes tonen voor berichten en e-mails, afgestemd op de ontvanger. Begrijp Russische en Duitse verbuigingen met Helper en laat de AI-assistent de bronzin nakijken.",
+      "summary": "Vertaal ingewikkelde zinnen in natuurlijke bewoordingen. Kies uit zes tonen voor berichten en e-mails. Helper legt de naamvalsuitgangen in het Russisch en Duits uit en de AI-assistent kan de oorspronkelijke zin nakijken.",
       "heading": "Kies de toon die bij de ontvanger past.",
       "body": "Formuleer werkverzoeken beleefd, praat natuurlijk met vrienden of kort lange berichten in. Luister naar AI-uitspraak en bewaar goede zinnen. Helper verklaart Russische en Duitse naamvallen en uitgangen; de AI-assistent helpt met correcties.",
       "steps": [

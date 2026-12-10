@@ -3,7 +3,7 @@
     "hero.title": "O mundo é grande.",
     "hero.accent": "Não deixe o idioma limitar você.",
     "nav.manifesto": "Nosso manifesto",
-    "hero.body": "Entenda o cardápio e peça. Traduza a mensagem e responda. Texto, fotos e legendas, com voz de IA natural e prática: idiomas que funcionam na vida real.",
+    "hero.body": "Traduções naturais, mesmo entre idiomas com gramáticas complexas e uma ordem de palavras bem diferente. Traduza textos, fotos e legendas de vídeos e pratique conversação com uma voz de IA natural.",
     "feature.table": "Tradução de tabelas",
     "home.featuresTitle": "{count} ferramentas para traduzir e aprender. Sempre com você.",
     "home.featuresBody": "Cardápios, documentos, mensagens e prática de conversação: tudo de que você precisa em um só lugar.",
@@ -98,7 +98,7 @@
   "features": {
     "text": {
       "title": "Tradução de texto: sentido claro, tom adequado.",
-      "summary": "Mensagens e e-mails com seis tons conforme a pessoa. Helper explica declinações russas e alemãs; o assistente de IA pode revisar o original.",
+      "summary": "Traduza frases complexas com naturalidade. Escolha entre seis tons para mensagens e e-mails. O Helper explica as terminações dos casos gramaticais em russo e alemão, e o assistente de IA pode revisar a frase original.",
       "heading": "Para cada pessoa, o tom certo.",
       "body": "Pedidos educados no trabalho, conversa natural com amigos e mensagens longas mais curtas. Ouça a pronúncia da IA e salve boas frases. Helper explica casos e terminações; o assistente de IA pode corrigir o original.",
       "steps": [

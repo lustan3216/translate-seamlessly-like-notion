@@ -3,7 +3,7 @@
     "hero.title": "Världen är stor.",
     "hero.accent": "Låt inte språket stå i vägen.",
     "nav.manifesto": "Vårt manifest",
-    "hero.body": "Förstå menyn och beställ. Översätt meddelandet och svara. Text, foton och videoundertexter tillsammans med naturlig AI-röst och samtalsövning gör främmande språk användbara i vardagen.",
+    "hero.body": "Naturliga översättningar, även mellan språk med komplicerad grammatik och mycket olika ordföljd. Översätt text, foton och videoundertexter och öva på samtal med en naturlig AI-röst.",
     "feature.table": "Tabellöversättning",
     "home.featuresTitle": "{count} verktyg för översättning och lärande, alltid med dig.",
     "home.featuresBody": "Läs menyer och dokument, svara på meddelanden och öva på att prata. Allt du behöver samlat.",
@@ -98,7 +98,7 @@
   "features": {
     "text": {
       "title": "Textöversättning: tydlig betydelse och rätt ton.",
-      "summary": "Sex toner för meddelanden och mejl efter mottagaren. Förstå rysk och tysk böjning med Helper och låt AI-assistenten korrekturläsa originalmeningen.",
+      "summary": "Översätt komplicerade meningar så att de låter naturliga. Välj mellan sex tonlägen för meddelanden och mejl. Helper förklarar kasusändelser på ryska och tyska, och AI-assistenten kan korrekturläsa originalmeningen.",
       "heading": "Välj ton efter vem du skriver till.",
       "body": "Skriv artiga arbetsförfrågningar, prata naturligt med vänner eller korta ned långa meddelanden. Lyssna på AI-uttal och spara bra meningar. Helper förklarar ryska och tyska kasus och ändelser; AI-assistenten hjälper med korrektur.",
       "steps": [
