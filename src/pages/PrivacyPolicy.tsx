@@ -25,7 +25,7 @@ const PrivacyPolicy = () => {
         url="/privacy-policy"
         type="article"
         publishedTime="2026-09-02T00:00:00Z"
-        modifiedTime="2026-12-04T00:00:00Z"
+        modifiedTime="2026-12-10T00:00:00Z"
       />
       <JsonLd data={createBreadcrumbSchema(breadcrumbItems)} />
 
