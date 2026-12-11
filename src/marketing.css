@@ -1871,6 +1871,9 @@ html:has(.marketing-site) {
   .mk-affiliate-process .mk-button {
     width: 100%;
   }
+  .mk-affiliate-copy .mk-text-link {
+    margin-inline: auto;
+  }
   .marketing-site .mk-partner-screens > .native-app-screen {
     width: min(100%, 196px);
   }
