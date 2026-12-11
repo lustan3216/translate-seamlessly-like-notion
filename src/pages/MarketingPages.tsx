@@ -783,10 +783,12 @@ export function AffiliatePage() {
           <p className="mk-eyebrow">{affiliateText("eyebrow")}</p>
           <h1>{affiliateText("title")}</h1>
           <p className="mk-lead">{affiliateText("body")}</p>
-          {cta}
-          <a href={affiliateDashboard} target="_blank" rel="noopener noreferrer" className="mk-button mk-button-secondary">
-            {affiliateText("dashboard")}<Arrow />
-          </a>
+          <div className="mk-affiliate-actions">
+            {cta}
+            <a href={affiliateDashboard} target="_blank" rel="noopener noreferrer" className="mk-button mk-button-secondary">
+              {affiliateText("dashboard")}<Arrow />
+            </a>
+          </div>
         </div>
         <div className={`mk-partner-screens ${photoForFeature("text", currentLanguage.code)}`}>
           <AppScreen feature="text" priority />

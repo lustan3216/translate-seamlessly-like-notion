@@ -1111,8 +1111,14 @@ html:has(.marketing-site) {
 .mk-affiliate-process .mk-button {
   margin-top: 32px;
 }
-.mk-affiliate-copy .mk-button-secondary {
-  margin-inline-start: 12px;
+.mk-affiliate-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.marketing-site .mk-affiliate-actions .mk-button {
+  margin-top: 0;
 }
 .marketing-site .mk-partner-screens.mk-photo-stage {
   display: grid;
@@ -1868,9 +1874,6 @@ html:has(.marketing-site) {
   .mk-partner-panel .mk-button,
   .mk-affiliate-process .mk-button {
     width: 100%;
-  }
-  .mk-affiliate-copy .mk-button-secondary {
-    margin: 12px 0 0;
   }
   .marketing-site .mk-partner-screens > .native-app-screen {
     width: min(100%, 196px);
