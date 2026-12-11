@@ -715,6 +715,7 @@ const affiliateFaqGroups = [
   ["referred", ["ReferredPrice", "ReferredApp"]],
 ] as const;
 const affiliatePayoutGuide = "https://docs.creem.io/features/affiliate-program#requesting-payouts";
+const affiliateDashboard = "https://affiliates.creem.io";
 
 function AffiliateReferralLink() {
   return (
@@ -783,6 +784,9 @@ export function AffiliatePage() {
           <h1>{affiliateText("title")}</h1>
           <p className="mk-lead">{affiliateText("body")}</p>
           {cta}
+          <a href={affiliateDashboard} target="_blank" rel="noopener noreferrer" className="mk-text-link">
+            {affiliateText("dashboard")}<Arrow />
+          </a>
         </div>
         <div className={`mk-partner-screens ${photoForFeature("text", currentLanguage.code)}`}>
           <AppScreen feature="text" priority />

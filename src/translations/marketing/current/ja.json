@@ -64,6 +64,7 @@
     "affiliate.duration": "{months}か月",
     "affiliate.monthly": "月額",
     "affiliate.status": "提携についてのお問い合わせも受け付けています。",
+    "affiliate.dashboard": "参加済みの方：報酬を確認",
     "faq.FreeQ": "無料で試せますか？",
     "faq.FreeA": "翻訳、AIアシスタント、音声、基本のWidgetコンテンツを無料で体験できます。利用枠はAppでご確認ください。PROは複数ページのスキャン、Helper設定の追加、学習内容のカスタマイズに対応。音声プランは利用分数も充実しています。",
     "faq.AgentQ": "AIアシスタントの音声と音声翻訳はどう違いますか？",

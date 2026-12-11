@@ -1111,6 +1111,11 @@ html:has(.marketing-site) {
 .mk-affiliate-process .mk-button {
   margin-top: 32px;
 }
+.mk-affiliate-copy .mk-text-link {
+  display: flex;
+  width: fit-content;
+  margin-top: 12px;
+}
 .marketing-site .mk-partner-screens.mk-photo-stage {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
