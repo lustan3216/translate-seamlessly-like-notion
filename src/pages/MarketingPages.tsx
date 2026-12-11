@@ -784,7 +784,7 @@ export function AffiliatePage() {
           <h1>{affiliateText("title")}</h1>
           <p className="mk-lead">{affiliateText("body")}</p>
           {cta}
-          <a href={affiliateDashboard} target="_blank" rel="noopener noreferrer" className="mk-text-link">
+          <a href={affiliateDashboard} target="_blank" rel="noopener noreferrer" className="mk-button mk-button-secondary">
             {affiliateText("dashboard")}<Arrow />
           </a>
         </div>
