@@ -6,7 +6,7 @@ import * as jsxRuntime from "react/jsx-runtime";
 import ts from "typescript";
 import { SITE_LOCALES } from "../src/lib/site-config.mjs";
 import * as policy from "../src/pages/account-subscription-policy.ts";
-import { subscriptionCopy, subscriptionTabLabels } from "../src/translations/marketing/shared-account-subscription.ts";
+import { formerPlanLabels, subscriptionCopy } from "../src/translations/marketing/shared-account-subscription.ts";
 
 async function compile(path) {
   const source = await readFile(new URL(path, import.meta.url), "utf8");
@@ -149,7 +149,7 @@ function mountSubscription(appPage, { currentId = "voice-yearly", levels = {}, s
     "@/translations/marketing/shared-account": {
       sharedAccountCopy: () => ({ cancel: "Cancel", retry: "Retry", error: "Something went wrong", paidUntil: "Paid until {date}" }),
     },
-    "@/translations/marketing/shared-account-subscription": { subscriptionCopy, subscriptionTabLabels },
+    "@/translations/marketing/shared-account-subscription": { formerPlanLabels, subscriptionCopy },
     "@/translations/marketing/pricing.json": { default: { [locale]: {} } },
     "@/translations/marketing/creem-preview.json": { default: { [locale]: {} } },
     "./account-subscription-policy": policy,
@@ -228,16 +228,16 @@ for (const appPage of [true, false]) {
     assert.deepEqual(mutations[0].body, { offer: target });
     assert.equal(radio(render()).props.checked, false);
 
-    const standard = find(tree, (node) => node.type === "button" && node.props.children === "Standard");
+    const standard = tierButton(tree, "standard");
     standard.props.onClick();
     assert.equal(radio(render()), undefined);
     assert.equal(trigger(render()).props.children.props.disabled, true);
-    const voice = find(render(), (node) => node.type === "button" && node.props.children === "Voice");
+    const voice = tierButton(render(), "voice");
     voice.props.onClick();
     assert.ok(find(render(), (node) => node.props.type === "radio" && node.props.value === current.id));
   });
 
-  test(`${appPage ? "/account/app" : "/account"} lists the current Voice annual plan without accepting it as a selection`, () => {
+  test(`${appPage ? "/account/app" : "/account"} lists the current Pro annual plan without accepting it as a selection`, () => {
     const { current, requests, render } = mountSubscription(appPage);
     const tree = render();
     const row = find(tree, (node) => node.type === "label" && find(node, (child) => child.props.value === current.id));
@@ -291,6 +291,7 @@ test("the web account retains the benefits disclosure and the App shows a quota 
 
 const offerRadio = (tree, id) => find(tree, (node) => node.props.type === "radio" && node.props.value === id);
 const namedButton = (tree, title) => find(tree, (node) => node.type === "button" && node.props.children === title);
+const tierButton = (tree, tier) => namedButton(tree, copy.names[tier]) ?? namedButton(tree, formerPlanLabels.en[tier]);
 const billingButton = (tree) => find(tree, (node) => node.type === "button" && node.props["aria-labelledby"] === "subscription-portal-label");
 const primary = (tree) => find(tree, (node) => node.props.className === "mk-subscription-primary");
 const changeDialog = (tree) => find(primary(tree), (node) => node.type === "AlertDialogContent");
@@ -300,7 +301,7 @@ const withSubscription = (billing, fields) => ({ ...billing, subscription: { ...
 function chooseOffer(render, id) {
   let tree = render();
   if (!offerRadio(tree, id)) {
-    namedButton(tree, copy.names[id.split("-")[0]]).props.onClick();
+    tierButton(tree, id.split("-")[0]).props.onClick();
     tree = render();
   }
   const radio = offerRadio(tree, id);
@@ -497,7 +498,9 @@ test("the web card uses App quota copy and shows annual savings only against a c
     const tree = render();
     const monthly = row(tree, "standard-monthly");
     const annual = row(tree, yearly);
-    assert.ok(namedButton(tree, "標準"));
+    assert.ok(namedButton(tree, "Plus（原標準版）"));
+    assert.ok(namedButton(tree, "Pro（原語音版）"));
+    assert.ok(find(monthly, (node) => node.type === "strong" && node.props.children === "Plus · 月繳"));
     assert.equal(monthly.props["data-selected"], undefined);
     assert.equal(offerRadio(monthly, "standard-monthly").props.checked, false);
     assert.ok(find(monthly, (node) => node.type === "bdi" && node.props.children === "2,400"));
@@ -562,7 +565,7 @@ test("an App upgrade with a pending downgrade uses the same change-plan request 
     const scheduled = withSubscription(fixture.billing, { pendingChange: { offerId: "standard-weekly" } });
     const render = () => fixture.render(scheduled);
     if (appPage) assert.equal(offerRadio(render(), "standard-weekly").props.disabled, true);
-    namedButton(render(), copy.names.voice).props.onClick();
+    tierButton(render(), "voice").props.onClick();
     if (appPage) assert.equal(offerRadio(render(), "voice-weekly").props.disabled, true);
     const selected = chooseOffer(render, "voice-yearly");
     assertChangeCopy(selected, copy.switchNow, copy.proration, appPage);
@@ -593,7 +596,7 @@ test("the App disables immediate upgrades in grace and retains deferred changes"
   const render = () => fixture.render(grace);
   assert.ok(find(render(), (node) => node.props.role === "alert" && node.props.children === copy.appGracePayment));
   assert.equal(offerRadio(render(), "standard-yearly").props.disabled, true);
-  namedButton(render(), copy.names.voice).props.onClick();
+  tierButton(render(), "voice").props.onClick();
   assert.equal(offerRadio(render(), "voice-yearly").props.disabled, true);
   assert.equal(offerRadio(render(), "voice-monthly").props.disabled, true);
   assertChangeCopy(chooseOffer(render, "voice-weekly"), copy.switchAtRenewal, copy.afterRenewal);
@@ -604,20 +607,20 @@ test("scheduled changes appear in the summary card or fall back to a notice when
     const fixture = mountSubscription(appPage, { respond: (_request, billing) => withSubscription(billing, { pendingChange: null }) });
     const scheduled = withSubscription(fixture.billing, { pendingChange: { offerId: "voice-monthly" } });
     const summary = (tree) => find(tree, (node) => node.props.className?.includes("mk-subscription-summary"));
-    const note = (node) => node.props.role === "status"
-      && node.props.children === copy.changeAfterPayment.replace("{plan}", copy.names.voice + copy.names.separator + copy.names.monthly);
+    const note = (plan) => (node) => node.props.role === "status"
+      && node.props.children === copy.changeAfterPayment.replace("{plan}", plan + copy.names.separator + copy.names.monthly);
     if (!appPage) {
       const tree = fixture.render(scheduled);
       assert.equal(summary(tree), undefined);
       const notice = find(tree, (node) => node.props.className === "mk-account-notice");
-      assert.ok(find(notice, note));
+      assert.ok(find(notice, note(formerPlanLabels.en.voice)));
       assert.ok(namedButton(notice, copy.cancelChange));
-      namedButton(tree, "Standard").props.onClick();
+      tierButton(tree, "standard").props.onClick();
     }
 
     const tree = fixture.render(scheduled);
     const card = summary(tree);
-    assert.ok(find(card, note));
+    assert.ok(find(card, note(copy.names.voice)));
     const cancel = namedButton(card, copy.cancelChange);
     assert.equal(namedButton(tree, copy.cancelChange), cancel);
     assert.equal(find(tree, (node) => node.props.className === "mk-account-notice"), undefined);
@@ -642,7 +645,7 @@ test("an App scheduled change keeps both tiers and all offers visible with block
   assert.ok(find(currentRow, (node) => node.props.children === copy.inUse));
 
   for (const tier of ["voice", "standard"]) {
-    const tab = namedButton(tree, copy.names[tier]);
+    const tab = tierButton(tree, tier);
     assert.equal(tab.props.disabled, false);
     tab.props.onClick();
     tree = render(scheduled);

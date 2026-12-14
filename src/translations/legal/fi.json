@@ -15,7 +15,7 @@
       "t008": "AnyTranslator tarjoaa tekoälyavusteisia teksti-, kuva-, keskustelu-, näppäimistö-, oppimis-, ääntämis- ja puhekäännöstoimintoja. Toiminnot voivat vaihdella laitteen, kielen, alueen, sovellusversion, tilauksen, verkkoyhteyden ja palveluntarjoajien saatavuuden mukaan.",
       "t009": "Sovelluksen käyttö tai tilauksen ostaminen App Storesta ei edellytä AnyTranslator-tiliä. Sovellus käyttää satunnaista asennustunnistetta tietoturvaan, tallennettuihin tietoihin, tukeen ja ilmaiskäyttöön. Apple StoreKit -tapahtumia käytetään tilausten vahvistamiseen; ne eivät ole AnyTranslator-kirjautuminen.",
       "t010": "2. Ilmaiskäyttö ja tilaukset",
-      "t011": "Ilmaisissa toiminnoissa voi olla käyttörajoja. Maksulliset perus- ja puhepaketit tarjotaan automaattisesti uusiutuvina viikko-, kuukausi- tai vuositilauksina. Ajantasaiset hinnat, sisältyvät toiminnot, puheminuutit, käyttörajat ja laskutusjaksot näytetään sovelluksessa ennen ostoa, ja ne ovat osa näitä ehtoja.",
+      "t011": "Ilmaisissa toiminnoissa voi olla käyttörajoja. Maksulliset Plus- ja Pro-tilaukset tarjotaan automaattisesti uusiutuvina viikko-, kuukausi- tai vuositilauksina. Ajantasaiset hinnat, sisältyvät toiminnot, puheminuutit, käyttörajat ja laskutusjaksot näytetään sovelluksessa ennen ostoa, ja ne ovat osa näitä ehtoja.",
       "t012": "Maksu veloitetaan Apple-tililtäsi, kun osto vahvistetaan.",
       "t013": "Tilaus uusiutuu automaattisesti, ellei sitä peruuteta vähintään 24 tuntia ennen nykyisen jakson päättymistä.",
       "t014": "Uusimismaksu veloitetaan Apple-tililtäsi nykyisen jakson päättymistä edeltävien 24 tunnin aikana.",

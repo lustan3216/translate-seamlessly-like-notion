@@ -45,8 +45,8 @@ const copy = {
     manageBillingHelp: "Stop or resume renewal, update your card, and download invoices.",
     updated: "Subscription updated",
     names: {
-      standard: "Standard",
-      voice: "Voice",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Weekly",
       monthly: "Monthly",
       yearly: "Annual",
@@ -120,8 +120,8 @@ const copy = {
     manageBillingHelp: "자동 갱신 중지·재개, 카드 변경, 청구서 다운로드.",
     updated: "구독이 변경되었습니다",
     names: {
-      standard: "스탠다드",
-      voice: "음성",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "주간",
       monthly: "월간",
       yearly: "연간",
@@ -195,8 +195,8 @@ const copy = {
     manageBillingHelp: "自動更新の停止・再開、カード変更、請求書のダウンロード。",
     updated: "契約を更新しました",
     names: {
-      standard: "スタンダード",
-      voice: "音声",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "週額プラン",
       monthly: "月額プラン",
       yearly: "年額プラン",
@@ -270,8 +270,8 @@ const copy = {
     manageBillingHelp: "Interrompez ou reprenez le renouvellement, actualisez la carte et téléchargez les factures.",
     updated: "Abonnement mis à jour",
     names: {
-      standard: "Standard",
-      voice: "Voix",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Hebdomadaire",
       monthly: "Mensuel",
       yearly: "Annuel",
@@ -345,8 +345,8 @@ const copy = {
     manageBillingHelp: "Verlängerung stoppen oder fortsetzen, Karte ändern und Rechnungen herunterladen.",
     updated: "Abo aktualisiert",
     names: {
-      standard: "Standard",
-      voice: "Sprache",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Wöchentlich",
       monthly: "Monatlich",
       yearly: "Jährlich",
@@ -420,8 +420,8 @@ const copy = {
     manageBillingHelp: "Cancela o reactiva la renovación, actualiza la tarjeta y descarga facturas.",
     updated: "Suscripción actualizada",
     names: {
-      standard: "Estándar",
-      voice: "Voz",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Semanal",
       monthly: "Mensual",
       yearly: "Anual",
@@ -495,8 +495,8 @@ const copy = {
     manageBillingHelp: "Interrompi o riattiva il rinnovo, aggiorna la carta e scarica le fatture.",
     updated: "Abbonamento aggiornato",
     names: {
-      standard: "Standard",
-      voice: "Voce",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Settimanale",
       monthly: "Mensile",
       yearly: "Annuale",
@@ -570,8 +570,8 @@ const copy = {
     manageBillingHelp: "Cancele ou retome a renovação, atualize o cartão e baixe faturas.",
     updated: "Assinatura atualizada",
     names: {
-      standard: "Padrão",
-      voice: "Voz",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Semanal",
       monthly: "Mensal",
       yearly: "Anual",
@@ -645,8 +645,8 @@ const copy = {
     manageBillingHelp: "Keskeytä uusiminen tai palauta se, päivitä maksukortti ja lataa laskut.",
     updated: "Tilaus päivitetty",
     names: {
-      standard: "Vakio",
-      voice: "Puhe",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Viikoittainen",
       monthly: "Kuukausittainen",
       yearly: "Vuosittainen",
@@ -720,8 +720,8 @@ const copy = {
     manageBillingHelp: "Stop eller genoptag fornyelsen, opdater kortet, og download fakturaer.",
     updated: "Abonnement opdateret",
     names: {
-      standard: "Standard",
-      voice: "Tale",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Ugentlig",
       monthly: "Månedlig",
       yearly: "Årlig",
@@ -795,8 +795,8 @@ const copy = {
     manageBillingHelp: "Stop of hervat verlenging, wijzig je kaart en download facturen.",
     updated: "Abonnement bijgewerkt",
     names: {
-      standard: "Standaard",
-      voice: "Spraak",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Wekelijks",
       monthly: "Maandelijks",
       yearly: "Jaarlijks",
@@ -870,8 +870,8 @@ const copy = {
     manageBillingHelp: "Stopp eller gjenoppta fornyelse, oppdater kort og last ned fakturaer.",
     updated: "Abonnement oppdatert",
     names: {
-      standard: "Standard",
-      voice: "Tale",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Ukentlig",
       monthly: "Månedlig",
       yearly: "Årlig",
@@ -945,8 +945,8 @@ const copy = {
     manageBillingHelp: "Stoppa eller återuppta förnyelse, uppdatera kortet och ladda ner fakturor.",
     updated: "Abonnemang uppdaterat",
     names: {
-      standard: "Standard",
-      voice: "Röst",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Veckovis",
       monthly: "Månadsvis",
       yearly: "Årsvis",
@@ -1020,8 +1020,8 @@ const copy = {
     manageBillingHelp: "取消或恢复续订、换卡、下载账单。",
     updated: "订阅已更新",
     names: {
-      standard: "标准版",
-      voice: "语音版",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "周付",
       monthly: "月付",
       yearly: "年付",
@@ -1095,8 +1095,8 @@ const copy = {
     manageBillingHelp: "取消或恢復續訂、換卡、下載發票。",
     updated: "訂閱已更新",
     names: {
-      standard: "標準版",
-      voice: "語音版",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "週繳",
       monthly: "月繳",
       yearly: "年繳",
@@ -1170,8 +1170,8 @@ const copy = {
     manageBillingHelp: "Batalkan atau lanjutkan perpanjangan, ganti kartu, dan unduh faktur.",
     updated: "Langganan diperbarui",
     names: {
-      standard: "Standar",
-      voice: "Suara",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Mingguan",
       monthly: "Bulanan",
       yearly: "Tahunan",
@@ -1245,8 +1245,8 @@ const copy = {
     manageBillingHelp: "Tắt hoặc bật lại gia hạn, cập nhật thẻ và tải hóa đơn.",
     updated: "Đã cập nhật gói",
     names: {
-      standard: "Tiêu chuẩn",
-      voice: "Giọng nói",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "Hàng tuần",
       monthly: "Hàng tháng",
       yearly: "Hàng năm",
@@ -1320,8 +1320,8 @@ const copy = {
     manageBillingHelp: "ยกเลิกหรือเปิดต่ออายุอีกครั้ง อัปเดตบัตร และดาวน์โหลดใบแจ้งหนี้",
     updated: "อัปเดตการสมัครสมาชิกแล้ว",
     names: {
-      standard: "มาตรฐาน",
-      voice: "เสียง",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "รายสัปดาห์",
       monthly: "รายเดือน",
       yearly: "รายปี",
@@ -1395,8 +1395,8 @@ const copy = {
     manageBillingHelp: "Отмена и возобновление продления, обновление карты и скачивание счетов.",
     updated: "Подписка обновлена",
     names: {
-      standard: "Стандарт",
-      voice: "Голос",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "На неделю",
       monthly: "На месяц",
       yearly: "На год",
@@ -1470,8 +1470,8 @@ const copy = {
     manageBillingHelp: "Вимикайте чи відновлюйте поновлення, оновлюйте картку й завантажуйте рахунки.",
     updated: "Підписку оновлено",
     names: {
-      standard: "Стандарт",
-      voice: "Голос",
+      standard: "Plus",
+      voice: "Pro",
       weekly: "На тиждень",
       monthly: "На місяць",
       yearly: "На рік",
@@ -1510,12 +1510,26 @@ type SubscriptionCopy = { [K in keyof typeof copy.en]:
 
 export const subscriptionCopy: Record<keyof typeof creemCopy, SubscriptionCopy> = copy;
 
-// The App uses shorter tab labels than its product titles in these locales.
-type TierLabels = Pick<SubscriptionCopy["names"], "standard" | "voice">;
-export const subscriptionTabLabels: Partial<Record<keyof typeof creemCopy, Partial<TierLabels>>> = {
-  fi: { voice: "Ääni" },
-  da: { voice: "Stemme" },
-  no: { voice: "Stemme" },
-  "zh-cn": { standard: "标准", voice: "语音" },
-  "zh-tw": { standard: "標準", voice: "語音" },
-};
+// Use these labels only at the first mention on pricing and account subscription pages.
+export const formerPlanLabels = {
+  en: { standard: "Plus (formerly Standard)", voice: "Pro (formerly Voice)" },
+  ko: { standard: "Plus (이전 이름: 스탠다드)", voice: "Pro (이전 이름: 음성 플랜)" },
+  ja: { standard: "Plus（旧スタンダード）", voice: "Pro（旧音声プラン）" },
+  fr: { standard: "Plus (anciennement Standard)", voice: "Pro (anciennement Voix)" },
+  de: { standard: "Plus (früher Standard)", voice: "Pro (früher Sprache)" },
+  es: { standard: "Plus (antes Estándar)", voice: "Pro (antes Voz)" },
+  it: { standard: "Plus (ex Standard)", voice: "Pro (ex Voce)" },
+  "pt-br": { standard: "Plus (antes Padrão)", voice: "Pro (antes Voz)" },
+  fi: { standard: "Plus (aiemmin Vakio)", voice: "Pro (aiemmin Puhe)" },
+  da: { standard: "Plus (tidligere Standard)", voice: "Pro (tidligere Tale)" },
+  nl: { standard: "Plus (voorheen Standaard)", voice: "Pro (voorheen Spraak)" },
+  no: { standard: "Plus (tidligere Standard)", voice: "Pro (tidligere Tale)" },
+  sv: { standard: "Plus (tidigare Standard)", voice: "Pro (tidigare Röst)" },
+  "zh-cn": { standard: "Plus（原标准版）", voice: "Pro（原语音版）" },
+  "zh-tw": { standard: "Plus（原標準版）", voice: "Pro（原語音版）" },
+  id: { standard: "Plus (sebelumnya Standar)", voice: "Pro (sebelumnya Suara)" },
+  vi: { standard: "Plus (trước đây là Tiêu chuẩn)", voice: "Pro (trước đây là Giọng nói)" },
+  th: { standard: "Plus (เดิมคือมาตรฐาน)", voice: "Pro (เดิมคือเสียง)" },
+  ru: { standard: "Plus (ранее «Стандарт»)", voice: "Pro (ранее «Голос»)" },
+  uk: { standard: "Plus (раніше «Стандарт»)", voice: "Pro (раніше «Голос»)" },
+} satisfies Record<keyof typeof creemCopy, Record<"standard" | "voice", string>>;

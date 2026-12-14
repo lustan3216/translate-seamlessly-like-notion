@@ -54,7 +54,7 @@
         "title": "Ruokalistan skannaus lukemisesta tilauksen näyttämiseen.",
         "summary": "Muuta ruokalistan kuvat käännetyiksi ruoiksi, valinnoiksi ja hinnoiksi. Valitse ruoat, määrät ja saatavilla olevat lisukkeet ja näytä tilaus ruokalistan alkuperäisen tekstin kanssa.",
         "heading": "Lue ruokalista, valitse ruoat ja näytä henkilökunnalle.",
-        "body": "Valitse Kuva-välilehdellä järjestelytila ja lisää ruokalistan kuvat kamerasta tai kirjastosta. Tarkista käännetyt ruokalajien nimet, kuvaukset, hinnat ja vaihtoehdot. Valitse ruoat, määrät ja esimerkiksi koot tai lisukkeet sekä lisää tarvittaessa ruokailua koskeva huomautus. Tilausnäkymässä näkyvät kunkin ruoan alkuperäinen nimi ja käännetty nimi sekä vaihtoehtojen alkuperäiset nimet ja määrät. Tunnetut hinnat lasketaan yhteen valuutoittain ilman valuuttamuunnosta. Tuntematon ruoan tai vaihtoehdon hinta estää varman kokonaissumman. Vertaa epäselviä tietoja alkuperäiseen kuvaan ja varmista ne henkilökunnalta. Ilmaisella tilillä skannaukseen voi lisätä yhden kuvan, Prolla enintään kymmenen kuvaa erässä.",
+        "body": "Valitse Kuva-välilehdellä järjestelytila ja lisää ruokalistan kuvat kamerasta tai kirjastosta. Tarkista käännetyt ruokalajien nimet, kuvaukset, hinnat ja vaihtoehdot. Valitse ruoat, määrät ja esimerkiksi koot tai lisukkeet sekä lisää tarvittaessa ruokailua koskeva huomautus. Tilausnäkymässä näkyvät kunkin ruoan alkuperäinen nimi ja käännetty nimi sekä vaihtoehtojen alkuperäiset nimet ja määrät. Tunnetut hinnat lasketaan yhteen valuutoittain ilman valuuttamuunnosta. Tuntematon ruoan tai vaihtoehdon hinta estää varman kokonaissumman. Vertaa epäselviä tietoja alkuperäiseen kuvaan ja varmista ne henkilökunnalta. Ilmaisella tilillä skannaukseen voi lisätä yhden kuvan, maksullisella tilauksella enintään kymmenen kuvaa erässä.",
         "steps": [
           "Avaa Kuva → järjestelytila, valitse kielet ja lisää selkeät kuvat ruokalistasta.",
           "Tarkista ruoat ja hinnat, valitse määrät ja saatavilla olevat vaihtoehdot ja lisää tarvittaessa huomautus.",
@@ -65,9 +65,9 @@
         "title": "Asiakirjan skannaus selkeinä kappaleina ja taulukoina.",
         "summary": "Kuvaa paperinen, myös monisivuinen asiakirja ja lue se järjestettyinä osioina, luetteloina ja taulukoina. Vertaa alkuperäisiin kuviin ja avaa tallennetut skannaukset historiasta.",
         "heading": "Säilytä asiakirjan osiot, kappaleet ja taulukkorakenne.",
-        "body": "Valitse Kuva-välilehdellä järjestelytila. Kuvaa asiakirjan sivut järjestyksessä tai lisää niiden kuvat kirjastosta. Lähetä sivut yhdessä ja lue tunnistettu sisältö otsikkona, osioina, kappaleina, numeroituina luetteloina ja rivejä sekä sarakkeita sisältävinä taulukoina. Palaa alkuperäisille sivuille tai tarkista lähdeteksti napauttamalla tekstiä, kun tarkistat päivämääriä, hintoja ja muita tietoja. Hae historiasta tallennettuja skannauksia otsikon tai sisältötyypin perusteella ja avaa ne myöhemmin. Ilmaisella tilillä voi lisätä yhden kuvan, Prolla enintään kymmenen kuvaa erässä. Toiminto skannaa kuvattuja sivuja eikä ole PDF- tai Word-editori.",
+        "body": "Valitse Kuva-välilehdellä järjestelytila. Kuvaa asiakirjan sivut järjestyksessä tai lisää niiden kuvat kirjastosta. Lähetä sivut yhdessä ja lue tunnistettu sisältö otsikkona, osioina, kappaleina, numeroituina luetteloina ja rivejä sekä sarakkeita sisältävinä taulukoina. Palaa alkuperäisille sivuille tai tarkista lähdeteksti napauttamalla tekstiä, kun tarkistat päivämääriä, hintoja ja muita tietoja. Hae historiasta tallennettuja skannauksia otsikon tai sisältötyypin perusteella ja avaa ne myöhemmin. Ilmaisella tilillä voi lisätä yhden kuvan, maksullisella tilauksella enintään kymmenen kuvaa erässä. Toiminto skannaa kuvattuja sivuja eikä ole PDF- tai Word-editori.",
         "steps": [
-          "Avaa Kuva → järjestelytila, valitse kielet ja lisää sivukuvat järjestyksessä: yksi ilmaiseksi tai enintään kymmenen Prolla.",
+          "Avaa Kuva → järjestelytila, valitse kielet ja lisää sivukuvat järjestyksessä: yksi ilmaiseksi tai enintään kymmenen maksullisella tilauksella.",
           "Lähetä sivut yhdessä ja lue järjestetyt osiot, luettelot ja taulukot.",
           "Vertaa alkuperäisiin sivuihin, tarkista lähdeteksti ja avaa tallennettu skannaus tarvittaessa historiasta."
         ]
@@ -98,7 +98,7 @@
         "title": "Helper selittää, miten sanat toimivat.",
         "summary": "Tutki kielioppia, esimerkkejä, sanojen merkityksiä ja mahdollisia vastauksia. Tallenna omat selitysohjeet ja käytä niitä uusien tekstien kanssa.",
         "heading": "Valitse, mitä selitetään ja miten.",
-        "body": "Valitse tekstikäännössivulla, selittääkö Helper alkuperäistä tekstiä vai käännöstä. Valitse esimerkiksi kielioppi, sana sanalta -analyysi, esimerkit, piilomerkitys tai vastausehdotukset tai tallenna oma ohje tarvitsemaasi selitystä varten. Asetuksiin voi kuvata alasi, oppimistavoitteesi tai toivotun tarkkuuden. Ilmainen versio tukee yhtä Helper-profiilia, PRO enintään viittä. Mukautettu tieto tarkoittaa tässä uudelleen käytettäviä ohjeita, ei ladatuista asiakirjoista koostuvaa tietokantaa.",
+        "body": "Valitse tekstikäännössivulla, selittääkö Helper alkuperäistä tekstiä vai käännöstä. Valitse esimerkiksi kielioppi, sana sanalta -analyysi, esimerkit, piilomerkitys tai vastausehdotukset tai tallenna oma ohje tarvitsemaasi selitystä varten. Asetuksiin voi kuvata alasi, oppimistavoitteesi tai toivotun tarkkuuden. Ilmainen versio tukee yhtä Helper-profiilia, maksullinen tilaus enintään viittä. Mukautettu tieto tarkoittaa tässä uudelleen käytettäviä ohjeita, ei ladatuista asiakirjoista koostuvaa tietokantaa.",
         "steps": [
           "Käännä teksti ja valitse, selittääkö Helper alkuperäistä vai käännöstä.",
           "Valitse valmis selitystapa tai tallenna oma ohje tarvitsemaasi tietoa varten.",
@@ -109,7 +109,7 @@
         "title": "Oppimiskortit suoraan Koti-valikossa.",
         "summary": "Kertaa sanoja ja ilmauksia, kuuntele ääntämistä ja merkitse muistamasi asiat Koti-valikon widgetissä. Lukitun näytön widget tarjoaa toisen reitin harjoitteluun.",
         "heading": "Kuuntele ja kertaa avaamatta sovellusta joka kerta.",
-        "body": "Valitse oppimis- ja käännöskielet sovelluksessa ja lisää Koti-valikon tai lukitun näytön widget ohjeen avulla. Koti-valikon korteilla voit kuunnella ääntämistä, valita uuden kertauksen tai merkitä kortin muistetuksi. Vastauksesi ohjaavat myöhempiä kertauksia. Lukitun näytön kortin napauttaminen avaa sen sovelluksessa ja merkitsee sen uudelleen kerrattavaksi. Automaattinen sisältö on ilmainen. Prolla voit valita sisältötyyppejä, yhdistää aiheita ja vaikeustasoja sekä lisätä omia aihe- tai vaikeustaso-ohjeita.",
+        "body": "Valitse oppimis- ja käännöskielet sovelluksessa ja lisää Koti-valikon tai lukitun näytön widget ohjeen avulla. Koti-valikon korteilla voit kuunnella ääntämistä, valita uuden kertauksen tai merkitä kortin muistetuksi. Vastauksesi ohjaavat myöhempiä kertauksia. Lukitun näytön kortin napauttaminen avaa sen sovelluksessa ja merkitsee sen uudelleen kerrattavaksi. Automaattinen sisältö on ilmainen. maksullisella tilauksella voit valita sisältötyyppejä, yhdistää aiheita ja vaikeustasoja sekä lisätä omia aihe- tai vaikeustaso-ohjeita.",
         "steps": [
           "Valitse oppimiskielet ja lisää Koti-valikon tai lukitun näytön widget sovelluksen ohjeella.",
           "Lue kortti ja kuuntele ääntämistä sen painikkeella Koti-valikossa.",
@@ -135,7 +135,7 @@
       ],
       "study": [
         "Aloita sanasta tai lauseesta, jonka olet oikeasti kohdannut. Valitse se Helperin lähteeksi ja tutki esimerkkejä, sana sanalta -analyysia tai olennaisinta kielioppiselitystä.",
-        "Valitse oppimiskieli ja lisää oppimiswidget Koti-valikkoon. Kuuntele kortit ja valitse uusi kertaus tai muistettu. Prolla voit mukauttaa sisältötyyppejä, aiheita ja vaikeustasoa.",
+        "Valitse oppimiskieli ja lisää oppimiswidget Koti-valikkoon. Kuuntele kortit ja valitse uusi kertaus tai muistettu. maksullisella tilauksella voit mukauttaa sisältötyyppejä, aiheita ja vaikeustasoa.",
         "Palaa Chatiin ilmauksen kanssa, jota haluat käyttää itse. Pyydä esimerkki tutusta tilanteesta, kirjoita oma versiosi ja kysy, mitä voisit muuttaa."
       ],
       "messages": [
@@ -152,7 +152,7 @@
     "documentArticle": {
       "title": "Skannaa asiakirjan sivut selkeiksi osioiksi ja taulukoiksi",
       "intro": "Paperinen ilmoitus, matkaesite tai monisivuinen asiakirja tarvitsee usein muutakin kuin kuvan päälle lisätyn käännöksen. Lisää sivukuvat järjestyksessä kohdassa Kuva → järjestelytila ja lähetä ne yhdessä. Tunnistettu teksti järjestyy osioiksi, kappaleiksi, luetteloiksi ja taulukoiksi, joista löydät tarvitsemasi tiedot.",
-      "tip": "Valitse lähtö- ja kohdekieli, kuvaa jokainen sivu selkeästi ja tarkista järjestys ennen lähettämistä. Ilmaisella tilillä voi käyttää yhtä kuvaa skannausta kohden, Prolla enintään kymmentä. Lue järjestetty tulos, tarkista lähde napauttamalla tekstiä ja palaa alkuperäiseen sivuun tarkistaessasi päivämäärää, summaa tai taulukon tietoa. Hae historiasta otsikolla tai sisältötyypillä avataksesi tallennetun skannauksen myöhemmin.",
+      "tip": "Valitse lähtö- ja kohdekieli, kuvaa jokainen sivu selkeästi ja tarkista järjestys ennen lähettämistä. Ilmaisella tilillä voi käyttää yhtä kuvaa skannausta kohden, maksullisella tilauksella enintään kymmentä. Lue järjestetty tulos, tarkista lähde napauttamalla tekstiä ja palaa alkuperäiseen sivuun tarkistaessasi päivämäärää, summaa tai taulukon tietoa. Hae historiasta otsikolla tai sisältötyypillä avataksesi tallennetun skannauksen myöhemmin.",
       "limit": "Ohje koskee kameralla kuvattuja tai kuvakirjastosta valittuja sivuja. Se ei kuvaa PDF- tai Word-tiedostojen tuontia, muokkausta tai vientiä. Tunnistus ja tulkinta voivat ohittaa epäselvän tekstin tai monimutkaisen asettelun, joten vertaa tärkeät tiedot alkuperäisiin sivuihin."
     }
   },
@@ -211,7 +211,7 @@
         "title": "Menuscanning fra at læse retter til at vise bestillingen.",
         "summary": "Lav menufotos om til oversatte retter, valgmuligheder og priser. Vælg mad, antal og tilgængeligt tilbehør, og vis bestillingen med menuens originale tekst.",
         "heading": "Læs menuen, vælg mad, og vis personalet.",
-        "body": "Vælg Organiser i Foto, og tilføj menufotos fra kameraet eller biblioteket. Gennemgå oversatte navne på retter, beskrivelser, priser og tilgængelige valg. Vælg retter, antal og valgmuligheder som størrelser eller tilbehør, og tilføj en bemærkning til måltidet efter behov. Bestillingsvisningen viser hver rets originale og oversatte navn samt originale navne på valgmuligheder og antal. Kendte priser lægges sammen for hver valuta uden valutaomregning. En ukendt pris på en ret eller valgmulighed forhindrer en sikker totalsum. Sammenlign uklare detaljer med originalfotoet, og bekræft dem med personalet. Gratis scanninger tager ét foto; PRO tager op til ti pr. billedserie.",
+        "body": "Vælg Organiser i Foto, og tilføj menufotos fra kameraet eller biblioteket. Gennemgå oversatte navne på retter, beskrivelser, priser og tilgængelige valg. Vælg retter, antal og valgmuligheder som størrelser eller tilbehør, og tilføj en bemærkning til måltidet efter behov. Bestillingsvisningen viser hver rets originale og oversatte navn samt originale navne på valgmuligheder og antal. Kendte priser lægges sammen for hver valuta uden valutaomregning. En ukendt pris på en ret eller valgmulighed forhindrer en sikker totalsum. Sammenlign uklare detaljer med originalfotoet, og bekræft dem med personalet. Gratis scanninger tager ét foto; et betalt abonnement tager op til ti pr. billedserie.",
         "steps": [
           "Åbn Foto → Organiser, vælg sprog, og tilføj tydelige fotos af menuen.",
           "Gennemgå retter og priser, vælg antal og tilgængelige valg, og tilføj om nødvendigt en bemærkning.",
@@ -222,9 +222,9 @@
         "title": "Dokumentscanning med læsbare afsnit og tabeller.",
         "summary": "Fotografér et papirdokument, også med flere sider, og læs det som ordnede afsnit, lister og tabeller. Sammenlign med originalbillederne, og genåbn gemte scanninger fra historikken.",
         "heading": "Bevar dokumentets afsnit, tekstafsnit og tabelstruktur.",
-        "body": "Vælg Organiser i Foto, og fotografér dokumentsiderne i rækkefølge, eller tilføj deres fotos fra biblioteket. Send dem samlet for at læse det genkendte indhold som titel, afsnit, tekstafsnit, nummererede lister og tabeller med rækker og kolonner. Skift til hver originalside, eller tryk på teksten for at kontrollere kilden, når du gennemgår datoer, priser og andre detaljer. Søg efter gemte scanninger efter titel eller indholdstype i historikken, og genåbn dem senere. Gratis scanninger tager ét foto; PRO tager op til ti ad gangen. Forløbet scanner fotograferede sider; det er ikke et redigeringsværktøj til PDF eller Word.",
+        "body": "Vælg Organiser i Foto, og fotografér dokumentsiderne i rækkefølge, eller tilføj deres fotos fra biblioteket. Send dem samlet for at læse det genkendte indhold som titel, afsnit, tekstafsnit, nummererede lister og tabeller med rækker og kolonner. Skift til hver originalside, eller tryk på teksten for at kontrollere kilden, når du gennemgår datoer, priser og andre detaljer. Søg efter gemte scanninger efter titel eller indholdstype i historikken, og genåbn dem senere. Gratis scanninger tager ét foto; et betalt abonnement tager op til ti ad gangen. Forløbet scanner fotograferede sider; det er ikke et redigeringsværktøj til PDF eller Word.",
         "steps": [
-          "Åbn Foto → Organiser, vælg sprog, og tilføj sidefotos i rækkefølge: ét gratis eller op til ti med PRO.",
+          "Åbn Foto → Organiser, vælg sprog, og tilføj sidefotos i rækkefølge: ét gratis eller op til ti med et betalt abonnement.",
           "Send siderne samlet, og læs de ordnede afsnit, lister og tabeller.",
           "Sammenlign med originalsiderne, kontrollér kildeteksten, og genåbn den gemte scanning fra historikken efter behov."
         ]
@@ -255,7 +255,7 @@
         "title": "Helper-forklaringer, der viser, hvordan ordene virker.",
         "summary": "Udforsk grammatik, eksempler, betydning ord for ord og mulige svar. Gem dine egne forklaringsinstruktioner, og genbrug dem med ny tekst.",
         "heading": "Vælg, hvad der skal forklares, og hvordan.",
-        "body": "Vælg på tekstoversættelsessiden, om Helper skal forklare kildeteksten eller oversættelsen. Vælg en forudindstilling som grammatik, ord-for-ord-analyse, eksempler, skjult betydning eller svarforslag, eller gem din egen instruktion til den forklaring, du har brug for. Gemte indstillinger kan beskrive dit fagområde, læringsmål eller ønskede detaljeniveau. Gratisversionen understøtter én Helper-profil, og PRO op til fem. Tilpasset viden betyder her genbrugelige instruktioner frem for en vidensbase af uploadede dokumenter.",
+        "body": "Vælg på tekstoversættelsessiden, om Helper skal forklare kildeteksten eller oversættelsen. Vælg en forudindstilling som grammatik, ord-for-ord-analyse, eksempler, skjult betydning eller svarforslag, eller gem din egen instruktion til den forklaring, du har brug for. Gemte indstillinger kan beskrive dit fagområde, læringsmål eller ønskede detaljeniveau. Gratisversionen understøtter én Helper-profil, og et betalt abonnement op til fem. Tilpasset viden betyder her genbrugelige instruktioner frem for en vidensbase af uploadede dokumenter.",
         "steps": [
           "Oversæt noget tekst, og vælg, om Helper skal forklare originalen eller oversættelsen.",
           "Vælg en forklaringsforudindstilling, eller gem din egen instruktion til de ønskede detaljer.",
@@ -266,7 +266,7 @@
         "title": "Læringskort, du kan bruge fra hjemmeskærmen.",
         "summary": "Repetér ord og vendinger, hør udtalen, og markér det, du husker, direkte i widgetten på hjemmeskærmen. Tilføj en widget på låseskærmen som endnu en vej tilbage til øvelse.",
         "heading": "Lyt og repetér uden at åbne appen hver gang.",
-        "body": "Vælg dine lærings- og oversættelsessprog i appen, og følg vejledningen til at tilføje en widget på hjemme- eller låseskærmen. Kort på hjemmeskærmen lader dig afspille udtale, vælge at repetere igen eller markere et kort som husket. Dine svar styrer senere repetition. Et tryk på et kort på låseskærmen åbner det i appen og markerer det til ny repetition. Automatisk indhold er gratis. PRO lader dig vælge indholdstyper, kombinere emner og sværhedsgrader og tilføje egne instruktioner til emne eller sværhedsgrad.",
+        "body": "Vælg dine lærings- og oversættelsessprog i appen, og følg vejledningen til at tilføje en widget på hjemme- eller låseskærmen. Kort på hjemmeskærmen lader dig afspille udtale, vælge at repetere igen eller markere et kort som husket. Dine svar styrer senere repetition. Et tryk på et kort på låseskærmen åbner det i appen og markerer det til ny repetition. Automatisk indhold er gratis. Et betalt abonnement lader dig vælge indholdstyper, kombinere emner og sværhedsgrader og tilføje egne instruktioner til emne eller sværhedsgrad.",
         "steps": [
           "Vælg læringssprog, og følg appens vejledning til at tilføje en widget på hjemme- eller låseskærmen.",
           "Læs et kort, og brug dets udtaleknap på hjemmeskærmen.",
@@ -292,7 +292,7 @@
       ],
       "study": [
         "Begynd med et ord eller en sætning, du faktisk er stødt på. Vælg det som kilde for Helper, og se på eksempler, ord-for-ord-analyse eller den mest relevante grammatiske forklaring.",
-        "Indstil dit læringssprog, og tilføj læringswidgetten på hjemmeskærmen. Lyt til kortene, og markér repetér igen eller husket. PRO kan tilpasse indholdstyper, emner og sværhedsgrad.",
+        "Indstil dit læringssprog, og tilføj læringswidgetten på hjemmeskærmen. Lyt til kortene, og markér repetér igen eller husket. Et betalt abonnement kan tilpasse indholdstyper, emner og sværhedsgrad.",
         "Vend tilbage til Chat med en vending, du selv vil bruge. Bed om et eksempel fra en velkendt situation, skriv din egen version, og spørg, hvad du kan ændre."
       ],
       "messages": [
@@ -309,7 +309,7 @@
     "documentArticle": {
       "title": "Scan dokumentsider til læsbare afsnit og tabeller",
       "intro": "En trykt meddelelse, rejsebrochure eller et dokument med flere sider kræver ofte mere end tekst oven på et billede. Tilføj sidefotos i rækkefølge i Foto → Organiser, og send dem samlet. Resultatet ordner den genkendte tekst i afsnit, tekstafsnit, lister og tabeller, så du kan finde de oplysninger, du skal bruge.",
-      "tip": "Vælg kilde- og målsprog, fotografér hver side tydeligt, og kontrollér rækkefølgen, før du sender. Gratisversionen tager ét foto pr. scanning; PRO op til ti. Læs det ordnede resultat, tryk på tekst for at kontrollere kilden, og skift til originalsiden ved gennemgang af en dato, et beløb eller en tabelpost. Søg i historikken efter titel eller indholdstype for at genåbne den gemte scanning senere.",
+      "tip": "Vælg kilde- og målsprog, fotografér hver side tydeligt, og kontrollér rækkefølgen, før du sender. Gratisversionen tager ét foto pr. scanning; et betalt abonnement op til ti. Læs det ordnede resultat, tryk på tekst for at kontrollere kilden, og skift til originalsiden ved gennemgang af en dato, et beløb eller en tabelpost. Søg i historikken efter titel eller indholdstype for at genåbne den gemte scanning senere.",
       "limit": "Denne vejledning gælder fotograferede sider fra kameraet eller fotobiblioteket. Den beskriver ikke import, redigering eller eksport af PDF- eller Word-filer. Genkendelse og fortolkning kan overse uklar tekst eller komplekse layouts, så sammenlign vigtige detaljer med originalsiderne."
     }
   },
@@ -368,7 +368,7 @@
         "title": "Menuscan: van gerechten lezen tot je bestelling tonen.",
         "summary": "Zet menufoto’s om in vertaalde gerechten, opties en prijzen. Kies eten, aantallen en beschikbare extra’s en toon de bestelling met de oorspronkelijke menutekst.",
         "heading": "Lees het menu, kies je eten en laat het zien.",
-        "body": "Kies Ordenen in Foto en voeg menufoto’s toe via de camera of je bibliotheek. Bekijk de vertaalde gerechtnamen, beschrijvingen, prijzen en beschikbare keuzes. Kies gerechten, aantallen en opties zoals maten of extra’s en voeg zo nodig een opmerking toe. De bestelweergave toont de oorspronkelijke en vertaalde naam van elk gerecht, met oorspronkelijke optienamen en aantallen. Bekende prijzen worden per valuta opgeteld, zonder omrekening. Een onbekende gerecht- of optieprijs verhindert een zeker totaal. Vergelijk onduidelijke details met de oorspronkelijke foto en bevestig ze met het personeel. Gratis scans bevatten één foto; met PRO maximaal tien per reeks.",
+        "body": "Kies Ordenen in Foto en voeg menufoto’s toe via de camera of je bibliotheek. Bekijk de vertaalde gerechtnamen, beschrijvingen, prijzen en beschikbare keuzes. Kies gerechten, aantallen en opties zoals maten of extra’s en voeg zo nodig een opmerking toe. De bestelweergave toont de oorspronkelijke en vertaalde naam van elk gerecht, met oorspronkelijke optienamen en aantallen. Bekende prijzen worden per valuta opgeteld, zonder omrekening. Een onbekende gerecht- of optieprijs verhindert een zeker totaal. Vergelijk onduidelijke details met de oorspronkelijke foto en bevestig ze met het personeel. Gratis scans bevatten één foto; met een betaald abonnement maximaal tien per reeks.",
         "steps": [
           "Open Foto → Ordenen, selecteer je talen en voeg duidelijke foto’s van het menu toe.",
           "Bekijk gerechten en prijzen, kies aantallen en beschikbare opties en voeg zo nodig een opmerking toe.",
@@ -379,9 +379,9 @@
         "title": "Documenten scannen met leesbare alinea’s en tabellen.",
         "summary": "Fotografeer een papieren document, ook met meerdere pagina’s, en lees het als geordende onderdelen, lijsten en tabellen. Vergelijk met de oorspronkelijke beelden en heropen bewaarde scans vanuit de geschiedenis.",
         "heading": "Behoud onderdelen, alinea’s en de tabelstructuur.",
-        "body": "Kies Ordenen in Foto en fotografeer documentpagina’s op volgorde of voeg hun foto’s toe uit je bibliotheek. Verstuur ze samen om de herkende inhoud te lezen als titel, onderdelen, alinea’s, genummerde lijsten en tabellen met rijen en kolommen. Ga terug naar elke oorspronkelijke pagina of tik op tekst om de bron te controleren bij datums, prijzen en andere details. Zoek bewaarde scans op titel of inhoudstype in de geschiedenis en open ze later opnieuw. Gratis scans bevatten één foto; PRO maximaal tien per reeks. Deze werkwijze scant gefotografeerde pagina’s en is geen PDF- of Word-editor.",
+        "body": "Kies Ordenen in Foto en fotografeer documentpagina’s op volgorde of voeg hun foto’s toe uit je bibliotheek. Verstuur ze samen om de herkende inhoud te lezen als titel, onderdelen, alinea’s, genummerde lijsten en tabellen met rijen en kolommen. Ga terug naar elke oorspronkelijke pagina of tik op tekst om de bron te controleren bij datums, prijzen en andere details. Zoek bewaarde scans op titel of inhoudstype in de geschiedenis en open ze later opnieuw. Gratis scans bevatten één foto; een betaald abonnement maximaal tien per reeks. Deze werkwijze scant gefotografeerde pagina’s en is geen PDF- of Word-editor.",
         "steps": [
-          "Open Foto → Ordenen, selecteer je talen en voeg paginafoto’s op volgorde toe: één gratis of maximaal tien met PRO.",
+          "Open Foto → Ordenen, selecteer je talen en voeg paginafoto’s op volgorde toe: één gratis of maximaal tien met een betaald abonnement.",
           "Verstuur de pagina’s samen en lees de geordende onderdelen, lijsten en tabellen.",
           "Vergelijk met de oorspronkelijke pagina’s, controleer brontekst en heropen de bewaarde scan zo nodig vanuit de geschiedenis."
         ]
@@ -412,7 +412,7 @@
         "title": "Uitleg van Helper laat zien hoe woorden werken.",
         "summary": "Verken grammatica, voorbeelden, woordbetekenissen en mogelijke antwoorden. Bewaar je eigen uitleginstructies en gebruik ze opnieuw bij nieuwe tekst.",
         "heading": "Kies wat er wordt uitgelegd en hoe.",
-        "body": "Kies op de tekstvertaalpagina of Helper de brontekst of vertaling uitlegt. Selecteer een voorinstelling zoals grammatica, woord-voor-woordanalyse, voorbeelden, verborgen betekenis of antwoordvoorstellen, of bewaar je eigen instructie voor de gewenste uitleg. Je instellingen kunnen je vakgebied, leerdoel of gewenste detailniveau beschrijven. De gratis versie ondersteunt één Helper-profiel, PRO maximaal vijf. Aangepaste kennis betekent hier herbruikbare instructies, geen kennisbank met geüploade documenten.",
+        "body": "Kies op de tekstvertaalpagina of Helper de brontekst of vertaling uitlegt. Selecteer een voorinstelling zoals grammatica, woord-voor-woordanalyse, voorbeelden, verborgen betekenis of antwoordvoorstellen, of bewaar je eigen instructie voor de gewenste uitleg. Je instellingen kunnen je vakgebied, leerdoel of gewenste detailniveau beschrijven. De gratis versie ondersteunt één Helper-profiel, een betaald abonnement maximaal vijf. Aangepaste kennis betekent hier herbruikbare instructies, geen kennisbank met geüploade documenten.",
         "steps": [
           "Vertaal tekst en kies of Helper het origineel of de vertaling moet uitleggen.",
           "Kies een uitlegvoorinstelling of bewaar je eigen instructie voor de gewenste details.",
@@ -423,7 +423,7 @@
         "title": "Leerkaarten die je vanaf het beginscherm gebruikt.",
         "summary": "Herhaal woorden en uitdrukkingen, hoor de uitspraak en markeer wat je onthoudt direct in de beginschermwidget. Voeg een toegangsschermwidget toe voor een extra weg terug naar oefenen.",
         "heading": "Luister en herhaal zonder telkens de app te openen.",
-        "body": "Kies je leer- en vertaaltalen in de app en volg de gids om een widget op het begin- of toegangsscherm toe te voegen. Met beginschermkaarten speel je de uitspraak af, kies je opnieuw herhalen of markeer je een kaart als onthouden. Je antwoorden sturen latere herhalingen. Tikken op een toegangsschermkaart opent die in de app en markeert die voor nog een herhaling. Automatische inhoud is gratis. Met PRO kies je inhoudstypen, combineer je onderwerpen en moeilijkheidsniveaus en voeg je eigen instructies voor onderwerp of moeilijkheid toe.",
+        "body": "Kies je leer- en vertaaltalen in de app en volg de gids om een widget op het begin- of toegangsscherm toe te voegen. Met beginschermkaarten speel je de uitspraak af, kies je opnieuw herhalen of markeer je een kaart als onthouden. Je antwoorden sturen latere herhalingen. Tikken op een toegangsschermkaart opent die in de app en markeert die voor nog een herhaling. Automatische inhoud is gratis. Met een betaald abonnement kies je inhoudstypen, combineer je onderwerpen en moeilijkheidsniveaus en voeg je eigen instructies voor onderwerp of moeilijkheid toe.",
         "steps": [
           "Kies je leertalen en volg de appgids om een widget op het begin- of toegangsscherm toe te voegen.",
           "Lees een kaart en gebruik de uitspraakknop op het beginscherm.",
@@ -449,7 +449,7 @@
       ],
       "study": [
         "Begin met een woord of zin die je werkelijk bent tegengekomen. Kies die als bron voor Helper en bekijk voorbeelden, woord-voor-woordanalyse of de relevantste grammaticale uitleg.",
-        "Stel je leertaal in en voeg de leerwidget toe aan je beginscherm. Luister naar kaarten en markeer opnieuw herhalen of onthouden. Met PRO pas je inhoudstypen, onderwerpen en moeilijkheid aan.",
+        "Stel je leertaal in en voeg de leerwidget toe aan je beginscherm. Luister naar kaarten en markeer opnieuw herhalen of onthouden. Met een betaald abonnement pas je inhoudstypen, onderwerpen en moeilijkheid aan.",
         "Ga terug naar Chat met een uitdrukking die je zelf wilt gebruiken. Vraag om een voorbeeld in een bekende situatie, schrijf je eigen versie en vraag wat je kunt veranderen."
       ],
       "messages": [
@@ -466,7 +466,7 @@
     "documentArticle": {
       "title": "Scan documentpagina’s tot leesbare onderdelen en tabellen",
       "intro": "Een papieren mededeling, reisbrochure of document met meerdere pagina’s vraagt vaak om meer dan tekst over een foto. Voeg paginafoto’s op volgorde toe in Foto → Ordenen en verstuur ze samen. Het resultaat ordent de herkende tekst in onderdelen, alinea’s, lijsten en tabellen, zodat je de nodige informatie kunt vinden.",
-      "tip": "Kies de bron- en doeltaal, fotografeer elke pagina duidelijk en controleer de volgorde voor het versturen. Gratis scans bevatten één foto, PRO maximaal tien. Lees het geordende resultaat, tik op tekst om de bron te controleren en ga terug naar de oorspronkelijke pagina bij een datum, bedrag of tabelwaarde. Zoek in de geschiedenis op titel of inhoudstype om de bewaarde scan later opnieuw te openen.",
+      "tip": "Kies de bron- en doeltaal, fotografeer elke pagina duidelijk en controleer de volgorde voor het versturen. Gratis scans bevatten één foto, een betaald abonnement maximaal tien. Lees het geordende resultaat, tik op tekst om de bron te controleren en ga terug naar de oorspronkelijke pagina bij een datum, bedrag of tabelwaarde. Zoek in de geschiedenis op titel of inhoudstype om de bewaarde scan later opnieuw te openen.",
       "limit": "Deze gids gaat over gefotografeerde pagina’s uit de camera of fotobibliotheek. Hij beschrijft geen import, bewerking of export van PDF- of Word-bestanden. Herkenning en interpretatie kunnen onduidelijke tekst of complexe indelingen missen. Vergelijk belangrijke details daarom met de oorspronkelijke pagina’s."
     }
   },
@@ -525,7 +525,7 @@
         "title": "Menyskanning fra å lese retter til å vise bestillingen.",
         "summary": "Gjør menybilder om til oversatte retter, valg og priser. Velg mat, antall og tilgjengelig tilbehør, og vis bestillingen med menyens originaltekst.",
         "heading": "Les menyen, velg mat og vis personalet.",
-        "body": "Velg Organiser i Bilde, og legg til menybilder fra kameraet eller biblioteket. Se gjennom oversatte rettsnavn, beskrivelser, priser og tilgjengelige valg. Velg retter, antall og alternativer som størrelser eller tilbehør, og legg til en merknad ved behov. Bestillingsvisningen viser hver retts originale og oversatte navn, med originale alternativnavn og antall. Kjente priser summeres separat for hver valuta uten valutaomregning. En ukjent retts- eller alternativpris hindrer en sikker totalsum. Sammenlign uklare detaljer med originalbildet, og bekreft dem med personalet. Gratis skanninger tar ett bilde; PRO tar opptil ti per skanning.",
+        "body": "Velg Organiser i Bilde, og legg til menybilder fra kameraet eller biblioteket. Se gjennom oversatte rettsnavn, beskrivelser, priser og tilgjengelige valg. Velg retter, antall og alternativer som størrelser eller tilbehør, og legg til en merknad ved behov. Bestillingsvisningen viser hver retts originale og oversatte navn, med originale alternativnavn og antall. Kjente priser summeres separat for hver valuta uten valutaomregning. En ukjent retts- eller alternativpris hindrer en sikker totalsum. Sammenlign uklare detaljer med originalbildet, og bekreft dem med personalet. Gratis skanninger tar ett bilde; et betalt abonnement tar opptil ti per skanning.",
         "steps": [
           "Åpne Bilde → Organiser, velg språk og legg til tydelige bilder av menyen.",
           "Se gjennom retter og priser, velg antall og tilgjengelige alternativer, og legg til en merknad ved behov.",
@@ -536,9 +536,9 @@
         "title": "Dokumentskanning med lesbare avsnitt og tabeller.",
         "summary": "Fotografer et papirdokument, også med flere sider, og les det som ordnede deler, lister og tabeller. Sammenlign med originalbildene, og åpne lagrede skanninger fra historikken igjen.",
         "heading": "Bevar dokumentets deler, avsnitt og tabellstruktur.",
-        "body": "Velg Organiser i Bilde, og fotografer dokumentsidene i rekkefølge eller legg til bildene deres fra biblioteket. Send dem samlet for å lese gjenkjent innhold som tittel, deler, avsnitt, nummererte lister og tabeller med rader og kolonner. Bytt til hver originalside eller trykk på tekst for å kontrollere kilden når du gjennomgår datoer, priser og andre detaljer. Søk etter lagrede skanninger etter tittel eller innholdstype i historikken, og åpne dem senere. Gratis skanninger tar ett bilde; PRO opptil ti per skanning. Denne arbeidsflyten skanner fotograferte sider og er ikke et redigeringsverktøy for PDF eller Word.",
+        "body": "Velg Organiser i Bilde, og fotografer dokumentsidene i rekkefølge eller legg til bildene deres fra biblioteket. Send dem samlet for å lese gjenkjent innhold som tittel, deler, avsnitt, nummererte lister og tabeller med rader og kolonner. Bytt til hver originalside eller trykk på tekst for å kontrollere kilden når du gjennomgår datoer, priser og andre detaljer. Søk etter lagrede skanninger etter tittel eller innholdstype i historikken, og åpne dem senere. Gratis skanninger tar ett bilde; et betalt abonnement opptil ti per skanning. Denne arbeidsflyten skanner fotograferte sider og er ikke et redigeringsverktøy for PDF eller Word.",
         "steps": [
-          "Åpne Bilde → Organiser, velg språk og legg til sidebilder i rekkefølge: ett gratis eller opptil ti med PRO.",
+          "Åpne Bilde → Organiser, velg språk og legg til sidebilder i rekkefølge: ett gratis eller opptil ti med et betalt abonnement.",
           "Send sidene samlet, og les de ordnede delene, listene og tabellene.",
           "Sammenlign med originalsidene, kontroller kildeteksten og åpne den lagrede skanningen fra historikken ved behov."
         ]
@@ -569,7 +569,7 @@
         "title": "Helper-forklaringer som viser hvordan ordene fungerer.",
         "summary": "Utforsk grammatikk, eksempler, betydning ord for ord og mulige svar. Lagre egne forklaringsinstruksjoner og bruk dem igjen med ny tekst.",
         "heading": "Velg hva som skal forklares, og hvordan.",
-        "body": "Velg på tekstoversettelsessiden om Helper skal forklare kildeteksten eller oversettelsen. Velg en forhåndsinnstilling som grammatikk, ord-for-ord-analyse, eksempler, skjult betydning eller svarforslag, eller lagre din egen instruksjon for forklaringen du trenger. Lagrede innstillinger kan beskrive fagområdet ditt, læringsmålet eller ønsket detaljnivå. Gratisversjonen støtter én Helper-profil og PRO opptil fem. Tilpasset kunnskap betyr her gjenbrukbare instruksjoner, ikke en kunnskapsbase med opplastede dokumenter.",
+        "body": "Velg på tekstoversettelsessiden om Helper skal forklare kildeteksten eller oversettelsen. Velg en forhåndsinnstilling som grammatikk, ord-for-ord-analyse, eksempler, skjult betydning eller svarforslag, eller lagre din egen instruksjon for forklaringen du trenger. Lagrede innstillinger kan beskrive fagområdet ditt, læringsmålet eller ønsket detaljnivå. Gratisversjonen støtter én Helper-profil og et betalt abonnement opptil fem. Tilpasset kunnskap betyr her gjenbrukbare instruksjoner, ikke en kunnskapsbase med opplastede dokumenter.",
         "steps": [
           "Oversett tekst og velg om Helper skal forklare originalen eller oversettelsen.",
           "Velg en forhåndsinnstilt forklaring eller lagre din egen instruksjon for detaljene du trenger.",
@@ -580,7 +580,7 @@
         "title": "Læringskort du kan bruke fra Hjem-skjermen.",
         "summary": "Repeter ord og uttrykk, hør uttalen og marker det du husker, direkte i widgeten på Hjem-skjermen. Legg til en widget på låst skjerm som enda en vei tilbake til øving.",
         "heading": "Lytt og repeter uten å åpne appen hver gang.",
-        "body": "Velg lærings- og oversettelsesspråk i appen, og følg veiledningen for å legge til en widget på Hjem-skjermen eller låst skjerm. Kort på Hjem-skjermen lar deg spille uttalen, velge repeter igjen eller markere kortet som husket. Svarene dine styrer senere repetisjon. Et trykk på et kort på låst skjerm åpner det i appen og markerer det for en ny repetisjon. Automatisk innhold er gratis. PRO lar deg velge innholdstyper, kombinere temaer og vanskelighetsgrader og legge til egne instruksjoner for tema eller nivå.",
+        "body": "Velg lærings- og oversettelsesspråk i appen, og følg veiledningen for å legge til en widget på Hjem-skjermen eller låst skjerm. Kort på Hjem-skjermen lar deg spille uttalen, velge repeter igjen eller markere kortet som husket. Svarene dine styrer senere repetisjon. Et trykk på et kort på låst skjerm åpner det i appen og markerer det for en ny repetisjon. Automatisk innhold er gratis. Et betalt abonnement lar deg velge innholdstyper, kombinere temaer og vanskelighetsgrader og legge til egne instruksjoner for tema eller nivå.",
         "steps": [
           "Velg læringsspråk, og følg appens veiledning for å legge til en widget på Hjem-skjermen eller låst skjerm.",
           "Les et kort og bruk uttaleknappen på Hjem-skjermen.",
@@ -606,7 +606,7 @@
       ],
       "study": [
         "Begynn med et ord eller en setning du faktisk har møtt. Velg det som kilde for Helper, og se på eksempler, ord-for-ord-analyse eller den mest relevante grammatikkforklaringen.",
-        "Velg læringsspråk og legg til læringswidgeten på Hjem-skjermen. Lytt til kort og marker repeter igjen eller husket. PRO kan tilpasse innholdstyper, temaer og vanskelighetsgrad.",
+        "Velg læringsspråk og legg til læringswidgeten på Hjem-skjermen. Lytt til kort og marker repeter igjen eller husket. Et betalt abonnement kan tilpasse innholdstyper, temaer og vanskelighetsgrad.",
         "Gå tilbake til Chat med et uttrykk du vil bruke selv. Be om et eksempel i en kjent situasjon, skriv din egen versjon og spør hva du kan endre."
       ],
       "messages": [
@@ -623,7 +623,7 @@
     "documentArticle": {
       "title": "Skann dokumentsider til lesbare deler og tabeller",
       "intro": "Et trykt oppslag, en reisebrosjyre eller et dokument med flere sider trenger ofte mer enn tekst oppå et bilde. Legg til sidebilder i rekkefølge i Bilde → Organiser og send dem samlet. Resultatet ordner gjenkjent tekst i deler, avsnitt, lister og tabeller, så du kan finne informasjonen du trenger.",
-      "tip": "Velg kilde- og målspråk, fotografer hver side tydelig og kontroller rekkefølgen før innsending. Gratisversjonen tar ett bilde per skanning; PRO opptil ti. Les det ordnede resultatet, trykk på tekst for å kontrollere kilden, og bytt til originalsiden ved gjennomgang av en dato, et beløp eller en tabellverdi. Søk i historikken etter tittel eller innholdstype for å åpne den lagrede skanningen senere.",
+      "tip": "Velg kilde- og målspråk, fotografer hver side tydelig og kontroller rekkefølgen før innsending. Gratisversjonen tar ett bilde per skanning; et betalt abonnement opptil ti. Les det ordnede resultatet, trykk på tekst for å kontrollere kilden, og bytt til originalsiden ved gjennomgang av en dato, et beløp eller en tabellverdi. Søk i historikken etter tittel eller innholdstype for å åpne den lagrede skanningen senere.",
       "limit": "Denne veiledningen gjelder fotograferte sider fra kameraet eller bildebiblioteket. Den beskriver ikke import, redigering eller eksport av PDF- eller Word-filer. Gjenkjenning og tolkning kan overse uklar tekst eller kompliserte oppsett, så sammenlign viktige detaljer med originalsidene."
     }
   },
@@ -682,7 +682,7 @@
         "title": "Menyskanning från att läsa rätter till att visa beställningen.",
         "summary": "Gör menyfoton till översatta rätter, alternativ och priser. Välj mat, antal och tillgängliga tillval och visa beställningen med menyns originaltext.",
         "heading": "Läs menyn, välj maten och visa personalen.",
-        "body": "Välj Organisera i Foto och lägg till menyfoton från kameran eller biblioteket. Granska översatta rättnamn, beskrivningar, priser och tillgängliga val. Välj rätter, antal och alternativ som storlekar eller tillval och lägg till en kommentar om måltiden vid behov. Beställningsvyn visar varje rätts ursprungliga och översatta namn, med ursprungliga alternativnamn och antal. Kända priser summeras separat per valuta utan valutaomräkning. Ett okänt rätt- eller alternativpris förhindrar en säker totalsumma. Jämför otydliga detaljer med originalfotot och bekräfta dem med personalen. Gratis skanningar tar ett foto; PRO tar upp till tio åt gången.",
+        "body": "Välj Organisera i Foto och lägg till menyfoton från kameran eller biblioteket. Granska översatta rättnamn, beskrivningar, priser och tillgängliga val. Välj rätter, antal och alternativ som storlekar eller tillval och lägg till en kommentar om måltiden vid behov. Beställningsvyn visar varje rätts ursprungliga och översatta namn, med ursprungliga alternativnamn och antal. Kända priser summeras separat per valuta utan valutaomräkning. Ett okänt rätt- eller alternativpris förhindrar en säker totalsumma. Jämför otydliga detaljer med originalfotot och bekräfta dem med personalen. Gratis skanningar tar ett foto; ett betalabonnemang tar upp till tio åt gången.",
         "steps": [
           "Öppna Foto → Organisera, välj språk och lägg till tydliga foton av menyn.",
           "Granska rätter och priser, välj antal och tillgängliga alternativ och lägg till en kommentar vid behov.",
@@ -693,9 +693,9 @@
         "title": "Dokumentskanning med läsbara stycken och tabeller.",
         "summary": "Fotografera ett pappersdokument, även med flera sidor, och läs det som ordnade avsnitt, listor och tabeller. Jämför med originalbilderna och öppna sparade skanningar igen från historiken.",
         "heading": "Behåll dokumentets avsnitt, stycken och tabellstruktur.",
-        "body": "Välj Organisera i Foto och fotografera dokumentsidorna i ordning eller lägg till foton av dem från biblioteket. Skicka dem tillsammans för att läsa det identifierade innehållet som titel, avsnitt, stycken, numrerade listor och tabeller med rader och kolumner. Växla till varje originalsida eller tryck på text för att kontrollera källan när du granskar datum, priser och andra detaljer. Sök efter sparade skanningar efter titel eller innehållstyp i historiken och öppna dem senare. Gratis skanningar tar ett foto; PRO upp till tio åt gången. Det här arbetsflödet skannar fotograferade sidor och är ingen PDF- eller Word-redigerare.",
+        "body": "Välj Organisera i Foto och fotografera dokumentsidorna i ordning eller lägg till foton av dem från biblioteket. Skicka dem tillsammans för att läsa det identifierade innehållet som titel, avsnitt, stycken, numrerade listor och tabeller med rader och kolumner. Växla till varje originalsida eller tryck på text för att kontrollera källan när du granskar datum, priser och andra detaljer. Sök efter sparade skanningar efter titel eller innehållstyp i historiken och öppna dem senare. Gratis skanningar tar ett foto; ett betalabonnemang upp till tio åt gången. Det här arbetsflödet skannar fotograferade sidor och är ingen PDF- eller Word-redigerare.",
         "steps": [
-          "Öppna Foto → Organisera, välj språk och lägg till sidfoton i ordning: ett gratis eller upp till tio med PRO.",
+          "Öppna Foto → Organisera, välj språk och lägg till sidfoton i ordning: ett gratis eller upp till tio med ett betalabonnemang.",
           "Skicka sidorna tillsammans och läs ordnade avsnitt, listor och tabeller.",
           "Jämför med originalsidorna, kontrollera källtexten och öppna den sparade skanningen från historiken vid behov."
         ]
@@ -726,7 +726,7 @@
         "title": "Helper-förklaringar som visar hur orden fungerar.",
         "summary": "Utforska grammatik, exempel, betydelse ord för ord och möjliga svar. Spara egna förklaringsinstruktioner och återanvänd dem med ny text.",
         "heading": "Välj vad som ska förklaras och hur.",
-        "body": "Välj på textöversättningssidan om Helper ska förklara källtexten eller översättningen. Välj en förinställning som grammatik, ord-för-ord-analys, exempel, dold betydelse eller svarsförslag, eller spara en egen instruktion för förklaringen du behöver. Dina sparade inställningar kan beskriva ditt fackområde, lärandemål eller önskade detaljnivå. Gratisversionen stöder en Helper-profil och PRO upp till fem. Anpassad kunskap betyder här återanvändbara instruktioner, inte en kunskapsbas med uppladdade dokument.",
+        "body": "Välj på textöversättningssidan om Helper ska förklara källtexten eller översättningen. Välj en förinställning som grammatik, ord-för-ord-analys, exempel, dold betydelse eller svarsförslag, eller spara en egen instruktion för förklaringen du behöver. Dina sparade inställningar kan beskriva ditt fackområde, lärandemål eller önskade detaljnivå. Gratisversionen stöder en Helper-profil och ett betalabonnemang upp till fem. Anpassad kunskap betyder här återanvändbara instruktioner, inte en kunskapsbas med uppladdade dokument.",
         "steps": [
           "Översätt en text och välj om Helper ska förklara originalet eller översättningen.",
           "Välj en förinställd förklaring eller spara en egen instruktion för de detaljer du behöver.",
@@ -737,7 +737,7 @@
         "title": "Inlärningskort du kan använda från hemskärmen.",
         "summary": "Repetera ord och fraser, hör uttalet och markera det du minns direkt i hemskärmswidgeten. Lägg till en låsskärmswidget som ännu en väg tillbaka till övning.",
         "heading": "Lyssna och repetera utan att öppna appen varje gång.",
-        "body": "Välj inlärnings- och översättningsspråk i appen och följ guiden för att lägga till en widget på hem- eller låsskärmen. Kort på hemskärmen låter dig spela upp uttal, välja repetera igen eller markera ett kort som ihågkommet. Dina svar styr senare repetition. Ett tryck på ett låsskärmskort öppnar det i appen och markerar det för ny repetition. Automatiskt innehåll är gratis. PRO låter dig välja innehållstyper, kombinera ämnen och svårighetsgrader och lägga till egna instruktioner för ämne eller svårighet.",
+        "body": "Välj inlärnings- och översättningsspråk i appen och följ guiden för att lägga till en widget på hem- eller låsskärmen. Kort på hemskärmen låter dig spela upp uttal, välja repetera igen eller markera ett kort som ihågkommet. Dina svar styr senare repetition. Ett tryck på ett låsskärmskort öppnar det i appen och markerar det för ny repetition. Automatiskt innehåll är gratis. Ett betalabonnemang låter dig välja innehållstyper, kombinera ämnen och svårighetsgrader och lägga till egna instruktioner för ämne eller svårighet.",
         "steps": [
           "Välj inlärningsspråk och följ appens guide för att lägga till en widget på hem- eller låsskärmen.",
           "Läs ett kort och använd uttalsknappen på hemskärmen.",
@@ -763,7 +763,7 @@
       ],
       "study": [
         "Börja med ett ord eller en mening du faktiskt har stött på. Välj det som källa för Helper och titta på exempel, ord-för-ord-analys eller den mest relevanta grammatikförklaringen.",
-        "Ställ in inlärningsspråk och lägg till inlärningswidgeten på hemskärmen. Lyssna på kort och markera repetera igen eller ihågkommet. PRO kan anpassa innehållstyper, ämnen och svårighetsgrad.",
+        "Ställ in inlärningsspråk och lägg till inlärningswidgeten på hemskärmen. Lyssna på kort och markera repetera igen eller ihågkommet. Ett betalabonnemang kan anpassa innehållstyper, ämnen och svårighetsgrad.",
         "Återvänd till Chat med en fras du vill använda själv. Be om ett exempel i en bekant situation, skriv din egen version och fråga vad du kan ändra."
       ],
       "messages": [
@@ -780,7 +780,7 @@
     "documentArticle": {
       "title": "Skanna dokumentsidor till läsbara avsnitt och tabeller",
       "intro": "Ett tryckt meddelande, en resebroschyr eller ett dokument med flera sidor behöver ofta mer än text ovanpå en bild. Lägg till sidfoton i ordning i Foto → Organisera och skicka dem tillsammans. Resultatet ordnar identifierad text i avsnitt, stycken, listor och tabeller så att du kan hitta informationen du behöver.",
-      "tip": "Välj käll- och målspråk, fotografera varje sida tydligt och kontrollera ordningen före inskickning. Gratisversionen tar ett foto per skanning; PRO upp till tio. Läs det ordnade resultatet, tryck på text för att kontrollera källan och byt till originalsidan när du granskar ett datum, belopp eller tabellvärde. Sök i historiken efter titel eller innehållstyp för att öppna den sparade skanningen senare.",
+      "tip": "Välj käll- och målspråk, fotografera varje sida tydligt och kontrollera ordningen före inskickning. Gratisversionen tar ett foto per skanning; ett betalabonnemang upp till tio. Läs det ordnade resultatet, tryck på text för att kontrollera källan och byt till originalsidan när du granskar ett datum, belopp eller tabellvärde. Sök i historiken efter titel eller innehållstyp för att öppna den sparade skanningen senare.",
       "limit": "Den här guiden gäller fotograferade sidor från kameran eller bildbiblioteket. Den beskriver inte import, redigering eller export av PDF- eller Word-filer. Identifiering och tolkning kan missa otydlig text eller komplexa layouter, så jämför viktiga detaljer med originalsidorna."
     }
   }

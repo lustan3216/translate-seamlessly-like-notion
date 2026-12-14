@@ -54,7 +54,7 @@
         "title": "メニューを読むところから、注文を見せるところまで。",
         "summary": "メニューの写真から、料理・選択肢・価格を翻訳して整理。料理、数量、選べる追加項目を決め、メニューの原文を残した注文内容を見せられます。",
         "heading": "メニューを読み、料理を選び、店員に見せる。",
-        "body": "写真タブで「整理」を選び、カメラやライブラリからメニューの写真を追加します。翻訳された料理名、説明、価格、選択肢を確認し、料理や数量、サイズ・追加項目などを選びます。必要に応じて注文の備考も追加できます。注文画面では各料理の原文名と翻訳名に加え、選択肢の原文名と数量を表示します。判明している価格は通貨ごとに合計し、通貨換算は行いません。料理や選択肢に不明な価格がある場合、確定した合計は出せません。不明な点は元の写真と比較し、店員に確認してください。無料では1枚、PROでは1回に最大10枚を読み取れます。",
+        "body": "写真タブで「整理」を選び、カメラやライブラリからメニューの写真を追加します。翻訳された料理名、説明、価格、選択肢を確認し、料理や数量、サイズ・追加項目などを選びます。必要に応じて注文の備考も追加できます。注文画面では各料理の原文名と翻訳名に加え、選択肢の原文名と数量を表示します。判明している価格は通貨ごとに合計し、通貨換算は行いません。料理や選択肢に不明な価格がある場合、確定した合計は出せません。不明な点は元の写真と比較し、店員に確認してください。無料では1枚、有料プランでは1回に最大10枚を読み取れます。",
         "steps": [
           "写真 → 整理を開き、言語を選んで鮮明なメニュー写真を追加します。",
           "料理や価格を確認し、数量と選択肢を決め、必要なら備考を加えます。",
@@ -65,9 +65,9 @@
         "title": "段落や表を読みやすく整える書類スキャン。",
         "summary": "複数ページを含む紙の書類を撮影し、見出し・リスト・表として読み進められます。元の画像と比較し、保存済みのスキャンを履歴から開き直せます。",
         "heading": "見出し、段落、表の構造を保って読む。",
-        "body": "写真タブで「整理」を選び、書類のページを順番に撮影するか、ライブラリから写真を追加します。まとめて送信すると、認識した内容をタイトル、見出し、段落、番号付きリスト、行と列のある表として読めます。日付や価格などを確認するときは、各ページの元画像に戻るか文字をタップして原文を確かめられます。保存済みのスキャンは履歴でタイトルやコンテンツの種類から検索し、後から開き直せます。無料では1枚、PROでは1回に最大10枚に対応します。撮影したページを読み取る機能で、PDFやWordの編集機能ではありません。",
+        "body": "写真タブで「整理」を選び、書類のページを順番に撮影するか、ライブラリから写真を追加します。まとめて送信すると、認識した内容をタイトル、見出し、段落、番号付きリスト、行と列のある表として読めます。日付や価格などを確認するときは、各ページの元画像に戻るか文字をタップして原文を確かめられます。保存済みのスキャンは履歴でタイトルやコンテンツの種類から検索し、後から開き直せます。無料では1枚、有料プランでは1回に最大10枚に対応します。撮影したページを読み取る機能で、PDFやWordの編集機能ではありません。",
         "steps": [
-          "写真 → 整理を開き、言語を選んでページの写真を順番に追加します。無料では1枚、PROでは最大10枚です。",
+          "写真 → 整理を開き、言語を選んでページの写真を順番に追加します。無料では1枚、有料プランでは最大10枚です。",
           "ページをまとめて送信し、整理された見出し・リスト・表を読みます。",
           "元のページや原文と比較し、必要なときは履歴から保存済みのスキャンを開きます。"
         ]
@@ -98,7 +98,7 @@
         "title": "言葉の仕組みまでわかるHelperの解説。",
         "summary": "文法、例文、一語ずつの意味、返信の候補を確認。自分で作った解説の指示を保存し、新しい文章にも使えます。",
         "heading": "何を、どう解説してほしいかを選ぶ。",
-        "body": "文字翻訳のページで、Helperの解説対象を原文か翻訳文から選びます。文法、一語ずつの分析、例文、隠れた意味、返信の提案などのプリセットを選ぶほか、必要な解説を得るための指示を保存できます。保存する設定には、専門分野、学習目標、詳しさの好みなどを含められます。無料ではHelperの設定を1件、PROでは最大5件使えます。ここでのカスタム知識は繰り返し使える指示を指し、アップロードした書類のナレッジベースではありません。",
+        "body": "文字翻訳のページで、Helperの解説対象を原文か翻訳文から選びます。文法、一語ずつの分析、例文、隠れた意味、返信の提案などのプリセットを選ぶほか、必要な解説を得るための指示を保存できます。保存する設定には、専門分野、学習目標、詳しさの好みなどを含められます。無料ではHelperの設定を1件、有料プランでは最大5件使えます。ここでのカスタム知識は繰り返し使える指示を指し、アップロードした書類のナレッジベースではありません。",
         "steps": [
           "文章を翻訳し、Helperが原文と翻訳文のどちらを解説するか選びます。",
           "解説プリセットを選ぶか、必要な説明の指示を保存します。",
@@ -109,7 +109,7 @@
         "title": "ホーム画面で使える学習カード。",
         "summary": "ホーム画面のウィジェットから直接、単語やフレーズを復習し、発音を聞き、覚えた内容を記録できます。ロック画面にも追加すれば、練習に戻る入口が増えます。",
         "heading": "毎回アプリを開かずに、聞いて復習。",
-        "body": "アプリで学習する言語と翻訳先の言語を選び、案内に沿ってホーム画面やロック画面にウィジェットを追加します。ホーム画面のカードでは発音を再生し、もう一度復習するか、覚えたかを選べます。回答はその後の復習に反映されます。ロック画面のカードをタップするとアプリで開き、再度復習する対象になります。自動で選ばれるコンテンツは無料です。PROではコンテンツの種類を選び、テーマと難易度を組み合わせ、テーマや難易度について独自の指示も追加できます。",
+        "body": "アプリで学習する言語と翻訳先の言語を選び、案内に沿ってホーム画面やロック画面にウィジェットを追加します。ホーム画面のカードでは発音を再生し、もう一度復習するか、覚えたかを選べます。回答はその後の復習に反映されます。ロック画面のカードをタップするとアプリで開き、再度復習する対象になります。自動で選ばれるコンテンツは無料です。有料プランではコンテンツの種類を選び、テーマと難易度を組み合わせ、テーマや難易度について独自の指示も追加できます。",
         "steps": [
           "学習する言語を選び、アプリの案内に沿ってホーム画面やロック画面にウィジェットを追加します。",
           "ホーム画面でカードを読み、発音ボタンを使います。",
@@ -135,7 +135,7 @@
       ],
       "study": [
         "実際に出会った単語や文章から始めます。Helperの解説対象に選び、例文、一語ずつの分析、必要な文法解説を確認します。",
-        "学習する言語を設定し、ホーム画面に学習ウィジェットを追加します。カードの発音を聞き、再度復習するか覚えたかを選べます。PROでは内容の種類・テーマ・難易度も調整できます。",
+        "学習する言語を設定し、ホーム画面に学習ウィジェットを追加します。カードの発音を聞き、再度復習するか覚えたかを選べます。有料プランでは内容の種類・テーマ・難易度も調整できます。",
         "自分で使いたい表現をチャットに持ち込みます。身近な場面の例文を頼み、自分でも書いて、どこを変えるとよいか尋ねます。"
       ],
       "messages": [
@@ -152,7 +152,7 @@
     "documentArticle": {
       "title": "書類のページを、読みやすい見出しと表に整理",
       "intro": "紙のお知らせ、旅行パンフレット、複数ページの書類は、画像上の翻訳だけでは読みづらいことがあります。写真 → 整理でページの写真を順番に追加し、まとめて送信。認識した文字を見出し、段落、リスト、表に整理して、必要な情報を探しやすくします。",
-      "tip": "原文と翻訳先の言語を選び、各ページを鮮明に撮影して送信前に順序を確認します。無料では1回1枚、PROでは最大10枚に対応します。整理された結果を読み、文字をタップして原文を確認。日付、金額、表の項目は元のページに戻って照合します。保存したスキャンは、履歴でタイトルやコンテンツの種類から検索して開き直せます。",
+      "tip": "原文と翻訳先の言語を選び、各ページを鮮明に撮影して送信前に順序を確認します。無料では1回1枚、有料プランでは最大10枚に対応します。整理された結果を読み、文字をタップして原文を確認。日付、金額、表の項目は元のページに戻って照合します。保存したスキャンは、履歴でタイトルやコンテンツの種類から検索して開き直せます。",
       "limit": "このガイドはカメラや写真ライブラリから追加したページの写真が対象です。PDFやWordの読み込み・編集・書き出しについての説明ではありません。不鮮明な文字や複雑なレイアウトでは認識や解釈に誤りが生じることがあるため、重要な内容は元のページと比較してください。"
     }
   },
@@ -211,7 +211,7 @@
         "title": "메뉴 읽기부터 주문 보여주기까지.",
         "summary": "메뉴 사진을 번역된 음식, 옵션, 가격으로 정리하세요. 음식과 수량, 제공되는 추가 옵션을 고른 뒤 메뉴 원문을 유지한 주문 내용을 보여줄 수 있습니다.",
         "heading": "메뉴를 읽고 음식을 골라 직원에게 보여주세요.",
-        "body": "사진에서 ‘정리’를 선택하고 카메라나 보관함에서 메뉴 사진을 추가하세요. 번역된 음식 이름, 설명, 가격과 선택지를 확인할 수 있습니다. 음식과 수량, 크기나 추가 구성 등을 선택하고 필요하면 식사 관련 메모를 남기세요. 주문 화면에는 각 음식의 원문 이름과 번역 이름, 옵션의 원문 이름과 수량이 표시됩니다. 확인된 가격은 통화별로 따로 합산하며 환산하지 않습니다. 음식이나 옵션의 가격이 불명확하면 확정 합계를 낼 수 없습니다. 모호한 내용은 원본 사진과 비교하고 직원에게 확인하세요. 무료는 한 번에 사진 1장, PRO는 최대 10장을 지원합니다.",
+        "body": "사진에서 ‘정리’를 선택하고 카메라나 보관함에서 메뉴 사진을 추가하세요. 번역된 음식 이름, 설명, 가격과 선택지를 확인할 수 있습니다. 음식과 수량, 크기나 추가 구성 등을 선택하고 필요하면 식사 관련 메모를 남기세요. 주문 화면에는 각 음식의 원문 이름과 번역 이름, 옵션의 원문 이름과 수량이 표시됩니다. 확인된 가격은 통화별로 따로 합산하며 환산하지 않습니다. 음식이나 옵션의 가격이 불명확하면 확정 합계를 낼 수 없습니다. 모호한 내용은 원본 사진과 비교하고 직원에게 확인하세요. 무료는 한 번에 사진 1장, 유료 요금제는 최대 10장을 지원합니다.",
         "steps": [
           "사진 → 정리에서 언어를 선택하고 선명한 메뉴 사진을 추가하세요.",
           "음식과 가격을 확인하고 수량과 가능한 옵션을 고른 뒤 필요하면 메모를 추가하세요.",
@@ -222,9 +222,9 @@
         "title": "문단과 표를 읽기 좋게 정리하는 문서 스캔.",
         "summary": "여러 페이지의 종이 문서를 촬영해 구획, 목록, 표로 읽으세요. 원본 이미지와 비교하고 저장한 스캔을 기록에서 다시 열 수 있습니다.",
         "heading": "문서의 구획과 문단, 표 구조를 살려 읽으세요.",
-        "body": "사진에서 ‘정리’를 선택한 뒤 문서 페이지를 순서대로 촬영하거나 보관함에서 사진을 추가하세요. 한꺼번에 제출하면 인식한 내용을 제목, 구획, 문단, 번호 목록, 행과 열이 있는 표로 읽을 수 있습니다. 날짜나 가격 등을 검토할 때 각 원본 페이지로 돌아가거나 텍스트를 눌러 원문을 확인하세요. 저장된 스캔은 기록에서 제목이나 콘텐츠 유형으로 검색해 나중에 다시 열 수 있습니다. 무료는 사진 1장, PRO는 한 번에 최대 10장을 지원합니다. 촬영한 페이지를 스캔하는 기능이며 PDF나 Word 편집기는 아닙니다.",
+        "body": "사진에서 ‘정리’를 선택한 뒤 문서 페이지를 순서대로 촬영하거나 보관함에서 사진을 추가하세요. 한꺼번에 제출하면 인식한 내용을 제목, 구획, 문단, 번호 목록, 행과 열이 있는 표로 읽을 수 있습니다. 날짜나 가격 등을 검토할 때 각 원본 페이지로 돌아가거나 텍스트를 눌러 원문을 확인하세요. 저장된 스캔은 기록에서 제목이나 콘텐츠 유형으로 검색해 나중에 다시 열 수 있습니다. 무료는 사진 1장, 유료 요금제는 한 번에 최대 10장을 지원합니다. 촬영한 페이지를 스캔하는 기능이며 PDF나 Word 편집기는 아닙니다.",
         "steps": [
-          "사진 → 정리에서 언어를 선택하고 페이지 사진을 순서대로 추가하세요. 무료는 1장, PRO는 최대 10장입니다.",
+          "사진 → 정리에서 언어를 선택하고 페이지 사진을 순서대로 추가하세요. 무료는 1장, 유료 요금제는 최대 10장입니다.",
           "페이지를 함께 제출하고 정리된 구획, 목록, 표를 읽으세요.",
           "원본 페이지와 텍스트를 대조하고 필요할 때 기록에서 저장된 스캔을 다시 여세요."
         ]
@@ -255,7 +255,7 @@
         "title": "표현의 원리까지 알려주는 Helper 설명.",
         "summary": "문법과 예시, 단어별 뜻, 답장 후보를 살펴보세요. 나만의 설명 지침을 저장해 새 텍스트에도 다시 쓸 수 있습니다.",
         "heading": "무엇을 어떻게 설명할지 선택하세요.",
-        "body": "텍스트 번역 페이지에서 Helper가 원문과 번역 중 무엇을 설명할지 선택하세요. 문법, 단어별 분석, 예시, 숨은 뜻, 답장 제안 같은 프리셋을 고르거나 필요한 설명을 위한 지침을 직접 저장할 수 있습니다. 저장한 설정에는 전문 분야, 학습 목표, 원하는 설명의 깊이를 담을 수 있습니다. 무료는 Helper 프로필 1개, PRO는 최대 5개를 지원합니다. 여기서 맞춤 지식은 재사용 가능한 지침을 뜻하며 업로드한 문서 기반 지식 저장소는 아닙니다.",
+        "body": "텍스트 번역 페이지에서 Helper가 원문과 번역 중 무엇을 설명할지 선택하세요. 문법, 단어별 분석, 예시, 숨은 뜻, 답장 제안 같은 프리셋을 고르거나 필요한 설명을 위한 지침을 직접 저장할 수 있습니다. 저장한 설정에는 전문 분야, 학습 목표, 원하는 설명의 깊이를 담을 수 있습니다. 무료는 Helper 프로필 1개, 유료 요금제는 최대 5개를 지원합니다. 여기서 맞춤 지식은 재사용 가능한 지침을 뜻하며 업로드한 문서 기반 지식 저장소는 아닙니다.",
         "steps": [
           "텍스트를 번역하고 Helper가 원문과 번역 중 무엇을 설명할지 선택하세요.",
           "설명 프리셋을 고르거나 필요한 세부 내용을 위한 지침을 저장하세요.",
@@ -266,7 +266,7 @@
         "title": "홈 화면에서 바로 쓰는 학습 카드.",
         "summary": "홈 화면 위젯에서 단어와 표현을 복습하고 발음을 들으며 기억한 내용을 표시하세요. 잠금 화면 위젯도 추가해 연습으로 돌아오는 경로를 늘릴 수 있습니다.",
         "heading": "매번 앱을 열지 않고 듣고 복습하세요.",
-        "body": "앱에서 학습 언어와 번역 언어를 선택한 다음 안내에 따라 홈 화면이나 잠금 화면 위젯을 추가하세요. 홈 화면 카드에서는 발음을 재생하고 다시 복습하거나 기억했다고 표시할 수 있으며, 답변은 이후 복습에 반영됩니다. 잠금 화면 카드를 누르면 앱에서 열리고 다시 복습할 대상으로 표시됩니다. 자동 콘텐츠는 무료로 제공됩니다. PRO에서는 콘텐츠 유형을 선택하고 주제와 난이도를 조합하며 주제나 난이도에 관한 맞춤 지침을 추가할 수 있습니다.",
+        "body": "앱에서 학습 언어와 번역 언어를 선택한 다음 안내에 따라 홈 화면이나 잠금 화면 위젯을 추가하세요. 홈 화면 카드에서는 발음을 재생하고 다시 복습하거나 기억했다고 표시할 수 있으며, 답변은 이후 복습에 반영됩니다. 잠금 화면 카드를 누르면 앱에서 열리고 다시 복습할 대상으로 표시됩니다. 자동 콘텐츠는 무료로 제공됩니다. 유료 요금제에서는 콘텐츠 유형을 선택하고 주제와 난이도를 조합하며 주제나 난이도에 관한 맞춤 지침을 추가할 수 있습니다.",
         "steps": [
           "학습 언어를 선택하고 앱의 안내에 따라 홈 화면 또는 잠금 화면 위젯을 추가하세요.",
           "홈 화면에서 카드를 읽고 발음 버튼을 사용하세요.",
@@ -292,7 +292,7 @@
       ],
       "study": [
         "실제로 마주친 단어나 문장부터 시작하세요. Helper의 설명 대상으로 선택하고 예시, 단어별 분석, 필요한 문법 설명을 살펴보세요.",
-        "학습 언어를 설정하고 홈 화면에 학습 위젯을 추가하세요. 카드의 발음을 듣고 다시 복습하거나 기억했다고 표시하세요. PRO는 콘텐츠 유형, 주제, 난이도를 조정할 수 있습니다.",
+        "학습 언어를 설정하고 홈 화면에 학습 위젯을 추가하세요. 카드의 발음을 듣고 다시 복습하거나 기억했다고 표시하세요. 유료 요금제는 콘텐츠 유형, 주제, 난이도를 조정할 수 있습니다.",
         "직접 쓰고 싶은 표현을 채팅에 가져오세요. 익숙한 상황의 예시를 요청하고 자신의 문장을 쓴 뒤 무엇을 바꾸면 좋을지 물어보세요."
       ],
       "messages": [
@@ -309,7 +309,7 @@
     "documentArticle": {
       "title": "문서 페이지를 읽기 좋은 구획과 표로 스캔하기",
       "intro": "종이 안내문이나 여행 책자, 여러 페이지의 문서는 이미지 위 번역만으로 읽기 어려울 수 있습니다. 사진 → 정리에서 페이지 사진을 순서대로 추가해 함께 제출하세요. 인식한 텍스트를 구획, 문단, 목록, 표로 정리해 필요한 정보를 찾도록 돕습니다.",
-      "tip": "원문과 번역 언어를 선택하고 각 페이지를 선명하게 촬영한 뒤 제출 전에 순서를 확인하세요. 무료는 한 번에 사진 1장, PRO는 최대 10장입니다. 정리된 결과를 읽고 텍스트를 눌러 원문을 확인하세요. 날짜, 금액, 표의 항목을 검토할 때는 원본 페이지로 돌아가 대조하세요. 나중에 기록에서 제목이나 콘텐츠 유형으로 검색해 저장된 스캔을 다시 열 수 있습니다.",
+      "tip": "원문과 번역 언어를 선택하고 각 페이지를 선명하게 촬영한 뒤 제출 전에 순서를 확인하세요. 무료는 한 번에 사진 1장, 유료 요금제는 최대 10장입니다. 정리된 결과를 읽고 텍스트를 눌러 원문을 확인하세요. 날짜, 금액, 표의 항목을 검토할 때는 원본 페이지로 돌아가 대조하세요. 나중에 기록에서 제목이나 콘텐츠 유형으로 검색해 저장된 스캔을 다시 열 수 있습니다.",
       "limit": "이 안내는 카메라나 사진 보관함에서 가져온 페이지 사진을 다룹니다. PDF나 Word 가져오기, 편집, 내보내기를 설명하는 내용은 아닙니다. 흐릿한 글자나 복잡한 레이아웃은 인식과 해석에서 빠질 수 있으니 중요한 세부 내용은 원본 페이지와 대조하세요."
     }
   },
@@ -368,7 +368,7 @@
         "title": "菜单扫描：从读懂菜品到展示订单。",
         "summary": "将菜单照片整理成翻译后的菜品、选项和价格。选择食物、数量和可用的加料，再展示保留菜单原文的点餐内容。",
         "heading": "读菜单、选餐点，再给店员看。",
-        "body": "在照片页选择“整理”，通过相机或图库添加菜单照片。查看翻译后的菜名、说明、价格和可选项，再选择菜品、数量、规格或加料，需要时添加用餐备注。点单页面保留原文菜名、译名、原文选项与份数，方便向店员表达。已知价格按币种分别相加，不进行货币换算；菜品或选项价格未知时，无法给出确定的合计。不清楚的细节请对照原图，并向店员确认。免费版每次支持 1 张照片，PRO 每批最多 10 张。",
+        "body": "在照片页选择“整理”，通过相机或图库添加菜单照片。查看翻译后的菜名、说明、价格和可选项，再选择菜品、数量、规格或加料，需要时添加用餐备注。点单页面保留原文菜名、译名、原文选项与份数，方便向店员表达。已知价格按币种分别相加，不进行货币换算；菜品或选项价格未知时，无法给出确定的合计。不清楚的细节请对照原图，并向店员确认。免费版每次支持 1 张照片，付费方案每批最多 10 张。",
         "steps": [
           "打开照片 → 整理，选择翻译语言，添加清晰的菜单照片。",
           "查看菜品与价格，选择数量和可用选项，需要时添加用餐备注。",
@@ -379,9 +379,9 @@
         "title": "文件扫描，保留段落与表格。",
         "summary": "拍摄纸质文件，包括多页文件，整理成章节、列表和表格来阅读。可以对照原图，并从历史记录重新打开已保存的扫描。",
         "heading": "保留文件的章节、段落和表格结构。",
-        "body": "在照片页选择“整理”，按顺序拍摄文件页面，或从图库添加页面照片。一起提交后，识别内容会整理为标题、章节、段落、编号列表，以及带行列的表格。核对日期、价格等细节时，可以切回每页原图，或点击文字查看原文。在历史记录中按标题或内容类型搜索已保存的扫描，以后可以重新打开。免费版每次支持 1 张照片，PRO 每批最多 10 张。这项流程用于扫描拍摄的页面，并非 PDF 或 Word 编辑器。",
+        "body": "在照片页选择“整理”，按顺序拍摄文件页面，或从图库添加页面照片。一起提交后，识别内容会整理为标题、章节、段落、编号列表，以及带行列的表格。核对日期、价格等细节时，可以切回每页原图，或点击文字查看原文。在历史记录中按标题或内容类型搜索已保存的扫描，以后可以重新打开。免费版每次支持 1 张照片，付费方案每批最多 10 张。这项流程用于扫描拍摄的页面，并非 PDF 或 Word 编辑器。",
         "steps": [
-          "打开照片 → 整理，选择语言，按顺序添加页面照片：免费版 1 张，PRO 最多 10 张。",
+          "打开照片 → 整理，选择语言，按顺序添加页面照片：免费版 1 张，付费方案最多 10 张。",
           "一起提交页面，阅读整理后的章节、列表和表格。",
           "对照原始页面、查看原文，需要时从历史记录重新打开已保存的扫描。"
         ]
@@ -412,7 +412,7 @@
         "title": "Helper 解说：不只翻译，也看懂表达方式。",
         "summary": "了解语法、例句、逐词含义与回复建议。保存自己的解说指令，换一段文字也能重复使用。",
         "heading": "选择解释什么，以及如何解释。",
-        "body": "在文字翻译页选择 Helper 解释原文还是译文。可以选语法、逐词分析、例句、言外之意或回复建议等预设，也能保存自己的指令来获得所需解说。保存的设置可以描述专业领域、学习目标或偏好的详细程度。免费版支持 1 个 Helper 配置，PRO 最多 5 个。这里的自定义知识指可复用的指令，并非上传文档建立的知识库。",
+        "body": "在文字翻译页选择 Helper 解释原文还是译文。可以选语法、逐词分析、例句、言外之意或回复建议等预设，也能保存自己的指令来获得所需解说。保存的设置可以描述专业领域、学习目标或偏好的详细程度。免费版支持 1 个 Helper 配置，付费方案最多 5 个。这里的自定义知识指可复用的指令，并非上传文档建立的知识库。",
         "steps": [
           "翻译一段文字，并选择让 Helper 解释原文还是译文。",
           "选择解说预设，或保存适合所需细节的自定义指令。",
@@ -423,7 +423,7 @@
         "title": "在主屏幕直接使用的学习卡片。",
         "summary": "直接在主屏幕小组件复习单词和短语、听发音、标记记住的内容。添加锁定屏幕小组件，也能多一个返回练习的入口。",
         "heading": "不必每次打开应用，也能听发音和复习。",
-        "body": "在应用中选择学习语言与翻译语言，再按照指引添加主屏幕或锁定屏幕小组件。主屏幕卡片可以播放发音、选择再复习或标记已记住；回答会影响之后的复习安排。点击锁定屏幕卡片会在应用中打开，并标记为需要再次复习。自动内容免费提供。PRO 可以选择内容类型、组合主题与难度，还能添加自定义主题或难度指令。",
+        "body": "在应用中选择学习语言与翻译语言，再按照指引添加主屏幕或锁定屏幕小组件。主屏幕卡片可以播放发音、选择再复习或标记已记住；回答会影响之后的复习安排。点击锁定屏幕卡片会在应用中打开，并标记为需要再次复习。自动内容免费提供。付费方案可以选择内容类型、组合主题与难度，还能添加自定义主题或难度指令。",
         "steps": [
           "选择学习语言，按照应用指引添加主屏幕或锁定屏幕小组件。",
           "在主屏幕阅读卡片，使用发音按钮。",
@@ -449,7 +449,7 @@
       ],
       "study": [
         "从实际遇到的单词或句子开始。将它选为 Helper 的解释对象，查看例句、逐词分析或最相关的语法说明。",
-        "设置学习语言，将学习小组件添加到主屏幕。听卡片发音，选择再复习或已记住；PRO 可以调整内容类型、主题和难度。",
+        "设置学习语言，将学习小组件添加到主屏幕。听卡片发音，选择再复习或已记住；付费方案可以调整内容类型、主题和难度。",
         "将想亲自使用的表达带回聊天。要求一个熟悉场景的例句，写出自己的版本，再问哪些地方可以改。"
       ],
       "messages": [
@@ -466,7 +466,7 @@
     "documentArticle": {
       "title": "把文件页面扫描成易读的章节和表格",
       "intro": "纸质公告、旅行手册或多页文件，往往需要比图片叠加译文更清晰的读法。在照片 → 整理中按顺序添加页面照片，一起提交。识别出的文字会整理为章节、段落、列表和表格，便于找到所需信息。",
-      "tip": "选择原文与目标语言，清晰拍摄每页，并在提交前检查顺序。免费版每次扫描支持 1 张照片，PRO 最多 10 张。阅读整理结果，点击文字核对原文；检查日期、金额或表格项目时，切回原始页面。以后可在历史记录按标题或内容类型搜索，重新打开已保存的扫描。",
+      "tip": "选择原文与目标语言，清晰拍摄每页，并在提交前检查顺序。免费版每次扫描支持 1 张照片，付费方案最多 10 张。阅读整理结果，点击文字核对原文；检查日期、金额或表格项目时，切回原始页面。以后可在历史记录按标题或内容类型搜索，重新打开已保存的扫描。",
       "limit": "本指南适用于通过相机或图库添加的页面照片，不涉及 PDF 或 Word 导入、编辑或导出。模糊文字和复杂布局可能造成识别或理解遗漏，重要细节请与原始页面核对。"
     }
   },
@@ -525,7 +525,7 @@
         "title": "Pindai menu, dari membaca hidangan hingga menunjukkan pesanan.",
         "summary": "Ubah foto menu menjadi hidangan, pilihan, dan harga yang diterjemahkan. Pilih makanan, jumlah, dan tambahan yang tersedia, lalu tunjukkan pesanan dengan tetap menyertakan teks asli menu.",
         "heading": "Baca menu, pilih makanan, lalu tunjukkan kepada staf.",
-        "body": "Di Foto, pilih Rapikan dan tambahkan foto menu dari kamera atau perpustakaan foto. Periksa nama hidangan, deskripsi, harga, dan pilihan yang sudah diterjemahkan. Pilih hidangan, jumlah, serta opsi seperti ukuran atau tambahan, dan masukkan catatan makan jika diperlukan. Tampilan pesanan menampilkan nama asli dan terjemahan setiap hidangan, serta nama opsi dalam bahasa asli dan jumlah pesanan. Harga yang diketahui dijumlahkan terpisah untuk setiap mata uang, tanpa konversi; harga hidangan atau opsi yang tidak diketahui membuat total pasti tidak dapat ditentukan. Bandingkan detail yang belum jelas dengan foto asli dan konfirmasikan kepada staf. Paket gratis menerima satu foto; PRO hingga sepuluh foto per batch.",
+        "body": "Di Foto, pilih Rapikan dan tambahkan foto menu dari kamera atau perpustakaan foto. Periksa nama hidangan, deskripsi, harga, dan pilihan yang sudah diterjemahkan. Pilih hidangan, jumlah, serta opsi seperti ukuran atau tambahan, dan masukkan catatan makan jika diperlukan. Tampilan pesanan menampilkan nama asli dan terjemahan setiap hidangan, serta nama opsi dalam bahasa asli dan jumlah pesanan. Harga yang diketahui dijumlahkan terpisah untuk setiap mata uang, tanpa konversi; harga hidangan atau opsi yang tidak diketahui membuat total pasti tidak dapat ditentukan. Bandingkan detail yang belum jelas dengan foto asli dan konfirmasikan kepada staf. Paket gratis menerima satu foto; paket berbayar hingga sepuluh foto per batch.",
         "steps": [
           "Buka Foto → Rapikan, pilih bahasa, dan tambahkan foto menu yang jelas.",
           "Periksa hidangan dan harga, pilih jumlah serta opsi yang tersedia, dan tambahkan catatan makan bila perlu.",
@@ -536,9 +536,9 @@
         "title": "Pindai dokumen dengan paragraf dan tabel yang mudah dibaca.",
         "summary": "Foto dokumen kertas, termasuk beberapa halaman, dan baca sebagai bagian, daftar, serta tabel yang tertata. Bandingkan dengan gambar asli dan buka lagi hasil yang tersimpan dari riwayat.",
         "heading": "Pertahankan bagian, paragraf, dan struktur tabel dokumen.",
-        "body": "Di Foto, pilih Rapikan, lalu foto halaman dokumen secara berurutan atau tambahkan fotonya dari perpustakaan. Kirim bersama untuk membaca hasil pengenalan sebagai judul, bagian, paragraf, daftar bernomor, serta tabel dengan baris dan kolom. Kembali ke setiap halaman asli atau ketuk teks untuk memeriksa sumbernya saat meninjau tanggal, harga, dan detail lain. Cari hasil yang tersimpan berdasarkan judul atau jenis konten di riwayat dan buka lagi nanti. Paket gratis menerima satu foto; PRO hingga sepuluh foto per batch. Alur ini memindai halaman yang difoto, bukan menyunting PDF atau Word.",
+        "body": "Di Foto, pilih Rapikan, lalu foto halaman dokumen secara berurutan atau tambahkan fotonya dari perpustakaan. Kirim bersama untuk membaca hasil pengenalan sebagai judul, bagian, paragraf, daftar bernomor, serta tabel dengan baris dan kolom. Kembali ke setiap halaman asli atau ketuk teks untuk memeriksa sumbernya saat meninjau tanggal, harga, dan detail lain. Cari hasil yang tersimpan berdasarkan judul atau jenis konten di riwayat dan buka lagi nanti. Paket gratis menerima satu foto; paket berbayar hingga sepuluh foto per batch. Alur ini memindai halaman yang difoto, bukan menyunting PDF atau Word.",
         "steps": [
-          "Buka Foto → Rapikan, pilih bahasa, dan tambahkan foto halaman secara berurutan: satu pada paket gratis atau hingga sepuluh dengan PRO.",
+          "Buka Foto → Rapikan, pilih bahasa, dan tambahkan foto halaman secara berurutan: satu pada paket gratis atau hingga sepuluh dengan paket berbayar.",
           "Kirim semua halaman bersama dan baca bagian, daftar, serta tabel yang tertata.",
           "Bandingkan dengan halaman asli, periksa teks sumber, dan buka kembali hasil yang tersimpan dari riwayat bila perlu."
         ]
@@ -569,7 +569,7 @@
         "title": "Penjelasan Helper untuk memahami cara kerja kata.",
         "summary": "Pelajari tata bahasa, contoh, makna per kata, dan kemungkinan balasan. Simpan instruksi penjelasanmu sendiri untuk dipakai lagi pada teks baru.",
         "heading": "Pilih apa yang dijelaskan dan bagaimana menjelaskannya.",
-        "body": "Di halaman terjemahan teks, pilih apakah Helper menjelaskan teks sumber atau terjemahannya. Pilih preset seperti tata bahasa, analisis per kata, contoh, makna tersirat, atau saran balasan, atau simpan instruksi sendiri untuk penjelasan yang dibutuhkan. Pengaturan tersimpan dapat menyebutkan bidang, tujuan belajar, atau tingkat detail yang kamu inginkan. Paket gratis mendukung satu profil Helper dan PRO hingga lima. Pengetahuan kustom di sini berarti instruksi yang bisa dipakai ulang, bukan basis pengetahuan dari dokumen unggahan.",
+        "body": "Di halaman terjemahan teks, pilih apakah Helper menjelaskan teks sumber atau terjemahannya. Pilih preset seperti tata bahasa, analisis per kata, contoh, makna tersirat, atau saran balasan, atau simpan instruksi sendiri untuk penjelasan yang dibutuhkan. Pengaturan tersimpan dapat menyebutkan bidang, tujuan belajar, atau tingkat detail yang kamu inginkan. Paket gratis mendukung satu profil Helper dan paket berbayar hingga lima. Pengetahuan kustom di sini berarti instruksi yang bisa dipakai ulang, bukan basis pengetahuan dari dokumen unggahan.",
         "steps": [
           "Terjemahkan teks dan pilih apakah Helper menjelaskan teks asli atau terjemahannya.",
           "Pilih preset penjelasan atau simpan instruksi sendiri untuk detail yang dibutuhkan.",
@@ -580,7 +580,7 @@
         "title": "Kartu belajar langsung dari Layar Utama.",
         "summary": "Ulangi kata dan frasa, dengarkan pengucapan, dan tandai yang sudah diingat langsung di Widget Layar Utama. Tambahkan Widget Layar Terkunci sebagai jalan lain untuk kembali berlatih.",
         "heading": "Dengarkan dan ulangi tanpa selalu membuka aplikasi.",
-        "body": "Pilih bahasa belajar dan terjemahan di aplikasi, lalu ikuti panduan untuk menambahkan Widget Layar Utama atau Layar Terkunci. Kartu Layar Utama memungkinkan kamu memutar pengucapan, memilih ulangi lagi, atau menandai sudah ingat; jawabanmu memandu ulasan berikutnya. Mengetuk kartu Layar Terkunci membukanya di aplikasi dan menandainya untuk diulang lagi. Konten otomatis tersedia gratis. PRO memungkinkan pemilihan jenis konten, gabungan topik dan tingkat kesulitan, serta instruksi topik atau kesulitan kustom.",
+        "body": "Pilih bahasa belajar dan terjemahan di aplikasi, lalu ikuti panduan untuk menambahkan Widget Layar Utama atau Layar Terkunci. Kartu Layar Utama memungkinkan kamu memutar pengucapan, memilih ulangi lagi, atau menandai sudah ingat; jawabanmu memandu ulasan berikutnya. Mengetuk kartu Layar Terkunci membukanya di aplikasi dan menandainya untuk diulang lagi. Konten otomatis tersedia gratis. Paket berbayar memungkinkan pemilihan jenis konten, gabungan topik dan tingkat kesulitan, serta instruksi topik atau kesulitan kustom.",
         "steps": [
           "Pilih bahasa belajar dan ikuti panduan aplikasi untuk menambahkan Widget Layar Utama atau Layar Terkunci.",
           "Baca kartu dan gunakan kontrol pengucapannya di Layar Utama.",
@@ -606,7 +606,7 @@
       ],
       "study": [
         "Mulai dengan kata atau kalimat yang benar-benar kamu temui. Pilih sebagai sumber Helper dan lihat contoh, analisis per kata, atau penjelasan tata bahasa yang paling relevan.",
-        "Atur bahasa belajar dan tambahkan Widget belajar ke Layar Utama. Dengarkan kartu dan tandai ulangi lagi atau sudah ingat; PRO bisa menyesuaikan jenis konten, topik, dan kesulitan.",
+        "Atur bahasa belajar dan tambahkan Widget belajar ke Layar Utama. Dengarkan kartu dan tandai ulangi lagi atau sudah ingat; paket berbayar bisa menyesuaikan jenis konten, topik, dan kesulitan.",
         "Kembali ke Obrolan dengan frasa yang ingin kamu gunakan sendiri. Minta contoh dalam situasi yang dikenal, tulis versimu, lalu tanyakan apa yang bisa diubah."
       ],
       "messages": [
@@ -623,7 +623,7 @@
     "documentArticle": {
       "title": "Pindai halaman dokumen menjadi bagian dan tabel yang mudah dibaca",
       "intro": "Pengumuman kertas, brosur perjalanan, atau dokumen beberapa halaman sering membutuhkan lebih dari terjemahan di atas gambar. Di Foto → Rapikan, tambahkan foto halaman secara berurutan dan kirim bersama. Teks yang dikenali disusun menjadi bagian, paragraf, daftar, dan tabel agar informasi yang dibutuhkan mudah ditemukan.",
-      "tip": "Pilih bahasa sumber dan tujuan, foto setiap halaman dengan jelas, dan periksa urutannya sebelum mengirim. Paket gratis menerima satu foto per pemindaian; PRO hingga sepuluh. Baca hasil yang tersusun, ketuk teks untuk memeriksa sumbernya, dan kembali ke halaman asli saat meninjau tanggal, jumlah, atau isi tabel. Cari berdasarkan judul atau jenis konten di riwayat untuk membuka lagi hasil yang tersimpan.",
+      "tip": "Pilih bahasa sumber dan tujuan, foto setiap halaman dengan jelas, dan periksa urutannya sebelum mengirim. Paket gratis menerima satu foto per pemindaian; paket berbayar hingga sepuluh. Baca hasil yang tersusun, ketuk teks untuk memeriksa sumbernya, dan kembali ke halaman asli saat meninjau tanggal, jumlah, atau isi tabel. Cari berdasarkan judul atau jenis konten di riwayat untuk membuka lagi hasil yang tersimpan.",
       "limit": "Panduan ini mencakup halaman yang difoto melalui kamera atau perpustakaan foto. Panduan ini tidak menjelaskan impor, penyuntingan, atau ekspor PDF maupun Word. Pengenalan dan penafsiran dapat melewatkan teks yang kurang jelas atau tata letak rumit, jadi bandingkan detail penting dengan halaman asli."
     }
   },
@@ -682,7 +682,7 @@
         "title": "Quét thực đơn, từ đọc món ăn đến trình bày đơn gọi món.",
         "summary": "Biến ảnh thực đơn thành món ăn, tùy chọn và giá đã dịch. Chọn món, số lượng và phần thêm có sẵn, rồi hiển thị yêu cầu gọi món kèm nguyên văn thực đơn.",
         "heading": "Đọc thực đơn, chọn món và cho nhân viên xem.",
-        "body": "Trong Ảnh, chọn Sắp xếp và thêm ảnh thực đơn từ máy ảnh hoặc thư viện. Kiểm tra tên món, mô tả, giá và các lựa chọn đã dịch. Chọn món, số lượng, tùy chọn như kích cỡ hay phần thêm, và thêm ghi chú ăn uống nếu cần. Màn hình gọi món hiển thị tên gốc và tên đã dịch của từng món, cùng tên tùy chọn bằng ngôn ngữ gốc và số lượng. Các giá đã biết được cộng riêng theo từng loại tiền, không quy đổi; nếu giá món hoặc tùy chọn chưa rõ thì không thể đưa ra tổng chắc chắn. Đối chiếu chi tiết chưa rõ với ảnh gốc và xác nhận với nhân viên. Gói miễn phí nhận một ảnh; PRO nhận tối đa mười ảnh mỗi lượt.",
+        "body": "Trong Ảnh, chọn Sắp xếp và thêm ảnh thực đơn từ máy ảnh hoặc thư viện. Kiểm tra tên món, mô tả, giá và các lựa chọn đã dịch. Chọn món, số lượng, tùy chọn như kích cỡ hay phần thêm, và thêm ghi chú ăn uống nếu cần. Màn hình gọi món hiển thị tên gốc và tên đã dịch của từng món, cùng tên tùy chọn bằng ngôn ngữ gốc và số lượng. Các giá đã biết được cộng riêng theo từng loại tiền, không quy đổi; nếu giá món hoặc tùy chọn chưa rõ thì không thể đưa ra tổng chắc chắn. Đối chiếu chi tiết chưa rõ với ảnh gốc và xác nhận với nhân viên. Gói miễn phí nhận một ảnh; gói trả phí nhận tối đa mười ảnh mỗi lượt.",
         "steps": [
           "Mở Ảnh → Sắp xếp, chọn ngôn ngữ và thêm ảnh thực đơn rõ nét.",
           "Kiểm tra món và giá, chọn số lượng, tùy chọn có sẵn và thêm ghi chú nếu cần.",
@@ -693,9 +693,9 @@
         "title": "Quét tài liệu, giữ đoạn văn và bảng dễ đọc.",
         "summary": "Chụp tài liệu giấy, kể cả nhiều trang, để đọc thành các mục, danh sách và bảng được sắp xếp. Đối chiếu với ảnh gốc và mở lại bản quét đã lưu từ lịch sử.",
         "heading": "Giữ cấu trúc các mục, đoạn văn và bảng của tài liệu.",
-        "body": "Trong Ảnh, chọn Sắp xếp, rồi chụp từng trang theo thứ tự hoặc thêm ảnh từ thư viện. Gửi các trang cùng nhau để đọc nội dung nhận dạng dưới dạng tiêu đề, các mục, đoạn văn, danh sách đánh số và bảng có hàng, cột. Chuyển về từng trang gốc hoặc chạm vào chữ để kiểm tra nguồn khi xem ngày tháng, giá và các chi tiết khác. Tìm bản quét đã lưu theo tiêu đề hoặc loại nội dung trong lịch sử để mở lại sau. Gói miễn phí nhận một ảnh; PRO nhận tối đa mười ảnh mỗi lượt. Quy trình này quét trang đã chụp, không phải trình biên tập PDF hay Word.",
+        "body": "Trong Ảnh, chọn Sắp xếp, rồi chụp từng trang theo thứ tự hoặc thêm ảnh từ thư viện. Gửi các trang cùng nhau để đọc nội dung nhận dạng dưới dạng tiêu đề, các mục, đoạn văn, danh sách đánh số và bảng có hàng, cột. Chuyển về từng trang gốc hoặc chạm vào chữ để kiểm tra nguồn khi xem ngày tháng, giá và các chi tiết khác. Tìm bản quét đã lưu theo tiêu đề hoặc loại nội dung trong lịch sử để mở lại sau. Gói miễn phí nhận một ảnh; gói trả phí nhận tối đa mười ảnh mỗi lượt. Quy trình này quét trang đã chụp, không phải trình biên tập PDF hay Word.",
         "steps": [
-          "Mở Ảnh → Sắp xếp, chọn ngôn ngữ và thêm ảnh trang tài liệu theo thứ tự: một ảnh với gói miễn phí hoặc tối đa mười ảnh với PRO.",
+          "Mở Ảnh → Sắp xếp, chọn ngôn ngữ và thêm ảnh trang tài liệu theo thứ tự: một ảnh với gói miễn phí hoặc tối đa mười ảnh với gói trả phí.",
           "Gửi các trang cùng nhau và đọc các mục, danh sách, bảng đã được sắp xếp.",
           "Đối chiếu trang gốc, kiểm tra văn bản nguồn và mở lại bản quét từ lịch sử khi cần."
         ]
@@ -726,7 +726,7 @@
         "title": "Lời giải thích của Helper cho thấy cách từ ngữ hoạt động.",
         "summary": "Tìm hiểu ngữ pháp, ví dụ, nghĩa từng từ và các cách trả lời. Lưu chỉ dẫn giải thích riêng để dùng lại với văn bản mới.",
         "heading": "Chọn nội dung cần giải thích và cách giải thích.",
-        "body": "Trên trang dịch văn bản, chọn để Helper giải thích văn bản nguồn hay bản dịch. Chọn mẫu như ngữ pháp, phân tích từng từ, ví dụ, hàm ý hoặc gợi ý trả lời, hoặc lưu chỉ dẫn riêng cho lời giải thích bạn cần. Cài đặt đã lưu có thể mô tả lĩnh vực, mục tiêu học tập hay mức độ chi tiết mong muốn. Gói miễn phí hỗ trợ một hồ sơ Helper và PRO hỗ trợ tối đa năm hồ sơ. Kiến thức tùy chỉnh ở đây là chỉ dẫn có thể dùng lại, không phải kho tri thức từ tài liệu tải lên.",
+        "body": "Trên trang dịch văn bản, chọn để Helper giải thích văn bản nguồn hay bản dịch. Chọn mẫu như ngữ pháp, phân tích từng từ, ví dụ, hàm ý hoặc gợi ý trả lời, hoặc lưu chỉ dẫn riêng cho lời giải thích bạn cần. Cài đặt đã lưu có thể mô tả lĩnh vực, mục tiêu học tập hay mức độ chi tiết mong muốn. Gói miễn phí hỗ trợ một hồ sơ Helper và gói trả phí hỗ trợ tối đa năm hồ sơ. Kiến thức tùy chỉnh ở đây là chỉ dẫn có thể dùng lại, không phải kho tri thức từ tài liệu tải lên.",
         "steps": [
           "Dịch văn bản và chọn để Helper giải thích bản gốc hay bản dịch.",
           "Chọn mẫu giải thích hoặc lưu chỉ dẫn riêng cho chi tiết bạn cần.",
@@ -737,7 +737,7 @@
         "title": "Thẻ học dùng ngay từ Màn hình chính.",
         "summary": "Ôn từ và cụm từ, nghe phát âm và đánh dấu nội dung đã nhớ ngay trong tiện ích Màn hình chính. Thêm tiện ích Màn hình khóa để có thêm lối quay lại luyện tập.",
         "heading": "Nghe và ôn mà không phải mở ứng dụng mỗi lần.",
-        "body": "Chọn ngôn ngữ học và ngôn ngữ dịch trong ứng dụng, rồi làm theo hướng dẫn để thêm tiện ích Màn hình chính hoặc Màn hình khóa. Thẻ trên Màn hình chính cho phép phát âm, chọn ôn lại hoặc đánh dấu đã nhớ; câu trả lời được dùng để sắp xếp lần ôn sau. Chạm vào thẻ Màn hình khóa sẽ mở thẻ trong ứng dụng và đánh dấu để ôn lại. Nội dung tự động được cung cấp miễn phí. PRO cho phép chọn loại nội dung, kết hợp chủ đề và độ khó, đồng thời thêm chỉ dẫn tùy chỉnh về chủ đề hoặc độ khó.",
+        "body": "Chọn ngôn ngữ học và ngôn ngữ dịch trong ứng dụng, rồi làm theo hướng dẫn để thêm tiện ích Màn hình chính hoặc Màn hình khóa. Thẻ trên Màn hình chính cho phép phát âm, chọn ôn lại hoặc đánh dấu đã nhớ; câu trả lời được dùng để sắp xếp lần ôn sau. Chạm vào thẻ Màn hình khóa sẽ mở thẻ trong ứng dụng và đánh dấu để ôn lại. Nội dung tự động được cung cấp miễn phí. Gói trả phí cho phép chọn loại nội dung, kết hợp chủ đề và độ khó, đồng thời thêm chỉ dẫn tùy chỉnh về chủ đề hoặc độ khó.",
         "steps": [
           "Chọn ngôn ngữ học và làm theo hướng dẫn để thêm tiện ích Màn hình chính hoặc Màn hình khóa.",
           "Đọc thẻ và dùng nút phát âm trên Màn hình chính.",
@@ -763,7 +763,7 @@
       ],
       "study": [
         "Bắt đầu với từ hoặc câu bạn thực sự gặp. Chọn làm nội dung nguồn cho Helper và xem ví dụ, phân tích từng từ hoặc phần giải thích ngữ pháp phù hợp nhất.",
-        "Đặt ngôn ngữ học và thêm tiện ích học tập vào Màn hình chính. Nghe thẻ và đánh dấu ôn lại hoặc đã nhớ; PRO có thể điều chỉnh loại nội dung, chủ đề và độ khó.",
+        "Đặt ngôn ngữ học và thêm tiện ích học tập vào Màn hình chính. Nghe thẻ và đánh dấu ôn lại hoặc đã nhớ; gói trả phí có thể điều chỉnh loại nội dung, chủ đề và độ khó.",
         "Quay lại Trò chuyện với cụm từ bạn muốn tự dùng. Yêu cầu ví dụ trong tình huống quen thuộc, viết phiên bản của mình rồi hỏi có thể thay đổi điều gì."
       ],
       "messages": [
@@ -780,7 +780,7 @@
     "documentArticle": {
       "title": "Quét trang tài liệu thành các mục và bảng dễ đọc",
       "intro": "Thông báo giấy, tài liệu du lịch hoặc tài liệu nhiều trang thường cần nhiều hơn bản dịch phủ lên ảnh. Trong Ảnh → Sắp xếp, thêm ảnh trang theo thứ tự và gửi cùng nhau. Nội dung nhận dạng được sắp thành các mục, đoạn văn, danh sách và bảng để bạn tìm được thông tin cần thiết.",
-      "tip": "Chọn ngôn ngữ nguồn và đích, chụp rõ từng trang rồi kiểm tra thứ tự trước khi gửi. Gói miễn phí nhận một ảnh mỗi lần quét; PRO nhận tối đa mười ảnh. Đọc kết quả đã sắp xếp, chạm chữ để kiểm tra nguồn và trở lại trang gốc khi xem ngày tháng, số tiền hoặc ô trong bảng. Tìm theo tiêu đề hoặc loại nội dung trong lịch sử để mở lại bản quét sau này.",
+      "tip": "Chọn ngôn ngữ nguồn và đích, chụp rõ từng trang rồi kiểm tra thứ tự trước khi gửi. Gói miễn phí nhận một ảnh mỗi lần quét; gói trả phí nhận tối đa mười ảnh. Đọc kết quả đã sắp xếp, chạm chữ để kiểm tra nguồn và trở lại trang gốc khi xem ngày tháng, số tiền hoặc ô trong bảng. Tìm theo tiêu đề hoặc loại nội dung trong lịch sử để mở lại bản quét sau này.",
       "limit": "Hướng dẫn này áp dụng cho ảnh trang lấy từ máy ảnh hoặc thư viện ảnh. Nội dung không mô tả nhập, chỉnh sửa hay xuất PDF hoặc Word. Nhận dạng và diễn giải có thể bỏ sót chữ mờ hoặc bố cục phức tạp, nên hãy đối chiếu chi tiết quan trọng với trang gốc."
     }
   },
@@ -839,7 +839,7 @@
         "title": "สแกนเมนู ตั้งแต่อ่านอาหารจนถึงแสดงรายการสั่ง",
         "summary": "เปลี่ยนภาพเมนูเป็นรายการอาหาร ตัวเลือก และราคาที่แปลแล้ว เลือกอาหาร จำนวน และรายการเพิ่มเติมที่มี แล้วแสดงรายการสั่งอาหารโดยคงข้อความต้นฉบับจากเมนูไว้",
         "heading": "อ่านเมนู เลือกอาหาร แล้วให้พนักงานดู",
-        "body": "ในภาพถ่าย เลือกจัดเรียงแล้วเพิ่มภาพเมนูจากกล้องหรือคลังภาพ ตรวจชื่ออาหาร คำอธิบาย ราคา และตัวเลือกที่แปลแล้ว เลือกอาหาร จำนวน และตัวเลือก เช่น ขนาดหรือรายการเพิ่มเติม พร้อมใส่หมายเหตุเรื่องอาหารหากจำเป็น หน้ารายการสั่งจะแสดงชื่ออาหารแต่ละจานทั้งต้นฉบับและคำแปล พร้อมชื่อตัวเลือกต้นฉบับและจำนวน ราคาที่ทราบจะรวมแยกตามสกุลเงินโดยไม่แปลงค่า หากราคาอาหารหรือตัวเลือกไม่ชัดเจน จะระบุยอดรวมที่แน่นอนไม่ได้ เปรียบเทียบรายละเอียดที่ไม่ชัดกับภาพต้นฉบับและยืนยันกับพนักงาน แบบฟรีรองรับหนึ่งภาพต่อครั้ง ส่วน PRO รองรับสูงสุดสิบภาพต่อชุด",
+        "body": "ในภาพถ่าย เลือกจัดเรียงแล้วเพิ่มภาพเมนูจากกล้องหรือคลังภาพ ตรวจชื่ออาหาร คำอธิบาย ราคา และตัวเลือกที่แปลแล้ว เลือกอาหาร จำนวน และตัวเลือก เช่น ขนาดหรือรายการเพิ่มเติม พร้อมใส่หมายเหตุเรื่องอาหารหากจำเป็น หน้ารายการสั่งจะแสดงชื่ออาหารแต่ละจานทั้งต้นฉบับและคำแปล พร้อมชื่อตัวเลือกต้นฉบับและจำนวน ราคาที่ทราบจะรวมแยกตามสกุลเงินโดยไม่แปลงค่า หากราคาอาหารหรือตัวเลือกไม่ชัดเจน จะระบุยอดรวมที่แน่นอนไม่ได้ เปรียบเทียบรายละเอียดที่ไม่ชัดกับภาพต้นฉบับและยืนยันกับพนักงาน แบบฟรีรองรับหนึ่งภาพต่อครั้ง ส่วน แพ็กเกจแบบชำระเงิน รองรับสูงสุดสิบภาพต่อชุด",
         "steps": [
           "เปิดภาพถ่าย → จัดเรียง เลือกภาษา และเพิ่มภาพเมนูที่ชัดเจน",
           "ตรวจอาหารและราคา เลือกจำนวนกับตัวเลือกที่มี และใส่หมายเหตุหากจำเป็น",
@@ -850,9 +850,9 @@
         "title": "สแกนเอกสารให้ย่อหน้าและตารางอ่านง่าย",
         "summary": "ถ่ายเอกสารกระดาษ รวมถึงหลายหน้า แล้วอ่านเป็นหัวข้อ รายการ และตารางที่จัดเรียงไว้ เปรียบเทียบกับภาพต้นฉบับและเปิดงานสแกนที่บันทึกจากประวัติได้",
         "heading": "รักษาโครงสร้างหัวข้อ ย่อหน้า และตารางของเอกสาร",
-        "body": "ในภาพถ่าย เลือกจัดเรียง แล้วถ่ายหน้าเอกสารตามลำดับหรือเพิ่มภาพจากคลัง ส่งพร้อมกันเพื่ออ่านเนื้อหาที่ตรวจพบในรูปแบบชื่อเรื่อง หัวข้อ ย่อหน้า รายการลำดับเลข และตารางที่มีแถวกับคอลัมน์ กลับไปดูหน้าเดิมหรือแตะข้อความเพื่อตรวจต้นฉบับขณะทบทวนวันที่ ราคา และรายละเอียดอื่น ค้นงานสแกนที่บันทึกด้วยชื่อเรื่องหรือประเภทเนื้อหาในประวัติแล้วเปิดใหม่ภายหลังได้ แบบฟรีรองรับหนึ่งภาพ ส่วน PRO รองรับสูงสุดสิบภาพต่อชุด ขั้นตอนนี้สแกนหน้าที่ถ่ายภาพไว้ ไม่ใช่เครื่องมือแก้ไข PDF หรือ Word",
+        "body": "ในภาพถ่าย เลือกจัดเรียง แล้วถ่ายหน้าเอกสารตามลำดับหรือเพิ่มภาพจากคลัง ส่งพร้อมกันเพื่ออ่านเนื้อหาที่ตรวจพบในรูปแบบชื่อเรื่อง หัวข้อ ย่อหน้า รายการลำดับเลข และตารางที่มีแถวกับคอลัมน์ กลับไปดูหน้าเดิมหรือแตะข้อความเพื่อตรวจต้นฉบับขณะทบทวนวันที่ ราคา และรายละเอียดอื่น ค้นงานสแกนที่บันทึกด้วยชื่อเรื่องหรือประเภทเนื้อหาในประวัติแล้วเปิดใหม่ภายหลังได้ แบบฟรีรองรับหนึ่งภาพ ส่วน แพ็กเกจแบบชำระเงิน รองรับสูงสุดสิบภาพต่อชุด ขั้นตอนนี้สแกนหน้าที่ถ่ายภาพไว้ ไม่ใช่เครื่องมือแก้ไข PDF หรือ Word",
         "steps": [
-          "เปิดภาพถ่าย → จัดเรียง เลือกภาษา และเพิ่มภาพหน้าเอกสารตามลำดับ แบบฟรีหนึ่งภาพ หรือสูงสุดสิบภาพด้วย PRO",
+          "เปิดภาพถ่าย → จัดเรียง เลือกภาษา และเพิ่มภาพหน้าเอกสารตามลำดับ แบบฟรีหนึ่งภาพ หรือสูงสุดสิบภาพด้วย แพ็กเกจแบบชำระเงิน",
           "ส่งหน้าต่าง ๆ พร้อมกัน แล้วอ่านหัวข้อ รายการ และตารางที่จัดเรียงไว้",
           "เปรียบเทียบกับหน้าเดิม ตรวจข้อความต้นฉบับ และเปิดงานสแกนจากประวัติอีกครั้งเมื่อต้องการ"
         ]
@@ -883,7 +883,7 @@
         "title": "คำอธิบายจาก Helper ที่ช่วยให้เข้าใจวิธีใช้คำ",
         "summary": "เรียนรู้ไวยากรณ์ ตัวอย่าง ความหมายทีละคำ และแนวทางตอบกลับ บันทึกคำสั่งอธิบายของคุณเพื่อใช้ซ้ำกับข้อความใหม่",
         "heading": "เลือกว่าจะอธิบายอะไรและอธิบายอย่างไร",
-        "body": "บนหน้าแปลข้อความ เลือกให้ Helper อธิบายต้นฉบับหรือคำแปล เลือกรูปแบบสำเร็จ เช่น ไวยากรณ์ วิเคราะห์ทีละคำ ตัวอย่าง ความหมายแฝง หรือคำแนะนำตอบกลับ หรือบันทึกคำสั่งของตัวเองสำหรับคำอธิบายที่ต้องการ การตั้งค่าที่บันทึกระบุสาขางาน เป้าหมายเรียนรู้ หรือระดับรายละเอียดที่ชอบได้ แบบฟรีรองรับหนึ่งโปรไฟล์ Helper และ PRO รองรับสูงสุดห้าโปรไฟล์ ความรู้ที่กำหนดเองในที่นี้หมายถึงคำสั่งที่นำกลับมาใช้ได้ ไม่ใช่ฐานความรู้จากเอกสารที่อัปโหลด",
+        "body": "บนหน้าแปลข้อความ เลือกให้ Helper อธิบายต้นฉบับหรือคำแปล เลือกรูปแบบสำเร็จ เช่น ไวยากรณ์ วิเคราะห์ทีละคำ ตัวอย่าง ความหมายแฝง หรือคำแนะนำตอบกลับ หรือบันทึกคำสั่งของตัวเองสำหรับคำอธิบายที่ต้องการ การตั้งค่าที่บันทึกระบุสาขางาน เป้าหมายเรียนรู้ หรือระดับรายละเอียดที่ชอบได้ แบบฟรีรองรับหนึ่งโปรไฟล์ Helper และ แพ็กเกจแบบชำระเงิน รองรับสูงสุดห้าโปรไฟล์ ความรู้ที่กำหนดเองในที่นี้หมายถึงคำสั่งที่นำกลับมาใช้ได้ ไม่ใช่ฐานความรู้จากเอกสารที่อัปโหลด",
         "steps": [
           "แปลข้อความแล้วเลือกว่า Helper ควรอธิบายต้นฉบับหรือคำแปล",
           "เลือกรูปแบบคำอธิบายสำเร็จ หรือบันทึกคำสั่งสำหรับรายละเอียดที่ต้องการ",
@@ -894,7 +894,7 @@
         "title": "การ์ดเรียนรู้ที่ใช้ได้จากหน้าจอโฮม",
         "summary": "ทบทวนคำและวลี ฟังการออกเสียง และทำเครื่องหมายสิ่งที่จำได้จากวิดเจ็ตหน้าจอโฮมโดยตรง เพิ่มวิดเจ็ตหน้าจอล็อกเพื่อเป็นอีกทางกลับไปฝึก",
         "heading": "ฟังและทบทวนโดยไม่ต้องเปิดแอปทุกครั้ง",
-        "body": "เลือกภาษาเรียนและภาษาแปลในแอป แล้วทำตามคู่มือเพื่อเพิ่มวิดเจ็ตหน้าจอโฮมหรือหน้าจอล็อก การ์ดหน้าจอโฮมให้เล่นเสียง เลือกทบทวนอีกครั้ง หรือทำเครื่องหมายว่าจำได้ คำตอบจะใช้จัดการทบทวนครั้งต่อไป เมื่อแตะการ์ดหน้าจอล็อกจะเปิดในแอปและทำเครื่องหมายให้ทบทวนอีกครั้ง เนื้อหาอัตโนมัติใช้ได้ฟรี PRO ให้เลือกประเภทเนื้อหา ผสมหัวข้อกับระดับความยาก และเพิ่มคำสั่งกำหนดหัวข้อหรือความยากเอง",
+        "body": "เลือกภาษาเรียนและภาษาแปลในแอป แล้วทำตามคู่มือเพื่อเพิ่มวิดเจ็ตหน้าจอโฮมหรือหน้าจอล็อก การ์ดหน้าจอโฮมให้เล่นเสียง เลือกทบทวนอีกครั้ง หรือทำเครื่องหมายว่าจำได้ คำตอบจะใช้จัดการทบทวนครั้งต่อไป เมื่อแตะการ์ดหน้าจอล็อกจะเปิดในแอปและทำเครื่องหมายให้ทบทวนอีกครั้ง เนื้อหาอัตโนมัติใช้ได้ฟรี แพ็กเกจแบบชำระเงิน ให้เลือกประเภทเนื้อหา ผสมหัวข้อกับระดับความยาก และเพิ่มคำสั่งกำหนดหัวข้อหรือความยากเอง",
         "steps": [
           "เลือกภาษาเรียนแล้วทำตามคู่มือในแอปเพื่อเพิ่มวิดเจ็ตหน้าจอโฮมหรือหน้าจอล็อก",
           "อ่านการ์ดและใช้ปุ่มออกเสียงบนหน้าจอโฮม",
@@ -920,7 +920,7 @@
       ],
       "study": [
         "เริ่มจากคำหรือประโยคที่พบจริง เลือกเป็นต้นฉบับให้ Helper แล้วดูตัวอย่าง การวิเคราะห์ทีละคำ หรือคำอธิบายไวยากรณ์ที่เกี่ยวข้องที่สุด",
-        "ตั้งภาษาเรียนแล้วเพิ่มวิดเจ็ตเรียนรู้บนหน้าจอโฮม ฟังการ์ดและทำเครื่องหมายทบทวนอีกครั้งหรือจำได้ PRO ปรับประเภทเนื้อหา หัวข้อ และความยากได้",
+        "ตั้งภาษาเรียนแล้วเพิ่มวิดเจ็ตเรียนรู้บนหน้าจอโฮม ฟังการ์ดและทำเครื่องหมายทบทวนอีกครั้งหรือจำได้ แพ็กเกจแบบชำระเงิน ปรับประเภทเนื้อหา หัวข้อ และความยากได้",
         "กลับเข้าแชตพร้อมวลีที่อยากใช้เอง ขอตัวอย่างในสถานการณ์คุ้นเคย เขียนแบบของคุณ แล้วถามว่าปรับตรงไหนได้บ้าง"
       ],
       "messages": [
@@ -937,7 +937,7 @@
     "documentArticle": {
       "title": "สแกนหน้าเอกสารเป็นหัวข้อและตารางที่อ่านง่าย",
       "intro": "ประกาศบนกระดาษ แผ่นพับท่องเที่ยว หรือเอกสารหลายหน้าอาจต้องการมากกว่าคำแปลทับบนภาพ ในภาพถ่าย → จัดเรียง เพิ่มภาพหน้าตามลำดับแล้วส่งพร้อมกัน ระบบจัดข้อความที่อ่านได้เป็นหัวข้อ ย่อหน้า รายการ และตารางเพื่อให้หาข้อมูลที่ต้องการได้",
-      "tip": "เลือกภาษาต้นฉบับและปลายทาง ถ่ายแต่ละหน้าให้ชัด แล้วตรวจลำดับก่อนส่ง แบบฟรีรับหนึ่งภาพต่อการสแกน ส่วน PRO รับสูงสุดสิบภาพ อ่านผลที่จัดเรียง แตะข้อความเพื่อตรวจที่มา และกลับไปหน้าเดิมเมื่อดูวันที่ จำนวนเงิน หรือข้อมูลในตาราง ค้นประวัติด้วยชื่อเรื่องหรือประเภทเนื้อหาเพื่อเปิดงานสแกนที่บันทึกอีกครั้ง",
+      "tip": "เลือกภาษาต้นฉบับและปลายทาง ถ่ายแต่ละหน้าให้ชัด แล้วตรวจลำดับก่อนส่ง แบบฟรีรับหนึ่งภาพต่อการสแกน ส่วน แพ็กเกจแบบชำระเงิน รับสูงสุดสิบภาพ อ่านผลที่จัดเรียง แตะข้อความเพื่อตรวจที่มา และกลับไปหน้าเดิมเมื่อดูวันที่ จำนวนเงิน หรือข้อมูลในตาราง ค้นประวัติด้วยชื่อเรื่องหรือประเภทเนื้อหาเพื่อเปิดงานสแกนที่บันทึกอีกครั้ง",
       "limit": "คู่มือนี้ครอบคลุมหน้าที่ถ่ายภาพจากกล้องหรือคลังภาพ ไม่ได้อธิบายการนำเข้า แก้ไข หรือส่งออก PDF หรือ Word การอ่านและตีความอาจพลาดข้อความไม่ชัดหรือรูปแบบซับซ้อน จึงควรเทียบรายละเอียดสำคัญกับหน้าเอกสารต้นฉบับ"
     }
   }

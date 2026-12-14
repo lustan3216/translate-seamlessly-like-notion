@@ -12,6 +12,7 @@ import { guestCheckoutCopy } from "@/translations/marketing/shared-account-guest
 import creemCopy from "@/translations/marketing/creem-preview.json";
 import { Arrow, useMarketing } from "./MarketingShell";
 import pricing from "@/translations/marketing/pricing.json";
+import { formerPlanLabels } from "@/translations/marketing/shared-account-subscription";
 import currentPricing from "@/data/main-pricing.json";
 import ascPrices from "@/data/asc-prices.json";
 import { snapshotQuote } from "@/data/asc-price-snapshot.mjs";
@@ -226,7 +227,7 @@ export default function PricingPlans() {
       return template.replace("{count}", number.format(count));
     })],
     [m("feature.widget"), plans.map(({ free }) => free ? mainCopy.freeWidget : mainCopy.widgetAllowance)],
-    // Mirrors the App paywall: only Voice plans list shareRecordingLinks in the remote config.
+    // Mirrors the App paywall: only the voice tier lists shareRecordingLinks in the remote config.
     [p("shareRecordings"), plans.map(({ id }) => id === "voice"
       ? <><HugeIcon name="tick-02" className="mk-price-included" /><span className="mk-sr-only">{p("included")}</span></>
       : "—")],
@@ -282,7 +283,7 @@ export default function PricingPlans() {
               className={`mk-price-card ${id === "basic" ? "mk-price-pro" : ""}`}
             >
               <div className="mk-card-top">
-                <h2>{title}</h2>
+                <h2>{free ? title : formerPlanLabels[locale][id === "basic" ? "standard" : "voice"]}</h2>
                 {id === "voice" && !waiting && !offer && (
                   <span className="mk-badge">{p("voiceBadge")}</span>
                 )}

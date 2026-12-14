@@ -54,7 +54,7 @@
         "title": "Du menu traduit à la commande montrée au personnel.",
         "summary": "Transformez des photos de menu en plats, options et prix traduits. Choisissez vos plats, quantités et suppléments disponibles, puis présentez la commande en conservant le texte original du menu.",
         "heading": "Lisez le menu, choisissez vos plats et montrez votre commande.",
-        "body": "Dans Photo, choisissez Organiser et ajoutez des photos du menu depuis l’appareil photo ou la photothèque. Vérifiez les noms des plats, descriptions, prix et choix disponibles traduits. Sélectionnez les plats, quantités et options, comme la taille ou les suppléments, et ajoutez une note si nécessaire. La commande affiche le nom original et le nom traduit de chaque plat, avec les noms originaux des options et les quantités. Les prix connus sont additionnés séparément pour chaque devise, sans conversion ; un prix de plat ou d’option inconnu empêche d’afficher un total certain. Comparez les détails flous avec la photo originale et confirmez-les auprès du personnel. La version gratuite accepte une photo par scan ; PRO en accepte jusqu’à dix par lot.",
+        "body": "Dans Photo, choisissez Organiser et ajoutez des photos du menu depuis l’appareil photo ou la photothèque. Vérifiez les noms des plats, descriptions, prix et choix disponibles traduits. Sélectionnez les plats, quantités et options, comme la taille ou les suppléments, et ajoutez une note si nécessaire. La commande affiche le nom original et le nom traduit de chaque plat, avec les noms originaux des options et les quantités. Les prix connus sont additionnés séparément pour chaque devise, sans conversion ; un prix de plat ou d’option inconnu empêche d’afficher un total certain. Comparez les détails flous avec la photo originale et confirmez-les auprès du personnel. La version gratuite accepte une photo par scan ; la formule payante en accepte jusqu’à dix par lot.",
         "steps": [
           "Ouvrez Photo → Organiser, choisissez vos langues et ajoutez des photos nettes du menu.",
           "Vérifiez plats et prix, choisissez les quantités et options disponibles, et ajoutez une note si nécessaire.",
@@ -65,9 +65,9 @@
         "title": "Des documents numérisés en paragraphes et tableaux lisibles.",
         "summary": "Photographiez un document papier, même sur plusieurs pages, et lisez-le en sections, listes et tableaux organisés. Comparez avec les images originales et retrouvez les scans enregistrés dans l’historique.",
         "heading": "Conservez les sections, paragraphes et la structure des tableaux.",
-        "body": "Dans Photo, choisissez Organiser, puis photographiez les pages dans l’ordre ou ajoutez leurs photos depuis la photothèque. Envoyez-les ensemble pour lire le contenu reconnu sous forme de titre, sections, paragraphes, listes numérotées et tableaux avec lignes et colonnes. Revenez à chaque page originale ou touchez du texte pour vérifier la source en contrôlant dates, prix et autres détails. Dans l’historique, recherchez les scans par titre ou type de contenu pour les rouvrir plus tard. La version gratuite accepte une photo par scan ; PRO en accepte jusqu’à dix par lot. Ce parcours numérise des pages photographiées ; ce n’est pas un éditeur PDF ou Word.",
+        "body": "Dans Photo, choisissez Organiser, puis photographiez les pages dans l’ordre ou ajoutez leurs photos depuis la photothèque. Envoyez-les ensemble pour lire le contenu reconnu sous forme de titre, sections, paragraphes, listes numérotées et tableaux avec lignes et colonnes. Revenez à chaque page originale ou touchez du texte pour vérifier la source en contrôlant dates, prix et autres détails. Dans l’historique, recherchez les scans par titre ou type de contenu pour les rouvrir plus tard. La version gratuite accepte une photo par scan ; la formule payante en accepte jusqu’à dix par lot. Ce parcours numérise des pages photographiées ; ce n’est pas un éditeur PDF ou Word.",
         "steps": [
-          "Ouvrez Photo → Organiser, choisissez vos langues et ajoutez les photos des pages dans l’ordre : une en version gratuite ou jusqu’à dix avec PRO.",
+          "Ouvrez Photo → Organiser, choisissez vos langues et ajoutez les photos des pages dans l’ordre : une en version gratuite ou jusqu’à dix avec une formule payante.",
           "Envoyez les pages ensemble et lisez les sections, listes et tableaux organisés.",
           "Comparez avec les pages originales, vérifiez le texte source et retrouvez le scan enregistré dans l’historique au besoin."
         ]
@@ -98,7 +98,7 @@
         "title": "Helper explique le sens et le fonctionnement des mots.",
         "summary": "Explorez grammaire, exemples, sens mot à mot et réponses possibles. Enregistrez vos propres consignes d’explication pour les réutiliser sur de nouveaux textes.",
         "heading": "Choisissez le contenu à expliquer et la façon de le faire.",
-        "body": "Sur la page de traduction de texte, choisissez si Helper explique le texte source ou la traduction. Sélectionnez un modèle comme la grammaire, l’analyse mot à mot, les exemples, le sens implicite ou les suggestions de réponse, ou enregistrez votre propre consigne. Vos réglages peuvent préciser votre domaine, votre objectif d’apprentissage ou le niveau de détail souhaité. La version gratuite propose un profil Helper et PRO jusqu’à cinq. Ici, les connaissances personnalisées sont des consignes réutilisables, pas une base de connaissances constituée de documents importés.",
+        "body": "Sur la page de traduction de texte, choisissez si Helper explique le texte source ou la traduction. Sélectionnez un modèle comme la grammaire, l’analyse mot à mot, les exemples, le sens implicite ou les suggestions de réponse, ou enregistrez votre propre consigne. Vos réglages peuvent préciser votre domaine, votre objectif d’apprentissage ou le niveau de détail souhaité. La version gratuite propose un profil Helper et la formule payante jusqu’à cinq. Ici, les connaissances personnalisées sont des consignes réutilisables, pas une base de connaissances constituée de documents importés.",
         "steps": [
           "Traduisez du texte et choisissez si Helper doit expliquer l’original ou la traduction.",
           "Choisissez un modèle d’explication ou enregistrez votre propre consigne selon vos besoins.",
@@ -109,7 +109,7 @@
         "title": "Des cartes d’apprentissage sur votre écran d’accueil.",
         "summary": "Révisez mots et expressions, écoutez la prononciation et indiquez ce que vous retenez directement dans le Widget de l’écran d’accueil. Ajoutez un Widget sur l’écran verrouillé pour retrouver vos exercices.",
         "heading": "Écoutez et révisez sans ouvrir l’app à chaque fois.",
-        "body": "Choisissez les langues d’apprentissage et de traduction dans l’app, puis suivez le guide pour ajouter un Widget sur l’écran d’accueil ou verrouillé. Sur l’écran d’accueil, écoutez la prononciation, choisissez de revoir une carte ou indiquez que vous l’avez retenue ; vos réponses orientent les prochaines révisions. Toucher une carte sur l’écran verrouillé l’ouvre dans l’app et la programme pour une nouvelle révision. Le contenu automatique est gratuit. PRO permet de choisir les types de contenu, combiner thèmes et niveaux, et ajouter des consignes personnalisées de thème ou de difficulté.",
+        "body": "Choisissez les langues d’apprentissage et de traduction dans l’app, puis suivez le guide pour ajouter un Widget sur l’écran d’accueil ou verrouillé. Sur l’écran d’accueil, écoutez la prononciation, choisissez de revoir une carte ou indiquez que vous l’avez retenue ; vos réponses orientent les prochaines révisions. Toucher une carte sur l’écran verrouillé l’ouvre dans l’app et la programme pour une nouvelle révision. Le contenu automatique est gratuit. La formule payante permet de choisir les types de contenu, combiner thèmes et niveaux, et ajouter des consignes personnalisées de thème ou de difficulté.",
         "steps": [
           "Choisissez vos langues d’apprentissage et suivez le guide pour ajouter un Widget sur l’écran d’accueil ou verrouillé.",
           "Lisez une carte et utilisez son bouton de prononciation sur l’écran d’accueil.",
@@ -135,7 +135,7 @@
       ],
       "study": [
         "Partez d’un mot ou d’une phrase réellement rencontrés. Choisissez-les comme source pour Helper et consultez exemples, analyse mot à mot ou explication grammaticale pertinente.",
-        "Définissez votre langue d’apprentissage et ajoutez le Widget sur l’écran d’accueil. Écoutez les cartes et indiquez si vous souhaitez les revoir ou les avez retenues ; PRO permet d’adapter types de contenu, thèmes et difficulté.",
+        "Définissez votre langue d’apprentissage et ajoutez le Widget sur l’écran d’accueil. Écoutez les cartes et indiquez si vous souhaitez les revoir ou les avez retenues ; la formule payante permet d’adapter types de contenu, thèmes et difficulté.",
         "Revenez dans Chat avec une expression que vous aimeriez utiliser. Demandez un exemple dans une situation familière, rédigez votre version et demandez ce que vous pourriez modifier."
       ],
       "messages": [
@@ -152,7 +152,7 @@
     "documentArticle": {
       "title": "Organiser des pages de document en sections et tableaux lisibles",
       "intro": "Un avis papier, une brochure touristique ou un document de plusieurs pages demande souvent plus qu’une traduction superposée à l’image. Dans Photo → Organiser, ajoutez les photos des pages dans l’ordre et envoyez-les ensemble. Le texte reconnu est structuré en sections, paragraphes, listes et tableaux pour retrouver l’information recherchée.",
-      "tip": "Choisissez les langues source et cible, photographiez chaque page nettement et vérifiez leur ordre avant l’envoi. La version gratuite accepte une photo par scan ; PRO jusqu’à dix. Lisez le résultat organisé, touchez du texte pour vérifier sa source et revenez à l’original pour contrôler une date, un montant ou une cellule de tableau. Recherchez le scan enregistré par titre ou type de contenu dans l’historique pour le rouvrir.",
+      "tip": "Choisissez les langues source et cible, photographiez chaque page nettement et vérifiez leur ordre avant l’envoi. La version gratuite accepte une photo par scan ; la formule payante jusqu’à dix. Lisez le résultat organisé, touchez du texte pour vérifier sa source et revenez à l’original pour contrôler une date, un montant ou une cellule de tableau. Recherchez le scan enregistré par titre ou type de contenu dans l’historique pour le rouvrir.",
       "limit": "Ce guide porte sur des pages photographiées depuis l’appareil photo ou la photothèque. Il ne décrit ni import, ni édition, ni export PDF ou Word. La reconnaissance et l’interprétation peuvent manquer du texte flou ou des mises en page complexes : comparez les détails importants avec les pages originales."
     }
   },
@@ -211,7 +211,7 @@
         "title": "Speisekarten scannen: vom Lesen bis zum Zeigen der Bestellung.",
         "summary": "Aus Fotos der Speisekarte werden übersetzte Gerichte, Optionen und Preise. Wähle Essen, Mengen und verfügbare Extras und zeige die Bestellung mit dem Originaltext der Speisekarte.",
         "heading": "Speisekarte lesen, Essen auswählen und dem Personal zeigen.",
-        "body": "Wähle in Foto die Ansicht Organisieren und füge Speisekartenfotos von der Kamera oder aus der Mediathek hinzu. Prüfe übersetzte Namen, Beschreibungen, Preise und Auswahlmöglichkeiten. Wähle Gerichte, Mengen und Optionen wie Größe oder Extras und ergänze bei Bedarf einen Hinweis. Die Bestellansicht zeigt den Originalnamen und den übersetzten Namen jedes Gerichts sowie die Originalnamen der Optionen und die Mengen. Bekannte Preise werden je Währung getrennt addiert, ohne Umrechnung; ist ein Gericht- oder Optionspreis unbekannt, gibt es keinen eindeutigen Gesamtbetrag. Vergleiche unklare Angaben mit dem Originalfoto und frage beim Personal nach. Kostenlos ist ein Foto pro Scan möglich, mit PRO bis zu zehn pro Stapel.",
+        "body": "Wähle in Foto die Ansicht Organisieren und füge Speisekartenfotos von der Kamera oder aus der Mediathek hinzu. Prüfe übersetzte Namen, Beschreibungen, Preise und Auswahlmöglichkeiten. Wähle Gerichte, Mengen und Optionen wie Größe oder Extras und ergänze bei Bedarf einen Hinweis. Die Bestellansicht zeigt den Originalnamen und den übersetzten Namen jedes Gerichts sowie die Originalnamen der Optionen und die Mengen. Bekannte Preise werden je Währung getrennt addiert, ohne Umrechnung; ist ein Gericht- oder Optionspreis unbekannt, gibt es keinen eindeutigen Gesamtbetrag. Vergleiche unklare Angaben mit dem Originalfoto und frage beim Personal nach. Kostenlos ist ein Foto pro Scan möglich, mit einem kostenpflichtigen Tarif bis zu zehn pro Stapel.",
         "steps": [
           "Öffne Foto → Organisieren, wähle deine Sprachen und füge scharfe Fotos der Speisekarte hinzu.",
           "Prüfe Gerichte und Preise, wähle Mengen und verfügbare Optionen und ergänze bei Bedarf einen Hinweis.",
@@ -222,9 +222,9 @@
         "title": "Dokumente scannen und Absätze und Tabellen lesbar halten.",
         "summary": "Fotografiere ein Papierdokument, auch mit mehreren Seiten, und lies es in geordneten Abschnitten, Listen und Tabellen. Vergleiche die Originalbilder und öffne gespeicherte Scans im Verlauf erneut.",
         "heading": "Abschnitte, Absätze und Tabellenstruktur bleiben erhalten.",
-        "body": "Wähle in Foto die Ansicht Organisieren und fotografiere die Seiten der Reihe nach oder füge ihre Fotos aus der Mediathek hinzu. Sende sie zusammen und lies den erkannten Inhalt als Titel, Abschnitte, Absätze, nummerierte Listen und Tabellen mit Zeilen und Spalten. Wechsle beim Prüfen von Daten, Preisen und anderen Details zur jeweiligen Originalseite oder tippe auf Text, um die Quelle zu prüfen. Suche gespeicherte Scans im Verlauf nach Titel oder Inhaltstyp und öffne sie später erneut. Kostenlos ist ein Foto pro Scan möglich, mit PRO bis zu zehn pro Stapel. Dieser Ablauf scannt fotografierte Seiten und ist kein PDF- oder Word-Editor.",
+        "body": "Wähle in Foto die Ansicht Organisieren und fotografiere die Seiten der Reihe nach oder füge ihre Fotos aus der Mediathek hinzu. Sende sie zusammen und lies den erkannten Inhalt als Titel, Abschnitte, Absätze, nummerierte Listen und Tabellen mit Zeilen und Spalten. Wechsle beim Prüfen von Daten, Preisen und anderen Details zur jeweiligen Originalseite oder tippe auf Text, um die Quelle zu prüfen. Suche gespeicherte Scans im Verlauf nach Titel oder Inhaltstyp und öffne sie später erneut. Kostenlos ist ein Foto pro Scan möglich, mit einem kostenpflichtigen Tarif bis zu zehn pro Stapel. Dieser Ablauf scannt fotografierte Seiten und ist kein PDF- oder Word-Editor.",
         "steps": [
-          "Öffne Foto → Organisieren, wähle deine Sprachen und füge Seitenfotos in der richtigen Reihenfolge hinzu: eines kostenlos oder bis zu zehn mit PRO.",
+          "Öffne Foto → Organisieren, wähle deine Sprachen und füge Seitenfotos in der richtigen Reihenfolge hinzu: eines kostenlos oder bis zu zehn mit einem kostenpflichtigen Tarif.",
           "Sende die Seiten zusammen und lies die geordneten Abschnitte, Listen und Tabellen.",
           "Vergleiche die Originalseiten, prüfe den Ausgangstext und öffne den gespeicherten Scan bei Bedarf aus dem Verlauf."
         ]
@@ -255,7 +255,7 @@
         "title": "Helper erklärt, wie die Wörter funktionieren.",
         "summary": "Entdecke Grammatik, Beispiele, Wort-für-Wort-Bedeutung und mögliche Antworten. Speichere eigene Erklärungsanweisungen und nutze sie für neue Texte.",
         "heading": "Wähle, was erklärt wird und auf welche Weise.",
-        "body": "Wähle auf der Textübersetzungsseite, ob Helper den Ausgangstext oder die Übersetzung erklärt. Nutze eine Vorlage wie Grammatik, Wort-für-Wort-Analyse, Beispiele, versteckte Bedeutung oder Antwortvorschläge oder speichere eine eigene Anweisung. Gespeicherte Einstellungen können dein Fachgebiet, Lernziel oder die gewünschte Ausführlichkeit beschreiben. Kostenlos steht ein Helper-Profil zur Verfügung, mit PRO bis zu fünf. Benutzerdefiniertes Wissen meint hier wiederverwendbare Anweisungen und keine Wissensdatenbank aus hochgeladenen Dokumenten.",
+        "body": "Wähle auf der Textübersetzungsseite, ob Helper den Ausgangstext oder die Übersetzung erklärt. Nutze eine Vorlage wie Grammatik, Wort-für-Wort-Analyse, Beispiele, versteckte Bedeutung oder Antwortvorschläge oder speichere eine eigene Anweisung. Gespeicherte Einstellungen können dein Fachgebiet, Lernziel oder die gewünschte Ausführlichkeit beschreiben. Kostenlos steht ein Helper-Profil zur Verfügung, mit einem kostenpflichtigen Tarif bis zu fünf. Benutzerdefiniertes Wissen meint hier wiederverwendbare Anweisungen und keine Wissensdatenbank aus hochgeladenen Dokumenten.",
         "steps": [
           "Übersetze einen Text und wähle, ob Helper das Original oder die Übersetzung erklären soll.",
           "Wähle eine Erklärungsvorlage oder speichere eine eigene Anweisung für die gewünschten Details.",
@@ -266,7 +266,7 @@
         "title": "Lernkarten direkt auf deinem Home-Bildschirm.",
         "summary": "Wiederhole Wörter und Wendungen, höre ihre Aussprache und markiere Gelerntes direkt im Home-Bildschirm-Widget. Mit einem Sperrbildschirm-Widget findest du ebenfalls zurück zum Lernen.",
         "heading": "Anhören und wiederholen, ohne jedes Mal die App zu öffnen.",
-        "body": "Wähle Lern- und Übersetzungssprache in der App und folge der Anleitung für ein Home- oder Sperrbildschirm-Widget. Auf dem Home-Bildschirm kannst du die Aussprache abspielen, erneut wiederholen oder eine Karte als gemerkt markieren; deine Antworten bestimmen spätere Wiederholungen. Ein Tipp auf eine Sperrbildschirmkarte öffnet sie in der App und merkt sie zum erneuten Wiederholen vor. Automatische Inhalte sind kostenlos. Mit PRO wählst du Inhaltstypen, kombinierst Themen und Schwierigkeitsstufen und ergänzt eigene Themen- oder Schwierigkeitsanweisungen.",
+        "body": "Wähle Lern- und Übersetzungssprache in der App und folge der Anleitung für ein Home- oder Sperrbildschirm-Widget. Auf dem Home-Bildschirm kannst du die Aussprache abspielen, erneut wiederholen oder eine Karte als gemerkt markieren; deine Antworten bestimmen spätere Wiederholungen. Ein Tipp auf eine Sperrbildschirmkarte öffnet sie in der App und merkt sie zum erneuten Wiederholen vor. Automatische Inhalte sind kostenlos. Mit einem kostenpflichtigen Tarif wählst du Inhaltstypen, kombinierst Themen und Schwierigkeitsstufen und ergänzt eigene Themen- oder Schwierigkeitsanweisungen.",
         "steps": [
           "Wähle deine Lernsprachen und füge nach der App-Anleitung ein Home- oder Sperrbildschirm-Widget hinzu.",
           "Lies eine Karte und nutze ihre Aussprachetaste auf dem Home-Bildschirm.",
@@ -292,7 +292,7 @@
       ],
       "study": [
         "Beginne mit einem Wort oder Satz, dem du tatsächlich begegnet bist. Wähle es als Quelle für Helper und sieh dir Beispiele, eine Wort-für-Wort-Analyse oder die passende Grammatikerklärung an.",
-        "Stelle deine Lernsprache ein und füge das Lern-Widget auf dem Home-Bildschirm hinzu. Höre die Karten und wähle erneut wiederholen oder gemerkt; mit PRO lassen sich Inhaltstypen, Themen und Schwierigkeit anpassen.",
+        "Stelle deine Lernsprache ein und füge das Lern-Widget auf dem Home-Bildschirm hinzu. Höre die Karten und wähle erneut wiederholen oder gemerkt; mit einem kostenpflichtigen Tarif lassen sich Inhaltstypen, Themen und Schwierigkeit anpassen.",
         "Kehre mit einer Wendung, die du selbst verwenden möchtest, zu Chat zurück. Bitte um ein Beispiel aus einer vertrauten Situation, schreibe deine eigene Version und frage nach Verbesserungen."
       ],
       "messages": [
@@ -309,7 +309,7 @@
     "documentArticle": {
       "title": "Dokumentseiten in lesbare Abschnitte und Tabellen umwandeln",
       "intro": "Ein Papierhinweis, eine Reisebroschüre oder ein mehrseitiges Dokument braucht oft mehr als eingeblendete Übersetzungen auf einem Bild. Füge unter Foto → Organisieren die Seitenfotos in der richtigen Reihenfolge hinzu und sende sie gemeinsam. Der erkannte Text wird in Abschnitte, Absätze, Listen und Tabellen gegliedert, damit du die benötigten Informationen findest.",
-      "tip": "Wähle Ausgangs- und Zielsprache, fotografiere jede Seite scharf und prüfe die Reihenfolge vor dem Senden. Kostenlos ist ein Foto pro Scan möglich, mit PRO bis zu zehn. Lies das geordnete Ergebnis, tippe auf Text zum Prüfen der Quelle und wechsle zum Original, um Datum, Betrag oder Tabelleneintrag zu kontrollieren. Suche später im Verlauf nach Titel oder Inhaltstyp, um den gespeicherten Scan erneut zu öffnen.",
+      "tip": "Wähle Ausgangs- und Zielsprache, fotografiere jede Seite scharf und prüfe die Reihenfolge vor dem Senden. Kostenlos ist ein Foto pro Scan möglich, mit einem kostenpflichtigen Tarif bis zu zehn. Lies das geordnete Ergebnis, tippe auf Text zum Prüfen der Quelle und wechsle zum Original, um Datum, Betrag oder Tabelleneintrag zu kontrollieren. Suche später im Verlauf nach Titel oder Inhaltstyp, um den gespeicherten Scan erneut zu öffnen.",
       "limit": "Diese Anleitung behandelt Seitenfotos von der Kamera oder aus der Mediathek. Sie beschreibt keinen PDF- oder Word-Import, keine Bearbeitung und keinen Export. Unklarer Text oder komplexe Layouts können bei Erkennung und Interpretation übersehen werden. Vergleiche wichtige Details mit den Originalseiten."
     }
   },
@@ -368,7 +368,7 @@
         "title": "Escanea menús: de leer los platos a mostrar tu pedido.",
         "summary": "Convierte fotos de menús en platos, opciones y precios traducidos. Elige comida, cantidades y extras disponibles, y muestra el pedido conservando el texto original del menú.",
         "heading": "Lee el menú, elige la comida y muéstrala al personal.",
-        "body": "En Foto, elige Organizar y añade fotos del menú desde la cámara o la fototeca. Revisa los nombres de platos, descripciones, precios y opciones traducidos. Selecciona platos, cantidades y opciones como tamaños o extras, y añade una nota si hace falta. La vista del pedido muestra el nombre original y el traducido de cada plato, junto con los nombres originales de las opciones y las cantidades. Los precios conocidos se suman por separado para cada moneda, sin conversión; si falta el precio de un plato u opción, no se muestra un total definitivo. Compara los detalles poco claros con la foto original y confírmalos con el personal. La versión gratuita admite una foto por escaneo; PRO, hasta diez por lote.",
+        "body": "En Foto, elige Organizar y añade fotos del menú desde la cámara o la fototeca. Revisa los nombres de platos, descripciones, precios y opciones traducidos. Selecciona platos, cantidades y opciones como tamaños o extras, y añade una nota si hace falta. La vista del pedido muestra el nombre original y el traducido de cada plato, junto con los nombres originales de las opciones y las cantidades. Los precios conocidos se suman por separado para cada moneda, sin conversión; si falta el precio de un plato u opción, no se muestra un total definitivo. Compara los detalles poco claros con la foto original y confírmalos con el personal. La versión gratuita admite una foto por escaneo; el plan de pago, hasta diez por lote.",
         "steps": [
           "Abre Foto → Organizar, selecciona los idiomas y añade fotos nítidas del menú.",
           "Revisa platos y precios, elige cantidades y opciones disponibles y añade una nota si es necesario.",
@@ -379,9 +379,9 @@
         "title": "Escanea documentos con párrafos y tablas legibles.",
         "summary": "Fotografía un documento en papel, incluso de varias páginas, y léelo en secciones, listas y tablas organizadas. Compáralo con las imágenes originales y vuelve a abrir los escaneos guardados desde el historial.",
         "heading": "Conserva las secciones, los párrafos y la estructura de las tablas.",
-        "body": "En Foto, elige Organizar y fotografía las páginas en orden o añade sus fotos desde la fototeca. Envíalas juntas para leer el contenido reconocido como título, secciones, párrafos, listas numeradas y tablas con filas y columnas. Vuelve a cada página original o toca el texto para comprobar la fuente al revisar fechas, precios y otros detalles. Busca escaneos guardados por título o tipo de contenido en el historial y ábrelos de nuevo. La versión gratuita admite una foto por escaneo; PRO, hasta diez por lote. Este flujo escanea páginas fotografiadas; no es un editor de PDF o Word.",
+        "body": "En Foto, elige Organizar y fotografía las páginas en orden o añade sus fotos desde la fototeca. Envíalas juntas para leer el contenido reconocido como título, secciones, párrafos, listas numeradas y tablas con filas y columnas. Vuelve a cada página original o toca el texto para comprobar la fuente al revisar fechas, precios y otros detalles. Busca escaneos guardados por título o tipo de contenido en el historial y ábrelos de nuevo. La versión gratuita admite una foto por escaneo; el plan de pago, hasta diez por lote. Este flujo escanea páginas fotografiadas; no es un editor de PDF o Word.",
         "steps": [
-          "Abre Foto → Organizar, selecciona los idiomas y añade las fotos de las páginas en orden: una en la versión gratuita o hasta diez con PRO.",
+          "Abre Foto → Organizar, selecciona los idiomas y añade las fotos de las páginas en orden: una en la versión gratuita o hasta diez con un plan de pago.",
           "Envía las páginas juntas y lee las secciones, listas y tablas organizadas.",
           "Compara las páginas originales, comprueba el texto fuente y vuelve a abrir el escaneo guardado desde el historial cuando lo necesites."
         ]
@@ -412,7 +412,7 @@
         "title": "Helper explica cómo funcionan las palabras.",
         "summary": "Explora gramática, ejemplos, significado palabra por palabra y posibles respuestas. Guarda tus propias instrucciones de explicación para reutilizarlas con textos nuevos.",
         "heading": "Elige qué explicar y cómo hacerlo.",
-        "body": "En la página de traducción de texto, elige si Helper explica el original o la traducción. Selecciona un ajuste como gramática, análisis palabra por palabra, ejemplos, significado implícito o sugerencias de respuesta, o guarda tus propias instrucciones. Los ajustes guardados pueden describir tu sector, objetivo de aprendizaje o nivel de detalle preferido. La versión gratuita admite un perfil de Helper y PRO hasta cinco. Aquí, el conocimiento personalizado son instrucciones reutilizables, no una base de conocimiento de documentos subidos.",
+        "body": "En la página de traducción de texto, elige si Helper explica el original o la traducción. Selecciona un ajuste como gramática, análisis palabra por palabra, ejemplos, significado implícito o sugerencias de respuesta, o guarda tus propias instrucciones. Los ajustes guardados pueden describir tu sector, objetivo de aprendizaje o nivel de detalle preferido. La versión gratuita admite un perfil de Helper y el plan de pago hasta cinco. Aquí, el conocimiento personalizado son instrucciones reutilizables, no una base de conocimiento de documentos subidos.",
         "steps": [
           "Traduce un texto y elige si Helper debe explicar el original o la traducción.",
           "Elige un ajuste de explicación o guarda tus propias instrucciones para el detalle que necesitas.",
@@ -423,7 +423,7 @@
         "title": "Tarjetas de aprendizaje en tu pantalla de inicio.",
         "summary": "Repasa palabras y expresiones, escucha la pronunciación y marca lo que recuerdas directamente en el Widget de inicio. Añade un Widget de bloqueo para volver a practicar de otra forma.",
         "heading": "Escucha y repasa sin abrir la app cada vez.",
-        "body": "Elige los idiomas de aprendizaje y traducción en la app y sigue la guía para añadir un Widget de inicio o bloqueo. En la pantalla de inicio puedes reproducir la pronunciación, elegir repasar de nuevo o marcar una tarjeta como recordada; tus respuestas orientan los repasos posteriores. Tocar una tarjeta de bloqueo la abre en la app y la marca para otro repaso. El contenido automático es gratuito. PRO permite seleccionar tipos de contenido, combinar temas y dificultades y añadir instrucciones personalizadas de tema o dificultad.",
+        "body": "Elige los idiomas de aprendizaje y traducción en la app y sigue la guía para añadir un Widget de inicio o bloqueo. En la pantalla de inicio puedes reproducir la pronunciación, elegir repasar de nuevo o marcar una tarjeta como recordada; tus respuestas orientan los repasos posteriores. Tocar una tarjeta de bloqueo la abre en la app y la marca para otro repaso. El contenido automático es gratuito. El plan de pago permite seleccionar tipos de contenido, combinar temas y dificultades y añadir instrucciones personalizadas de tema o dificultad.",
         "steps": [
           "Elige los idiomas de aprendizaje y sigue la guía de la app para añadir un Widget de inicio o bloqueo.",
           "Lee una tarjeta y usa su control de pronunciación en la pantalla de inicio.",
@@ -449,7 +449,7 @@
       ],
       "study": [
         "Empieza con una palabra o frase que hayas encontrado de verdad. Elígela como fuente de Helper y consulta ejemplos, análisis palabra por palabra o la explicación gramatical más pertinente.",
-        "Configura tu idioma de aprendizaje y añade el Widget a la pantalla de inicio. Escucha las tarjetas y marca repasar de nuevo o recordada; PRO permite ajustar tipos de contenido, temas y dificultad.",
+        "Configura tu idioma de aprendizaje y añade el Widget a la pantalla de inicio. Escucha las tarjetas y marca repasar de nuevo o recordada; el plan de pago permite ajustar tipos de contenido, temas y dificultad.",
         "Vuelve a Chat con una expresión que quieras usar. Pide un ejemplo en una situación familiar, escribe tu propia versión y pregunta qué podrías cambiar."
       ],
       "messages": [
@@ -466,7 +466,7 @@
     "documentArticle": {
       "title": "Escanea páginas de documentos en secciones y tablas legibles",
       "intro": "Un aviso en papel, un folleto turístico o un documento de varias páginas suele necesitar más que una traducción sobre la imagen. En Foto → Organizar, añade las fotos de las páginas en orden y envíalas juntas. El texto reconocido se organiza en secciones, párrafos, listas y tablas para encontrar la información que necesitas.",
-      "tip": "Elige los idiomas de origen y destino, fotografía cada página con nitidez y revisa el orden antes de enviarlas. La versión gratuita admite una foto por escaneo; PRO, hasta diez. Lee el resultado, toca el texto para comprobar su fuente y vuelve a la página original al revisar una fecha, importe o celda de tabla. Busca por título o tipo de contenido en el historial para reabrir el escaneo guardado.",
+      "tip": "Elige los idiomas de origen y destino, fotografía cada página con nitidez y revisa el orden antes de enviarlas. La versión gratuita admite una foto por escaneo; el plan de pago, hasta diez. Lee el resultado, toca el texto para comprobar su fuente y vuelve a la página original al revisar una fecha, importe o celda de tabla. Busca por título o tipo de contenido en el historial para reabrir el escaneo guardado.",
       "limit": "Esta guía trata de páginas fotografiadas con la cámara o elegidas de la fototeca. No describe importación, edición ni exportación de PDF o Word. El reconocimiento y la interpretación pueden pasar por alto texto poco claro o diseños complejos; compara los detalles importantes con las páginas originales."
     }
   },
@@ -525,7 +525,7 @@
         "title": "Scansiona il menu: dai piatti da capire all’ordine da mostrare.",
         "summary": "Trasforma le foto del menu in piatti, opzioni e prezzi tradotti. Scegli cibo, quantità e aggiunte disponibili, poi mostra l’ordine mantenendo il testo originale del menu.",
         "heading": "Leggi il menu, scegli i piatti e mostra l’ordine al personale.",
-        "body": "In Foto scegli Organizza e aggiungi foto del menu dalla fotocamera o dalla libreria. Controlla nomi dei piatti, descrizioni, prezzi e scelte tradotti. Seleziona piatti, quantità e opzioni come dimensioni o aggiunte e inserisci una nota se serve. La vista dell’ordine mostra il nome originale e quello tradotto di ogni piatto, con i nomi originali delle opzioni e le quantità. I prezzi noti sono sommati separatamente per valuta, senza conversione; se il prezzo di un piatto o di un’opzione è sconosciuto, non viene fornito un totale certo. Confronta i dettagli poco chiari con la foto originale e confermali con il personale. La versione gratuita accetta una foto per scansione; PRO fino a dieci per gruppo.",
+        "body": "In Foto scegli Organizza e aggiungi foto del menu dalla fotocamera o dalla libreria. Controlla nomi dei piatti, descrizioni, prezzi e scelte tradotti. Seleziona piatti, quantità e opzioni come dimensioni o aggiunte e inserisci una nota se serve. La vista dell’ordine mostra il nome originale e quello tradotto di ogni piatto, con i nomi originali delle opzioni e le quantità. I prezzi noti sono sommati separatamente per valuta, senza conversione; se il prezzo di un piatto o di un’opzione è sconosciuto, non viene fornito un totale certo. Confronta i dettagli poco chiari con la foto originale e confermali con il personale. La versione gratuita accetta una foto per scansione; il piano a pagamento fino a dieci per gruppo.",
         "steps": [
           "Apri Foto → Organizza, scegli le lingue e aggiungi foto nitide del menu.",
           "Controlla piatti e prezzi, scegli quantità e opzioni disponibili e aggiungi una nota se necessario.",
@@ -536,9 +536,9 @@
         "title": "Scansiona documenti con paragrafi e tabelle leggibili.",
         "summary": "Fotografa un documento cartaceo, anche di più pagine, e leggilo in sezioni, elenchi e tabelle organizzati. Confronta le immagini originali e riapri le scansioni salvate dalla cronologia.",
         "heading": "Mantieni sezioni, paragrafi e struttura delle tabelle.",
-        "body": "In Foto scegli Organizza, poi fotografa le pagine in ordine o aggiungi le loro foto dalla libreria. Inviale insieme per leggere il contenuto riconosciuto come titolo, sezioni, paragrafi, elenchi numerati e tabelle con righe e colonne. Torna a ogni pagina originale o tocca il testo per controllare la fonte quando verifichi date, prezzi e altri dettagli. Cerca le scansioni per titolo o tipo di contenuto nella cronologia e riaprile in seguito. La versione gratuita accetta una foto per scansione; PRO fino a dieci per gruppo. Questo flusso scansiona pagine fotografate, non è un editor PDF o Word.",
+        "body": "In Foto scegli Organizza, poi fotografa le pagine in ordine o aggiungi le loro foto dalla libreria. Inviale insieme per leggere il contenuto riconosciuto come titolo, sezioni, paragrafi, elenchi numerati e tabelle con righe e colonne. Torna a ogni pagina originale o tocca il testo per controllare la fonte quando verifichi date, prezzi e altri dettagli. Cerca le scansioni per titolo o tipo di contenuto nella cronologia e riaprile in seguito. La versione gratuita accetta una foto per scansione; il piano a pagamento fino a dieci per gruppo. Questo flusso scansiona pagine fotografate, non è un editor PDF o Word.",
         "steps": [
-          "Apri Foto → Organizza, scegli le lingue e aggiungi le foto delle pagine in ordine: una nella versione gratuita o fino a dieci con PRO.",
+          "Apri Foto → Organizza, scegli le lingue e aggiungi le foto delle pagine in ordine: una nella versione gratuita o fino a dieci con un piano a pagamento.",
           "Invia le pagine insieme e leggi sezioni, elenchi e tabelle organizzati.",
           "Confronta le pagine originali, verifica il testo di origine e riapri la scansione salvata dalla cronologia quando serve."
         ]
@@ -569,7 +569,7 @@
         "title": "Helper spiega come funzionano le parole.",
         "summary": "Esplora grammatica, esempi, significato parola per parola e possibili risposte. Salva le tue istruzioni di spiegazione e riutilizzale con nuovi testi.",
         "heading": "Scegli cosa spiegare e come farlo.",
-        "body": "Nella pagina di traduzione di testo scegli se Helper spiega l’originale o la traduzione. Seleziona un modello come grammatica, analisi parola per parola, esempi, significato implicito o suggerimenti di risposta, oppure salva le tue istruzioni. Le impostazioni possono descrivere il tuo settore, obiettivo di apprendimento o livello di dettaglio preferito. La versione gratuita supporta un profilo Helper e PRO fino a cinque. Qui, la conoscenza personalizzata indica istruzioni riutilizzabili, non una base di conoscenze di documenti caricati.",
+        "body": "Nella pagina di traduzione di testo scegli se Helper spiega l’originale o la traduzione. Seleziona un modello come grammatica, analisi parola per parola, esempi, significato implicito o suggerimenti di risposta, oppure salva le tue istruzioni. Le impostazioni possono descrivere il tuo settore, obiettivo di apprendimento o livello di dettaglio preferito. La versione gratuita supporta un profilo Helper e il piano a pagamento fino a cinque. Qui, la conoscenza personalizzata indica istruzioni riutilizzabili, non una base di conoscenze di documenti caricati.",
         "steps": [
           "Traduci un testo e scegli se Helper deve spiegare l’originale o la traduzione.",
           "Scegli un modello di spiegazione o salva le tue istruzioni per i dettagli che ti servono.",
@@ -580,7 +580,7 @@
         "title": "Schede di apprendimento dalla schermata Home.",
         "summary": "Ripassa parole ed espressioni, ascolta la pronuncia e indica cosa ricordi direttamente nel Widget Home. Aggiungi un Widget alla schermata di blocco per un altro accesso alla pratica.",
         "heading": "Ascolta e ripassa senza aprire l’app ogni volta.",
-        "body": "Scegli le lingue di apprendimento e traduzione nell’app, poi segui la guida per aggiungere un Widget Home o alla schermata di blocco. Nella Home puoi ascoltare la pronuncia, scegliere di ripassare o segnare una scheda come ricordata; le risposte guidano i ripassi successivi. Toccare una scheda di blocco la apre nell’app e la segna per un altro ripasso. I contenuti automatici sono gratuiti. PRO permette di scegliere tipi di contenuto, combinare argomenti e difficoltà e aggiungere istruzioni personalizzate su argomento o difficoltà.",
+        "body": "Scegli le lingue di apprendimento e traduzione nell’app, poi segui la guida per aggiungere un Widget Home o alla schermata di blocco. Nella Home puoi ascoltare la pronuncia, scegliere di ripassare o segnare una scheda come ricordata; le risposte guidano i ripassi successivi. Toccare una scheda di blocco la apre nell’app e la segna per un altro ripasso. I contenuti automatici sono gratuiti. Il piano a pagamento permette di scegliere tipi di contenuto, combinare argomenti e difficoltà e aggiungere istruzioni personalizzate su argomento o difficoltà.",
         "steps": [
           "Scegli le lingue di apprendimento e segui la guida per aggiungere un Widget Home o alla schermata di blocco.",
           "Leggi una scheda e usa il comando di pronuncia nella schermata Home.",
@@ -606,7 +606,7 @@
       ],
       "study": [
         "Parti da una parola o frase incontrata davvero. Sceglila come fonte per Helper e guarda esempi, analisi parola per parola o la spiegazione grammaticale più pertinente.",
-        "Imposta la lingua di apprendimento e aggiungi il Widget alla schermata Home. Ascolta le schede e indica se ripassarle o se le ricordi; PRO adatta tipi di contenuto, argomenti e difficoltà.",
+        "Imposta la lingua di apprendimento e aggiungi il Widget alla schermata Home. Ascolta le schede e indica se ripassarle o se le ricordi; il piano a pagamento adatta tipi di contenuto, argomenti e difficoltà.",
         "Torna in Chat con un’espressione che vuoi usare. Chiedi un esempio in una situazione familiare, scrivi la tua versione e domanda cosa potresti modificare."
       ],
       "messages": [
@@ -623,7 +623,7 @@
     "documentArticle": {
       "title": "Scansionare pagine in sezioni e tabelle leggibili",
       "intro": "Un avviso cartaceo, un opuscolo turistico o un documento di più pagine richiede spesso più di una traduzione sull’immagine. In Foto → Organizza aggiungi le foto delle pagine in ordine e inviale insieme. Il testo riconosciuto viene organizzato in sezioni, paragrafi, elenchi e tabelle per trovare le informazioni che servono.",
-      "tip": "Scegli lingua di origine e destinazione, fotografa ogni pagina in modo nitido e controlla l’ordine prima dell’invio. La versione gratuita accetta una foto per scansione; PRO fino a dieci. Leggi il risultato, tocca il testo per verificarne la fonte e torna alla pagina originale per controllare date, importi o celle delle tabelle. Cerca per titolo o tipo di contenuto nella cronologia per riaprire la scansione salvata.",
+      "tip": "Scegli lingua di origine e destinazione, fotografa ogni pagina in modo nitido e controlla l’ordine prima dell’invio. La versione gratuita accetta una foto per scansione; il piano a pagamento fino a dieci. Leggi il risultato, tocca il testo per verificarne la fonte e torna alla pagina originale per controllare date, importi o celle delle tabelle. Cerca per titolo o tipo di contenuto nella cronologia per riaprire la scansione salvata.",
       "limit": "Questa guida riguarda pagine fotografate con la fotocamera o scelte dalla libreria. Non descrive importazione, modifica o esportazione di PDF o Word. Riconoscimento e interpretazione possono tralasciare testo poco chiaro o impaginazioni complesse: confronta i dettagli importanti con le pagine originali."
     }
   },
@@ -682,7 +682,7 @@
         "title": "Digitalize cardápios: de entender os pratos a mostrar o pedido.",
         "summary": "Transforme fotos de cardápios em pratos, opções e preços traduzidos. Escolha a comida, as quantidades e os adicionais disponíveis e mostre o pedido mantendo o texto original do cardápio.",
         "heading": "Leia o cardápio, escolha a comida e mostre à equipe.",
-        "body": "Em Foto, escolha Organizar e adicione fotos do cardápio pela câmera ou biblioteca. Confira os nomes dos pratos, descrições, preços e escolhas traduzidos. Selecione pratos, quantidades e opções, como tamanhos ou adicionais, e inclua uma observação se necessário. A tela do pedido exibe o nome original e o nome traduzido de cada prato, com os nomes originais das opções e as quantidades. Os preços conhecidos são somados separadamente por moeda, sem conversão; se o preço de um prato ou opção for desconhecido, não há um total definitivo. Compare detalhes pouco claros com a foto original e confirme com a equipe. A versão gratuita aceita uma foto por digitalização; o PRO, até dez por lote.",
+        "body": "Em Foto, escolha Organizar e adicione fotos do cardápio pela câmera ou biblioteca. Confira os nomes dos pratos, descrições, preços e escolhas traduzidos. Selecione pratos, quantidades e opções, como tamanhos ou adicionais, e inclua uma observação se necessário. A tela do pedido exibe o nome original e o nome traduzido de cada prato, com os nomes originais das opções e as quantidades. Os preços conhecidos são somados separadamente por moeda, sem conversão; se o preço de um prato ou opção for desconhecido, não há um total definitivo. Compare detalhes pouco claros com a foto original e confirme com a equipe. A versão gratuita aceita uma foto por digitalização; o plano pago, até dez por lote.",
         "steps": [
           "Abra Foto → Organizar, selecione os idiomas e adicione fotos nítidas do cardápio.",
           "Confira pratos e preços, escolha quantidades e opções disponíveis e inclua uma observação se necessário.",
@@ -693,9 +693,9 @@
         "title": "Digitalize documentos com parágrafos e tabelas legíveis.",
         "summary": "Fotografe um documento em papel, inclusive com várias páginas, e leia em seções, listas e tabelas organizadas. Compare com as imagens originais e reabra as digitalizações salvas pelo histórico.",
         "heading": "Mantenha as seções, os parágrafos e a estrutura das tabelas.",
-        "body": "Em Foto, escolha Organizar e fotografe as páginas na ordem ou adicione suas fotos pela biblioteca. Envie todas juntas para ler o conteúdo reconhecido como título, seções, parágrafos, listas numeradas e tabelas com linhas e colunas. Volte a cada página original ou toque no texto para conferir a fonte ao revisar datas, preços e outros detalhes. Busque digitalizações salvas por título ou tipo de conteúdo no histórico para reabri-las depois. A versão gratuita aceita uma foto por digitalização; o PRO, até dez por lote. Esse fluxo digitaliza páginas fotografadas; não é um editor de PDF ou Word.",
+        "body": "Em Foto, escolha Organizar e fotografe as páginas na ordem ou adicione suas fotos pela biblioteca. Envie todas juntas para ler o conteúdo reconhecido como título, seções, parágrafos, listas numeradas e tabelas com linhas e colunas. Volte a cada página original ou toque no texto para conferir a fonte ao revisar datas, preços e outros detalhes. Busque digitalizações salvas por título ou tipo de conteúdo no histórico para reabri-las depois. A versão gratuita aceita uma foto por digitalização; o plano pago, até dez por lote. Esse fluxo digitaliza páginas fotografadas; não é um editor de PDF ou Word.",
         "steps": [
-          "Abra Foto → Organizar, selecione os idiomas e adicione as fotos das páginas na ordem: uma na versão gratuita ou até dez com PRO.",
+          "Abra Foto → Organizar, selecione os idiomas e adicione as fotos das páginas na ordem: uma na versão gratuita ou até dez com um plano pago.",
           "Envie as páginas juntas e leia as seções, listas e tabelas organizadas.",
           "Compare com as páginas originais, confira o texto de origem e reabra a digitalização salva pelo histórico quando precisar."
         ]
@@ -726,7 +726,7 @@
         "title": "O Helper explica como as palavras funcionam.",
         "summary": "Explore gramática, exemplos, significado palavra por palavra e possíveis respostas. Salve suas próprias instruções de explicação e reutilize com novos textos.",
         "heading": "Escolha o que explicar e como explicar.",
-        "body": "Na página de tradução de texto, escolha se o Helper explica o original ou a tradução. Selecione um modelo como gramática, análise palavra por palavra, exemplos, significado implícito ou sugestões de resposta, ou salve suas próprias instruções. As configurações podem descrever sua área, objetivo de aprendizado ou nível de detalhe preferido. A versão gratuita oferece um perfil de Helper e o PRO, até cinco. Aqui, conhecimento personalizado significa instruções reutilizáveis, não uma base de conhecimento com documentos enviados.",
+        "body": "Na página de tradução de texto, escolha se o Helper explica o original ou a tradução. Selecione um modelo como gramática, análise palavra por palavra, exemplos, significado implícito ou sugestões de resposta, ou salve suas próprias instruções. As configurações podem descrever sua área, objetivo de aprendizado ou nível de detalhe preferido. A versão gratuita oferece um perfil de Helper e o plano pago, até cinco. Aqui, conhecimento personalizado significa instruções reutilizáveis, não uma base de conhecimento com documentos enviados.",
         "steps": [
           "Traduza um texto e escolha se o Helper deve explicar o original ou a tradução.",
           "Escolha um modelo de explicação ou salve suas próprias instruções para o detalhe de que precisa.",
@@ -737,7 +737,7 @@
         "title": "Cartões de aprendizado na sua Tela de Início.",
         "summary": "Revise palavras e expressões, ouça a pronúncia e marque o que lembra diretamente no Widget da Tela de Início. Adicione um Widget à Tela Bloqueada para outro acesso à prática.",
         "heading": "Ouça e revise sem abrir o app toda vez.",
-        "body": "Escolha os idiomas de aprendizado e tradução no app e siga o guia para adicionar um Widget à Tela de Início ou à Tela Bloqueada. Na Tela de Início, reproduza a pronúncia, escolha revisar de novo ou marque um cartão como lembrado; suas respostas orientam as próximas revisões. Tocar em um cartão da Tela Bloqueada abre o conteúdo no app e o marca para outra revisão. O conteúdo automático é gratuito. O PRO permite selecionar tipos de conteúdo, combinar temas e dificuldades e adicionar instruções personalizadas de tema ou dificuldade.",
+        "body": "Escolha os idiomas de aprendizado e tradução no app e siga o guia para adicionar um Widget à Tela de Início ou à Tela Bloqueada. Na Tela de Início, reproduza a pronúncia, escolha revisar de novo ou marque um cartão como lembrado; suas respostas orientam as próximas revisões. Tocar em um cartão da Tela Bloqueada abre o conteúdo no app e o marca para outra revisão. O conteúdo automático é gratuito. O plano pago permite selecionar tipos de conteúdo, combinar temas e dificuldades e adicionar instruções personalizadas de tema ou dificuldade.",
         "steps": [
           "Escolha os idiomas de aprendizado e siga o guia do app para adicionar um Widget à Tela de Início ou à Tela Bloqueada.",
           "Leia um cartão e use o controle de pronúncia na Tela de Início.",
@@ -763,7 +763,7 @@
       ],
       "study": [
         "Comece com uma palavra ou frase que você realmente encontrou. Escolha como fonte do Helper e veja exemplos, análise palavra por palavra ou a explicação gramatical mais relevante.",
-        "Defina o idioma de aprendizado e adicione o Widget à Tela de Início. Ouça os cartões e marque revisar de novo ou lembrado; o PRO permite personalizar tipos de conteúdo, temas e dificuldade.",
+        "Defina o idioma de aprendizado e adicione o Widget à Tela de Início. Ouça os cartões e marque revisar de novo ou lembrado; o plano pago permite personalizar tipos de conteúdo, temas e dificuldade.",
         "Volte ao Chat com uma expressão que quer usar. Peça um exemplo em uma situação familiar, escreva sua versão e pergunte o que poderia mudar."
       ],
       "messages": [
@@ -780,7 +780,7 @@
     "documentArticle": {
       "title": "Digitalize páginas em seções e tabelas legíveis",
       "intro": "Um aviso em papel, um folheto de viagem ou um documento com várias páginas costuma precisar de mais do que uma tradução sobre a imagem. Em Foto → Organizar, adicione as fotos das páginas na ordem e envie todas juntas. O texto reconhecido é organizado em seções, parágrafos, listas e tabelas para encontrar a informação necessária.",
-      "tip": "Escolha os idiomas de origem e destino, fotografe cada página com nitidez e confira a ordem antes de enviar. A versão gratuita aceita uma foto por digitalização; o PRO, até dez. Leia o resultado organizado, toque no texto para conferir a fonte e volte à página original ao revisar uma data, valor ou célula de tabela. Busque por título ou tipo de conteúdo no histórico para reabrir a digitalização salva.",
+      "tip": "Escolha os idiomas de origem e destino, fotografe cada página com nitidez e confira a ordem antes de enviar. A versão gratuita aceita uma foto por digitalização; o plano pago, até dez. Leia o resultado organizado, toque no texto para conferir a fonte e volte à página original ao revisar uma data, valor ou célula de tabela. Busque por título ou tipo de conteúdo no histórico para reabrir a digitalização salva.",
       "limit": "Este guia trata de páginas fotografadas pela câmera ou escolhidas na biblioteca. Não descreve importação, edição ou exportação de PDF ou Word. O reconhecimento e a interpretação podem deixar passar texto pouco claro ou layouts complexos; compare os detalhes importantes com as páginas originais."
     }
   },
@@ -839,7 +839,7 @@
         "title": "Сканирование меню: от чтения блюд до показа заказа.",
         "summary": "Превратите фото меню в переведённые блюда, варианты и цены. Выберите еду, количество и доступные добавки, затем покажите заказ, сохранив исходный текст меню.",
         "heading": "Прочитайте меню, выберите еду и покажите заказ персоналу.",
-        "body": "В разделе «Фото» выберите «Упорядочить» и добавьте снимки меню с камеры или из медиатеки. Проверьте переведённые названия, описания, цены и доступные варианты. Выберите блюда, количество и параметры, например размер или добавки, при необходимости добавьте примечание. На экране заказа показаны исходное и переведённое названия каждого блюда, а также исходные названия выбранных вариантов и количество. Известные цены суммируются отдельно по каждой валюте, без конвертации; если цена блюда или варианта неизвестна, определённый итог не показывается. Сверьте неясные детали с оригинальным фото и уточните их у персонала. Бесплатная версия принимает одно фото за сканирование, PRO — до десяти за раз.",
+        "body": "В разделе «Фото» выберите «Упорядочить» и добавьте снимки меню с камеры или из медиатеки. Проверьте переведённые названия, описания, цены и доступные варианты. Выберите блюда, количество и параметры, например размер или добавки, при необходимости добавьте примечание. На экране заказа показаны исходное и переведённое названия каждого блюда, а также исходные названия выбранных вариантов и количество. Известные цены суммируются отдельно по каждой валюте, без конвертации; если цена блюда или варианта неизвестна, определённый итог не показывается. Сверьте неясные детали с оригинальным фото и уточните их у персонала. Бесплатная версия принимает одно фото за сканирование, платный тариф — до десяти за раз.",
         "steps": [
           "Откройте «Фото» → «Упорядочить», выберите языки и добавьте чёткие снимки меню.",
           "Проверьте блюда и цены, выберите количество и доступные варианты, при необходимости добавьте примечание.",
@@ -850,9 +850,9 @@
         "title": "Сканирование документов с читаемыми абзацами и таблицами.",
         "summary": "Сфотографируйте бумажный документ, в том числе многостраничный, и читайте его в виде разделов, списков и таблиц. Сверяйте с оригинальными изображениями и открывайте сохранённые сканы из истории.",
         "heading": "Сохраните разделы, абзацы и структуру таблиц.",
-        "body": "В разделе «Фото» выберите «Упорядочить», затем сфотографируйте страницы по порядку или добавьте снимки из медиатеки. Отправьте их вместе, чтобы читать распознанный текст в виде заголовка, разделов, абзацев, нумерованных списков и таблиц со строками и столбцами. Возвращайтесь к каждой исходной странице или нажимайте на текст для проверки источника при сверке дат, цен и других деталей. Находите сохранённые сканы по заголовку или типу содержимого в истории и открывайте их позже. Бесплатная версия принимает одно фото за сканирование, PRO — до десяти за раз. Этот процесс обрабатывает сфотографированные страницы, а не редактирует PDF или Word.",
+        "body": "В разделе «Фото» выберите «Упорядочить», затем сфотографируйте страницы по порядку или добавьте снимки из медиатеки. Отправьте их вместе, чтобы читать распознанный текст в виде заголовка, разделов, абзацев, нумерованных списков и таблиц со строками и столбцами. Возвращайтесь к каждой исходной странице или нажимайте на текст для проверки источника при сверке дат, цен и других деталей. Находите сохранённые сканы по заголовку или типу содержимого в истории и открывайте их позже. Бесплатная версия принимает одно фото за сканирование, платный тариф — до десяти за раз. Этот процесс обрабатывает сфотографированные страницы, а не редактирует PDF или Word.",
         "steps": [
-          "Откройте «Фото» → «Упорядочить», выберите языки и добавьте снимки страниц по порядку: один бесплатно или до десяти с PRO.",
+          "Откройте «Фото» → «Упорядочить», выберите языки и добавьте снимки страниц по порядку: один бесплатно или до десяти с платным тарифом.",
           "Отправьте страницы вместе и читайте упорядоченные разделы, списки и таблицы.",
           "Сверяйте с исходными страницами, проверяйте оригинальный текст и при необходимости открывайте сохранённый скан из истории."
         ]
@@ -883,7 +883,7 @@
         "title": "Helper объясняет, как работают слова.",
         "summary": "Изучайте грамматику, примеры, разбор по словам и возможные ответы. Сохраняйте свои инструкции для объяснений и применяйте их к новым текстам.",
         "heading": "Выберите, что объяснить и каким способом.",
-        "body": "На странице текстового перевода выберите, что объясняет Helper: исходный текст или перевод. Используйте готовый вариант — грамматику, разбор по словам, примеры, скрытый смысл или варианты ответа — либо сохраните собственную инструкцию. В настройках можно описать вашу область, учебную цель или нужную подробность. Бесплатная версия поддерживает один профиль Helper, PRO — до пяти. Пользовательские знания здесь означают повторно используемые инструкции, а не базу знаний из загруженных документов.",
+        "body": "На странице текстового перевода выберите, что объясняет Helper: исходный текст или перевод. Используйте готовый вариант — грамматику, разбор по словам, примеры, скрытый смысл или варианты ответа — либо сохраните собственную инструкцию. В настройках можно описать вашу область, учебную цель или нужную подробность. Бесплатная версия поддерживает один профиль Helper, платный тариф — до пяти. Пользовательские знания здесь означают повторно используемые инструкции, а не базу знаний из загруженных документов.",
         "steps": [
           "Переведите текст и выберите, должен ли Helper объяснять оригинал или перевод.",
           "Выберите готовый вариант объяснения или сохраните свою инструкцию для нужных подробностей.",
@@ -894,7 +894,7 @@
         "title": "Учебные карточки на экране «Домой».",
         "summary": "Повторяйте слова и выражения, слушайте произношение и отмечайте запомненное прямо в виджете на экране «Домой». Добавьте виджет на экран блокировки для ещё одного пути к практике.",
         "heading": "Слушайте и повторяйте, не открывая приложение каждый раз.",
-        "body": "Выберите языки изучения и перевода в приложении, затем добавьте виджет на экран «Домой» или блокировки по инструкции. На экране «Домой» можно воспроизводить произношение, выбирать повторение или отмечать карточку как запомненную; ответы влияют на последующие повторы. Нажатие на карточку экрана блокировки открывает её в приложении и помечает для нового повторения. Автоматическое содержимое доступно бесплатно. PRO позволяет выбирать типы материалов, сочетать темы и уровни сложности и добавлять свои инструкции по теме или сложности.",
+        "body": "Выберите языки изучения и перевода в приложении, затем добавьте виджет на экран «Домой» или блокировки по инструкции. На экране «Домой» можно воспроизводить произношение, выбирать повторение или отмечать карточку как запомненную; ответы влияют на последующие повторы. Нажатие на карточку экрана блокировки открывает её в приложении и помечает для нового повторения. Автоматическое содержимое доступно бесплатно. Платный тариф позволяет выбирать типы материалов, сочетать темы и уровни сложности и добавлять свои инструкции по теме или сложности.",
         "steps": [
           "Выберите языки изучения и добавьте виджет на экран «Домой» или блокировки по инструкции приложения.",
           "Прочитайте карточку и нажмите кнопку произношения на экране «Домой».",
@@ -920,7 +920,7 @@
       ],
       "study": [
         "Начните со слова или предложения, которое встретилось вам на практике. Выберите его источником для Helper и посмотрите примеры, разбор по словам или нужное объяснение грамматики.",
-        "Укажите язык изучения и добавьте учебный виджет на экран «Домой». Слушайте карточки и отмечайте повторение или запоминание; PRO позволяет настраивать типы материалов, темы и сложность.",
+        "Укажите язык изучения и добавьте учебный виджет на экран «Домой». Слушайте карточки и отмечайте повторение или запоминание; платный тариф позволяет настраивать типы материалов, темы и сложность.",
         "Вернитесь в Chat с выражением, которое хотите использовать сами. Попросите пример в знакомой ситуации, напишите свой вариант и спросите, что можно изменить."
       ],
       "messages": [
@@ -937,7 +937,7 @@
     "documentArticle": {
       "title": "Сканируйте страницы в читаемые разделы и таблицы",
       "intro": "Бумажному объявлению, туристической брошюре или многостраничному документу часто нужно больше, чем перевод поверх изображения. В разделе «Фото» → «Упорядочить» добавьте снимки страниц по порядку и отправьте вместе. Распознанный текст организуется в разделы, абзацы, списки и таблицы, чтобы найти нужную информацию.",
-      "tip": "Выберите исходный и целевой языки, чётко сфотографируйте каждую страницу и проверьте порядок перед отправкой. Бесплатная версия принимает одно фото за сканирование, PRO — до десяти. Читайте результат, нажимайте на текст для проверки источника и возвращайтесь к оригиналу при сверке даты, суммы или ячейки таблицы. Ищите по заголовку или типу содержимого в истории, чтобы снова открыть сохранённый скан.",
+      "tip": "Выберите исходный и целевой языки, чётко сфотографируйте каждую страницу и проверьте порядок перед отправкой. Бесплатная версия принимает одно фото за сканирование, платный тариф — до десяти. Читайте результат, нажимайте на текст для проверки источника и возвращайтесь к оригиналу при сверке даты, суммы или ячейки таблицы. Ищите по заголовку или типу содержимого в истории, чтобы снова открыть сохранённый скан.",
       "limit": "В руководстве рассматриваются снимки страниц с камеры или из медиатеки. Оно не описывает импорт, редактирование или экспорт PDF и Word. Распознавание и интерпретация могут пропустить нечёткий текст или сложную вёрстку, поэтому сверяйте важные детали с исходными страницами."
     }
   },
@@ -996,7 +996,7 @@
         "title": "Скануйте меню, вибирайте страви й показуйте замовлення.",
         "summary": "Отримайте з фото меню переклад назв страв, доступних варіантів і цін. Виберіть страви, кількість і додатки, а потім покажіть замовлення з назвами мовою оригіналу.",
         "heading": "Прочитайте меню, виберіть страви й покажіть замовлення персоналу.",
-        "body": "У розділі «Фото» виберіть «Розбір» і додайте знімки меню з камери або фототеки. Перегляньте переклад назв страв, описів, цін і доступних варіантів. Виберіть страви, кількість і варіанти на кшталт розміру порції чи додатків. За потреби додайте примітку до замовлення. На екрані замовлення видно назви страв в оригіналі й перекладі, назви варіантів в оригіналі й кількість. Відомі ціни підсумовуються окремо для кожної валюти без конвертації. Якщо ціна хоча б однієї страви чи опції невідома, остаточну суму визначити не можна. Звіряйте незрозумілі деталі з оригінальним фото й уточнюйте їх у персоналу. У безкоштовному плані можна додати одне фото за раз, у PRO — до десяти.",
+        "body": "У розділі «Фото» виберіть «Розбір» і додайте знімки меню з камери або фототеки. Перегляньте переклад назв страв, описів, цін і доступних варіантів. Виберіть страви, кількість і варіанти на кшталт розміру порції чи додатків. За потреби додайте примітку до замовлення. На екрані замовлення видно назви страв в оригіналі й перекладі, назви варіантів в оригіналі й кількість. Відомі ціни підсумовуються окремо для кожної валюти без конвертації. Якщо ціна хоча б однієї страви чи опції невідома, остаточну суму визначити не можна. Звіряйте незрозумілі деталі з оригінальним фото й уточнюйте їх у персоналу. У безкоштовному плані можна додати одне фото за раз, на платному плані — до десяти.",
         "steps": [
           "Відкрийте «Фото → Розбір», виберіть мови й додайте чіткі фото меню.",
           "Перегляньте страви й ціни, виберіть кількість і доступні варіанти. За потреби додайте примітку до замовлення.",
@@ -1007,9 +1007,9 @@
         "title": "Скануйте документи зі збереженням абзаців і таблиць.",
         "summary": "Сфотографуйте одну чи кілька сторінок паперового документа й читайте його у вигляді розділів, списків і таблиць. Звіряйте текст із фото й відкривайте збережені скани з історії.",
         "heading": "Зберігайте розділи, абзаци й структуру таблиць.",
-        "body": "У розділі «Фото» виберіть «Розбір», а потім сфотографуйте сторінки документа по черзі або додайте фото з фототеки. Надішліть їх разом. Розпізнаний текст буде поділено на заголовок, розділи, абзаци, нумеровані списки й таблиці з рядками та стовпцями. Перемикайтеся на оригінал потрібної сторінки або торкайтеся тексту, щоб перевірити оригінал під час звірки дат, цін та інших деталей. Знаходьте скани в історії за назвою або типом вмісту й відкривайте їх знову. У безкоштовному плані можна додати одне фото за раз, у PRO — до десяти. Цей режим сканує сфотографовані сторінки. Редагування файлів PDF і Word тут недоступне.",
+        "body": "У розділі «Фото» виберіть «Розбір», а потім сфотографуйте сторінки документа по черзі або додайте фото з фототеки. Надішліть їх разом. Розпізнаний текст буде поділено на заголовок, розділи, абзаци, нумеровані списки й таблиці з рядками та стовпцями. Перемикайтеся на оригінал потрібної сторінки або торкайтеся тексту, щоб перевірити оригінал під час звірки дат, цін та інших деталей. Знаходьте скани в історії за назвою або типом вмісту й відкривайте їх знову. У безкоштовному плані можна додати одне фото за раз, на платному плані — до десяти. Цей режим сканує сфотографовані сторінки. Редагування файлів PDF і Word тут недоступне.",
         "steps": [
-          "Відкрийте «Фото → Розбір», виберіть мови й додайте фото сторінок за порядком: одне в безкоштовному плані або до десяти в PRO.",
+          "Відкрийте «Фото → Розбір», виберіть мови й додайте фото сторінок за порядком: одне в безкоштовному плані або до десяти на платному плані.",
           "Надішліть сторінки разом, щоб прочитати впорядковані розділи, списки й таблиці.",
           "Звірте результат з оригінальними сторінками й перевірте вихідний текст. За потреби відкрийте збережений скан з історії."
         ]
@@ -1040,7 +1040,7 @@
         "title": "Помічник пояснює, як працює мова.",
         "summary": "Розбирайте граматику й значення слів, переглядайте приклади та можливі відповіді. Зберігайте власні інструкції для пояснень, щоб застосовувати їх до нового тексту.",
         "heading": "Виберіть, що і як пояснювати.",
-        "body": "На сторінці текстового перекладу виберіть, що має пояснити помічник — оригінал чи переклад. Виберіть готове пояснення, наприклад граматику, послівний розбір, приклади, підтекст або ідеї для відповіді. Або збережіть власну інструкцію про те, яке пояснення вам потрібне. У налаштуваннях можна вказати свою галузь, мету навчання або потрібний рівень деталізації. У безкоштовному плані доступний один профіль помічника, у PRO — до п’яти. «Власні знання» — це інструкції для повторного використання. Завантаження документів як бази знань тут не передбачено.",
+        "body": "На сторінці текстового перекладу виберіть, що має пояснити помічник — оригінал чи переклад. Виберіть готове пояснення, наприклад граматику, послівний розбір, приклади, підтекст або ідеї для відповіді. Або збережіть власну інструкцію про те, яке пояснення вам потрібне. У налаштуваннях можна вказати свою галузь, мету навчання або потрібний рівень деталізації. У безкоштовному плані доступний один профіль помічника, на платному плані — до п’яти. «Власні знання» — це інструкції для повторного використання. Завантаження документів як бази знань тут не передбачено.",
         "steps": [
           "Перекладіть текст і виберіть, що має пояснити помічник — оригінал чи переклад.",
           "Виберіть готовий тип пояснення або збережіть власну інструкцію щодо потрібної деталі.",
@@ -1051,7 +1051,7 @@
         "title": "Навчальні картки прямо на початковому екрані.",
         "summary": "Повторюйте слова й фрази, слухайте вимову й позначайте вивчене у віджеті на початковому екрані. Додайте віджет на замкнений екран, щоб було простіше повертатися до занять.",
         "heading": "Слухайте й повторюйте без потреби щоразу відкривати застосунок.",
-        "body": "Виберіть у застосунку мову навчання й мову перекладу, а потім за інструкцією додайте віджет на початковий або замкнений екран. У картках на початковому екрані можна прослухати вимову, відкласти картку на повторення або позначити її як вивчену. Від ваших відповідей залежать наступні повторення. Дотик до картки на замкненому екрані відкриває її в застосунку й додає до повторення. Автоматичний добір вмісту доступний безкоштовно. З PRO можна вибирати типи вмісту, поєднувати теми й рівні складності та задавати власні вимоги до теми чи складності.",
+        "body": "Виберіть у застосунку мову навчання й мову перекладу, а потім за інструкцією додайте віджет на початковий або замкнений екран. У картках на початковому екрані можна прослухати вимову, відкласти картку на повторення або позначити її як вивчену. Від ваших відповідей залежать наступні повторення. Дотик до картки на замкненому екрані відкриває її в застосунку й додає до повторення. Автоматичний добір вмісту доступний безкоштовно. З платним планом можна вибирати типи вмісту, поєднувати теми й рівні складності та задавати власні вимоги до теми чи складності.",
         "steps": [
           "Виберіть мови навчання й за інструкцією додайте віджет на початковий або замкнений екран.",
           "Прочитайте картку на початковому екрані й увімкніть вимову.",
@@ -1077,7 +1077,7 @@
       ],
       "study": [
         "Почніть зі слова чи речення, яке справді вам трапилося. Передайте його помічнику й перегляньте приклади, послівний розбір або відповідне пояснення граматики.",
-        "Виберіть мову навчання й додайте навчальний віджет на початковий екран. Прослуховуйте картки, відкладайте їх на повторення або позначайте як вивчені. З PRO можна добирати типи вмісту, теми й рівень складності.",
+        "Виберіть мову навчання й додайте навчальний віджет на початковий екран. Прослуховуйте картки, відкладайте їх на повторення або позначайте як вивчені. З платним планом можна добирати типи вмісту, теми й рівень складності.",
         "Поверніться до чату з фразою, яку хочете вживати самі. Попросіть приклад для знайомої ситуації, напишіть свій варіант і запитайте, що можна змінити."
       ],
       "messages": [
@@ -1094,7 +1094,7 @@
     "documentArticle": {
       "title": "Скануйте сторінки документа в читабельні розділи й таблиці",
       "intro": "Для паперового оголошення, туристичної брошури чи багатосторінкового документа самого перекладу поверх зображення часто замало. У розділі «Фото → Розбір» додайте фото сторінок за порядком і надішліть їх разом. Розпізнаний текст буде поділено на розділи, абзаци, списки й таблиці, щоб вам було легше знайти потрібне.",
-      "tip": "Виберіть мови оригіналу й перекладу, чітко сфотографуйте кожну сторінку й перевірте їхній порядок перед надсиланням. У безкоштовному плані можна додати одне фото за раз, у PRO — до десяти. Читайте впорядкований результат, торкайтеся тексту для звірки з оригіналом і повертайтеся до вихідного фото, коли перевіряєте дату, суму чи запис у таблиці. Збережений скан можна знайти в історії за назвою або типом вмісту.",
+      "tip": "Виберіть мови оригіналу й перекладу, чітко сфотографуйте кожну сторінку й перевірте їхній порядок перед надсиланням. У безкоштовному плані можна додати одне фото за раз, на платному плані — до десяти. Читайте впорядкований результат, торкайтеся тексту для звірки з оригіналом і повертайтеся до вихідного фото, коли перевіряєте дату, суму чи запис у таблиці. Збережений скан можна знайти в історії за назвою або типом вмісту.",
       "limit": "У цьому посібнику йдеться про сфотографовані сторінки з камери або фототеки. Імпорт, редагування та експорт файлів PDF і Word тут не розглядаються. Через нечіткий текст чи складне оформлення можливі пропуски під час розпізнавання й тлумачення. Звіряйте важливі деталі з оригінальними сторінками."
     }
   }
