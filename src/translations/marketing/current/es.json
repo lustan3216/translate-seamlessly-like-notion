@@ -1310,13 +1310,31 @@
       "body": "Reuniones, aprendizaje y comunicación diaria. Así lo cuentan nuestros usuarios.",
       "ratingAriaTemplate": "{rating} de 5",
       "sourceAriaTemplate": "Ver la opinión de {name} en el App Store",
-      "storefrontLabel": "Taiwán",
-      "translatedLabel": "Traducido del chino tradicional",
       "quotesById": {
         "14792569759": "Es difícil encontrar una app de traducción tan precisa y con tantas funciones",
         "14689800454": "Bastante práctica, me suscribí sin dudar",
         "14634594658": "La traducción viene bastante bien en reuniones",
-        "14634322888": "Es muy cómoda para aprender idiomas: una app sustituye a 3 o 4 y traduce con mucha precisión"
+        "14634322888": "Es muy cómoda para aprender idiomas: una app sustituye a 3 o 4 y traduce con mucha precisión",
+        "14514844632": "Esta app me ha sustituido como a tres o cuatro apps de traducción. La traducción por foto va genial para menús y carteles cuando viajo, y la traducción por voz hace que las conversaciones reales suenen naturales",
+        "14830878739": "La traducción por foto también es superútil",
+        "13868569962": "la mejor app del mercado.",
+        "14073728779": "¡Todo genial! Traduce en distintos estilos de habla y lo hace muy bien",
+        "14828947532": "La uso en reuniones con clientes. La traducción llega muy rápido y las palabras son muy precisas",
+        "14680044591": "Las fórmulas de cortesía en japonés y coreano son realmente precisas",
+        "13034947997": "Las traducciones son muy precisas y me permitieron comunicarme sin problemas en Bulgaria",
+        "14829092657": "Resuelven cualquier problema enseguida. La atención al cliente es genial"
+      },
+      "storefrontLabels": {
+        "tw": "Taiwán",
+        "us": "Estados Unidos",
+        "ru": "Rusia",
+        "az": "Azerbaiyán"
+      },
+      "translatedLabels": {
+        "zh-tw": "Traducido del chino tradicional",
+        "yue": "Traducido del cantonés",
+        "en": "Traducido del inglés",
+        "ru": "Traducido del ruso"
       }
     },
     "askAi": {

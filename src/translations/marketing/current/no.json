@@ -1310,13 +1310,31 @@
       "body": "Møter, språklæring og hverdagskommunikasjon. Hør hva brukerne sier.",
       "ratingAriaTemplate": "{rating} av 5 stjerner",
       "sourceAriaTemplate": "Se anmeldelsen fra {name} i App Store",
-      "storefrontLabel": "Taiwan",
-      "translatedLabel": "Oversatt fra tradisjonell kinesisk",
       "quotesById": {
         "14792569759": "Det er vanskelig å finne en oversettelsesapp som er så presis og har så mange funksjoner.",
         "14689800454": "Veldig nyttig. Jeg tegnet abonnement med en gang.",
         "14634594658": "Språkoversettelsen er svært praktisk i møter.",
-        "14634322888": "Det er så enkelt å lære språk med denne. Én app erstatter 3 eller 4 apper, og oversettelsene er presise."
+        "14634322888": "Det er så enkelt å lære språk med denne. Én app erstatter 3 eller 4 apper, og oversettelsene er presise.",
+        "14514844632": "Denne appen har erstattet sånn tre–fire oversettingsapper for meg. Bildeoversetting er supert til menyer og skilt på reise, og taleoversetting får ekte samtaler til å føles naturlige",
+        "14830878739": "Bildeoversettingen er også supernyttig",
+        "13868569962": "den beste appen på markedet.",
+        "14073728779": "Alt er topp! Den oversetter til ulike talemåter og gjør det kjempebra",
+        "14828947532": "Jeg bruker den i møter med kunder. Oversettingen kommer veldig raskt, og ordvalget er også veldig presist",
+        "14680044591": "Høflighetsformene på japansk og koreansk er virkelig presise",
+        "13034947997": "Oversettingene er veldig presise, så jeg kunne kommunisere uten problemer i Bulgaria",
+        "14829092657": "Alle problemer blir løst med en gang. Kundeservicen er super"
+      },
+      "storefrontLabels": {
+        "tw": "Taiwan",
+        "us": "USA",
+        "ru": "Russland",
+        "az": "Aserbajdsjan"
+      },
+      "translatedLabels": {
+        "zh-tw": "Oversatt fra tradisjonell kinesisk",
+        "yue": "Oversatt fra kantonesisk",
+        "en": "Oversatt fra engelsk",
+        "ru": "Oversatt fra russisk"
       }
     },
     "askAi": {

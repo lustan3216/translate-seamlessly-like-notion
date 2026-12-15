@@ -1310,13 +1310,31 @@
       "body": "Rapat, belajar bahasa, komunikasi harian. Dengarkan pengalaman pengguna.",
       "ratingAriaTemplate": "{rating} dari 5 bintang",
       "sourceAriaTemplate": "Lihat ulasan {name} di App Store",
-      "storefrontLabel": "Taiwan",
-      "translatedLabel": "Diterjemahkan dari Mandarin Tradisional",
       "quotesById": {
         "14792569759": "Sulit menemukan aplikasi terjemahan yang akurat sekaligus punya fitur sebanyak ini.",
         "14689800454": "Sangat berguna. Langsung berlangganan.",
         "14634594658": "Cukup membantu untuk menerjemahkan bahasa saat rapat.",
-        "14634322888": "Belajar bahasa jadi praktis. Satu aplikasi menggantikan 3–4 aplikasi, dan terjemahannya akurat."
+        "14634322888": "Belajar bahasa jadi praktis. Satu aplikasi menggantikan 3–4 aplikasi, dan terjemahannya akurat.",
+        "14514844632": "Aplikasi ini menggantikan sekitar tiga sampai empat aplikasi penerjemah yang saya pakai. Terjemahan foto bagus banget untuk menu dan papan petunjuk saat bepergian, dan terjemahan suara bikin percakapan sungguhan terasa alami",
+        "14830878739": "Terjemahan fotonya juga sangat membantu",
+        "13868569962": "aplikasi terbaik di pasaran.",
+        "14073728779": "Semuanya bagus! Bisa menerjemahkan dengan berbagai gaya bicara dan hasilnya bagus sekali",
+        "14828947532": "Saya pakai untuk rapat dengan klien. Terjemahannya sangat cepat dan pilihan katanya juga sangat tepat",
+        "14680044591": "Bentuk bahasa hormat Jepang dan Korea memang akurat",
+        "13034947997": "Hasil terjemahannya sangat akurat sehingga saya bisa berkomunikasi tanpa kendala di Bulgaria",
+        "14829092657": "Kalau ada masalah, langsung dibereskan. Layanan pelanggannya keren"
+      },
+      "storefrontLabels": {
+        "tw": "Taiwan",
+        "us": "Amerika Serikat",
+        "ru": "Rusia",
+        "az": "Azerbaijan"
+      },
+      "translatedLabels": {
+        "zh-tw": "Diterjemahkan dari Mandarin Tradisional",
+        "yue": "Diterjemahkan dari bahasa Kanton",
+        "en": "Diterjemahkan dari bahasa Inggris",
+        "ru": "Diterjemahkan dari bahasa Rusia"
       }
     },
     "askAi": {

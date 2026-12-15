@@ -1311,13 +1311,31 @@
       "body": "Kokoukset, kielen oppiminen ja arjen viestintä. Kuule käyttäjien kokemukset.",
       "ratingAriaTemplate": "{rating} / 5 tähteä",
       "sourceAriaTemplate": "Katso käyttäjän {name} arvostelu App Storesta",
-      "storefrontLabel": "Taiwan",
-      "translatedLabel": "Käännetty perinteisestä kiinasta",
       "quotesById": {
         "14792569759": "On vaikea löytää näin tarkasti kääntävää ja monipuolista käännössovellusta.",
         "14689800454": "Todella hyödyllinen. Tilasin saman tien.",
         "14634594658": "Kielen kääntäminen on kätevää kokouksissa.",
-        "14634322888": "Tällä on helppo oppia kieliä. Yksi sovellus korvaa 3 tai 4, ja käännökset ovat tarkkoja."
+        "14634322888": "Tällä on helppo oppia kieliä. Yksi sovellus korvaa 3 tai 4, ja käännökset ovat tarkkoja.",
+        "14514844632": "Tämä sovellus korvasi minulla jotakuinkin kolme tai neljä käännössovellusta. Kuvakäännös on matkalla loistava ruokalistoihin ja kyltteihin, ja puhekäännöksen avulla oikeat keskustelut tuntuvat luontevilta",
+        "14830878739": "Myös kuvakäännös on tosi kätevä",
+        "13868569962": "markkinoiden paras sovellus.",
+        "14073728779": "Kaikki toimii hienosti! Sovellus kääntää eri puhetyyleillä ja tekee sen erinomaisesti",
+        "14828947532": "Käytän sitä asiakastapaamisissa. Käännös tulee tosi nopeasti ja sanavalinnat ovat hyvin tarkkoja",
+        "14680044591": "Japanin ja korean kohteliaisuusmuodot ovat todella tarkkoja",
+        "13034947997": "Käännökset ovat hyvin tarkkoja, joten pystyin viestimään Bulgariassa ongelmitta",
+        "14829092657": "Kaikki ongelmat hoidetaan heti. Asiakaspalvelu on huippua"
+      },
+      "storefrontLabels": {
+        "tw": "Taiwan",
+        "us": "Yhdysvallat",
+        "ru": "Venäjä",
+        "az": "Azerbaidžan"
+      },
+      "translatedLabels": {
+        "zh-tw": "Käännetty perinteisestä kiinasta",
+        "yue": "Käännetty kantoninkiinasta",
+        "en": "Käännetty englannista",
+        "ru": "Käännetty venäjästä"
       }
     },
     "askAi": {

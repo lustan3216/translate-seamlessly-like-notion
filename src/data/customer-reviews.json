@@ -1,8 +1,20 @@
 {
-  "retrievedAt": "2026-11-18T03:17:47.022157+00:00",
   "appId": "6738693321",
   "source": "Apple App Store customer reviews RSS",
   "reviews": [
+    {
+      "id": "14514844632",
+      "quote": "This app replaced like 3-4 translator apps for me. Photo Translator is great for menus and signs when traveling, Voice Translator makes real conversations feel natural",
+      "name": "Itachi_7576",
+      "rating": 5,
+      "date": "2026-09-05",
+      "version": "1.7.4",
+      "storefront": "us",
+      "language": "en",
+      "retrievedAt": "2026-12-15",
+      "sourceUrl": "https://apps.apple.com/us/app/id6738693321?see-all=reviews",
+      "feedUrl": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json"
+    },
     {
       "id": "14792569759",
       "quote": "很難找到翻譯精準又這麼多功能的翻譯軟體",
@@ -10,7 +22,35 @@
       "rating": 5,
       "date": "2026-11-14",
       "version": "2.1.4",
-      "storefront": "台灣",
+      "storefront": "tw",
+      "sourceUrl": "https://apps.apple.com/tw/app/id6738693321?see-all=reviews",
+      "feedUrl": "https://itunes.apple.com/tw/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json",
+      "language": "zh-tw",
+      "retrievedAt": "2026-11-18T03:17:47.022157+00:00"
+    },
+    {
+      "id": "14073728779",
+      "quote": "все отлично! переводит на разные стили речи и делает это отлично",
+      "name": "люблю намгю",
+      "rating": 5,
+      "date": "2026-05-16",
+      "version": "1.6.7",
+      "storefront": "ru",
+      "language": "ru",
+      "retrievedAt": "2026-12-15",
+      "sourceUrl": "https://apps.apple.com/ru/app/id6738693321?see-all=reviews",
+      "feedUrl": "https://itunes.apple.com/ru/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json"
+    },
+    {
+      "id": "14828947532",
+      "quote": "拿來跟客戶開會，翻譯的很即時，用字也很精確",
+      "name": "messhugrss",
+      "rating": 5,
+      "date": "2026-11-24",
+      "version": "2.1.4",
+      "storefront": "tw",
+      "language": "zh-tw",
+      "retrievedAt": "2026-12-15",
       "sourceUrl": "https://apps.apple.com/tw/app/id6738693321?see-all=reviews",
       "feedUrl": "https://itunes.apple.com/tw/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json"
     },
@@ -21,9 +61,24 @@
       "rating": 5,
       "date": "2026-10-20",
       "version": "2.1.2",
-      "storefront": "台灣",
+      "storefront": "tw",
       "sourceUrl": "https://apps.apple.com/tw/app/id6738693321?see-all=reviews",
-      "feedUrl": "https://itunes.apple.com/tw/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json"
+      "feedUrl": "https://itunes.apple.com/tw/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json",
+      "language": "zh-tw",
+      "retrievedAt": "2026-11-18T03:17:47.022157+00:00"
+    },
+    {
+      "id": "13868569962",
+      "quote": "best app on the market.",
+      "name": "Fidan Gasimova",
+      "rating": 5,
+      "date": "2026-03-20",
+      "version": "1.4.44",
+      "storefront": "az",
+      "language": "en",
+      "retrievedAt": "2026-12-15",
+      "sourceUrl": "https://apps.apple.com/az/app/id6738693321?see-all=reviews",
+      "feedUrl": "https://itunes.apple.com/az/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json"
     },
     {
       "id": "14634594658",
@@ -32,9 +87,37 @@
       "rating": 5,
       "date": "2026-10-06",
       "version": "2.0.11",
-      "storefront": "台灣",
+      "storefront": "tw",
+      "sourceUrl": "https://apps.apple.com/tw/app/id6738693321?see-all=reviews",
+      "feedUrl": "https://itunes.apple.com/tw/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json",
+      "language": "zh-tw",
+      "retrievedAt": "2026-11-18T03:17:47.022157+00:00"
+    },
+    {
+      "id": "14680044591",
+      "quote": "日文韓文的敬語確實很準",
+      "name": "一個立志當翻譯的老子",
+      "rating": 5,
+      "date": "2026-10-17",
+      "version": "2.0.11",
+      "storefront": "tw",
+      "language": "zh-tw",
+      "retrievedAt": "2026-12-15",
       "sourceUrl": "https://apps.apple.com/tw/app/id6738693321?see-all=reviews",
       "feedUrl": "https://itunes.apple.com/tw/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json"
+    },
+    {
+      "id": "14830878739",
+      "quote": "影相翻譯都超級好用",
+      "name": "今天不想努力",
+      "rating": 5,
+      "date": "2026-11-24",
+      "version": "2.1.4",
+      "storefront": "us",
+      "language": "yue",
+      "retrievedAt": "2026-12-15",
+      "sourceUrl": "https://apps.apple.com/us/app/id6738693321?see-all=reviews",
+      "feedUrl": "https://itunes.apple.com/us/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json"
     },
     {
       "id": "14634322888",
@@ -43,7 +126,35 @@
       "rating": 5,
       "date": "2026-10-06",
       "version": "2.0.11",
-      "storefront": "台灣",
+      "storefront": "tw",
+      "sourceUrl": "https://apps.apple.com/tw/app/id6738693321?see-all=reviews",
+      "feedUrl": "https://itunes.apple.com/tw/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json",
+      "language": "zh-tw",
+      "retrievedAt": "2026-11-18T03:17:47.022157+00:00"
+    },
+    {
+      "id": "13034947997",
+      "quote": "翻譯結果很精準，讓我在保加利亞溝通無礙",
+      "name": "JungLuz",
+      "rating": 5,
+      "date": "2025-08-19",
+      "version": "1.3.8",
+      "storefront": "tw",
+      "language": "zh-tw",
+      "retrievedAt": "2026-12-15",
+      "sourceUrl": "https://apps.apple.com/tw/app/id6738693321?see-all=reviews",
+      "feedUrl": "https://itunes.apple.com/tw/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json"
+    },
+    {
+      "id": "14829092657",
+      "quote": "有什麼問題都能馬上解決 客服超讚",
+      "name": "沛沛沛沛沛沛沛沛沛沛沛沛沛沛",
+      "rating": 5,
+      "date": "2026-11-24",
+      "version": "2.1.4",
+      "storefront": "tw",
+      "language": "zh-tw",
+      "retrievedAt": "2026-12-15",
       "sourceUrl": "https://apps.apple.com/tw/app/id6738693321?see-all=reviews",
       "feedUrl": "https://itunes.apple.com/tw/rss/customerreviews/page=1/id=6738693321/sortby=mostrecent/json"
     }

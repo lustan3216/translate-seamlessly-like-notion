@@ -1310,13 +1310,31 @@
       "body": "Möten, språkinlärning och vardagskommunikation. Hör vad användarna säger.",
       "ratingAriaTemplate": "{rating} av 5 stjärnor",
       "sourceAriaTemplate": "Se recensionen från {name} i App Store",
-      "storefrontLabel": "Taiwan",
-      "translatedLabel": "Översatt från traditionell kinesiska",
       "quotesById": {
         "14792569759": "Det är svårt att hitta en översättningsapp som är så träffsäker och har så många funktioner.",
         "14689800454": "Väldigt användbar. Jag började prenumerera direkt.",
         "14634594658": "Språköversättningen är mycket praktisk på möten.",
-        "14634322888": "Det är så enkelt att lära sig språk med den här. En app ersätter 3 eller 4 appar, och översättningarna är väldigt träffsäkra."
+        "14634322888": "Det är så enkelt att lära sig språk med den här. En app ersätter 3 eller 4 appar, och översättningarna är väldigt träffsäkra.",
+        "14514844632": "Den här appen har ersatt typ tre–fyra översättningsappar för mig. Fotoöversättning är toppen för menyer och skyltar på resan, och röstöversättning får riktiga samtal att kännas naturliga",
+        "14830878739": "Fotoöversättningen är också superpraktisk",
+        "13868569962": "bästa appen på marknaden.",
+        "14073728779": "Allt är toppen! Appen översätter till olika sätt att tala och gör det jättebra",
+        "14828947532": "Jag använder den i möten med kunder. Översättningen kommer väldigt snabbt och ordvalet är också mycket träffsäkert",
+        "14680044591": "Artighetsformerna på japanska och koreanska återges verkligen korrekt",
+        "13034947997": "Översättningarna är väldigt träffsäkra, så jag kunde kommunicera utan problem i Bulgarien",
+        "14829092657": "Alla problem löses direkt. Kundtjänsten är toppen"
+      },
+      "storefrontLabels": {
+        "tw": "Taiwan",
+        "us": "USA",
+        "ru": "Ryssland",
+        "az": "Azerbajdzjan"
+      },
+      "translatedLabels": {
+        "zh-tw": "Översatt från traditionell kinesiska",
+        "yue": "Översatt från kantonesiska",
+        "en": "Översatt från engelska",
+        "ru": "Översatt från ryska"
       }
     },
     "askAi": {

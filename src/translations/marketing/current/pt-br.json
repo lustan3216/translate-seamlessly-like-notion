@@ -1310,13 +1310,31 @@
       "body": "Reuniões, aprendizado e comunicação diária. Veja o que dizem os usuários.",
       "ratingAriaTemplate": "{rating} de 5",
       "sourceAriaTemplate": "Ver a avaliação de {name} na App Store",
-      "storefrontLabel": "Taiwan",
-      "translatedLabel": "Traduzido do chinês tradicional",
       "quotesById": {
         "14792569759": "É difícil encontrar um app de tradução tão preciso e com tantas funções",
         "14689800454": "Bem prático, assinei sem pensar duas vezes",
         "14634594658": "A tradução é bastante útil em reuniões",
-        "14634322888": "É muito prático para aprender idiomas: um app substitui 3 ou 4 e traduz com muita precisão"
+        "14634322888": "É muito prático para aprender idiomas: um app substitui 3 ou 4 e traduz com muita precisão",
+        "14514844632": "Esse app substituiu uns três ou quatro apps de tradução pra mim. A tradução por foto é ótima pra cardápios e placas em viagens, e a tradução por voz deixa conversas de verdade mais naturais",
+        "14830878739": "A tradução por foto também é superútil",
+        "13868569962": "o melhor app do mercado.",
+        "14073728779": "Tudo ótimo! Traduz em vários estilos de fala e faz isso muito bem",
+        "14828947532": "Uso em reuniões com clientes. A tradução sai bem rápido, e a escolha das palavras também é bem precisa",
+        "14680044591": "As formas de tratamento em japonês e coreano são mesmo precisas",
+        "13034947997": "As traduções são bem precisas e consegui me comunicar sem problemas na Bulgária",
+        "14829092657": "Qualquer problema é resolvido na hora. O atendimento é ótimo"
+      },
+      "storefrontLabels": {
+        "tw": "Taiwan",
+        "us": "Estados Unidos",
+        "ru": "Rússia",
+        "az": "Azerbaijão"
+      },
+      "translatedLabels": {
+        "zh-tw": "Traduzido do chinês tradicional",
+        "yue": "Traduzido do cantonês",
+        "en": "Traduzido do inglês",
+        "ru": "Traduzido do russo"
       }
     },
     "askAi": {

@@ -1310,13 +1310,31 @@
       "body": "Vergaderen, talen leren en dagelijks communiceren. Lees wat gebruikers zeggen.",
       "ratingAriaTemplate": "{rating} van 5 sterren",
       "sourceAriaTemplate": "Bekijk de beoordeling van {name} in de App Store",
-      "storefrontLabel": "Taiwan",
-      "translatedLabel": "Vertaald uit traditioneel Chinees",
       "quotesById": {
         "14792569759": "Het is moeilijk om een vertaalapp te vinden die zo nauwkeurig is en zoveel functies heeft.",
         "14689800454": "Erg handig. Ik heb meteen een abonnement genomen.",
         "14634594658": "De taalvertaling is erg handig tijdens vergaderingen.",
-        "14634322888": "Hiermee leer je zo makkelijk talen. Eén app vervangt 3 of 4 apps en de vertalingen zijn heel nauwkeurig."
+        "14634322888": "Hiermee leer je zo makkelijk talen. Eén app vervangt 3 of 4 apps en de vertalingen zijn heel nauwkeurig.",
+        "14514844632": "Deze app heeft bij mij zo’n drie à vier vertaalapps vervangen. Fotovertaling is geweldig voor menu’s en borden op reis, en met spraakvertaling voelen echte gesprekken natuurlijk aan",
+        "14830878739": "Fotovertaling is ook superhandig",
+        "13868569962": "beste app op de markt.",
+        "14073728779": "Alles is top! De app vertaalt in verschillende spreekstijlen en doet dat heel goed",
+        "14828947532": "Ik gebruik de app bij vergaderingen met klanten. De vertaling komt heel snel en de woordkeuze is heel precies",
+        "14680044591": "De beleefdheidsvormen in het Japans en Koreaans kloppen echt goed",
+        "13034947997": "De vertalingen zijn heel precies, waardoor ik in Bulgarije zonder problemen kon communiceren",
+        "14829092657": "Elk probleem wordt meteen opgelost. De klantenservice is super"
+      },
+      "storefrontLabels": {
+        "tw": "Taiwan",
+        "us": "Verenigde Staten",
+        "ru": "Rusland",
+        "az": "Azerbeidzjan"
+      },
+      "translatedLabels": {
+        "zh-tw": "Vertaald uit traditioneel Chinees",
+        "yue": "Vertaald uit het Kantonees",
+        "en": "Vertaald uit het Engels",
+        "ru": "Vertaald uit het Russisch"
       }
     },
     "askAi": {

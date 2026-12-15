@@ -21,12 +21,12 @@ export function CustomerRecommendations() {
               <HugeIcon name="bubble-chat-question" className="mk-recommendation-icon" />
               <span>{review.rating} / 5</span>
             </div>
-            <blockquote>{reviewCopy.quotesById[review.id]}</blockquote>
-            {currentLanguage.code !== "zh-tw" && <p className="mk-small">{reviewCopy.translatedLabel}</p>}
+            <blockquote>{currentLanguage.code === review.language ? review.quote : reviewCopy.quotesById[review.id]}</blockquote>
+            {currentLanguage.code !== review.language && <p className="mk-small">{reviewCopy.translatedLabels[review.language]}</p>}
             <figcaption>
               <span className="mk-recommendation-name">{review.name}</span>
               <a className="mk-text-link" href={review.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={reviewCopy.sourceAriaTemplate.replace("{name}", review.name)}>
-                App Store・{reviewCopy.storefrontLabel}
+                App Store・{reviewCopy.storefrontLabels[review.storefront]}
                 <Arrow />
               </a>
             </figcaption>

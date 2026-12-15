@@ -1310,13 +1310,31 @@
       "body": "Họp, học ngoại ngữ, giao tiếp hằng ngày. Nghe người dùng chia sẻ.",
       "ratingAriaTemplate": "{rating} trên 5 điểm",
       "sourceAriaTemplate": "Xem đánh giá của {name} trên App Store",
-      "storefrontLabel": "Đài Loan",
-      "translatedLabel": "Dịch từ tiếng Trung phồn thể",
       "quotesById": {
         "14792569759": "Khó tìm được ứng dụng dịch vừa chính xác vừa nhiều tính năng như thế này.",
         "14689800454": "Khá hữu ích, đăng ký ngay không đắn đo.",
         "14634594658": "Dịch ngôn ngữ khi họp khá tiện.",
-        "14634322888": "Học ngoại ngữ rất tiện. Một ứng dụng thay cho 3–4 ứng dụng, dịch cũng rất chính xác."
+        "14634322888": "Học ngoại ngữ rất tiện. Một ứng dụng thay cho 3–4 ứng dụng, dịch cũng rất chính xác.",
+        "14514844632": "Ứng dụng này thay cho khoảng 3–4 ứng dụng dịch mình từng dùng. Dịch ảnh rất tiện để đọc thực đơn và biển báo khi đi du lịch, còn dịch giọng nói giúp cuộc trò chuyện ngoài đời nghe tự nhiên",
+        "14830878739": "Dịch ảnh cũng cực kỳ hữu ích",
+        "13868569962": "ứng dụng tốt nhất trên thị trường.",
+        "14073728779": "Mọi thứ đều tuyệt! Dịch được sang nhiều phong cách nói khác nhau và làm rất tốt",
+        "14828947532": "Mình dùng khi họp với khách hàng. Bản dịch có ngay và từ ngữ cũng rất chính xác",
+        "14680044591": "Kính ngữ tiếng Nhật và tiếng Hàn dịch thật sự rất chuẩn",
+        "13034947997": "Bản dịch rất chính xác, giúp mình giao tiếp ở Bulgaria mà không gặp trở ngại",
+        "14829092657": "Có vấn đề gì cũng được giải quyết ngay. Hỗ trợ khách hàng cực tốt"
+      },
+      "storefrontLabels": {
+        "tw": "Đài Loan",
+        "us": "Hoa Kỳ",
+        "ru": "Nga",
+        "az": "Azerbaijan"
+      },
+      "translatedLabels": {
+        "zh-tw": "Dịch từ tiếng Trung phồn thể",
+        "yue": "Dịch từ tiếng Quảng Đông",
+        "en": "Dịch từ tiếng Anh",
+        "ru": "Dịch từ tiếng Nga"
       }
     },
     "askAi": {

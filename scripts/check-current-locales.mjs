@@ -13,6 +13,16 @@ const liveCheckout = process.env.VITE_SHARED_ACCOUNT_LIVE === "1";
 const { groups, locales: comparison } = readJson("src/translations/marketing/plan-comparison.json");
 const pricingCopy = readJson("src/translations/marketing/pricing.json");
 const planData = readJson("src/data/main-pricing.json").plans;
+const { appId, reviews } = readJson("src/data/customer-reviews.json");
+const reviewIds = reviews.map(({ id }) => id);
+assert.equal(reviews.length, 12, "Home review count");
+assert.equal(new Set(reviewIds).size, reviews.length, "Unique App Store review IDs");
+assert.ok(reviews.slice(0, 4).filter(({ storefront }) => storefront !== "tw").length >= 2, "International reviews in the first row");
+for (const { id, rating, storefront, sourceUrl, feedUrl } of reviews) {
+  assert.equal(rating, 5, `App Store review rating: ${id}`);
+  assert.equal(sourceUrl, `https://apps.apple.com/${storefront}/app/id${appId}?see-all=reviews`, id);
+  assert.equal(feedUrl, `https://itunes.apple.com/${storefront}/rss/customerreviews/page=1/id=${appId}/sortby=mostrecent/json`, id);
+}
 assert.deepEqual(groups.map(({ id, quotaKey, features }) => [id, quotaKey, features.length]), [
   ["text", "translateCount", 12], ["audio", "audioMinutes", 6], ["agent", "voiceAgentMinutes", 3],
 ], "Three groups and 21 ordered comparison features");
@@ -72,6 +82,14 @@ const packs = Object.fromEntries(SITE_LOCALES.map(({ code }) => {
     reference.extras.hardLanguages.examples.find(({ id }) => id === code).id = "pl";
   }
   compare(copy, reference, code);
+  const { quotesById, storefrontLabels, translatedLabels } = copy.extras.reviews;
+  assert.deepEqual(Object.keys(quotesById).sort(), [...reviewIds].sort(), `Review quotes: ${code}`);
+  assert.deepEqual(Object.keys(storefrontLabels).sort(), [...new Set(reviews.map(({ storefront }) => storefront))].sort(), `Review storefront labels: ${code}`);
+  assert.deepEqual(Object.keys(translatedLabels).sort(), [...new Set(reviews.map(({ language }) => language))].sort(), `Review language labels: ${code}`);
+  for (const { id, language, quote } of reviews) {
+    if (language === code) assert.equal(quotesById[id], quote, `Verbatim review: ${code}/${id}`);
+    else assert.notEqual(quotesById[id], quote, `Review needs translation: ${code}/${id}`);
+  }
   return [code, copy];
 }));
 const legalPacks = Object.fromEntries(SITE_LOCALES.map(({ code }) => {
@@ -85,8 +103,27 @@ const legalPacks = Object.fromEntries(SITE_LOCALES.map(({ code }) => {
   return [code, copy];
 }));
 const server = await createPrerenderServer();
-const visible = (html) => html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ")
-  .replace(/&(?:amp|lt|gt|quot|#x27|#39|nbsp);/g, (s) => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#x27;": "'", "&#39;": "'", "&nbsp;": " " })[s]).replace(/\s+/g, " ").trim();
+const decodeEntities = (text) => text.replace(/&(?:amp|lt|gt|quot|#x27|#39|nbsp);/g, (s) =>
+  ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#x27;": "'", "&#39;": "'", "&nbsp;": " " })[s]);
+const visible = (html) => decodeEntities(html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " "))
+  .replace(/\s+/g, " ").trim();
+
+function checkHomeReviews(html, locale, copy) {
+  const cards = [...html.matchAll(/<figure class="mk-recommendation-card">([\s\S]*?)<\/figure>/g)];
+  assert.equal(cards.length, reviews.length, `Rendered reviews: ${locale}`);
+  for (const [index, { id, language, quote, storefront, sourceUrl }] of reviews.entries()) {
+    const card = cards[index][1];
+    const renderedQuote = card.match(/<blockquote>([\s\S]*?)<\/blockquote>/)?.[1];
+    const renderedLabel = card.match(/<p class="mk-small">([\s\S]*?)<\/p>/)?.[1];
+    const label = `${locale}/${id}`;
+    assert.ok(renderedQuote, label);
+    assert.equal(decodeEntities(renderedQuote), language === locale ? quote : copy.quotesById[id], label);
+    assert.equal(renderedLabel && decodeEntities(renderedLabel), language === locale ? undefined : copy.translatedLabels[language], label);
+    const renderedStorefront = card.match(/App Store・(?:<!-- -->)?([^<]+)/)?.[1];
+    assert.equal(renderedStorefront && decodeEntities(renderedStorefront), copy.storefrontLabels[storefront], label);
+    assert.ok(card.includes(`href="${sourceUrl}"`), label);
+  }
+}
 function checkPricing(html, locale, selected, marketing, freeHtml) {
   const app = comparison[locale], p = pricingCopy[locale];
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
@@ -187,6 +224,7 @@ try {
     };
     const featureCount = catalog.features.length.toLocaleString(locale.code);
     const home = check("/", [copy.marketing["hero.title"], copy.marketing["hero.accent"], ...copy.extras.homeScenarios.map((group) => group.title), copy.extras.askAi.title, copy.marketing["home.featuresTitle"].replace("{count}", featureCount)]);
+    checkHomeReviews(home.html, locale.code, copy.extras.reviews);
     const inviteCopy = ["faq.InviteQ", "faq.InviteA"].map((key) => copy.marketing[key]);
     if (locale.code !== "en") assert.notEqual(inviteCopy[1], packs.en.marketing["faq.InviteA"]);
     const featureIndex = check("/features", [copy.marketing["features.body"].replace("{count}", featureCount), ...inviteCopy]);

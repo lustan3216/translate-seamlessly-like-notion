@@ -1310,13 +1310,31 @@
       "body": "Réunions, apprentissage, échanges quotidiens : écoutez nos utilisateurs.",
       "ratingAriaTemplate": "{rating} sur 5",
       "sourceAriaTemplate": "Voir l’avis de {name} sur l’App Store",
-      "storefrontLabel": "Taïwan",
-      "translatedLabel": "Traduit du chinois traditionnel",
       "quotesById": {
         "14792569759": "Difficile de trouver une app de traduction aussi précise avec autant de fonctions",
         "14689800454": "Vraiment pratique, je me suis abonné sans hésiter",
         "14634594658": "La traduction est bien utile en réunion",
-        "14634322888": "C’est tellement pratique pour apprendre les langues : une app en remplace 3 ou 4, et les traductions sont très précises"
+        "14634322888": "C’est tellement pratique pour apprendre les langues : une app en remplace 3 ou 4, et les traductions sont très précises",
+        "14514844632": "Cette appli a remplacé trois ou quatre applis de traduction pour moi. La traduction par photo est top pour les menus et les panneaux en voyage, et la traduction vocale rend les vraies conversations naturelles",
+        "14830878739": "La traduction par photo est aussi super pratique",
+        "13868569962": "la meilleure appli du marché.",
+        "14073728779": "Tout est excellent ! L’appli traduit dans différents registres et le fait très bien",
+        "14828947532": "Je l’utilise en réunion avec des clients. La traduction arrive très vite et le choix des mots est très précis",
+        "14680044591": "Les formules de politesse en japonais et en coréen sont vraiment précises",
+        "13034947997": "Les traductions sont très précises et m’ont permis de communiquer sans difficulté en Bulgarie",
+        "14829092657": "Les problèmes sont réglés tout de suite. Le service client est super"
+      },
+      "storefrontLabels": {
+        "tw": "Taïwan",
+        "us": "États-Unis",
+        "ru": "Russie",
+        "az": "Azerbaïdjan"
+      },
+      "translatedLabels": {
+        "zh-tw": "Traduit du chinois traditionnel",
+        "yue": "Traduit du cantonais",
+        "en": "Traduit de l’anglais",
+        "ru": "Traduit du russe"
       }
     },
     "askAi": {

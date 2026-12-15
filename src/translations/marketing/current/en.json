@@ -1310,13 +1310,31 @@
       "body": "Meetings, learning and everyday conversations. Hear from people using AnyTranslator.",
       "ratingAriaTemplate": "{rating} out of 5",
       "sourceAriaTemplate": "Read {name}'s review on the App Store",
-      "storefrontLabel": "Taiwan",
-      "translatedLabel": "Translated from Traditional Chinese",
       "quotesById": {
         "14792569759": "It's hard to find a translation App this accurate with so many features.",
         "14689800454": "Pretty useful. Subscribed without hesitation.",
         "14634594658": "Very useful for translation during meetings.",
-        "14634322888": "This makes language learning so convenient. One App replaces 3 or 4, and the translations are accurate too."
+        "14634322888": "This makes language learning so convenient. One App replaces 3 or 4, and the translations are accurate too.",
+        "14514844632": "This app replaced like 3-4 translator apps for me. Photo Translator is great for menus and signs when traveling, Voice Translator makes real conversations feel natural",
+        "14830878739": "Photo translation is also super useful",
+        "13868569962": "best app on the market.",
+        "14073728779": "Everything's great! It translates into different styles of speech and does it really well",
+        "14828947532": "I use it for meetings with clients. The translation is very quick, and the wording is very precise",
+        "14680044591": "The Japanese and Korean honorifics really are accurate",
+        "13034947997": "The translations are very accurate and let me communicate without problems in Bulgaria",
+        "14829092657": "Any problem gets resolved right away. Customer support is great"
+      },
+      "storefrontLabels": {
+        "tw": "Taiwan",
+        "us": "United States",
+        "ru": "Russia",
+        "az": "Azerbaijan"
+      },
+      "translatedLabels": {
+        "zh-tw": "Translated from Traditional Chinese",
+        "yue": "Translated from Cantonese",
+        "en": "Translated from English",
+        "ru": "Translated from Russian"
       }
     },
     "askAi": {

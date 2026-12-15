@@ -1310,13 +1310,31 @@
       "body": "Meetings, Sprachenlernen und Alltag. Das sagen unsere Nutzer.",
       "ratingAriaTemplate": "{rating} von 5 Sternen",
       "sourceAriaTemplate": "Bewertung von {name} im App Store ansehen",
-      "storefrontLabel": "Taiwan",
-      "translatedLabel": "Aus dem traditionellen Chinesisch übersetzt",
       "quotesById": {
         "14792569759": "Eine so präzise Übersetzungs-App mit so vielen Funktionen ist schwer zu finden",
         "14689800454": "Ziemlich praktisch, habe direkt ein Abo abgeschlossen",
         "14634594658": "Die Übersetzung ist in Meetings recht hilfreich",
-        "14634322888": "So praktisch zum Sprachenlernen: Eine App ersetzt 3 oder 4 Apps und übersetzt sehr genau"
+        "14634322888": "So praktisch zum Sprachenlernen: Eine App ersetzt 3 oder 4 Apps und übersetzt sehr genau",
+        "14514844632": "Diese App hat bei mir so drei bis vier Übersetzungsapps ersetzt. Die Fotoübersetzung ist auf Reisen super für Speisekarten und Schilder, und mit der Sprachübersetzung fühlen sich echte Gespräche natürlich an",
+        "14830878739": "Die Fotoübersetzung ist auch super praktisch",
+        "13868569962": "beste App auf dem Markt.",
+        "14073728779": "Alles bestens! Die App übersetzt in verschiedene Sprachstile und macht das ausgezeichnet",
+        "14828947532": "Ich nutze sie bei Kundengesprächen. Die Übersetzung kommt sehr schnell, und die Wortwahl ist sehr präzise",
+        "14680044591": "Die japanischen und koreanischen Höflichkeitsformen sind wirklich treffend",
+        "13034947997": "Die Übersetzungen sind sehr genau, sodass ich mich in Bulgarien problemlos verständigen konnte",
+        "14829092657": "Jedes Problem wird sofort gelöst. Der Kundendienst ist super"
+      },
+      "storefrontLabels": {
+        "tw": "Taiwan",
+        "us": "Vereinigte Staaten",
+        "ru": "Russland",
+        "az": "Aserbaidschan"
+      },
+      "translatedLabels": {
+        "zh-tw": "Aus dem traditionellen Chinesisch übersetzt",
+        "yue": "Aus dem Kantonesischen übersetzt",
+        "en": "Aus dem Englischen übersetzt",
+        "ru": "Aus dem Russischen übersetzt"
       }
     },
     "askAi": {

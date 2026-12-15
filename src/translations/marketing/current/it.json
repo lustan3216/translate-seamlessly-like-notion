@@ -1310,13 +1310,31 @@
       "body": "Riunioni, studio e comunicazione quotidiana. Ecco cosa dicono gli utenti.",
       "ratingAriaTemplate": "{rating} su 5",
       "sourceAriaTemplate": "Leggi la recensione di {name} nell’App Store",
-      "storefrontLabel": "Taiwan",
-      "translatedLabel": "Tradotto dal cinese tradizionale",
       "quotesById": {
         "14792569759": "È difficile trovare un’app di traduzione così precisa e con così tante funzioni",
         "14689800454": "Davvero pratica, mi sono abbonato senza esitare",
         "14634594658": "La traduzione è piuttosto utile durante le riunioni",
-        "14634322888": "È comodissima per imparare le lingue: un’app ne sostituisce 3 o 4 e traduce con grande precisione"
+        "14634322888": "È comodissima per imparare le lingue: un’app ne sostituisce 3 o 4 e traduce con grande precisione",
+        "14514844632": "Quest’app mi ha sostituito tipo tre o quattro app di traduzione. La traduzione da foto è ottima per menu e cartelli quando si viaggia, e quella vocale rende naturali le conversazioni vere",
+        "14830878739": "Anche la traduzione da foto è super utile",
+        "13868569962": "la migliore app sul mercato.",
+        "14073728779": "Tutto ottimo! Traduce in vari stili di parlato e lo fa benissimo",
+        "14828947532": "La uso per le riunioni con i clienti. La traduzione arriva molto in fretta e la scelta delle parole è molto precisa",
+        "14680044591": "Le forme di cortesia in giapponese e coreano sono davvero precise",
+        "13034947997": "Le traduzioni sono molto precise e mi hanno permesso di comunicare senza problemi in Bulgaria",
+        "14829092657": "Qualsiasi problema viene risolto subito. L’assistenza clienti è fantastica"
+      },
+      "storefrontLabels": {
+        "tw": "Taiwan",
+        "us": "Stati Uniti",
+        "ru": "Russia",
+        "az": "Azerbaigian"
+      },
+      "translatedLabels": {
+        "zh-tw": "Tradotto dal cinese tradizionale",
+        "yue": "Tradotto dal cantonese",
+        "en": "Tradotto dall’inglese",
+        "ru": "Tradotto dal russo"
       }
     },
     "askAi": {
