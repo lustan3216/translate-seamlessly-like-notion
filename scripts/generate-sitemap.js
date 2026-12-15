@@ -55,6 +55,7 @@ vercel.routes = [
   { src: "^/features/agent/?$", headers: { Location: "/features/chat" }, status: 308 },
   { src: "^/invite/?$", has: [{ type: "header", key: "user-agent", value: ".*(?:iPhone|iPad|iPod).*" }], headers: { Location: "https://apps.apple.com/app/id6738693321", "Cache-Control": "private, no-store" }, status: 302 },
   // Once Google Play is public, change this Location to the Play Store URL and delete public/android-soon and its route below.
+  // Point AndroidSoonLink to the Play Store URL and remove its release date at the same time.
   { src: "^/invite/?$", has: [{ type: "header", key: "user-agent", value: ".*Android.*" }], headers: { Location: "/android-soon/", "Cache-Control": "private, no-store" }, status: 302 },
   { src: "^/invite/?$", headers: { Location: "/download", "Cache-Control": "private, no-store" }, status: 302 },
   { src: "^/android-soon/?$", dest: "/android-soon/index.html" },

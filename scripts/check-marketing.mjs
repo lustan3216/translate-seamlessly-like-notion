@@ -172,6 +172,9 @@ for (const route of marketingRoutes.filter((route) => route !== "/features/agent
   assert.ok(SITE_ROUTES.includes(route), `Missing prerender route: ${route}`);
 
 for (const { code } of SITE_LOCALES) {
+  const androidLabel = json(`src/translations/marketing/current/${code}.json`).marketing["download.android"];
+  assert.equal(typeof androidLabel, "string", `Missing Android download label: ${code}`);
+  assert.match(androidLabel, /Android/, `Missing Android in download label: ${code}`);
   for (const feature of features) {
     assert.ok(marketingRoutes.includes(`/features/${feature.id}`));
     assert.ok(
@@ -251,6 +254,8 @@ assert.equal(
 assert.match(appStoreSource, /href=\{APP_STORE_URL\}/);
 const shell = read("src/components/marketing/MarketingShell.tsx");
 const pages = read("src/pages/MarketingPages.tsx");
+assert.match(shell.match(/^export function DownloadButtons\b[\s\S]*?^}/m)?.[0] ?? "", /<AndroidSoonLink\s*\/>/);
+assert.match(pages.match(/^export function DownloadPage\b[\s\S]*?^}/m)?.[0] ?? "", /<AndroidSoonLink\s*\/>/);
 assert.match(
   shell,
   /<AppStoreLink\b[^>]*source\s*=\s*\{`\$\{source\}-macos`\}/,

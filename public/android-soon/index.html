@@ -225,8 +225,11 @@
       return base;
     }
 
-    const locale = navigator.languages.map(siteLocale)
-      .find((code) => code === "en" || Object.hasOwn(copy, code)) || "en";
+    const supportsLocale = (code) => code === "en" || Object.hasOwn(copy, code);
+    const requestedLocale = new URLSearchParams(location.search).get("lang");
+    const locale = supportsLocale(requestedLocale)
+      ? requestedLocale
+      : navigator.languages.map(siteLocale).find(supportsLocale) || "en";
     if (locale !== "en") {
       const [title, description, action] = copy[locale];
       const link = document.querySelector("main a");
