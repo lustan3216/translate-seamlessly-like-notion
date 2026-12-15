@@ -9,7 +9,7 @@
   },
   "/features/text": {
     "title": "Tekst vertalen in zes schrijfstijlen | AnyTranslator",
-    "description": "Vertaal berichten, e-mails en langere teksten met AnyTranslator. Kies uit zes toonopties en vraag uitleg over grammatica of woordgebruik."
+    "description": "Vertaal berichten, e-mails en langere teksten met AnyTranslator. Kies een passende toon en vraag uitleg over grammatica of woordgebruik."
   },
   "/features/photos": {
     "title": "Foto vertalen met je iPhone-camera | AnyTranslator",
@@ -37,7 +37,7 @@
   },
   "/features/helper": {
     "title": "Hulp bij grammatica en vertalingen | AnyTranslator",
-    "description": "Gebruik Helper in AnyTranslator voor uitleg over grammatica, woordvormen en gebruik. Bewaar je eigen instructies voor volgende vertalingen."
+    "description": "Gebruik Aangepaste kennis in AnyTranslator voor uitleg over grammatica, woordvormen en gebruik. Bewaar je eigen instructies voor volgende vertalingen."
   },
   "/features/widget": {
     "title": "Taal leren met een iPhone-widget | AnyTranslator",
@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "Een taal leren spreken met AI | AnyTranslator",
-    "description": "Oefen een gesprek voor werk, reizen of het dagelijks leven. Kies een doel met de AI-assistent van AnyTranslator, spreek en bekijk de feedback."
+    "description": "Vertel de AI-assistent van AnyTranslator welk gesprek je wilt oefenen voor reizen, werk of het dagelijks leven. Praat, vraag om tips en probeer opnieuw."
   },
   "/use-cases/messages": {
     "title": "Berichten en chatantwoorden vertalen | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "Talen leren met vertaalde zinnen | AnyTranslator",
-    "description": "Kies een gespreksdoel en oefen zinnen die je echt wilt gebruiken. Spreek met de AI-assistent van AnyTranslator en gebruik de feedback om te herhalen."
+    "description": "Gebruik vertaalde zinnen in echte gesprekken. Vraag de AI-assistent van AnyTranslator om passende woorden, bewaar nuttige uitdrukkingen en herhaal ze."
   },
   "/blog/anytranslator-on-mac": {
     "title": "AnyTranslator op de Mac gebruiken",

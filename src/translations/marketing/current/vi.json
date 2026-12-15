@@ -66,7 +66,7 @@
     "affiliate.status": "Chúng tôi hoan nghênh các đề xuất hợp tác.",
     "affiliate.dashboard": "Đã tham gia? Xem thu nhập của bạn",
     "faq.FreeQ": "Có thể dùng thử miễn phí không?",
-    "faq.FreeA": "Trải nghiệm miễn phí dịch, Trợ lý AI, giọng nói và nội dung Widget cơ bản; xem hạn mức trong ứng dụng. Gói trả phí hỗ trợ quét nhiều trang, thêm cài đặt Helper và nội dung học tùy chỉnh. Gói Pro có thêm phút sử dụng.",
+    "faq.FreeA": "Tải miễn phí, trải nghiệm dịch, Trợ lý AI và giọng nói. Xem hạn mức trong ứng dụng. Mỗi thẻ ôn tập được tính là một lượt dịch văn bản.",
     "faq.AgentQ": "Giọng nói Trợ lý AI khác dịch giọng nói thế nào?",
     "faq.AgentA": "Giao tiếp trực tiếp: dùng dịch giọng nói với phụ đề song ngữ và giọng AI tự nhiên. Muốn đặt câu hỏi hoặc luyện nói: dùng giọng nói Trợ lý AI để nghe mẫu rồi tập theo. Hai tính năng dùng hạn mức phút riêng.",
     "voice.eyebrow": "Giọng AI tự nhiên",
@@ -74,9 +74,9 @@
     "voice.body": "Giọng AI thế hệ mới với ngữ điệu và nhịp điệu tự nhiên. Nghe từng câu, nói theo để quen phát âm và giọng điệu. Rồi trò chuyện với AI, tự tin cất lời bằng ngoại ngữ.",
     "voice.action": "Khám phá dịch giọng nói",
     "faq.ScanQ": "Khi nào chọn thực đơn, tài liệu hay bảng?",
-    "faq.ScanA": "Thực đơn giúp chọn món, món thêm và hiển thị đơn bằng ngôn ngữ gốc. Tài liệu sắp xếp đoạn theo trang; Bảng đối chiếu hàng và cột. Miễn phí: 1 ảnh mỗi lần. Gói trả phí: tối đa 10 ảnh mỗi đợt. Mở lại kết quả từ lịch sử quét.",
+    "faq.ScanA": "Thực đơn giúp chọn món, món thêm và hiển thị đơn bằng ngôn ngữ gốc. Tài liệu sắp xếp đoạn theo trang; Bảng đối chiếu hàng và cột. Mọi gói đều có thể sắp xếp tối đa 10 ảnh mỗi đợt.",
     "faq.AccuracyQ": "Làm sao kiểm tra cách và đuôi từ tiếng Nga, Đức?",
-    "faq.AccuracyA": "Dùng Ngữ pháp, Lỗi thường gặp và Phân tích từng từ trong Helper để hiểu cách và đuôi từ tiếng Nga, Đức. Muốn sửa câu gốc, hãy yêu cầu Trợ lý AI hiệu đính và giải thích lý do.",
+    "faq.AccuracyA": "Dùng Ngữ pháp, Lỗi thường gặp và Phân tích từng từ trong Kiến thức tùy chỉnh để hiểu cách và đuôi từ tiếng Nga, Đức. Muốn sửa câu gốc, hãy yêu cầu Trợ lý AI hiệu đính và giải thích lý do.",
     "article.work": "Viết đa ngôn ngữ: biến cách Nga/Đức và giọng điệu trả lời",
     "about.body": "Kết nối dịch, giải thích và luyện tập, để bạn tập trung giao tiếp.",
     "about.story": "Sau khi hiểu là trả lời, hỏi thêm, gọi món hoặc ghi nhớ một câu. AnyTranslator giúp bước tiếp theo dễ dàng hơn.",
@@ -88,24 +88,27 @@
     "home.statement": "Từ hiểu một câu, đến tự mình cất lời.",
     "home.statementBody": "Nắm ý chính trong ảnh, nối cuộc trò chuyện bằng phiên dịch, rồi nghe mẫu AI tự nhiên để luyện du lịch hay phỏng vấn. Phản hồi và ôn tập giúp đưa cách diễn đạt hữu ích vào đời sống.",
     "case.study.title": "Luyện điều muốn nói, đến khi nói được.",
-    "case.study.body": "Chọn mục tiêu cho du lịch, công việc hay hằng ngày; cũng có thể tự tạo tình huống và mục tiêu. Nói với AI, xem phản hồi và tập lại để dùng được những gì đã chuẩn bị.",
+    "case.study.body": "Cho AI biết bạn muốn luyện tình huống nào khi đi du lịch, đi làm hay trong đời sống hằng ngày. Trò chuyện, xin gợi ý rồi tập lại để dùng cách nói mới ngoài đời.",
     "article.chat": "Huấn luyện viên ngoại ngữ bỏ túi: ảnh, phiên dịch và luyện nói",
     "article.learning": "Đưa những câu đã luyện vào đời thường.",
     "feature.screen-translation": "Dịch trong ứng dụng khác",
     "feature.browser-translation": "Dịch trong trình duyệt",
     "article.screen": "Đọc phụ đề và trang web xuyên ứng dụng",
     "case.media.title": "Xem video, đọc web, hiểu liền mạch.",
-    "case.media.body": "Video vẫn phát, trang web vẫn mở. Đối chiếu phụ đề hoặc chữ đang thấy qua Hình trong hình; gặp câu muốn tìm hiểu thêm, hãy hỏi Trợ lý AI."
+    "case.media.body": "Video vẫn phát, trang web vẫn mở. Đối chiếu phụ đề hoặc chữ đang thấy qua Hình trong hình; gặp câu muốn tìm hiểu thêm, hãy hỏi Trợ lý AI.",
+    "faq.InviteQ": "Làm sao để mời bạn bè?",
+    "faq.InviteA": "Bạn bè chưa từng đăng ký hoặc đã hết hạn gói có thể nhập mã mời của bạn và nhận ưu đãi trên App Store để dùng Plus miễn phí 7 ngày. Thời gian dùng miễn phí tự kết thúc và không bị tính phí. Bạn được thưởng 7 ngày theo gói đang dùng, hoặc 7 ngày Plus nếu không có gói đăng ký.",
+    "feature.helper": "Kiến thức tùy chỉnh"
   },
   "features": {
     "text": {
       "title": "Dịch văn bản: rõ ý, đúng giọng điệu.",
-      "summary": "Tin nhắn và email với sáu giọng điệu theo người nhận. Hiểu biến cách Nga/Đức qua Helper, rồi nhờ Trợ lý AI hiệu đính câu gốc.",
+      "summary": "Chọn giọng điệu cho tin nhắn và email. Hiểu biến cách Nga/Đức qua Kiến thức tùy chỉnh, rồi nhờ Trợ lý AI hiệu đính câu gốc.",
       "heading": "Viết cho ai, chọn giọng điệu phù hợp.",
-      "body": "Yêu cầu công việc lịch sự, trò chuyện bạn bè tự nhiên, tin nhắn dài gọn lại. Nghe phát âm AI, lưu câu hay; dùng Helper giải thích cách và đuôi từ Nga/Đức hoặc nhờ AI hiệu đính.",
+      "body": "Yêu cầu công việc lịch sự, trò chuyện bạn bè tự nhiên, tin nhắn dài gọn lại. Nghe phát âm AI, lưu câu hay; dùng Kiến thức tùy chỉnh giải thích cách và đuôi từ Nga/Đức hoặc nhờ AI hiệu đính.",
       "steps": [
-        "Sáu giọng điệu, từ thư trang trọng đến trò chuyện thường ngày.",
-        "Helper giải thích biến cách Nga/Đức; Trợ lý AI hiệu đính câu gốc theo yêu cầu.",
+        "Chọn giọng điệu phù hợp với người nhận.",
+        "Kiến thức tùy chỉnh giải thích biến cách Nga/Đức; Trợ lý AI hiệu đính câu gốc theo yêu cầu.",
         "Nghe giọng AI tự nhiên, lưu câu hay hoặc đưa vào bản nháp Trợ lý AI."
       ],
       "guide": {
@@ -134,20 +137,20 @@
           "title": "Tính năng chính",
           "items": [
             {
-              "title": "Sáu giọng điệu cho từng tình huống",
-              "body": "“Tự động” theo ngữ cảnh, “Lịch sự” hợp với lời đề nghị và “Hài hước” giúp cuộc trò chuyện nhẹ nhàng hơn. “Trang trọng” hợp với email trang trọng, “Thân mật” hợp khi trò chuyện với người quen và “Ngắn gọn” giúp rút gọn câu chữ."
+              "title": "Chọn giọng điệu theo tình huống",
+              "body": "Tự động, Sắp xếp bản chép lời, Lịch sự, Hài hước, Trang trọng, Thân mật, Ngắn gọn, Ngự tỷ, Tổng tài bá đạo, Âu yếm."
             },
             {
               "title": "Hiểu ngữ pháp tiếng Nga và tiếng Đức",
               "body": "Dùng “Ngữ pháp”, “Lỗi thường gặp” và “Từng từ” trong “Kiến thức tùy chỉnh” để hiểu cách, mạo từ và đuôi từ. Nhờ Trợ lý AI hiệu đính câu gốc."
             },
             {
-              "title": "Giữ nguyên văn bản đã ở ngôn ngữ đích",
-              "body": "Giọng Tự động giữ nguyên cả đoạn nếu đoạn đó đã ở ngôn ngữ đích."
+              "title": "Lối tắt hình cờ",
+              "body": "Lưu các cặp ngôn ngữ hay dùng thành lối tắt có biểu tượng cờ rồi chạm vào lối tắt để đổi cặp ngôn ngữ."
             },
             {
-              "title": "Nghe, lưu hoặc sao chép",
-              "body": "Nghe AI phát âm, lưu cụm từ hữu ích hoặc sao chép bản dịch sang Trợ lý AI."
+              "title": "Dịch văn bản ngoại tuyến",
+              "body": "Có, trên iPhone chạy iOS 18 trở lên. Tải xuống cả hai ngôn ngữ trong Cài đặt › Ứng dụng › Dịch thuật."
             }
           ]
         },
@@ -199,7 +202,7 @@
           "items": [
             {
               "title": "Dịch trực tiếp qua camera",
-              "body": "Hướng camera vào phần chữ đọc được và xem bản dịch ngay tại chỗ."
+              "body": "Hướng camera vào phần chữ đọc được và xem bản dịch ngay tại chỗ. Chuyển giữa các chế độ Trực tiếp, Tài liệu, Thực đơn, Sản phẩm và Bảng."
             },
             {
               "title": "Dịch ảnh tĩnh",
@@ -210,8 +213,8 @@
               "body": "Chạm vào một khối chữ để đối chiếu bản gốc và bản dịch trong phần chi tiết."
             },
             {
-              "title": "Phóng to ảnh",
-              "body": "Dùng hai ngón tay phóng to để đọc chữ in nhỏ trong ảnh."
+              "title": "Tiếng Nhật và tiếng Trung viết dọc",
+              "body": "Dịch ảnh đọc được tiếng Nhật và tiếng Trung viết dọc (iOS 26 trở lên)."
             }
           ]
         },
@@ -274,12 +277,12 @@
               "body": "Chọn “Nghe riêng” để nghe qua loa thoại hoặc tai nghe, hoặc chọn “Chỉ phụ đề”."
             },
             {
-              "title": "Nghe giọng AI tự nhiên",
-              "body": "Lắng nghe ngữ điệu và nhịp nói. Phát lại một câu để làm quen với cách phát âm và giọng."
+              "title": "Đổi ngôn ngữ trong khi ghi âm",
+              "body": "Đổi ngôn ngữ ngay khi đang ghi âm trong Dịch giọng nói."
             },
             {
-              "title": "Xem lại bản tóm tắt",
-              "body": "Sau cuộc trò chuyện, bạn có thể xem lại nội dung, sao chép hoặc chia sẻ bản tóm tắt."
+              "title": "Liên kết bản ghi và lời thoại",
+              "body": "Tạo liên kết web chứa bản chép lời và bản tóm tắt của cuộc trò chuyện này. Bạn có thể đính kèm bản ghi âm để họ phát hoặc tải xuống. Có trong gói Pro."
             }
           ]
         },
@@ -314,7 +317,7 @@
           "items": [
             {
               "title": "Quét thực đơn",
-              "body": "Trong “Sắp xếp”, chọn “Thực đơn”, thêm ảnh rồi bắt đầu quét."
+              "body": "Trên bộ chọn chế độ của máy ảnh, chọn “Thực đơn”. Chụp ảnh hoặc thêm ảnh từ thư viện rồi bắt đầu quét."
             },
             {
               "title": "Đọc bản dịch",
@@ -382,7 +385,7 @@
           "items": [
             {
               "title": "Quét tài liệu",
-              "body": "Trong “Sắp xếp”, chọn “Tài liệu”, thêm ảnh từng trang theo thứ tự rồi bắt đầu quét."
+              "body": "Trên bộ chọn chế độ của máy ảnh, chọn “Tài liệu”. Chụp ảnh hoặc thêm ảnh từ thư viện rồi bắt đầu quét."
             },
             {
               "title": "Đọc bản dịch",
@@ -403,7 +406,7 @@
             },
             {
               "title": "Quét nhiều trang cùng lúc",
-              "body": "Thêm ảnh từng trang theo thứ tự rồi sắp xếp trong cùng một đợt."
+              "body": "Thêm ảnh từng trang theo thứ tự rồi sắp xếp trong cùng một đợt. Mọi gói đều có thể sắp xếp tối đa 10 ảnh mỗi đợt."
             },
             {
               "title": "Mở lại bản quét cũ",
@@ -463,7 +466,7 @@
             },
             {
               "title": "Chỉnh giọng điệu",
-              "body": "Chọn giọng điệu để dịch lại văn bản trong ô nhập."
+              "body": "Chọn giọng điệu để dịch lại văn bản trong ô nhập. Bàn phím dịch hỗ trợ tiếng Ả Rập, với kích thước phím giống bàn phím gốc trên nhiều iPhone hơn. Mỗi giọng điệu nay có phần mô tả ngắn."
             },
             {
               "title": "Dịch văn bản trong bảng nhớ tạm",
@@ -487,7 +490,7 @@
       }
     },
     "helper": {
-      "title": "Helper giải thích ngữ pháp và cách dùng.",
+      "title": "Kiến thức tùy chỉnh giải thích ngữ pháp và cách dùng.",
       "summary": "Hiểu cách tiếng Nga, đuôi từ tiếng Đức bằng ngôn ngữ quen thuộc. Lưu cách giải thích một lần, dùng lại với câu mới.",
       "heading": "Hiểu nghĩa, học cả cách dùng.",
       "body": "Cách, đuôi từ và mẫu câu của bản gốc lẫn bản dịch được giải thích bằng ngôn ngữ của bạn. Chọn ngữ pháp, lỗi thường gặp hoặc phân tích từng từ. Lưu lĩnh vực, mục tiêu và độ sâu giải thích thành chỉ dẫn riêng để dùng lại.",
@@ -531,7 +534,7 @@
             },
             {
               "title": "Lưu chỉ dẫn để dùng lại",
-              "body": "Lưu chỉ dẫn theo chủ đề, mục tiêu học hoặc mức độ chi tiết bạn muốn, rồi dùng lại cho các câu mới."
+              "body": "Lưu chỉ dẫn theo chủ đề, mục tiêu học hoặc mức độ chi tiết bạn muốn, rồi dùng lại cho các câu mới. thêm mẫu có sẵn chỉ với một chạm và tạo bao nhiêu tùy thích (với gói Miễn phí, mỗi lần dùng tính là một lượt dịch)."
             }
           ]
         },
@@ -586,8 +589,8 @@
               "body": "Chạm vào loa trên thẻ để nghe phát âm rồi nhắc lại."
             },
             {
-              "title": "Theo dõi việc ôn tập",
-              "body": "Đánh dấu thẻ là đã nhớ hoặc cần ôn lại để cập nhật lịch ôn."
+              "title": "Học và ôn tập",
+              "body": "Ẩn đáp án cho đến khi bạn chạm, xem tiến độ hôm nay và mở dịch giọng nói hoặc dịch ảnh từ Màn hình khóa hoặc Trung tâm điều khiển (iOS 18 trở lên). Mỗi thẻ ôn tập được tính là một lượt dịch văn bản."
             },
             {
               "title": "Chọn nội dung ôn tập",
@@ -630,7 +633,7 @@
           "items": [
             {
               "title": "Quét bảng",
-              "body": "Trong “Sắp xếp”, chọn “Bảng”, thêm ảnh rồi bắt đầu quét."
+              "body": "Trên bộ chọn chế độ của máy ảnh, chọn “Bảng”. Chụp ảnh hoặc thêm ảnh từ thư viện rồi bắt đầu quét."
             },
             {
               "title": "Đọc theo hàng và cột",
@@ -682,10 +685,10 @@
       "title": "Trợ lý AI",
       "summary": "Nắm ý chính trong ảnh, phiên dịch trực tiếp, luyện nói cùng giọng AI tự nhiên. Huấn luyện viên ngoại ngữ luôn bên bạn khi du lịch, làm việc và sinh hoạt.",
       "heading": "Huấn luyện viên ngoại ngữ bên bạn, để dùng được thật.",
-      "body": "Luyện gọi món trước chuyến đi, luyện diễn đạt trước công việc; ảnh không hiểu thì hỏi ngay. Hội thoại và mẫu giọng AI tự nhiên, phiên dịch trực tiếp, luyện tình huống giúp từ nghe hiểu đến dám nói.",
+      "body": "Luyện gọi món trước chuyến đi, luyện diễn đạt trước công việc; ảnh không hiểu thì hỏi ngay. Hội thoại và mẫu giọng AI tự nhiên, phiên dịch trực tiếp, hội thoại thực tế giúp từ nghe hiểu đến dám nói.",
       "steps": [
         "Nắm ý chính trong ảnh để hiểu biển báo, tin nhắn và hình ảnh.",
-        "Luyện tình huống và mục tiêu để sẵn sàng cho du lịch, công việc, hằng ngày.",
+        "Nói điều bạn muốn luyện để sẵn sàng giao tiếp khi đi du lịch, đi làm và hằng ngày.",
         "Nghe mẫu tự nhiên, nói theo, tập lại và lưu cách diễn đạt hữu ích."
       ],
       "guide": {
@@ -714,7 +717,7 @@
           "title": "Tính năng chính",
           "items": [
             {
-              "title": "Chế độ hội thoại",
+              "title": "Bắt đầu trò chuyện",
               "body": "Nhập chữ hoặc gửi ảnh. Khi có hỗ trợ giọng nói, hãy hỏi bằng lời, nhờ phiên dịch hoặc xin ví dụ được nói chậm hơn."
             },
             {
@@ -722,12 +725,12 @@
               "body": "Gửi ảnh biển báo, thông báo hoặc tin nhắn rồi hỏi về ý chính, điều cần lưu ý hoặc bước tiếp theo."
             },
             {
-              "title": "Luyện theo tình huống hoặc mục tiêu",
-              "body": "Đặt vai trò, tình huống và mục tiêu trong cuộc trò chuyện. Bắt đầu bằng một cụm từ rồi đưa vào hội thoại."
+              "title": "Học trong lúc trò chuyện",
+              "body": "Thẻ từ vựng, gợi ý trả lời, câu đố và thẻ văn hóa hiện bên dưới câu trả lời. Trợ lý ghi nhớ những gì bạn kể, và bạn có thể lưu câu và thẻ vào Yêu thích."
             },
             {
-              "title": "So sánh cách diễn đạt và xem lại",
-              "body": "Nhờ AI giải thích các chỗ sửa trong một câu ngắn tiếng Nga hoặc tiếng Đức. Sao chép cách diễn đạt hữu ích hoặc mở lại cuộc trò chuyện từ lịch sử."
+              "title": "Tính cách và giọng nói",
+              "body": "Chọn tính cách (Bạn bè, Hài hước, Bạn thân mỏ hỗn, Giáo viên kiên nhẫn, Huấn luyện viên nghiêm khắc) và độ khó. Trò chuyện bằng giọng nói có sáu giọng để chọn."
             }
           ]
         },
@@ -790,8 +793,8 @@
               "body": "Mở các trang như Wikipedia, Reddit và BBC News ngay từ trang bắt đầu."
             },
             {
-              "title": "Dịch trang web",
-              "body": "Đọc bản dịch ngay trên trang và chuyển về bản gốc khi cần."
+              "title": "Trang web, hình ảnh và phụ đề",
+              "body": "Dịch trang web nay dịch cả menu, chữ trên nút, nhãn biểu mẫu và hình ảnh chữ nhỏ, đồng thời giữ nguyên nội dung bạn nhập vào biểu mẫu. Dịch chữ trong ảnh trên trang web và trong truyện tranh trực tuyến ngay trong Safari hoặc trình duyệt tích hợp của ứng dụng."
             },
             {
               "title": "Phụ đề video",
@@ -800,6 +803,14 @@
             {
               "title": "Dịch trong ô nhập",
               "body": "Dịch bản nháp trong ô nhập tương thích trên trang web rồi đọc lại trước khi gửi."
+            },
+            {
+              "title": "Dịch PDF và EPUB",
+              "body": "Chia sẻ tài liệu PDF và sách EPUB sang AnyTranslator để dịch."
+            },
+            {
+              "title": "Dịch trong Safari",
+              "body": "Dịch trong Safari – dịch văn bản trên trang web ngay trong Safari. Chạm vào lá cờ nổi để xem bản gốc hoặc đổi ngôn ngữ, và tự động dịch các trang bạn cho phép. Để dịch trong Safari, bạn cần gói Pro."
             }
           ]
         },
@@ -903,7 +914,7 @@
     ],
     "work": [
       "Chọn giọng điệu theo người nhận: yêu cầu lịch sự, trả lời ngắn gọn trong công việc.",
-      "Hiểu cách và đuôi từ Nga/Đức qua Helper, rồi nhờ Trợ lý AI hiệu đính câu gốc.",
+      "Hiểu cách và đuôi từ Nga/Đức qua Kiến thức tùy chỉnh, rồi nhờ Trợ lý AI hiệu đính câu gốc.",
       "Đưa ngữ cảnh để so sánh câu trả lời; sẵn sàng thì về ứng dụng cũ gửi."
     ],
     "dining": [
@@ -919,11 +930,11 @@
     "reading": [
       "Thông báo, tờ giới thiệu và giấy tờ nhiều trang chọn Tài liệu để đọc đoạn, danh sách, bảng theo trang.",
       "Lịch trình, bảng giá chọn Bảng để cuộn ngang, đối chiếu hàng cột, bản gốc và đơn vị.",
-      "Đưa câu khó sang dịch văn bản, để Helper giải thích cách dùng."
+      "Đưa câu khó sang dịch văn bản, để Kiến thức tùy chỉnh giải thích cách dùng."
     ],
     "study": [
-      "Chọn tình huống, đặt mục tiêu với Trợ lý AI để chuẩn bị hội thoại thật tiếp theo.",
-      "Dùng Helper hiểu ngữ pháp, từ vựng và ví dụ để gỡ chỗ vướng.",
+      "Luyện tình huống thực tế với Trợ lý AI để chuẩn bị cho cuộc trò chuyện tiếp theo.",
+      "Dùng Kiến thức tùy chỉnh hiểu ngữ pháp, từ vựng và ví dụ để gỡ chỗ vướng.",
       "Nghe phát âm AI, nói theo câu thường dùng qua Widget học tập; biến lúc rảnh thành luyện tập."
     ],
     "media": [
@@ -936,12 +947,12 @@
     "voice.intro": "Giao tiếp tại chỗ dùng phụ đề song ngữ và giọng dịch AI tự nhiên; muốn nghe mẫu, luyện nói thì dùng giọng nói Trợ lý AI. Xem video trong ứng dụng khác, chọn phụ đề video của Dịch trong ứng dụng khác.",
     "voice.tip": "Chọn ngôn ngữ hai bên và chế độ âm thanh trước khi nói. Sau đó nghe lại giọng dịch AI, tập theo ngữ điệu và nhịp điệu; xem hội thoại cùng tóm tắt để giữ lại cách diễn đạt hữu ích.",
     "voice.limit": "Hội thoại hai chiều phù hợp giao tiếp trực tiếp; nghe riêng qua loa thoại hoặc tai nghe; chỉ xem phụ đề khi không tiện phát tiếng. Khởi động phụ đề video từ Dịch trong ứng dụng khác. Nội dung thu được tùy iOS.",
-    "menu.intro": "Trong trang Ảnh, chọn Sắp xếp rồi Thực đơn. Thêm ảnh chụp thẳng, rõ và đủ cả trang để sắp xếp tên món, nguyên liệu, khẩu phần và giá.",
+    "menu.intro": "Trên bộ chọn chế độ của máy ảnh, chọn “Thực đơn”. Chụp ảnh hoặc thêm ảnh từ thư viện rồi bắt đầu quét.",
     "menu.tip": "Đọc món và giá, chọn số lượng, cỡ hoặc món thêm có sẵn rồi thêm ghi chú. Mở đơn gốc để cùng hiển thị món, lựa chọn và số lượng cho nhân viên.",
     "menu.limit": "Giá đã biết được cộng riêng theo tiền tệ; giá chưa rõ sẽ không có tổng chắc chắn. Xác nhận nguyên liệu, chất gây dị ứng và cách nấu trực tiếp với nhân viên trước khi đưa đơn.",
-    "work.intro": "Dịch tiếng Nga, Đức để hiểu trước, rồi chọn giọng điệu trả lời. Helper giải thích cách và đuôi từ; muốn hiệu đính câu gốc, hãy yêu cầu rõ với Trợ lý AI.",
-    "work.tip": "Chọn theo người nhận: yêu cầu công việc dùng Lịch sự, email trang trọng dùng Trang trọng, người quen dùng Bạn bè. Câu khó nhờ Helper giải thích rồi đưa bối cảnh để Trợ lý AI so sánh câu trả lời.",
-    "work.limit": "Giọng Tự động giữ nguyên văn bản nếu toàn bộ đã ở ngôn ngữ đích. Muốn sửa cách, đuôi từ hoặc ngữ pháp, dùng Helper hiểu lý do rồi yêu cầu Trợ lý AI hiệu đính rõ ràng.",
+    "work.intro": "Dịch tiếng Nga, Đức để hiểu trước, rồi chọn giọng điệu trả lời. Kiến thức tùy chỉnh giải thích cách và đuôi từ; muốn hiệu đính câu gốc, hãy yêu cầu rõ với Trợ lý AI.",
+    "work.tip": "Chọn theo người nhận: yêu cầu công việc dùng Lịch sự, email trang trọng dùng Trang trọng, người quen dùng Bạn bè. Câu khó nhờ Kiến thức tùy chỉnh giải thích rồi đưa bối cảnh để Trợ lý AI so sánh câu trả lời.",
+    "work.limit": "Giọng Tự động giữ nguyên văn bản nếu toàn bộ đã ở ngôn ngữ đích. Muốn sửa cách, đuôi từ hoặc ngữ pháp, dùng Kiến thức tùy chỉnh hiểu lý do rồi yêu cầu Trợ lý AI hiệu đính rõ ràng.",
     "mac.intro": "Trên Mac cũng có thể dịch văn bản, hỏi AI. Trước tiên xem mẫu máy và hệ thống có hỗ trợ trên App Store.",
     "mac.tip": "Sau khi tải, dùng dịch văn bản và Trợ lý AI; trong trang Ảnh có thể chọn tệp ảnh hoặc dán ảnh. Xem mẫu máy tương thích và yêu cầu hệ thống trên trang cửa hàng của thiết bị.",
     "mac.limit": "Bàn phím dịch, Widget và Dịch trong ứng dụng khác chủ yếu dành cho iPhone／iPad được hỗ trợ. Tính năng từng nền tảng theo giao diện ứng dụng thực tế.",
@@ -949,10 +960,10 @@
     "keyboard.tip": "Soạn bằng bàn phím hoặc đọc chính tả iOS, sau đó chọn ngôn ngữ và giọng điệu. Trong công cụ cũng có thể dịch bảng nhớ tạm, sao chép bản dịch hoặc chèn tại con trỏ.",
     "keyboard.limit": "Bàn phím và đọc chính tả tùy ứng dụng, iOS và ngôn ngữ. Khi cần, gõ tay hoặc trở về ứng dụng chính để dịch; tải gói ngôn ngữ nhập theo hướng dẫn.",
     "chat.intro": "Dùng Trợ lý AI như huấn luyện viên ngoại ngữ bỏ túi: nắm ý ảnh, phiên dịch trực tiếp hoặc luyện nói cho du lịch, công việc. Bắt đầu từ một câu hỏi, đưa sự chuẩn bị vào cuộc sống.",
-    "chat.tip": "Bắt đầu từ tình huống và mục tiêu như gọi món, phỏng vấn hoặc tự tạo. Nhờ AI làm mẫu chậm để tập ngữ điệu, nhịp điệu; rồi trò chuyện, xem phản hồi, lưu câu hay và tập lại.",
-    "chat.limit": "Cần internet và hạn mức; giọng nói cần quyền micro. Tính năng tùy phiên bản, ngôn ngữ và trạng thái dịch vụ. Hãy kiểm tra nguồn thông tin quan trọng. Mục tiêu tùy chỉnh thay kế hoạch và tiến độ cũ; xem số dư trong ứng dụng.",
-    "learning.intro": "Muốn dùng ngoại ngữ hằng ngày, hãy luyện cuộc trò chuyện thật sắp gặp. Chọn mục tiêu, tình huống với Trợ lý AI; nhờ phản hồi và ôn tập để biến câu thành cách diễn đạt của mình.",
-    "learning.tip": "Mỗi lần tập trung một tình huống: trả lời trước, rồi so với cách nói tự nhiên. Nhờ AI làm mẫu ngữ điệu, nhịp điệu; dùng Helper hiểu cách dùng, Widget học tập để ôn và ghi nhớ lâu hơn.",
+    "chat.tip": "Nói với AI bạn muốn luyện gì, như gọi món hay phỏng vấn. Nhờ AI làm mẫu chậm, bắt chước ngữ điệu và nhịp điệu. Trò chuyện, xin gợi ý và lưu câu hay để tập lại.",
+    "chat.limit": "Cần internet và hạn mức; giọng nói cần quyền micro. Tính năng tùy phiên bản, ngôn ngữ và trạng thái dịch vụ. Hãy kiểm tra nguồn thông tin quan trọng. Xem số dư trong ứng dụng.",
+    "learning.intro": "Muốn dùng ngoại ngữ hằng ngày, hãy luyện cuộc trò chuyện thật sắp gặp. Luyện tình huống thực tế với Trợ lý AI, hỏi thêm và ôn lại để biến câu thành cách diễn đạt của mình.",
+    "learning.tip": "Mỗi lần tập trung một tình huống: trả lời trước, rồi so với cách nói tự nhiên. Nhờ AI làm mẫu ngữ điệu, nhịp điệu; dùng Kiến thức tùy chỉnh hiểu cách dùng, Widget học tập để ôn và ghi nhớ lâu hơn.",
     "learning.limit": "Luyện AI cần internet và hạn mức; Widget học tập cần iOS 17 trở lên. Nội dung và cài đặt tùy chỉnh khác nhau theo gói.",
     "screen.intro": "Xem video, đọc web với bản dịch trước mắt. Hiểu âm thanh qua phụ đề, đọc chữ qua chế độ chữ trên màn hình; dùng Hình trong hình để đối chiếu và đọc lại câu quan trọng sau đó.",
     "screen.tip": "Xem video dùng phụ đề, đọc web dùng chữ trên màn hình. Kéo Hình trong hình hoặc cuộn trang gốc để đọc phần tiếp. Kết thúc thì dừng phát màn hình; mở lại câu muốn ôn từ lịch sử.",
@@ -964,20 +975,20 @@
   },
   "documentArticle": {
     "title": "Quét tài liệu: sắp xếp theo trang, đọc đối chiếu bản gốc",
-    "intro": "Thông báo giấy, tờ giới thiệu du lịch hoặc tài liệu nhiều trang: trong trang Ảnh, chọn Sắp xếp rồi Tài liệu, thêm ảnh theo thứ tự. Sau khi sắp xếp đoạn, danh sách và bảng, đối chiếu bản gốc bất cứ lúc nào.",
+    "intro": "Trên bộ chọn chế độ của máy ảnh, chọn “Tài liệu”. Chụp ảnh hoặc thêm ảnh từ thư viện rồi bắt đầu quét.",
     "tip": "Chụp rõ từng trang, kiểm tra thứ tự rồi gửi cả đợt. Chạm chữ để xem nguyên văn hoặc về ảnh gốc từng trang; bảng rộng có thể cuộn ngang. Tìm lịch sử theo tiêu đề hoặc loại nội dung.",
     "limit": "Chọn theo nội dung: món ăn chọn Thực đơn; lịch trình, bảng giá có hàng cột chọn Bảng; trang khác chọn Tài liệu. Chỗ mờ thì đối chiếu ảnh gốc hoặc chụp lại."
   },
   "pricing": {
     "standardTitle": "Plus",
     "freeAllowance": "Tải miễn phí, trải nghiệm dịch, Trợ lý AI và giọng nói. Xem hạn mức trong ứng dụng.",
-    "freeScan": "Sắp xếp 1 ảnh mỗi lần",
-    "freeHelper": "Lưu 1 bộ cài đặt Helper tùy chỉnh",
+    "freeScan": "Mọi gói đều có thể sắp xếp tối đa 10 ảnh mỗi đợt.",
+    "freeHelper": "Thêm mẫu có sẵn chỉ với một chạm và tạo bao nhiêu tùy thích (với gói Miễn phí, mỗi lần dùng tính là một lượt dịch).",
     "unlimitedTranslations": "Gói trả phí có lượt dịch không giới hạn cho văn bản, ảnh, gõ với Trợ lý AI và chữ trên màn hình.",
-    "scanAllowance": "Sắp xếp tối đa 10 ảnh mỗi đợt",
-    "helperAllowance": "Gói trả phí hiện tại lưu được 5 bộ cài đặt Helper tùy chỉnh",
+    "scanAllowance": "Mọi gói đều có thể sắp xếp tối đa 10 ảnh mỗi đợt.",
+    "helperAllowance": "Lưu bao nhiêu mục kiến thức tùy chỉnh tùy ý.",
     "annualQuotaNote": "Gói năm là chu kỳ thanh toán; hạn mức giọng nói và Trợ lý AI vẫn làm mới hằng tháng.",
-    "quotaNote": "Văn bản, ảnh thông thường với Trợ lý AI dùng lượt dịch. Khi kết nối giọng nói, văn bản, giọng nói và ảnh dùng chung phút Trợ lý AI. Phụ đề video và dịch giọng nói dùng chung phút giọng nói; chữ trên màn hình dùng lượt dịch.",
+    "quotaNote": "Văn bản, ảnh thông thường với Trợ lý AI dùng lượt dịch. Khi kết nối giọng nói, văn bản, giọng nói và ảnh dùng chung phút Trợ lý AI. Phụ đề video và dịch giọng nói dùng chung phút giọng nói; chữ trên màn hình dùng lượt dịch. Mỗi thẻ ôn tập được tính là một lượt dịch văn bản. Mọi gói đều có thể sắp xếp tối đa 10 ảnh mỗi đợt.",
     "legacyNote": "Thuê bao cũ và gói miễn phí có thể có hạn mức khác. Xem số dư và ngày làm mới tiếp theo trên thẻ mức sử dụng trong ứng dụng.",
     "voiceLabel": "Dịch giọng nói và phụ đề video",
     "chatVoiceLabel": "Hội thoại giọng nói với Trợ lý AI",
@@ -1145,11 +1156,11 @@
         "scenarios": [
           {
             "id": "practice",
-            "context": "Phỏng vấn xin việc・nói khi du lịch・mục tiêu học tùy chỉnh",
+            "context": "Phỏng vấn xin việc・nói khi du lịch・trò chuyện hằng ngày",
             "title": "Trước lúc quan trọng, luyện cùng AI cho vững.",
             "body": "Phỏng vấn, nhận phòng, gọi món—AI nhập vai cùng luyện. Ảnh không hiểu thì hỏi, nói để tiếp tục trò chuyện.",
             "points": [
-              "Học theo mục tiêu cùng phản hồi tức thì, từ câu đến tình huống."
+              "Vừa trò chuyện vừa nhờ AI gợi ý, từ câu đầu đến hội thoại thật."
             ],
             "action": "Xem Trợ lý AI"
           },
@@ -1168,7 +1179,7 @@
       {
         "id": "see-and-understand",
         "title": "Hiểu chữ, hiểu cả cách dùng.",
-        "body": "Ảnh giúp đọc chữ, Helper giải thích cách dùng.",
+        "body": "Ảnh giúp đọc chữ, Kiến thức tùy chỉnh giải thích cách dùng.",
         "scenarios": [
           {
             "id": "photos",
@@ -1184,11 +1195,11 @@
             "id": "helper",
             "context": "Tiếng Nga・tiếng Đức・hiệu đính và giải thích tùy chỉnh",
             "title": "Không chỉ hiểu nghĩa, còn hiểu ngữ pháp.",
-            "body": "Để Helper phân tích cách tiếng Nga, đuôi từ tiếng Đức. Làm rõ ngữ pháp, lỗi thường gặp và cách dùng từng từ.",
+            "body": "Để Kiến thức tùy chỉnh phân tích cách tiếng Nga, đuôi từ tiếng Đức. Làm rõ ngữ pháp, lỗi thường gặp và cách dùng từng từ.",
             "points": [
               "Lưu lĩnh vực chuyên môn, sở thích giải thích để tạo trợ lý ngôn ngữ riêng."
             ],
-            "action": "Xem giải thích Helper"
+            "action": "Xem giải thích Kiến thức tùy chỉnh"
           }
         ]
       }
@@ -1204,7 +1215,7 @@
       "reply": {
         "label": "Dịch văn bản và giọng điệu",
         "title": "Đúng ý,\nđúng cả giọng điệu.",
-        "body": "Cần chuyên nghiệp thì chuyên nghiệp, cần thân thiện thì thân thiện. Sáu giọng điệu để mỗi câu đều như lời bạn nói.",
+        "body": "Chọn giọng điệu phù hợp với người nhận.",
         "action": "Khám phá dịch văn bản"
       },
       "practice": {
@@ -1325,7 +1336,7 @@
     "imageAlt": {
       "voice.primary": "Dịch giọng nói: hỏi giờ đóng cửa và lượt vào cuối của bảo tàng, đối chiếu phụ đề tiếng Anh và tiếng Việt.",
       "text.primary": "Dịch văn bản: tin nhắn đổi lịch tiếng Anh được dịch sang tiếng Nga, kèm giải thích ngữ pháp bằng tiếng Việt.",
-      "helper.primary": "Helper giải thích ngữ pháp: phân tích thức điều kiện, thời gian và cách của tin nhắn đổi lịch công việc tiếng Nga bằng tiếng Việt.",
+      "helper.primary": "Kiến thức tùy chỉnh giải thích ngữ pháp: phân tích thức điều kiện, thời gian và cách của tin nhắn đổi lịch công việc tiếng Nga bằng tiếng Việt.",
       "photos.primary": "Dịch ảnh: bản dịch tiếng Việt phủ lên thực đơn đồ uống thật, đối chiếu nguyên văn tiếng Anh.",
       "table.primary": "Dịch bảng: lịch xe đưa đón Zion công khai, đối chiếu ba khoảng ngày cùng chuyến đầu và cuối.",
       "document.primary": "Dịch tài liệu: sắp xếp giới thiệu giao thông công viên công khai thành đoạn tiếng Việt, đối chiếu thông tin xe đạp và ô tô.",

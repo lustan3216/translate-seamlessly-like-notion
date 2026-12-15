@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "AI로 외국어 회화 연습 | AnyTranslator",
-    "description": "여행, 일, 일상에서 하고 싶은 대화를 골라 외국어로 연습해 보세요. AI의 피드백을 보고 실제로 쓸 표현을 반복해 말할 수 있습니다."
+    "description": "여행이나 일상에서 연습하고 싶은 대화를 AnyTranslator의 AI 도우미에게 말하세요. 대화하며 조언을 구하고 다시 연습할 수 있어요."
   },
   "/use-cases/messages": {
     "title": "채팅 번역과 메시지 답장 | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "번역한 문장으로 회화 연습 | AnyTranslator",
-    "description": "번역했던 문장을 실제 대화에 써 보세요. 목표와 상황을 정해 AI와 대화하고, 피드백을 참고해 필요한 표현을 연습하는 방법을 소개합니다."
+    "description": "번역한 문장을 실제 대화에 써 보세요. AnyTranslator의 AI 도우미에게 표현을 물어보고, 필요한 문장을 저장해 연습할 수 있어요."
   },
   "/blog/anytranslator-on-mac": {
     "title": "Mac에서 쓰는 번역 앱 | AnyTranslator",

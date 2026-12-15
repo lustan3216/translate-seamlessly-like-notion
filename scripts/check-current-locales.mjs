@@ -185,7 +185,9 @@ try {
     };
     const featureCount = catalog.features.length.toLocaleString(locale.code);
     const home = check("/", [copy.marketing["hero.title"], copy.marketing["hero.accent"], ...copy.extras.homeScenarios.map((group) => group.title), copy.extras.askAi.title, copy.marketing["home.featuresTitle"].replace("{count}", featureCount)]);
-    const featureIndex = check("/features", [copy.marketing["features.body"].replace("{count}", featureCount)]);
+    const inviteCopy = ["faq.InviteQ", "faq.InviteA"].map((key) => copy.marketing[key]);
+    if (locale.code !== "en") assert.notEqual(inviteCopy[1], packs.en.marketing["faq.InviteA"]);
+    const featureIndex = check("/features", [copy.marketing["features.body"].replace("{count}", featureCount), ...inviteCopy]);
     assert.doesNotMatch(home.html.match(/<section\b[^>]*mk-home-hero[\s\S]*?<\/section>/)?.[0] ?? "", /iPhone · iPad|mk-note-divider/, `Removed download caption: ${locale.code}`);
     assert.equal((home.html.match(/data-home-scenario=/g) || []).length, 10, `All everyday scenarios: ${locale.code}`);
     for (const feature of catalog.features) {
@@ -203,7 +205,8 @@ try {
         const blockLabel = `${label}/${key}`;
         assert.deepEqual(Object.keys(block).sort(), ["items", "title"], `Text-only guide block: ${blockLabel}`);
         const minimum = key === "situations" ? 2 : 3;
-        assert.ok(block.items.length >= minimum && block.items.length <= 4, `Guide item count: ${blockLabel}`);
+        const maximum = feature.id === "browser-translation" && key === "abilities" ? 6 : 4;
+        assert.ok(block.items.length >= minimum && block.items.length <= maximum, `Guide item count: ${blockLabel}`);
         const itemText = block.items.flatMap((item) => {
           assert.deepEqual(Object.keys(item).sort(), ["body", "title"], `Text-only guide item: ${blockLabel}`);
           return [item.title, item.body];

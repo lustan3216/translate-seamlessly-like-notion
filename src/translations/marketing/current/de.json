@@ -66,7 +66,7 @@
     "affiliate.status": "Wir freuen uns über Anfragen zur Zusammenarbeit.",
     "affiliate.dashboard": "Schon dabei? Einnahmen ansehen",
     "faq.FreeQ": "Kann ich kostenlos anfangen?",
-    "faq.FreeA": "Teste Übersetzung, KI-Assistent, Sprache und grundlegende Widget-Inhalte kostenlos; Kontingente stehen in der App. Ein kostenpflichtiger Tarif bietet mehrseitige Scans, mehr Helper-Einstellungen und eigene Lerninhalte. Der Pro-Tarif enthält zusätzliche Minuten.",
+    "faq.FreeA": "Kostenlos laden und Übersetzung, KI-Assistent und Sprache testen. Kontingente in der App. Jede wiederholte Karte zählt als eine Textübersetzung.",
     "faq.AgentQ": "Was unterscheidet den KI-Sprachassistenten von der Sprachübersetzung?",
     "faq.AgentA": "Für Gespräche vor Ort liefert die Sprachübersetzung zweisprachige Untertitel und natürliche KI-Stimmen. Zum Fragen oder Sprechenüben nutzt du den KI-Sprachassistenten: Beispiel anhören, selbst üben. Beide nutzen getrennte Minutenkontingente.",
     "voice.eyebrow": "Natürliche KI-Stimmen",
@@ -74,9 +74,9 @@
     "voice.body": "KI-Stimmen der neuen Generation bringen natürliche Betonung und Rhythmus mit. Hör einen Satz, sprich ihn nach und werde mit Aussprache und Akzent vertraut. Dann übst du im KI-Gespräch, selbst zu sprechen.",
     "voice.action": "Sprachübersetzung entdecken",
     "faq.ScanQ": "Speisekarte, Dokument oder Tabelle: Was wähle ich?",
-    "faq.ScanA": "Unter „Speisekarte“ wählst du Gerichte und Extras und zeigst die Bestellung im Original. „Dokument“ ordnet Absätze nach Seiten, „Tabelle“ erhält Zeilen und Spalten. Kostenlos 1 Foto pro Vorgang, mit einem kostenpflichtigen Tarif bis zu 10 pro Stapel. Ergebnisse findest du im Scanverlauf.",
+    "faq.ScanA": "Unter „Speisekarte“ wählst du Gerichte und Extras und zeigst die Bestellung im Original. „Dokument“ ordnet Absätze nach Seiten, „Tabelle“ erhält Zeilen und Spalten. Bis zu 10 Fotos pro Stapel in jedem Tarif.",
     "faq.AccuracyQ": "Wie prüfe ich Fälle und Endungen im Russischen und Deutschen?",
-    "faq.AccuracyA": "Helper erklärt mit „Grammatik“, „Häufige Fehler“ und „Wort-für-Wort-Analyse“ russische und deutsche Fälle und Endungen. Soll der Originalsatz korrigiert werden, bitte den KI-Assistenten um Korrektur und Erklärung.",
+    "faq.AccuracyA": "Eigenes Wissen erklärt mit „Grammatik“, „Häufige Fehler“ und „Wort-für-Wort-Analyse“ russische und deutsche Fälle und Endungen. Soll der Originalsatz korrigiert werden, bitte den KI-Assistenten um Korrektur und Erklärung.",
     "article.work": "In anderen Sprachen schreiben: Deklinationen und der richtige Ton",
     "about.body": "Übersetzung, Erklärung und Übung greifen ineinander, damit du dich aufs Gespräch konzentrieren kannst.",
     "about.story": "Nach dem Verstehen antworten, nachfragen, bestellen oder sich einen Satz merken. AnyTranslator macht den nächsten Schritt leichter.",
@@ -88,24 +88,27 @@
     "home.statement": "Vom Verstehen zum Selbersprechen.",
     "home.statementBody": "Fotos erschließen, mit Dolmetschen ins Gespräch finden und natürliche KI-Beispiele hören: So bereitest du dich auf Reisen oder Vorstellungsgespräche vor. Feedback und Wiederholung bringen nützliche Formulierungen in deinen Alltag.",
     "case.study.title": "Übe deine Gedanken, bis du sie aussprechen kannst.",
-    "case.study.body": "Wähle ein Übungsziel für Reise, Beruf oder Alltag oder erstelle eigene Szenarien und Ziele. Sprich mit der KI, nutze Feedback und Wiederholungen und setze deine Vorbereitung ein.",
+    "case.study.body": "Sag der KI, welche Situation du für Reisen, Beruf oder Alltag üben willst. Sprich mit ihr, bitte um Tipps und wiederhole, bis du die neuen Ausdrücke anwenden kannst.",
     "article.chat": "Dein Sprachcoach für unterwegs: Fotos, Dolmetschen und Sprechübungen",
     "article.learning": "Bring geübte Sätze in deinen Alltag.",
     "feature.screen-translation": "Übersetzen in jeder App",
     "feature.browser-translation": "Browser-Übersetzung",
     "article.screen": "Untertitel und Webseiten appübergreifend verstehen",
     "case.media.title": "Videos schauen, Webseiten lesen. Die Übersetzung bleibt dabei.",
-    "case.media.body": "Das Video läuft, du liest weiter. Vergleiche Untertitel oder sichtbaren Text im Bild-in-Bild-Fenster. Schwierige Sätze kannst du anschließend mit dem KI-Assistenten vertiefen."
+    "case.media.body": "Das Video läuft, du liest weiter. Vergleiche Untertitel oder sichtbaren Text im Bild-in-Bild-Fenster. Schwierige Sätze kannst du anschließend mit dem KI-Assistenten vertiefen.",
+    "faq.InviteQ": "Wie lade ich einen Freund ein?",
+    "faq.InviteA": "Wer noch nie ein Abo hatte oder wessen Abo abgelaufen ist, kann deinen Einladungscode eingeben und das Angebot im App Store einlösen. Dafür gibt es 7 Tage Plus gratis. Der Gratiszeitraum endet automatisch, ohne dass Kosten anfallen. Deine Prämie sind 7 Tage in deinem aktuellen Tarif. Ohne Abo bekommst du Plus.",
+    "feature.helper": "Eigenes Wissen"
   },
   "features": {
     "text": {
       "title": "Textübersetzung: klarer Sinn, passender Ton.",
-      "summary": "Für Nachrichten und E-Mails stehen sechs Tonlagen bereit. Helper erklärt russische und deutsche Deklinationen; der KI-Assistent prüft auf Wunsch den Originalsatz.",
+      "summary": "Wähle den passenden Tonfall für Nachrichten und E-Mails. Eigenes Wissen erklärt russische und deutsche Deklinationen; der KI-Assistent prüft auf Wunsch den Originalsatz.",
       "heading": "Für jeden Empfänger der passende Ton.",
-      "body": "Berufliche Anfragen höflich, unter Freunden natürlich, lange Nachrichten kürzer. Hör dir die KI-Aussprache an und speichere gute Sätze. Russische und deutsche Fälle und Endungen erklärt Helper; der KI-Assistent kann das Original korrigieren.",
+      "body": "Berufliche Anfragen höflich, unter Freunden natürlich, lange Nachrichten kürzer. Hör dir die KI-Aussprache an und speichere gute Sätze. Russische und deutsche Fälle und Endungen erklärt Eigenes Wissen; der KI-Assistent kann das Original korrigieren.",
       "steps": [
-        "Sechs Tonlagen, vom formellen Brief bis zum Alltagschat.",
-        "Helper erklärt russische und deutsche Deklinationen; der KI-Assistent korrigiert das Original auf Wunsch.",
+        "Wähle einen Tonfall, der zu deinem Gegenüber passt.",
+        "Eigenes Wissen erklärt russische und deutsche Deklinationen; der KI-Assistent korrigiert das Original auf Wunsch.",
         "Natürliche KI-Aussprache hören, gute Sätze speichern oder als Entwurf zum KI-Assistenten mitnehmen."
       ],
       "guide": {
@@ -134,20 +137,20 @@
           "title": "Das kannst du tun",
           "items": [
             {
-              "title": "Sechs Tonlagen für verschiedene Anlässe",
-              "body": "„Automatisch“ richtet sich nach dem Kontext, „Höflich“ passt zu Bitten und „Humor“ lockert das Gespräch auf. „Formell“ passt zu förmlichen E-Mails, „Locker“ klingt ungezwungen und „Prägnant“ kürzt den Text."
+              "title": "Den passenden Tonfall wählen",
+              "body": "Automatisch, Diktierten Text ordnen, Höflich, Humor, Formell, Locker, Prägnant, Powerfrau, Boss mit Biss, Liebevoll."
             },
             {
               "title": "Russische und deutsche Grammatik verstehen",
               "body": "Nutze „Grammatik“, „Häufige Fehler“ und „Wort für Wort“ unter „Eigenes Wissen“, um Fälle, Artikel und Endungen zu verstehen. Bitte den KI-Assistenten, deinen Originalsatz zu korrigieren."
             },
             {
-              "title": "Text in der Zielsprache beibehalten",
-              "body": "Mit „Automatisch“ bleibt ein ganzer Abschnitt unverändert, wenn er bereits in der Zielsprache verfasst ist."
+              "title": "Flaggen-Kurzbefehle",
+              "body": "Speichere häufig genutzte Sprachpaare als Kurzbefehle mit Flaggen und wechsle per Fingertipp zwischen ihnen."
             },
             {
-              "title": "Anhören, speichern oder kopieren",
-              "body": "Lass dir den Text von der KI vorsprechen, speichere nützliche Ausdrücke oder kopiere die Übersetzung in den KI-Assistenten."
+              "title": "Text offline übersetzen",
+              "body": "Lade beide Sprachen unter „Einstellungen › Apps › Übersetzen“ herunter. Auf dem iPhone ab iOS 18 kannst du dann Text offline übersetzen."
             }
           ]
         },
@@ -199,7 +202,7 @@
           "items": [
             {
               "title": "Text im Kamerabild live übersetzen",
-              "body": "Richte die Kamera auf gut lesbaren Text und sieh dir die Übersetzung direkt an der entsprechenden Stelle an."
+              "body": "Richte die Kamera auf gut lesbaren Text und sieh dir die Übersetzung direkt an der entsprechenden Stelle an. Wechsle zwischen den Modi Live, Dokument, Speisekarte, Produkt und Tabelle."
             },
             {
               "title": "Ein Foto übersetzen",
@@ -210,8 +213,8 @@
               "body": "Tippe auf einen Textblock, um in den Details das Original mit der Übersetzung zu vergleichen."
             },
             {
-              "title": "Foto vergrößern",
-              "body": "Ziehe zwei Finger auseinander, um Kleingedrucktes auf einem Foto zu vergrößern."
+              "title": "Vertikales Japanisch und Chinesisch",
+              "body": "Die Fotoübersetzung erkennt vertikal geschriebenes Japanisch und Chinesisch (iOS 26+)."
             }
           ]
         },
@@ -274,12 +277,12 @@
               "body": "Nutze „Privat hören“ über die Hörmuschel oder mit Kopfhörern oder wähle „Nur Untertitel“."
             },
             {
-              "title": "Natürliche KI-Stimmen hören",
-              "body": "Achte auf Tonfall und Rhythmus. Spiele eine Zeile erneut ab, um dich mit Aussprache und Akzent vertraut zu machen."
+              "title": "Sprache während der Aufnahme wechseln",
+              "body": "In der Sprachübersetzung kannst du die Sprache während der Aufnahme wechseln."
             },
             {
-              "title": "Die Zusammenfassung ansehen",
-              "body": "Sieh dir das Gespräch später noch einmal an und kopiere oder teile die Zusammenfassung."
+              "title": "Link zu Aufnahme und Transkript",
+              "body": "Erstelle einen Weblink mit der Abschrift und Zusammenfassung dieses Gesprächs. In „Pro“ enthalten."
             }
           ]
         },
@@ -314,7 +317,7 @@
           "items": [
             {
               "title": "Speisekarte scannen",
-              "body": "Wähle unter „Ordnen“ die Option „Speisekarte“, füge ein Foto hinzu und starte den Scan."
+              "body": "Wähle am Modusrad der Kamera „Speisekarte“. Nimm Fotos auf oder füge sie aus deiner Mediathek hinzu und starte den Scan."
             },
             {
               "title": "Übersetzung lesen",
@@ -382,7 +385,7 @@
           "items": [
             {
               "title": "Dokument scannen",
-              "body": "Wähle unter „Ordnen“ die Option „Dokument“, füge die Fotos der Seiten der Reihe nach hinzu und starte den Scan."
+              "body": "Wähle am Modusrad der Kamera „Dokument“. Nimm Fotos auf oder füge sie aus deiner Mediathek hinzu und starte den Scan."
             },
             {
               "title": "Übersetzung lesen",
@@ -403,7 +406,7 @@
             },
             {
               "title": "Mehrere Seiten zusammen scannen",
-              "body": "Füge die Fotos deiner Seiten der Reihe nach hinzu und lass sie in einem Durchgang ordnen."
+              "body": "Füge die Fotos deiner Seiten der Reihe nach hinzu und lass sie in einem Durchgang ordnen. Bis zu 10 Fotos pro Stapel in jedem Tarif."
             },
             {
               "title": "Einen früheren Scan erneut öffnen",
@@ -463,7 +466,7 @@
             },
             {
               "title": "Ton anpassen",
-              "body": "Wähle einen Ton, um den Text im Feld erneut zu übersetzen."
+              "body": "Wähle einen Ton, um den Text im Feld erneut zu übersetzen. Die Übersetzungstastatur unterstützt jetzt Arabisch, mit nativen Tastengrößen auf weiteren iPhone-Modellen. Jeder Tonfall hat jetzt eine kurze Beschreibung."
             },
             {
               "title": "Text aus der Zwischenablage übersetzen",
@@ -487,7 +490,7 @@
       }
     },
     "helper": {
-      "title": "Helper erklärt Grammatik und Verwendung.",
+      "title": "Eigenes Wissen erklärt Grammatik und Verwendung.",
       "summary": "Russische Fälle und deutsche Endungen in deiner Sprache lernen. Eigene Erklärvorgaben einmal speichern und beim nächsten Satz wiederverwenden.",
       "heading": "Wörter verstehen. Und richtig verwenden.",
       "body": "Fälle, Endungen und Satzmuster aus Original und Übersetzung werden in deiner Sprache erklärt. Wähle Grammatik, häufige Fehler oder Wort-für-Wort-Analyse. Speichere Fachgebiet, Lernziel und Erklärungstiefe als eigene Anweisungen für weitere Sätze.",
@@ -531,7 +534,7 @@
             },
             {
               "title": "Anweisungen speichern und wiederverwenden",
-              "body": "Speichere eine Anweisung für dein Fachgebiet, dein Lernziel oder die gewünschte Erklärungstiefe und verwende sie für neue Sätze."
+              "body": "Speichere eine Anweisung für dein Fachgebiet, dein Lernziel oder die gewünschte Erklärungstiefe und verwende sie für neue Sätze. Füge Vorlagen mit einem Tippen hinzu und erstelle so viele Einträge, wie du möchtest (im Free-Tarif zählt jede Nutzung als eine Übersetzung)."
             }
           ]
         },
@@ -586,8 +589,8 @@
               "body": "Tippe auf das Lautsprechersymbol auf der Karte, höre dir die Aussprache an und sprich sie nach."
             },
             {
-              "title": "Wiederholungen festhalten",
-              "body": "Gib an, ob du eine Karte schon kennst oder erneut wiederholen möchtest. Dadurch wird der Wiederholungszeitpunkt angepasst."
+              "title": "Lernen und wiederholen",
+              "body": "Blende die Antwort aus, bis du tippst, sieh deinen heutigen Fortschritt und öffne die Sprach- oder Fotoübersetzung direkt vom Sperrbildschirm oder Kontrollzentrum aus (iOS 18+). Jede wiederholte Karte zählt als eine Textübersetzung."
             },
             {
               "title": "Lerninhalte auswählen",
@@ -630,7 +633,7 @@
           "items": [
             {
               "title": "Tabelle scannen",
-              "body": "Wähle unter „Ordnen“ die Option „Tabelle“, füge ein Foto hinzu und starte den Scan."
+              "body": "Wähle am Modusrad der Kamera „Tabelle“. Nimm Fotos auf oder füge sie aus deiner Mediathek hinzu und starte den Scan."
             },
             {
               "title": "Zeilen und Spalten lesen",
@@ -682,10 +685,10 @@
       "title": "KI-Assistent",
       "summary": "Fotos verstehen, live dolmetschen und mit natürlicher KI-Stimme sprechen üben. Dein Sprachcoach begleitet Reisen, Beruf und Alltag.",
       "heading": "Dein Sprachcoach für unterwegs. Damit du selbst sprichst.",
-      "body": "Vor der Reise Bestellen üben, vor der Arbeit Formulierungen vorbereiten oder direkt zu einem Foto fragen. Natürliche KI-Stimmen führen Gespräche und zeigen Formulierungen. Live-Dolmetschen und Szenarien helfen vom Verstehen zum mutigen Sprechen.",
+      "body": "Vor der Reise Bestellen üben, vor der Arbeit Formulierungen vorbereiten oder direkt zu einem Foto fragen. Natürliche KI-Stimmen führen Gespräche und zeigen Formulierungen. Live-Dolmetschen und Gespräche aus dem echten Leben helfen vom Verstehen zum mutigen Sprechen.",
       "steps": [
         "Wichtiges in Schildern, Nachrichten und Fotos erkennen.",
-        "Szenarien und Ziele üben, um auf Reisen, im Beruf und im Alltag zu sprechen.",
+        "Sag, was du für Gespräche auf Reisen, im Beruf und im Alltag üben willst.",
         "Natürliche Beispiele hören, nachsprechen, wiederholen und nützliche Ausdrücke speichern."
       ],
       "guide": {
@@ -714,7 +717,7 @@
           "title": "Das kannst du tun",
           "items": [
             {
-              "title": "Gespräch im Chat",
+              "title": "Gespräch starten",
               "body": "Tippe oder sende ein Foto. Wenn Spracheingabe verfügbar ist, kannst du laut fragen, um Dolmetschen bitten oder dir ein Beispiel langsamer vorsprechen lassen."
             },
             {
@@ -722,12 +725,12 @@
               "body": "Sende ein Foto eines Schilds, Aushangs oder einer Nachricht und frage nach den wichtigsten Punkten, Hinweisen oder nächsten Schritten."
             },
             {
-              "title": "Eine Situation üben oder auf ein Ziel hinarbeiten",
-              "body": "Gib im Chat die Rolle, die Situation und das Ziel vor. Übe zuerst einen Ausdruck und verwende ihn dann im Gespräch."
+              "title": "Beim Chatten lernen",
+              "body": "Unter seinen Antworten erscheinen Wortkarten, Antwortvorschläge, Quizfragen und Kulturkarten. Er merkt sich, was du ihm erzählst, und du kannst Sätze und Karten in deinen Favoriten speichern."
             },
             {
-              "title": "Formulierungen vergleichen und nachlesen",
-              "body": "Bitte die KI, Korrekturen an einem kurzen russischen oder deutschen Satz zu erklären. Kopiere nützliche Formulierungen oder öffne den Chat erneut im Verlauf."
+              "title": "Persönlichkeit und Stimme",
+              "body": "Wähle eine Persönlichkeit (Freund, Witzig, Frecher Kumpel, Geduldiger Lehrer, Strenger Coach) und den Schwierigkeitsgrad. Für den Sprachchat stehen sechs Stimmen zur Auswahl."
             }
           ]
         },
@@ -766,7 +769,7 @@
           "items": [
             {
               "title": "Any-Browser öffnen",
-            "body": "Öffne auf dem iPhone oder iPad den Any-Browser unter „Werkzeuge“. Wähle einen Schnellzugriff oder gib eine Webadresse ein."
+              "body": "Öffne auf dem iPhone oder iPad den Any-Browser unter „Werkzeuge“. Wähle einen Schnellzugriff oder gib eine Webadresse ein."
             },
             {
               "title": "Lesesprache wählen",
@@ -790,8 +793,8 @@
               "body": "Öffne Websites wie Wikipedia, Reddit und BBC News direkt von der Startseite."
             },
             {
-              "title": "Webseiten übersetzen",
-              "body": "Lies den übersetzten Text direkt auf der Seite und wechsle bei Bedarf zurück zum Original."
+              "title": "Webseiten, Bilder und Untertitel",
+              "body": "Die Web-Übersetzung erfasst jetzt auch Menüs, Schaltflächentexte, Formularbeschriftungen und kleine Textbilder. Was du in Formulare eingibst, bleibt unverändert. Sowohl in Safari als auch im Browser der App kannst du Text in Webbildern und Onlinecomics übersetzen."
             },
             {
               "title": "Videountertitel",
@@ -800,6 +803,14 @@
             {
               "title": "Übersetzung im Eingabefeld",
               "body": "Übersetze deinen Entwurf in einem kompatiblen Eingabefeld und prüfe ihn vor dem Senden."
+            },
+            {
+              "title": "PDF und EPUB übersetzen",
+              "body": "Teile PDF-Dokumente und EPUB-Bücher mit AnyTranslator, um sie zu übersetzen."
+            },
+            {
+              "title": "Übersetzung in Safari",
+              "body": "Übersetzung in Safari – übersetze Text auf Webseiten direkt in Safari. Tippe auf die schwebende Flagge, um das Original anzuzeigen oder die Sprache zu wechseln, und lass Websites, die du erlaubst, automatisch übersetzen. Für Übersetzungen in Safari brauchst du Pro."
             }
           ]
         },
@@ -903,7 +914,7 @@
     ],
     "work": [
       "Passe den Ton beruflicher Nachrichten an: höfliche Bitte oder knappe Antwort.",
-      "Lass Helper russische und deutsche Fälle und Endungen erklären und den KI-Assistenten danach das Original korrigieren.",
+      "Lass Eigenes Wissen russische und deutsche Fälle und Endungen erklären und den KI-Assistenten danach das Original korrigieren.",
       "Vergleiche Antworten mit Hintergrundinformationen und sende die fertige Antwort in deiner ursprünglichen App."
     ],
     "dining": [
@@ -919,11 +930,11 @@
     "reading": [
       "Wähle „Dokument“ für Aushänge, Broschüren und mehrseitige Unterlagen und lies Absätze, Listen und Tabellen seitenweise.",
       "Wähle „Tabelle“ für Fahrpläne und Preislisten, lies Spalten seitlich und vergleiche Original und Einheiten.",
-      "Übertrage schwierige Sätze in die Textübersetzung und lass Helper ihre Verwendung erklären."
+      "Übertrage schwierige Sätze in die Textübersetzung und lass Eigenes Wissen ihre Verwendung erklären."
     ],
     "study": [
-      "Übe mit dem KI-Assistenten Szenarien und Ziele für das nächste echte Gespräch.",
-      "Helper erklärt Grammatik, Wortschatz und Beispiele, damit du Schwierigkeiten verstehst.",
+      "Übe mit dem KI-Assistenten echte Situationen für dein nächstes Gespräch.",
+      "Eigenes Wissen erklärt Grammatik, Wortschatz und Beispiele, damit du Schwierigkeiten verstehst.",
       "Höre KI-Aussprache im Lern-Widget und sprich häufige Sätze nach, auch in kleinen Pausen."
     ],
     "media": [
@@ -936,11 +947,11 @@
     "voice.intro": "Für Gespräche vor Ort nutzt du zweisprachige Untertitel und natürliche KI-Übersetzungsstimmen. Für Beispiele und Sprechübungen den KI-Sprachassistenten. Für Videos anderer Apps wählst du Video-Untertitel unter „Übersetzen in jeder App“.",
     "voice.tip": "Wähle vor dem Gespräch beide Sprachen und den Audiomodus. Höre danach KI-Übersetzungen erneut und übe einen Satz mit Betonung und Rhythmus. Gespräch und Zusammenfassung helfen, nützliche Formulierungen zu behalten.",
     "voice.limit": "Beidseitiges Gespräch eignet sich für persönliche Begegnungen. Privat zuhören nutzt Hörer oder Kopfhörer; Nur Untertitel passt, wenn Ton stören würde. Video-Untertitel startest du unter „Übersetzen in jeder App“; erfassbare Inhalte hängen von iOS ab.",
-    "menu.intro": "Wähle auf der Fotoseite unter „Aufbereiten“ die Option „Speisekarte“. Füge scharfe, frontal aufgenommene Fotos der ganzen Seite hinzu, um Namen, Zutaten, Portionsgrößen und Preise als Gerichte aufzubereiten.",
+    "menu.intro": "Wähle am Modusrad der Kamera „Speisekarte“. Nimm Fotos auf oder füge sie aus deiner Mediathek hinzu und starte den Scan.",
     "menu.tip": "Lies Gerichte und Preise, wähle Menge, Größe oder verfügbare Extras und ergänze Hinweise. Öffne die Originalbestellung, um Gerichte, Optionen und Mengen gemeinsam dem Personal zu zeigen.",
     "menu.limit": "Bekannte Preise werden je Währung addiert; bei unklaren Preisen gibt es keinen verbindlichen Gesamtbetrag. Bestätige Zutaten, Allergene und Zubereitung direkt beim Personal und zeige die Bestellung selbst vor.",
-    "work.intro": "Übersetze zunächst, um Russisch oder Deutsch zu verstehen, und wähle dann den Antwortton. Helper erklärt Fälle und Endungen. Für eine Korrektur des Originals bitte den KI-Assistenten ausdrücklich darum.",
-    "work.tip": "Wähle den Ton nach Empfänger: Höflich für berufliche Bitten, Formell für förmliche E-Mails, Freundschaftlich für Bekannte. Lass Helper schwierige Sätze erklären und gib dem KI-Assistenten Kontext, um Antworten zu vergleichen.",
+    "work.intro": "Übersetze zunächst, um Russisch oder Deutsch zu verstehen, und wähle dann den Antwortton. Eigenes Wissen erklärt Fälle und Endungen. Für eine Korrektur des Originals bitte den KI-Assistenten ausdrücklich darum.",
+    "work.tip": "Wähle den Ton nach Empfänger: Höflich für berufliche Bitten, Formell für förmliche E-Mails, Freundschaftlich für Bekannte. Lass Eigenes Wissen schwierige Sätze erklären und gib dem KI-Assistenten Kontext, um Antworten zu vergleichen.",
     "work.limit": "Automatisch erhält Abschnitte, die bereits vollständig in der Zielsprache sind. Wenn du Fälle, Endungen oder Grammatik ändern möchtest, nutze Helpers Erklärung und bitte den KI-Assistenten ausdrücklich um Korrektur.",
     "mac.intro": "Auch auf dem Mac kannst du Texte übersetzen und die KI fragen. Prüfe zuerst im App Store, ob Modell und System den Download unterstützen.",
     "mac.tip": "Nach dem Download kannst du Texte übersetzen und den KI-Assistenten nutzen. Auf der Fotoseite lassen sich Bilddateien auswählen oder Bilder einfügen. Kompatible Modelle und Systeme stehen auf der Store-Seite des Geräts.",
@@ -949,10 +960,10 @@
     "keyboard.tip": "Erstelle den Entwurf per Tastatur oder nativer iOS-Diktierfunktion und wähle danach Sprache und Ton. Unter den Werkzeugen kannst du auch die Zwischenablage übersetzen, kopieren oder an der Cursorposition einfügen.",
     "keyboard.limit": "Verfügbarkeit von Tastatur und Diktierfunktion hängt von App, iOS und Sprache ab. Tippe bei Bedarf oder nutze die Haupt-App. Eingabesprachpakete kannst du nach Anleitung herunterladen.",
     "chat.intro": "Nutze den KI-Assistenten als mobilen Sprachcoach: Fotos verstehen, live dolmetschen oder Sprechen für Reise und Beruf üben. Beginne mit einer Frage und nimm deine Vorbereitung in den Alltag mit.",
-    "chat.tip": "Starte mit Szenarien und Zielen wie Bestellen oder Vorstellungsgesprächen oder erstelle eigene. Bitte die KI um langsame Beispiele, übe Betonung und Rhythmus, sprich weiter, lies Feedback und speichere gute Sätze zum Wiederholen.",
-    "chat.limit": "Benötigt Internet und Kontingent, für Sprache auch Mikrofonzugriff. Funktionen hängen von Version, Sprache und Dienststatus ab. Wichtige Angaben mit Quellen abgleichen. Eigene Ziele ersetzen bisherigen Plan und Fortschritt; Restkontingent steht in der App.",
-    "learning.intro": "Wenn du Sprache im Leben nutzen willst, übe das nächste echte Gespräch. Wähle mit dem KI-Assistenten Ziele und Szenarien und mache Sätze durch Feedback und Wiederholung zu deinen eigenen.",
-    "learning.tip": "Übe pro Runde einen Anlass: erst antworten, dann mit natürlicher Formulierung vergleichen. Lass Betonung und Rhythmus vormachen, verstehe die Verwendung mit Helper und wiederhole mit dem Lern-Widget, damit gute Sätze bleiben.",
+    "chat.tip": "Sag der KI, was du üben willst, etwa eine Bestellung oder ein Bewerbungsgespräch. Bitte um ein langsameres Beispiel und ahme Tonfall und Rhythmus nach. Sprich weiter, bitte um Tipps und speichere Sätze zum Wiederholen.",
+    "chat.limit": "Benötigt Internet und Kontingent, für Sprache auch Mikrofonzugriff. Funktionen hängen von Version, Sprache und Dienststatus ab. Wichtige Angaben mit Quellen abgleichen. Restkontingent steht in der App.",
+    "learning.intro": "Wenn du Sprache im Leben nutzen willst, übe das nächste echte Gespräch. Übe echte Situationen mit dem KI-Assistenten, frag nach und wiederhole, bis die Sätze zu deinen eigenen werden.",
+    "learning.tip": "Übe pro Runde einen Anlass: erst antworten, dann mit natürlicher Formulierung vergleichen. Lass Betonung und Rhythmus vormachen, verstehe die Verwendung mit Eigenes Wissen und wiederhole mit dem Lern-Widget, damit gute Sätze bleiben.",
     "learning.limit": "KI-Übungen benötigen Internet und Kontingent. Das Lern-Widget benötigt iOS 17 oder neuer; eigene Inhalte und Einstellungen unterscheiden sich je Tarif.",
     "screen.intro": "Bei Videos und Webseiten bleibt die Übersetzung im Blick. Untertitel erschließen den Ton, Bildschirmtext den Inhalt. Vergleiche per Bild-in-Bild und lies wichtige Sätze später erneut.",
     "screen.tip": "Für Videos nutze Untertitel, für Webseiten Bildschirmtext. Verschiebe das Bild-in-Bild-Fenster oder scrolle die Originalseite für den nächsten Abschnitt. Beende danach die Bildschirmübertragung und öffne nützliche Stellen im Verlauf.",
@@ -964,20 +975,20 @@
   },
   "documentArticle": {
     "title": "Dokumente scannen: Seiten ordnen und das Original vergleichen",
-    "intro": "Für Papieraushänge, Broschüren oder mehrseitige Dokumente wählst du auf der Fotoseite „Aufbereiten“ und „Dokument“. Füge Fotos der Reihe nach hinzu. Aufbereitete Absätze, Listen und Tabellen lassen sich jederzeit mit dem Original vergleichen.",
+    "intro": "Wähle am Modusrad der Kamera „Dokument“. Nimm Fotos auf oder füge sie aus deiner Mediathek hinzu und starte den Scan.",
     "tip": "Fotografiere jede Seite scharf und prüfe die Reihenfolge vor dem gemeinsamen Senden. Tippe beim Lesen auf Text für das Original oder öffne das jeweilige Seitenbild. Breite Tabellen lassen sich seitlich verschieben; den Verlauf kannst du nach Titel oder Inhaltstyp durchsuchen.",
     "limit": "Wähle nach Inhalt: „Speisekarte“ für Gerichte, „Tabelle“ für zeilenweise Fahrpläne und Preislisten, „Dokument“ für andere Seiten. Vergleiche unscharfe Stellen mit dem Bild oder fotografiere erneut."
   },
   "pricing": {
     "standardTitle": "Plus",
     "freeAllowance": "Kostenlos laden und Übersetzung, KI-Assistent und Sprache testen. Kontingente in der App.",
-    "freeScan": "1 Foto pro Vorgang aufbereiten",
-    "freeHelper": "1 eigene Helper-Konfiguration speichern",
+    "freeScan": "Bis zu 10 Fotos pro Stapel in jedem Tarif.",
+    "freeHelper": "Füge Vorlagen mit einem Tippen hinzu und erstelle so viele Einträge, wie du möchtest (im Free-Tarif zählt jede Nutzung als eine Übersetzung).",
     "unlimitedTranslations": "Bezahlte Tarife bieten unbegrenzte Übersetzungen für Text, Fotos, Texteingaben beim KI-Assistenten und Bildschirmtext.",
-    "scanAllowance": "Bis zu 10 Fotos pro Stapel aufbereiten",
-    "helperAllowance": "Aktuelle Bezahltarife speichern 5 eigene Helper-Konfigurationen",
+    "scanAllowance": "Bis zu 10 Fotos pro Stapel in jedem Tarif.",
+    "helperAllowance": "Speichere beliebig viele Einträge unter „Eigenes Wissen“.",
     "annualQuotaNote": "Jährliche Zahlung betrifft den Abrechnungszeitraum; Sprach- und KI-Assistent-Kontingente werden weiterhin monatlich erneuert.",
-    "quotaNote": "Normale Texte und Fotos im KI-Assistenten zählen als Übersetzungen. In Sprachsitzungen teilen Text, Sprache und Fotos die KI-Assistent-Minuten. Video-Untertitel und Sprachübersetzung teilen Sprachminuten; Bildschirmtext zählt als Übersetzung.",
+    "quotaNote": "Normale Texte und Fotos im KI-Assistenten zählen als Übersetzungen. In Sprachsitzungen teilen Text, Sprache und Fotos die KI-Assistent-Minuten. Video-Untertitel und Sprachübersetzung teilen Sprachminuten; Bildschirmtext zählt als Übersetzung. Jede wiederholte Karte zählt als eine Textübersetzung. Bis zu 10 Fotos pro Stapel in jedem Tarif.",
     "legacyNote": "Bestehende Abos und kostenlose Tarife können andere Kontingente haben. Restkontingent und nächstes Erneuerungsdatum findest du auf der Nutzungskarte in der App.",
     "voiceLabel": "Sprachübersetzung und Video-Untertitel",
     "chatVoiceLabel": "Sprachgespräche mit dem KI-Assistenten",
@@ -1145,11 +1156,11 @@
         "scenarios": [
           {
             "id": "practice",
-            "context": "Bewerbungsgespräche · Sprechen auf Reisen · eigene Lernziele",
+            "context": "Bewerbungsgespräche · Sprechen auf Reisen · Gespräche im Alltag",
             "title": "Wichtige Momente mit der KI sicher vorbereiten.",
             "body": "Interview, Check-in, Bestellung: KI-Rollen üben mit dir. Bei unklaren Fotos nachfragen und per Sprache weitersprechen.",
             "points": [
-              "Zieltraining und direktes Feedback führen von Sätzen zu echten Situationen."
+              "Frag die KI im Gespräch jederzeit nach Tipps, vom ersten Satz bis zum echten Dialog."
             ],
             "action": "KI-Assistenten ansehen"
           },
@@ -1168,7 +1179,7 @@
       {
         "id": "see-and-understand",
         "title": "Wörter verstehen. Verwendung begreifen.",
-        "body": "Fotos zeigen den Text. Helper erklärt die Verwendung.",
+        "body": "Fotos zeigen den Text. Eigenes Wissen erklärt die Verwendung.",
         "scenarios": [
           {
             "id": "photos",
@@ -1184,11 +1195,11 @@
             "id": "helper",
             "context": "Russisch · Deutsch · Grammatikprüfung und eigene Erklärungen",
             "title": "Nicht nur den Sinn, auch die Grammatik verstehen.",
-            "body": "Helper erklärt russische Fälle und deutsche Endungen in deiner Sprache. Grammatik, häufige Fehler und Wortverwendung werden verständlich.",
+            "body": "Eigenes Wissen erklärt russische Fälle und deutsche Endungen in deiner Sprache. Grammatik, häufige Fehler und Wortverwendung werden verständlich.",
             "points": [
               "Fachgebiet und Erklärvorlieben speichern und deinen eigenen Sprachhelfer gestalten."
             ],
-            "action": "Helper-Erklärungen ansehen"
+            "action": "Eigenes Wissen-Erklärungen ansehen"
           }
         ]
       }
@@ -1204,7 +1215,7 @@
       "reply": {
         "label": "Textübersetzung und Ton",
         "title": "Der Sinn stimmt.\nDer Ton auch.",
-        "body": "Professionell, wenn es passt. Herzlich, wenn du willst. Sechs Tonlagen, damit jeder Satz nach dir klingt.",
+        "body": "Wähle einen Tonfall, der zu deinem Gegenüber passt.",
         "action": "Textübersetzung entdecken"
       },
       "practice": {
@@ -1325,7 +1336,7 @@
     "imageAlt": {
       "voice.primary": "Sprachübersetzung: Frage nach Museumsschließung und letztem Einlass mit englischen und deutschen Untertiteln.",
       "text.primary": "Textübersetzung: russische Übersetzung einer englischen Terminverschiebung mit Grammatikerklärung auf Deutsch.",
-      "helper.primary": "Helper-Erklärung: Konditional, Zeit und Fälle einer russischen beruflichen Terminverschiebung auf Deutsch.",
+      "helper.primary": "Eigenes Wissen-Erklärung: Konditional, Zeit und Fälle einer russischen beruflichen Terminverschiebung auf Deutsch.",
       "photos.primary": "Fotoübersetzung: deutsche Übersetzung auf einer echten Getränkekarte neben dem Original.",
       "table.primary": "Tabellenübersetzung: öffentlicher Zion-Shuttle-Fahrplan mit drei Datumsbereichen sowie ersten und letzten Abfahrten.",
       "document.primary": "Dokumentübersetzung: öffentliche Verkehrsbroschüre des Parks in deutschen Absätzen mit Fahrrad- und Autoinformationen.",

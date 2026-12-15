@@ -66,7 +66,7 @@
     "affiliate.status": "Voorstellen voor samenwerking zijn welkom.",
     "affiliate.dashboard": "Al lid? Bekijk je verdiensten",
     "faq.FreeQ": "Kan ik gratis beginnen?",
-    "faq.FreeA": "Probeer vertalen, de AI-assistent, spraak en basisinhoud voor de widget gratis. Bekijk limieten in de app. Een betaald abonnement biedt scans van meerdere pagina's, meer Helper-instellingen en eigen leerinhoud. Pro bevat ook meer minuten.",
+    "faq.FreeA": "Download gratis en probeer vertaling, de AI-assistent en spraak. Bekijk limieten in de app. Elke herhaalde kaart telt als één tekstvertaling.",
     "faq.AgentQ": "Wat is het verschil tussen de stem van de AI-assistent en spraakvertaling?",
     "faq.AgentA": "Gebruik spraakvertaling voor gesprekken tegenover elkaar met tweetalige ondertitels en natuurlijke AI-spraak. Gebruik de stem van de AI-assistent om vragen te stellen of spreken te oefenen: luister naar voorbeelden en oefen verder. Ze gebruiken aparte minutentegoeden.",
     "voice.eyebrow": "Natuurlijke AI-spraak",
@@ -74,7 +74,7 @@
     "voice.body": "Een nieuwe generatie AI-spraak brengt natuurlijke intonatie en ritme. Luister naar een zin, spreek die na en raak vertrouwd met uitspraak en accent. Oefen daarna gesprekken met AI.",
     "voice.action": "Ontdek spraakvertaling",
     "faq.ScanQ": "Wanneer kies ik menu, document of tabel?",
-    "faq.ScanA": "Met Menu kies je gerechten en extra's en toon je de bestelling in de brontaal. Document ordent alinea's per pagina. Tabel bewaart rijen en kolommen. Gratis: 1 foto per keer. Een betaald abonnement: maximaal 10 per batch. Resultaten staan in de scangeschiedenis.",
+    "faq.ScanA": "Met Menu kies je gerechten en extra's en toon je de bestelling in de brontaal. Document ordent alinea's per pagina. Tabel bewaart rijen en kolommen. Maximaal 10 foto’s per batch bij elk abonnement.",
     "faq.AccuracyQ": "Hoe controleer ik Russische en Duitse naamvallen en uitgangen?",
     "faq.AccuracyA": "Gebruik Helpers Grammatica, Veelgemaakte fouten en Woord voor woord om Russische en Duitse naamvallen en uitgangen te begrijpen. Wil je de bronzin aanpassen, vraag de AI-assistent dan om correctie en uitleg.",
     "article.work": "Schrijven over taalgrenzen: Russische en Duitse verbuigingen en de toon van je antwoord",
@@ -88,24 +88,27 @@
     "home.statement": "Van een zin begrijpen naar zelf spreken.",
     "home.statementBody": "Haal hoofdzaken uit foto's, reageer met tolkhulp en luister naar natuurlijke AI-voorbeelden voor een reis of sollicitatiegesprek. Feedback en herhaling helpen je nuttige uitdrukkingen dagelijks te gebruiken.",
     "case.study.title": "Oefen wat je wilt zeggen, tot je het kunt uitspreken.",
-    "case.study.body": "Kies een doel voor reizen, werk of dagelijks leven, of maak eigen scenario's en doelen. Spreek met AI, bekijk feedback en oefen opnieuw om je voorbereide zinnen te gebruiken.",
+    "case.study.body": "Vertel AI welke situatie je wilt oefenen voor reizen, werk of het dagelijks leven. Praat met AI, vraag om tips en oefen opnieuw om je nieuwe uitdrukkingen te gebruiken.",
     "article.chat": "Je taalcoach onderweg: foto's, tolken en spreken oefenen",
     "article.learning": "Neem geoefende zinnen mee je dagelijks leven in.",
     "feature.screen-translation": "Vertalen in elke app",
     "feature.browser-translation": "Vertalen in de browser",
     "article.screen": "Ondertitels en webpagina's in andere apps",
     "case.media.title": "Kijk video's en lees webpagina's met vertaling erbij.",
-    "case.media.body": "De video speelt door, de webpagina blijft open. Vergelijk ondertitels of zichtbare tekst in beeld-in-beeld en vraag de AI-assistent naar zinnen die je beter wilt begrijpen."
+    "case.media.body": "De video speelt door, de webpagina blijft open. Vergelijk ondertitels of zichtbare tekst in beeld-in-beeld en vraag de AI-assistent naar zinnen die je beter wilt begrijpen.",
+    "faq.InviteQ": "Hoe nodig ik een vriend uit?",
+    "faq.InviteA": "Vrienden die nooit een abonnement hebben gehad of van wie het abonnement is verlopen, kunnen je code invoeren en het aanbod in de App Store inwisselen voor 7 dagen gratis Plus. De gratis periode stopt automatisch en er wordt niets afgeschreven. Je beloning is 7 dagen met je huidige abonnement, of 7 dagen Plus als je geen abonnement hebt.",
+    "feature.helper": "Aangepaste kennis"
   },
   "features": {
     "text": {
       "title": "Tekstvertaling: duidelijke betekenis, passende toon.",
-      "summary": "Zes tonen voor berichten en e-mails, afgestemd op de ontvanger. Begrijp Russische en Duitse verbuigingen met Helper en laat de AI-assistent de bronzin nakijken.",
+      "summary": "Kies een toon voor berichten en e-mails. Begrijp Russische en Duitse verbuigingen met Aangepaste kennis en laat de AI-assistent de bronzin nakijken.",
       "heading": "Kies de toon die bij de ontvanger past.",
-      "body": "Formuleer werkverzoeken beleefd, praat natuurlijk met vrienden of kort lange berichten in. Luister naar AI-uitspraak en bewaar goede zinnen. Helper verklaart Russische en Duitse naamvallen en uitgangen; de AI-assistent helpt met correcties.",
+      "body": "Formuleer werkverzoeken beleefd, praat natuurlijk met vrienden of kort lange berichten in. Luister naar AI-uitspraak en bewaar goede zinnen. Aangepaste kennis verklaart Russische en Duitse naamvallen en uitgangen; de AI-assistent helpt met correcties.",
       "steps": [
-        "Zes tonen, van formele brieven tot dagelijkse gesprekken.",
-        "Helper legt Russische en Duitse verbuigingen uit; de AI-assistent kijkt de bronzin op verzoek na.",
+        "Kies een toon die bij de ontvanger past.",
+        "Aangepaste kennis legt Russische en Duitse verbuigingen uit; de AI-assistent kijkt de bronzin op verzoek na.",
         "Luister naar natuurlijke AI-uitspraak, bewaar zinnen of neem tekst mee als concept voor de AI-assistent."
       ],
       "guide": {
@@ -134,20 +137,20 @@
           "title": "Wat je kunt doen",
           "items": [
             {
-              "title": "Zes tonen voor verschillende situaties",
-              "body": "‘Automatisch’ volgt de context, ‘Beleefd’ past bij verzoeken en ‘Humor’ maakt het gesprek luchtiger. ‘Formeel’ past bij zakelijke e-mails, ‘Informeel’ bij alledaagse gesprekken en ‘Bondig’ maakt de tekst korter."
+              "title": "Kies een passende toon",
+              "body": "Automatisch, Gedicteerde tekst opschonen, Beleefd, Humor, Formeel, Informeel, Bondig, Dame met pit, Daadkrachtige baas, Liefdevol."
             },
             {
               "title": "Begrijp Russische en Duitse grammatica",
               "body": "Gebruik ‘Grammatica’, ‘Veelgemaakte fouten’ en ‘Woord voor woord’ onder ‘Aangepaste kennis’ voor naamvallen, lidwoorden en uitgangen. Vraag de AI-assistent om je bronzin na te kijken."
             },
             {
-              "title": "Behoud tekst die al in de doeltaal is",
-              "body": "Met ‘Automatisch’ blijft een hele passage ongewijzigd als die al in de doeltaal staat."
+              "title": "Snelkoppelingen met vlaggen",
+              "body": "Sla veelgebruikte taalparen op als snelkoppelingen met vlaggen en tik op een snelkoppeling om van taalpaar te wisselen."
             },
             {
-              "title": "Luister, bewaar of kopieer",
-              "body": "Beluister de uitspraak van de AI, bewaar nuttige uitdrukkingen of kopieer de vertaling naar de AI-assistent."
+              "title": "Offline tekstvertaling",
+              "body": "Ja, op een iPhone met iOS 18 of nieuwer. Download beide talen via Instellingen › Apps › Vertaal."
             }
           ]
         },
@@ -199,7 +202,7 @@
           "items": [
             {
               "title": "Vertaal live tekst in beeld",
-              "body": "Richt de camera op leesbare tekst en bekijk de vertaling op dezelfde plek in beeld."
+              "body": "Richt de camera op leesbare tekst en bekijk de vertaling op dezelfde plek in beeld. Kies uit de standen Live, Document, Menu, Artikel en Tabel."
             },
             {
               "title": "Vertaal een foto",
@@ -210,8 +213,8 @@
               "body": "Tik op een tekstblok om in de details het origineel met de vertaling te vergelijken."
             },
             {
-              "title": "Zoom in op de foto",
-              "body": "Beweeg twee vingers uit elkaar om kleine letters op een foto groter te zien."
+              "title": "Verticaal Japans en Chinees",
+              "body": "Fotovertaling leest verticaal Japans en Chinees (iOS 26+)."
             }
           ]
         },
@@ -274,12 +277,12 @@
               "body": "Gebruik ‘Privé luisteren’ via de oorspeaker of een koptelefoon, of kies ‘Alleen ondertitels’."
             },
             {
-              "title": "Luister naar natuurlijke AI-spraak",
-              "body": "Luister naar de intonatie en het ritme. Speel een regel opnieuw af om vertrouwd te raken met de uitspraak en het accent."
+              "title": "Wissel van taal tijdens de opname",
+              "body": "Wissel tijdens het opnemen van taal in spraakvertaling."
             },
             {
-              "title": "Bekijk de samenvatting",
-              "body": "Bekijk het gesprek later opnieuw en kopieer of deel de samenvatting."
+              "title": "Link naar opname en transcript",
+              "body": "Maak een weblink met de uitgeschreven tekst en samenvatting van dit gesprek. Je kunt de opname toevoegen zodat ontvangers die kunnen afspelen of downloaden. Inbegrepen bij het Pro-abonnement."
             }
           ]
         },
@@ -314,7 +317,7 @@
           "items": [
             {
               "title": "Scan de menukaart",
-              "body": "Kies ‘Menu’ onder ‘Ordenen’, voeg een foto toe en start de scan."
+              "body": "Kies ‘Menu’ met de modusknop van de camera. Maak foto’s of voeg ze toe uit je bibliotheek en start de scan."
             },
             {
               "title": "Lees de vertaling",
@@ -382,7 +385,7 @@
           "items": [
             {
               "title": "Scan een document",
-              "body": "Kies ‘Document’ onder ‘Ordenen’, voeg de paginafoto’s op volgorde toe en start de scan."
+              "body": "Kies ‘Document’ met de modusknop van de camera. Maak foto’s of voeg ze toe uit je bibliotheek en start de scan."
             },
             {
               "title": "Lees de vertaling",
@@ -403,7 +406,7 @@
             },
             {
               "title": "Scan meerdere pagina’s tegelijk",
-              "body": "Voeg de foto’s van je pagina’s op volgorde toe en laat ze in één keer ordenen."
+              "body": "Voeg de foto’s van je pagina’s op volgorde toe en laat ze in één keer ordenen. Maximaal 10 foto’s per batch bij elk abonnement."
             },
             {
               "title": "Open een eerdere scan opnieuw",
@@ -463,7 +466,7 @@
             },
             {
               "title": "Pas de toon aan",
-              "body": "Kies een toon om de tekst in het veld opnieuw te vertalen."
+              "body": "Kies een toon om de tekst in het veld opnieuw te vertalen. Het Vertaaltoetsenbord ondersteunt nu Arabisch, met native toetsgroottes op meer iPhones. Elke toon heeft nu een korte beschrijving."
             },
             {
               "title": "Vertaal tekst van het klembord",
@@ -487,7 +490,7 @@
       }
     },
     "helper": {
-      "title": "Helper verklaart grammatica en gebruik.",
+      "title": "Aangepaste kennis verklaart grammatica en gebruik.",
       "summary": "Leer Russische naamvallen en Duitse uitgangen in je eigen taal. Sla je uitlegvoorkeur één keer op en gebruik die voor nieuwe zinnen.",
       "heading": "Begrijp uitdrukkingen en leer ze gebruiken.",
       "body": "Naamvallen, uitgangen en zinspatronen in bron en vertaling worden uitgelegd in je eigen taal. Kies grammatica, veelgemaakte fouten of woordanalyse. Sla vakgebied, leerdoel en uitlegdiepte op als eigen instructies voor volgende zinnen.",
@@ -531,7 +534,7 @@
             },
             {
               "title": "Bewaar instructies voor later",
-              "body": "Bewaar een instructie voor je onderwerp, leerdoel of gewenste diepgang en gebruik die opnieuw bij nieuwe zinnen."
+              "body": "Bewaar een instructie voor je onderwerp, leerdoel of gewenste diepgang en gebruik die opnieuw bij nieuwe zinnen. voeg voorinstellingen toe met één tik en maak er zoveel als je wilt (bij Gratis telt elk gebruik als een vertaling)."
             }
           ]
         },
@@ -586,8 +589,8 @@
               "body": "Gebruik de luidspreker op de kaart om de uitspraak te horen en die na te zeggen."
             },
             {
-              "title": "Houd je herhalingen bij",
-              "body": "Geef aan dat je een kaart kent of nog eens wilt oefenen. Zo verandert het moment van de volgende herhaling."
+              "title": "Leren en herhalen",
+              "body": "Verberg het antwoord tot je tikt, bekijk je voortgang van vandaag en open spraak- of fotovertaling vanaf het toegangsscherm of het bedieningspaneel (iOS 18+). Elke herhaalde kaart telt als één tekstvertaling."
             },
             {
               "title": "Kies wat je wilt herhalen",
@@ -630,7 +633,7 @@
           "items": [
             {
               "title": "Scan een tabel",
-              "body": "Kies ‘Tabel’ onder ‘Ordenen’, voeg een foto toe en start de scan."
+              "body": "Kies ‘Tabel’ met de modusknop van de camera. Maak foto’s of voeg ze toe uit je bibliotheek en start de scan."
             },
             {
               "title": "Volg rijen en kolommen",
@@ -682,10 +685,10 @@
       "title": "AI-assistent",
       "summary": "Vind hoofdzaken in foto's, laat live tolken en oefen spreken met natuurlijke AI-spraak. Een taalcoach voor reizen, werk en dagelijks leven.",
       "heading": "Je taalcoach onderweg helpt je de taal te gebruiken.",
-      "body": "Oefen bestellen voor je reis of formuleringen voor je werk en stel vragen over onduidelijke foto's. Natuurlijke AI-spraak voert gesprekken en geeft voorbeelden. Live tolken en scenario-oefeningen brengen je van begrijpen naar durven spreken.",
+      "body": "Oefen bestellen voor je reis of formuleringen voor je werk en stel vragen over onduidelijke foto's. Natuurlijke AI-spraak voert gesprekken en geeft voorbeelden. Live tolken en gesprekken uit het dagelijks leven brengen je van begrijpen naar durven spreken.",
       "steps": [
         "Haal hoofdzaken uit foto's en begrijp borden, berichten en afbeeldingen.",
-        "Oefen scenario's en doelen voor reizen, werk en dagelijkse gesprekken.",
+        "Zeg wat je wilt oefenen voor op reis, op het werk of in het dagelijks leven.",
         "Luister naar natuurlijke voorbeelden, spreek na en oefen opnieuw. Bewaar bruikbare uitdrukkingen."
       ],
       "guide": {
@@ -714,7 +717,7 @@
           "title": "Wat je kunt doen",
           "items": [
             {
-              "title": "Gesprek in de chat",
+              "title": "Begin een gesprek",
               "body": "Typ of stuur een foto. Als spraak beschikbaar is, kun je hardop iets vragen, de AI laten tolken of vragen om een langzamer voorbeeld."
             },
             {
@@ -722,12 +725,12 @@
               "body": "Stuur een foto van een bord, mededeling of bericht en vraag naar hoofdpunten, aandachtspunten of vervolgstappen."
             },
             {
-              "title": "Oefen een situatie of werk aan een doel",
-              "body": "Geef in de chat de rol, de situatie en het doel op. Begin met één uitdrukking en gebruik die daarna in een gesprek."
+              "title": "Leer tijdens een gesprek",
+              "body": "Onder zijn antwoorden verschijnen woordkaarten, voorgestelde antwoorden, quizzen en cultuurkaarten. Hij onthoudt wat je hem vertelt, en je kunt zinnen en kaarten bewaren in je Favorieten."
             },
             {
-              "title": "Vergelijk formuleringen en lees terug",
-              "body": "Vraag de AI om correcties in een korte Russische of Duitse zin uit te leggen. Kopieer nuttige formuleringen of open de chat opnieuw vanuit je geschiedenis."
+              "title": "Persoonlijkheid en stem",
+              "body": "Kies een persoonlijkheid (Vriend, Grappig, Brutale vriend, Geduldige leraar, Strenge coach) en de moeilijkheidsgraad. Voor spraakchat zijn er zes stemmen."
             }
           ]
         },
@@ -766,7 +769,7 @@
           "items": [
             {
               "title": "Open de Any-browser",
-            "body": "Open op je iPhone of iPad de Any-browser via Hulpmiddelen. Kies een snelkoppeling of vul een webadres in."
+              "body": "Open op je iPhone of iPad de Any-browser via Hulpmiddelen. Kies een snelkoppeling of vul een webadres in."
             },
             {
               "title": "Kies je leestaal",
@@ -790,8 +793,8 @@
               "body": "Open bijvoorbeeld Wikipedia, Reddit of BBC News vanaf de startpagina."
             },
             {
-              "title": "Webpagina’s vertalen",
-              "body": "Lees de vertaling direct op de pagina en schakel zo nodig terug naar het origineel."
+              "title": "Webpagina’s, afbeeldingen en ondertitels",
+              "body": "Webvertaling vertaalt nu ook menu’s, knopteksten, formulierlabels en kleine afbeeldingen met tekst, en laat wat je in formulieren typt ongemoeid. Vertaal tekst in afbeeldingen op websites en in online strips, zowel in Safari als in de browser van de app."
             },
             {
               "title": "Video-ondertitels",
@@ -800,6 +803,14 @@
             {
               "title": "Vertalen in invoervelden",
               "body": "Vertaal een concept in een geschikt invoerveld op een website en lees het na voor je het verstuurt."
+            },
+            {
+              "title": "Vertaal pdf en EPUB",
+              "body": "Deel pdf-documenten en EPUB-boeken met AnyTranslator om ze te vertalen."
+            },
+            {
+              "title": "Vertalen in Safari",
+              "body": "Vertalen in Safari. Vertaal de tekst op webpagina’s direct in Safari. Tik op de zwevende vlag om het origineel te tonen of van taal te wisselen, en laat sites die je toestaat automatisch vertalen. Om te vertalen in Safari heb je Pro nodig."
             }
           ]
         },
@@ -903,7 +914,7 @@
     ],
     "work": [
       "Kies de toon van werkberichten op basis van de ontvanger: beleefd verzoek of beknopt antwoord.",
-      "Begrijp Russische en Duitse naamvallen en uitgangen met Helper en laat de AI-assistent de bronzin nakijken.",
+      "Begrijp Russische en Duitse naamvallen en uitgangen met Aangepaste kennis en laat de AI-assistent de bronzin nakijken.",
       "Geef context om antwoorden te vergelijken en keer terug naar je oorspronkelijke app om het gekozen antwoord te versturen."
     ],
     "dining": [
@@ -919,11 +930,11 @@
     "reading": [
       "Kies Document voor mededelingen, folders en meerdere papieren pagina's en lees alinea's, lijsten en tabellen per pagina.",
       "Kies Tabel voor dienstregelingen en prijslijsten, scrol horizontaal en controleer brontekst en eenheden.",
-      "Neem moeilijke zinnen mee naar tekstvertaling en laat Helper het gebruik uitleggen."
+      "Neem moeilijke zinnen mee naar tekstvertaling en laat Aangepaste kennis het gebruik uitleggen."
     ],
     "study": [
-      "Oefen scenario's en stel doelen met de AI-assistent voor je volgende echte gesprek.",
-      "Begrijp grammatica, woorden en voorbeelden met Helper en verhelder lastige punten.",
+      "Oefen echte situaties met de AI-assistent voor je volgende gesprek.",
+      "Begrijp grammatica, woorden en voorbeelden met Aangepaste kennis en verhelder lastige punten.",
       "Luister in de leerwidget naar AI-uitspraak en spreek veelgebruikte zinnen na tijdens korte pauzes."
     ],
     "media": [
@@ -936,12 +947,12 @@
     "voice.intro": "Voor gesprekken tegenover elkaar: tweetalige ondertitels en natuurlijke AI-spraak. Voor voorbeelden en spreekoefeningen: de stem van de AI-assistent. Kies voor video's in andere apps de video-ondertitels bij Vertalen in elke app.",
     "voice.tip": "Kies vóór het gesprek beide talen en de audiomodus. Beluister AI-vertalingen opnieuw en oefen intonatie en ritme. Bekijk gesprek en samenvatting en bewaar bruikbare uitdrukkingen.",
     "voice.limit": "Tweerichtingsgesprek is voor gesprekken tegenover elkaar. Privé luisteren werkt met de telefoonhoorn of koptelefoon; Alleen ondertitels voor momenten zonder geluid. Start video-ondertitels via Vertalen in elke app. iOS bepaalt welke inhoud kan worden vastgelegd.",
-    "menu.intro": "Kies Menu onder Ordenen op de fotopagina. Voeg rechte, scherpe foto's van de hele pagina toe om namen, ingrediënten, porties en prijzen als gerechten te ordenen.",
+    "menu.intro": "Kies ‘Menu’ met de modusknop van de camera. Maak foto’s of voeg ze toe uit je bibliotheek en start de scan.",
     "menu.tip": "Lees gerechten en prijzen, kies aantallen, formaten en beschikbare extra's en voeg opmerkingen toe. Open de oorspronkelijke bestelling en toon gerechten, opties en aantallen aan het personeel.",
     "menu.limit": "Bekende prijzen worden per valuta opgeteld. Bij onbekende prijzen is er geen zekere totaalsom. Vraag het personeel rechtstreeks naar ingrediënten, allergenen en bereidingswijze en toon daarna zelf de bestelling.",
-    "work.intro": "Vertaal eerst Russisch of Duits om het te begrijpen en kies daarna een antwoordtoon. Helper verklaart naamvallen en uitgangen. Vraag de AI-assistent expliciet de oorspronkelijke zin na te kijken.",
-    "work.tip": "Kies de toon op basis van de ontvanger: Beleefd voor werkverzoeken, Formeel voor zakelijke e-mails en Vriendelijk voor bekenden. Laat Helper lastige zinnen uitleggen en geef de AI-assistent context om antwoorden te vergelijken.",
-    "work.limit": "Automatisch behoudt de brontekst als die volledig in de doeltaal staat. Wil je naamvallen, uitgangen of grammatica aanpassen, begrijp dan eerst de reden met Helper en vraag expliciet om correctie bij de AI-assistent.",
+    "work.intro": "Vertaal eerst Russisch of Duits om het te begrijpen en kies daarna een antwoordtoon. Aangepaste kennis verklaart naamvallen en uitgangen. Vraag de AI-assistent expliciet de oorspronkelijke zin na te kijken.",
+    "work.tip": "Kies de toon op basis van de ontvanger: Beleefd voor werkverzoeken, Formeel voor zakelijke e-mails en Vriendelijk voor bekenden. Laat Aangepaste kennis lastige zinnen uitleggen en geef de AI-assistent context om antwoorden te vergelijken.",
+    "work.limit": "Automatisch behoudt de brontekst als die volledig in de doeltaal staat. Wil je naamvallen, uitgangen of grammatica aanpassen, begrijp dan eerst de reden met Aangepaste kennis en vraag expliciet om correctie bij de AI-assistent.",
     "mac.intro": "Vertaal tekst en stel AI vragen op de Mac. Controleer eerst in de App Store of je model en systeem de download ondersteunen.",
     "mac.tip": "Na het downloaden kun je tekst vertalen en de AI-assistent gebruiken. Kies of plak een afbeelding op de fotopagina. Compatibele modellen en systeemvereisten staan op de winkelpagina van je apparaat.",
     "mac.limit": "Het vertaaltoetsenbord, de widget en vertaling in andere apps zijn vooral voor ondersteunde iPhones/iPads. Beschikbare functies blijken uit de app op elk platform.",
@@ -949,10 +960,10 @@
     "keyboard.tip": "Schrijf je concept of gebruik ingebouwd iOS-dicteren en kies taal en toon. Met de hulpmiddelen kun je ook het klembord vertalen, de vertaling kopiëren of bij de cursor invoegen.",
     "keyboard.limit": "Beschikbaarheid van toetsenbord en dicteren hangt af van app, iOS en taal. Typ indien nodig of vertaal in de hoofdapp. Download invoertaalpakketten volgens de instructies.",
     "chat.intro": "Gebruik de AI-assistent als taalcoach onderweg: haal hoofdzaken uit foto's, laat live tolken of oefen spreken voor reizen en werk. Begin met een vraag en neem je voorbereiding mee het leven in.",
-    "chat.tip": "Begin met scenario's en doelen zoals bestellen of solliciteren, of maak eigen varianten. Vraag AI langzamer voor te doen, oefen intonatie en ritme, praat verder, bekijk feedback en bewaar zinnen om opnieuw te oefenen.",
-    "chat.limit": "Vereist internet en gebruikstegoed; spraak vereist microfoontoegang. Functies hangen af van versie, taal en servicestatus. Controleer belangrijke informatie bij de bron. Een eigen doel vervangt het bestaande plan en de voortgang. Bekijk je resterende tegoed in de app.",
-    "learning.intro": "Oefen het volgende gesprek dat je echt zult voeren. Kies doelen en scenario's met de AI-assistent en maak zinnen eigen door feedback en herhaling.",
-    "learning.tip": "Richt je op één situatie tegelijk: antwoord eerst en vergelijk met een natuurlijke formulering. Vraag AI om intonatie en ritme voor te doen, leer het gebruik met Helper en herhaal met de leerwidget.",
+    "chat.tip": "Vertel AI wat je wilt oefenen, zoals eten bestellen of een sollicitatiegesprek. Vraag om een langzamer voorbeeld en doe intonatie en ritme na. Praat verder, vraag om tips en bewaar zinnen om opnieuw te oefenen.",
+    "chat.limit": "Vereist internet en gebruikstegoed; spraak vereist microfoontoegang. Functies hangen af van versie, taal en servicestatus. Controleer belangrijke informatie bij de bron. Bekijk je resterende tegoed in de app.",
+    "learning.intro": "Oefen het volgende gesprek dat je echt zult voeren. Oefen echte situaties met de AI-assistent en maak zinnen eigen door door te vragen en te herhalen.",
+    "learning.tip": "Richt je op één situatie tegelijk: antwoord eerst en vergelijk met een natuurlijke formulering. Vraag AI om intonatie en ritme voor te doen, leer het gebruik met Aangepaste kennis en herhaal met de leerwidget.",
     "learning.limit": "AI-oefeningen vereisen internet en gebruikstegoed. De leerwidget vereist iOS 17 of nieuwer. Eigen inhoud en instellingen hangen af van het abonnement.",
     "screen.intro": "Houd vertaling in beeld bij video's en webpagina's. Begrijp audio via ondertitels en inhoud via schermtekst en vergelijk in beeld-in-beeld. Lees belangrijke zinnen later opnieuw.",
     "screen.tip": "Gebruik ondertitels voor video's en schermtekst voor webpagina's. Sleep het beeld-in-beeldvenster of scrol de bronpagina naar het volgende stuk. Stop na afloop de schermuitzending en open gewenste zinnen uit de geschiedenis.",
@@ -964,20 +975,20 @@
   },
   "documentArticle": {
     "title": "Documenten scannen: orden pagina's en lees met de bron erbij",
-    "intro": "Kies Document onder Ordenen op de fotopagina voor papieren mededelingen, reisfolders of meerdere pagina's. Voeg foto's in volgorde toe. Vergelijk geordende alinea's, lijsten en tabellen met de bron.",
+    "intro": "Kies ‘Document’ met de modusknop van de camera. Maak foto’s of voeg ze toe uit je bibliotheek en start de scan.",
     "tip": "Fotografeer alle pagina's scherp, controleer de volgorde en verstuur samen. Tik op tekst voor de bron of ga terug naar de originele paginafoto. Scrol brede tabellen horizontaal en doorzoek de geschiedenis op titel of inhoudstype.",
     "limit": "Kies Menu voor gerechten, Tabel voor dienstregelingen en prijslijsten en Document voor andere pagina's. Vergelijk onduidelijke delen met de bronfoto of maak een nieuwe foto."
   },
   "pricing": {
     "standardTitle": "Plus",
     "freeAllowance": "Download gratis en probeer vertaling, de AI-assistent en spraak. Bekijk limieten in de app.",
-    "freeScan": "Verwerk 1 foto per keer",
-    "freeHelper": "Bewaar 1 eigen Helper-instelling",
+    "freeScan": "Maximaal 10 foto’s per batch bij elk abonnement.",
+    "freeHelper": "Voeg voorinstellingen toe met één tik en maak er zoveel als je wilt (bij Gratis telt elk gebruik als een vertaling).",
     "unlimitedTranslations": "Betaalde abonnementen hebben onbeperkte vertalingen voor tekst, foto's, getypte AI-vragen en schermtekst.",
-    "scanAllowance": "Verwerk maximaal 10 foto's per batch",
-    "helperAllowance": "Huidige betaalde abonnementen bewaren 5 eigen Helper-instellingen",
+    "scanAllowance": "Maximaal 10 foto’s per batch bij elk abonnement.",
+    "helperAllowance": "Bewaar zoveel items met aangepaste kennis als je nodig hebt.",
     "annualQuotaNote": "Jaarlijks is de facturatieperiode; spraak- en assistenttegoed worden nog steeds maandelijks aangevuld.",
-    "quotaNote": "Gewone tekst- en fotovragen gebruiken vertaalbeurten. Tijdens een assistentspraakverbinding delen tekst, spraak en foto's assistentminuten. Video-ondertitels en spraakvertaling delen spraakminuten; schermtekst gebruikt vertaalbeurten.",
+    "quotaNote": "Gewone tekst- en fotovragen gebruiken vertaalbeurten. Tijdens een assistentspraakverbinding delen tekst, spraak en foto's assistentminuten. Video-ondertitels en spraakvertaling delen spraakminuten; schermtekst gebruikt vertaalbeurten. Elke herhaalde kaart telt als één tekstvertaling. Maximaal 10 foto’s per batch bij elk abonnement.",
     "legacyNote": "Bestaande abonnementen en gratis pakketten kunnen andere limieten hebben. Bekijk tegoed en de volgende aanvuldatum op de gebruikskaart in de app.",
     "voiceLabel": "Spraakvertaling en video-ondertitels",
     "chatVoiceLabel": "Spraakgesprekken met de AI-assistent",
@@ -1145,11 +1156,11 @@
         "scenarios": [
           {
             "id": "practice",
-            "context": "Sollicitatiegesprekken · Spreken op reis · Eigen leerdoelen",
+            "context": "Sollicitatiegesprekken · Spreken op reis · Dagelijkse gesprekken",
             "title": "Oefen eerst met AI voor belangrijke momenten.",
             "body": "Solliciteren, inchecken en bestellen: AI-rollen oefenen met je mee. Vraag over een onduidelijke foto en praat verder met je stem.",
             "points": [
-              "Doelgericht leren met directe feedback brengt je van uitdrukkingen naar scenario's."
+              "Stel vragen en vraag AI om tips tijdens het chatten, van losse zinnen tot echte gesprekken."
             ],
             "action": "Bekijk de AI-assistent"
           },
@@ -1168,7 +1179,7 @@
       {
         "id": "see-and-understand",
         "title": "Begrijp tekst én gebruik.",
-        "body": "Lees tekst in foto's en laat Helper het gebruik verklaren.",
+        "body": "Lees tekst in foto's en laat Aangepaste kennis het gebruik verklaren.",
         "scenarios": [
           {
             "id": "photos",
@@ -1184,11 +1195,11 @@
             "id": "helper",
             "context": "Russisch · Duits · Grammaticacorrectie en eigen uitleg",
             "title": "Begrijp de betekenis én de grammatica.",
-            "body": "Laat Helper Russische naamvallen en Duitse uitgangen in je taal uitleggen. Begrijp grammatica, veelgemaakte fouten en woordgebruik.",
+            "body": "Laat Aangepaste kennis Russische naamvallen en Duitse uitgangen in je taal uitleggen. Begrijp grammatica, veelgemaakte fouten en woordgebruik.",
             "points": [
               "Sla vakgebied en uitlegvoorkeuren op voor je eigen taalhulp."
             ],
-            "action": "Bekijk Helper-uitleg"
+            "action": "Bekijk Aangepaste kennis-uitleg"
           }
         ]
       }
@@ -1204,7 +1215,7 @@
       "reply": {
         "label": "Tekstvertaling en toon",
         "title": "De juiste betekenis.\nDe passende toon.",
-        "body": "Professioneel waar nodig, vriendelijk wanneer het past. Zes tonen laten elke zin als jouw eigen woorden klinken.",
+        "body": "Kies een toon die bij de ontvanger past.",
         "action": "Ontdek tekstvertaling"
       },
       "practice": {
@@ -1325,7 +1336,7 @@
     "imageAlt": {
       "voice.primary": "Spraakvertaling: vraag naar de sluitingstijd en laatste toegang van een museum met Engelse en Nederlandse ondertitels.",
       "text.primary": "Tekstvertaling: Engelse afspraakwijziging vertaald naar het Russisch met grammaticale uitleg in het Nederlands.",
-      "helper.primary": "Helper-grammatica: voorwaardelijke vorm, tijd en naamvallen in een Russisch werkbericht uitgelegd in het Nederlands.",
+      "helper.primary": "Aangepaste kennis-grammatica: voorwaardelijke vorm, tijd en naamvallen in een Russisch werkbericht uitgelegd in het Nederlands.",
       "photos.primary": "Fotovertaling: Nederlandse vertaaloverlay op een echte drankenkaart, naast het Engelse origineel.",
       "table.primary": "Tabelvertaling: openbare Zion-shuttledienstregeling met drie datumperiodes en eerste en laatste vertrektijden.",
       "document.primary": "Documentvertaling: openbare parkvervoersfolder in Nederlandse alinea's met fiets- en rijinformatie.",

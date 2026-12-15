@@ -9,7 +9,7 @@
   },
   "/features/text": {
     "title": "Traduire un texte et adapter le ton | AnyTranslator",
-    "description": "Traduisez des messages ou des e-mails et choisissez parmi six tons. Demandez des explications sur les tournures qui changent le sens du texte."
+    "description": "Traduisez des messages ou des e-mails et choisissez un ton adapté. Demandez des explications sur les tournures qui changent le sens du texte."
   },
   "/features/photos": {
     "title": "Traducteur photo pour panneaux et étiquettes | AnyTranslator",
@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "Pratiquer une langue à l’oral avec l’IA | AnyTranslator",
-    "description": "Entraînez-vous à des situations de voyage, de travail ou du quotidien avec l’assistant vocal. Reprenez les expressions à partir des retours."
+    "description": "Dites à l’assistant IA d’AnyTranslator quelle conversation vous voulez répéter pour un voyage, le travail ou le quotidien. Parlez et demandez conseil."
   },
   "/use-cases/messages": {
     "title": "Traduire les messages d’une conversation | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "Apprendre une langue avec des traductions | AnyTranslator",
-    "description": "Choisissez une situation qui vous concerne, entraînez-vous avec l’assistant IA puis révisez les formulations que vous voulez réutiliser à l’oral."
+    "description": "Utilisez les phrases traduites dans une vraie conversation. Demandez conseil à l’assistant IA d’AnyTranslator, enregistrez des expressions et révisez."
   },
   "/blog/anytranslator-on-mac": {
     "title": "Guide de traduction sur Mac | AnyTranslator",

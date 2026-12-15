@@ -9,7 +9,7 @@
   },
   "/features/text": {
     "title": "Texte übersetzen und den Ton wählen | AnyTranslator",
-    "description": "Übersetze Nachrichten und E-Mails und wähle aus sechs Tonlagen. Lass dir auf Wunsch erklären, wie Grammatik und Wortwahl die Bedeutung verändern."
+    "description": "Übersetze Nachrichten und E-Mails und wähle undefined. Lass dir auf Wunsch erklären, wie Grammatik und Wortwahl die Bedeutung verändern."
   },
   "/features/photos": {
     "title": "Foto-Übersetzer mit Kamera | AnyTranslator",
@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "Sprechen üben mit einem KI-Sprachassistenten | AnyTranslator",
-    "description": "Wähle eine Situation aus Reise, Beruf oder Alltag und übe das Gespräch mit KI. Nutze das Feedback, um deine Formulierungen zu wiederholen."
+    "description": "Sag dem KI-Assistenten in AnyTranslator, welches Gespräch du für Reisen, Beruf oder Alltag üben willst. Sprich mit ihm, bitte um Tipps und übe weiter."
   },
   "/use-cases/messages": {
     "title": "Chatnachrichten in fremden Sprachen | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "Mit Übersetzungen Sprachen lernen | AnyTranslator",
-    "description": "Wähle Situationen, über die du im Alltag wirklich sprichst. Übe mit dem KI-Assistenten und wiederhole die Sätze, die du später verwenden möchtest."
+    "description": "Nutze übersetzte Sätze in echten Gesprächen. Bitte den KI-Assistenten von AnyTranslator um Formulierungen, speichere nützliche Sätze und wiederhole sie."
   },
   "/blog/anytranslator-on-mac": {
     "title": "Übersetzen auf dem Mac: Anleitung | AnyTranslator",

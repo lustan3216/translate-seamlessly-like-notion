@@ -11,8 +11,8 @@ import { marketingCatalog, features, cases, articles, relatedFeatures } from "..
 import { mainSourceCommit, currentMainFeatures, currentMainCases, currentMainArticles, currentMainRelated } from "../src/data/main-current.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const toneLabelSourceCommit = "40ae885b83aacd313bc233b995dd7771380af67f";
-const websiteToneChoices = ["自動", "禮貌", "幽默", "正式", "朋友", "精簡"];
+const appCopySourceCommit = "17cfc924f5fb6484819038af1b72a970392fee00";
+const websiteToneChoices = ["自動", "語音整理", "禮貌", "幽默", "正式", "朋友", "精簡", "御姐", "霸總", "親密"];
 const read = (file) => readFileSync(path.join(root, file), "utf8");
 const json = (file) => JSON.parse(read(file));
 const planComparison = json("src/translations/marketing/plan-comparison.json");
@@ -78,12 +78,11 @@ function sourceSnapshot() {
   const hasAppRepo = existsSync(path.join(appRepo, ".git"));
   assert.ok(hasAppRepo || !process.env.ANYTRANSLATOR_APP_REPO,
     "ANYTRANSLATOR_APP_REPO must point to the App Git checkout");
-  let scan = { free: 1, paid: 10 };
+  let scanLimit = 10;
   let toneChoices = { "zh-tw": websiteToneChoices };
   if (hasAppRepo) {
     const source = (file, commit = mainSourceCommit) => execFileSync("git", ["-C", appRepo, "show", `${commit}:${file}`], { maxBuffer: 16 * 1024 * 1024 });
-    const paywallCommit = "17cfc924f5fb6484819038af1b72a970392fee00";
-    const paywall = source("lib/components/paywall_feature.dart", paywallCommit).toString("utf8");
+    const paywall = source("lib/components/paywall_feature.dart", appCopySourceCommit).toString("utf8");
     const groups = [...paywall.matchAll(/^  (\w+)\('(\w+)'\)[,;]/gm)].map(([, id, titleKey]) => [id, titleKey]);
     assert.deepEqual(planComparison.groups.map(({ id, titleKey }) => [id, titleKey]), groups, "App paywall group order and titles");
     const features = [...paywall.matchAll(/^  (\w+)\(\s*_(\w+),\s*\d+,\s*'\w+',\s*'(\w+)',\s*'\w+'([^)]*)\)/gm)]
@@ -91,17 +90,16 @@ function sourceSnapshot() {
     assert.deepEqual(planComparison.groups.flatMap(({ id: group, features }) =>
       features.map(({ id, titleKey, detailKey, needsVoicePlan }) => [id, group, titleKey, detailKey, needsVoicePlan === true])),
       features, "App paywall feature order, titles, details and Pro access");
-    const minus = source("assets/icons/Stroke/minus-sign.svg", paywallCommit).toString("utf8").match(/<path d="([^"]+)"/)[1];
+    const minus = source("assets/icons/Stroke/minus-sign.svg", appCopySourceCommit).toString("utf8").match(/<path d="([^"]+)"/)[1];
     assert.ok(read("src/components/HugeIcon.tsx").includes(`["minus-sign", ["${minus}"]]`), "App minus icon path");
 
-    const raw = source("anytranslator-api/config/default-prompt.public.json");
-    const config = JSON.parse(raw.toString("utf8"));
-    const ui = config.uiInformation;
-    const toneConfig = JSON.parse(source("anytranslator-api/config/default-prompt.public.json", toneLabelSourceCommit));
-    const { toneOptions } = toneConfig.uiInformation;
-    assert.deepEqual(toneOptions.map(({ id }) => id), ["polite", "humor", "letter", "oral", "concise"],
-      "Five configured tones beside the App's automatic option");
-    const localeSource = source("lib/locales/translations.dart", toneLabelSourceCommit).toString("utf8");
+    const config = JSON.parse(source("anytranslator-api/config/default-prompt.public.json", appCopySourceCommit));
+    const { toneOptions, chatLessonCatalog } = config.uiInformation;
+    assert.equal(chatLessonCatalog, undefined, "The AI assistant no longer offers courses");
+    const assistant = source("lib/screens/translation_chat_screen.dart", appCopySourceCommit).toString("utf8");
+    assert.match(assistant, /buildChatStarters\(/, "Assistant opens with conversation starters");
+    assert.doesNotMatch(assistant, /ChatModesView|chatLessonCatalog/, "Assistant no longer renders a course picker");
+    const localeSource = source("lib/locales/translations.dart", appCopySourceCommit).toString("utf8");
     const automaticLabels = Object.fromEntries(
       [...localeSource.matchAll(/^ {6}'(\w+)': \{\n([\s\S]*?)^ {6}\},/gm)].map(([, locale, copy]) =>
         [locale, copy.match(/^ {8}'Automatic': '([^']+)',/m)?.[1]]),
@@ -116,47 +114,6 @@ function sourceSnapshot() {
       return [code, choices];
     }));
     assert.deepEqual(toneChoices["zh-tw"], websiteToneChoices, "Traditional Chinese tone choices match the App release");
-    for (const [id, title] of [["grammar", "文法"], ["commonMistake", "常見錯誤"], ["wordByWord", "逐詞解析"]]) {
-      const preset = ui.helperPresets.find((item) => item.id === id);
-      assert.equal((preset?.title ?? preset?.titles)?.zh_TW, title, `Current Helper preset: ${id}`);
-      assert.equal(preset.maxInputTokens, 60, `Short-sentence Helper scope: ${id}`);
-    }
-    assert.equal(config.configVersion, "v101", "Current Chat start-chip config");
-    const startChips = ui.chatChips.normal.chips.filter(({ id, action }) => id !== "continuePractice" && action !== "lesson");
-    assert.deepEqual(startChips.map(({ id, action, label }) => [id, action, label.zh_TW]), [
-      ["voice", "voice", "語音對話"],
-      ["chatPractice", "send", "陪我用{language}聊天"],
-      ["interpret", "send", "幫我即時口譯"],
-      ["photo", "camera", "拍照讓 AI 看懂"],
-    ], "Four current Chat start suggestions");
-    assert.ok(!ui.chatChips.normal.chips.some(({ id }) => id === "translateTo"), "Removed fill-only translation chip");
-    assert.equal(startChips.find(({ id }) => id === "chatPractice").text, undefined, "Practice chip sends its resolved label");
-    assert.match(startChips.find(({ id }) => id === "interpret").text.zh_TW, /我的語言.*\{language\}.*互譯/, "Interpret chip names the language pair");
-    assert.deepEqual(ui.chatChips.normal.chips.filter(({ action, target }) => action === "lesson" && ["goal", "scenario"].includes(target)).map(({ target }) => target).sort(), ["goal", "scenario"], "Current Chat entry chips");
-    assert.ok(!ui.chatChips.normal.chips.some(({ action }) => action === "mode"), "Removed normal Chat mode chip");
-    assert.equal(ui.chatLessonCatalog.goals.length, 8, "Current goal catalogue");
-    assert.equal(ui.chatLessonCatalog.scenarios.length, 13, "Current scenario catalogue");
-    const chatSource = source("lib/screens/translation_chat_screen.dart").toString("utf8");
-    assert.deepEqual(ui.chatLessonCatalog.modes.map(({ id, title }) => [id, title.zh_TW]), [["normal", "智慧對話"], ["goal", "目標練習"], ["scenario", "場景練習"]], "Current three Chat modes");
-    assert.deepEqual(Object.keys(ui.chatChips).sort(), ["normal", "scenario", "sentence", "version"], "Current chip sets exclude the retired tutor set");
-    assert.equal(ui.chatChips.normal.max, 4, "Smart Chat chip cap");
-    assert.deepEqual(ui.chatChips.scenario.chips.map(({ id }) => id), ["hint", "explainGrammar"], "Scenario chips keep role-play focused");
-    assert.deepEqual(ui.chatChips.sentence.chips.map(({ id }) => id), ["hint", "explainGrammar", "moreExamples"], "Sentence chips use the card playback control");
-    for (const token of ["_entryChips", "_showModes", "_modeSummary", "ChatModesView", "ChatSetupStart", "ChatIntro", "ChatIntroLearn"])
-      assert.ok(chatSource.includes(token), `Pinned three-mode Chat entry implementation: ${token}`);
-    assert.doesNotMatch(chatSource, /_openPicker|_takeCustomRequest|ChatLessonPickerCard/, "Removed in-thread custom-request picker");
-    const widgets = source("lib/chat/chat_lesson_widgets.dart").toString("utf8");
-    for (const token of ["ChatCustomText-$kind", "ChatGoalExample-$index"])
-      assert.ok(widgets.includes(token), `Current custom-input sheet control: ${token}`);
-    assert.match(chatSource, /mine:\s*false/, "My sentences is no longer a standalone Chat entry");
-    assert.match(chatSource, /practice == null\s*\?\s*_historyLanguage\s*:\s*_voiceLanguageName\(practice\)/, "Start suggestions prefer the practice language");
-    assert.ok(chatSource.includes("_sendChip(view.text, keepVoice: _activeLesson == null)"), "Normal send chips preserve an active voice session");
-    const sendChipSource = chatSource.slice(chatSource.indexOf("Future<void> _sendChip("), chatSource.indexOf("void _explain("));
-    assert.ok(sendChipSource.includes("_voice.state.value == ConversationVoiceState.active"), "Start chips must not enable voice that was off");
-    assert.ok(sendChipSource.includes("(keepVoice || _activeLesson != null)"), "Voice resume covers normal chat as well as lessons");
-    const guideSource = source("lib/locales/chat_guide_translations.dart").toString("utf8");
-    assert.ok(guideSource.includes("我是你的 AI 語言助手，可以直接說，也可以打字跟我聊"), "Current AI language assistant intro");
-    assert.ok(guideSource.includes("也可以透過以下兩種方式學語言："), "Learning-entry guide remains visible");
     // The fallback describes a fresh installation at the pinned source date.
     const pricingRaw = source("anytranslator-api/config/default-prompt.public.json", snapshot.sourceCommit);
     assert.equal(sha256(pricingRaw), snapshot.publicConfigSHA256, "Pinned pricing public config bytes");
@@ -178,24 +135,21 @@ function sourceSnapshot() {
       return [id, Object.fromEntries(fields.filter((key) => Object.hasOwn(plan, key)).map((key) => [key, plan[key]]))];
     }));
     assert.deepEqual(snapshot.plans, selected, "Pricing snapshot must match the pinned public quotas for a new installation");
-    const scanSource = source("lib/models/smart_scan_document.dart").toString("utf8");
-    scan = {
-      free: Number(scanSource.match(/smartScanFreePhotoLimit\s*=\s*(\d+)/)?.[1]),
-      paid: Number(scanSource.match(/smartScanProPhotoLimit\s*=\s*(\d+)/)?.[1]),
-    };
-    assert.ok(Number.isInteger(scan.free) && Number.isInteger(scan.paid), "Pinned Smart Scan limits");
+    const scanSource = source("lib/models/smart_scan_document.dart", appCopySourceCommit).toString("utf8");
+    scanLimit = Number(scanSource.match(/smartScanPhotoLimit\s*=\s*(\d+)/)?.[1]);
+    assert.ok(Number.isInteger(scanLimit), "Smart Scan limit for all plans");
     for (const icon of icons.icons)
       assert.equal(sha256(source(icon.source)), icon.sha256, `Pinned official icon bytes: ${icon.name}`);
     console.log(`Pricing source verified from Git object ${snapshot.sourceCommit}: public config SHA256, fresh-installation plan quotas and affiliate settings.`);
-    console.log(`Main content verified from Git object ${mainSourceCommit}: Smart Scan limits, two official SVGs and current three-mode Chat entry flow.`);
+    console.log(`App copy verified from Git object ${appCopySourceCommit}: scan limit, tone labels and removal of Chat courses.`);
   } else {
     console.log("App Git checkout unavailable: pricing/icon snapshot schema and local output hashes checked only; pinned App source and Smart Scan constants remain unverified in this standalone checkout.");
   }
-  return { snapshot, scan, toneChoices, sourceVerified: hasAppRepo };
+  return { scanLimit, toneChoices, sourceVerified: hasAppRepo };
 }
 
 export async function checkMainContent() {
-  const { snapshot, scan, toneChoices, sourceVerified } = sourceSnapshot();
+  const { scanLimit, toneChoices, sourceVerified } = sourceSnapshot();
   const zh = marketingCatalog("zh-tw");
   assert.deepEqual(zh, { features: currentMainFeatures, cases: currentMainCases, articles: currentMainArticles, relatedFeatures: currentMainRelated });
   assert.equal(zh.features.length, 12);
@@ -220,7 +174,8 @@ export async function checkMainContent() {
 
   const server = await createPrerenderServer(root);
   try {
-    const { currentMainCopy: copy } = await server.ssrLoadModule("/src/data/main-zh-copy.ts");
+    const { getCurrentMainCopy } = await server.ssrLoadModule("/src/data/current-copy.ts");
+    const copy = getCurrentMainCopy("zh-tw");
     const { homeScenarioGroups } = await server.ssrLoadModule("/src/data/home-scenarios.ts");
     const nativeScreens = json("src/data/native-product-screens.json")["zh-tw"];
     for (const scenario of homeScenarioGroups.flatMap((group) => group.scenarios)) {
@@ -228,7 +183,7 @@ export async function checkMainContent() {
       assert.ok(screen, `Missing native capture for home scenario: ${scenario.id}/${scenario.feature}`);
       if (scenario.shotId) assert.ok(screen.gallery?.some((shot) => shot.shotId === scenario.shotId), `Missing native gallery capture for home scenario: ${scenario.id}/${scenario.feature}/${scenario.shotId}`);
     }
-    assert.deepEqual(Object.keys(copy).sort(), ["articles", "documentArticle", "features", "marketing", "pricing", "scan", "workflows"]);
+    assert.deepEqual(Object.keys(copy).sort(), ["articles", "documentArticle", "extras", "features", "marketing", "pricing", "scan", "workflows"]);
     assert.deepEqual(Object.keys(copy.features).sort(), [...known].sort(), "Complete current feature copy");
     assert.deepEqual(Object.keys(copy.workflows).sort(), ids(zh.cases), "Complete current case workflows");
     const baseMarketing = json("src/translations/marketing/base.json")["zh-tw"];
@@ -255,7 +210,7 @@ export async function checkMainContent() {
       for (const suffix of ["intro", "tip", "limit"])
         nonempty(article.id === "document" ? copy.documentArticle[suffix] : copy.articles[`${article.id}.${suffix}`], `${article.id}.${suffix}`);
     }
-    for (const value of strings(copy)) {
+    for (const value of strings({ ...copy, extras: { ...copy.extras, imageAlt: {} } })) {
       nonempty(value, "current main copy");
       assert.doesNotMatch(value, /Tools\s*(?:→|->)\s*Chat|TextResultChatButton|(?:文字)?譯文旁.{0,8}(?:Chat|AI\s*助手|聊天).{0,5}(?:按鈕|圖示|鈕)/i, "Retired Text/Tools Chat entry promise");
       assert.doesNotMatch(value, /五(?:種|個)(?:對話)?模式|我的句子|自由練習/, "Removed Chat mode or My sentences entry promise");
@@ -270,10 +225,10 @@ export async function checkMainContent() {
     for (const [key, value] of Object.entries(copy.pricing)) nonempty(value, `pricing.${key}`);
     assert.doesNotMatch(copy.pricing.freeAllowance, /每週|每月|每日|每天/, "Do not fix one reset policy for every Free user");
     const numbers = (value) => (value.match(/\d[\d,]*/g) ?? []).map((n) => Number(n.replaceAll(",", "")));
-    assert.deepEqual(numbers(copy.pricing.freeScan), [scan.free]);
-    assert.deepEqual(numbers(copy.pricing.scanAllowance), [scan.paid]);
-    assert.deepEqual(numbers(copy.pricing.freeHelper), [snapshot.plans.free.helperCount]);
-    assert.deepEqual(numbers(copy.pricing.helperAllowance), [snapshot.plans["com.gpt.langpt.basic.1month"].helperCount]);
+    assert.deepEqual(numbers(copy.pricing.freeScan), [scanLimit]);
+    assert.deepEqual(numbers(copy.pricing.scanAllowance), [scanLimit]);
+    assert.match(copy.pricing.freeHelper, /數量不限.*一次翻譯/);
+    assert.match(copy.pricing.quotaNote, /每複習一張卡片算一次文字翻譯/);
     assert.match(copy.pricing.quotaNote, /AI\s*助手\s*語音.*AI\s*助手.*分鐘/);
     assert.match(copy.pricing.quotaNote, /影片字幕.*語音翻譯.*共用.*語音分鐘/);
     assert.match(copy.pricing.annualQuotaNote, /按月/);
@@ -297,9 +252,9 @@ export async function checkMainContent() {
     };
     checkRendered("/?lang=zh-tw", zh.features.map(({ id }) => marketing[`feature.${id}`]));
     for (const feature of zh.features) {
-      const { guide, ...detail } = featureDetails["zh-tw"].features[feature.id];
+      const detail = featureDetails["zh-tw"].features[feature.id];
       assert.deepEqual(detail, copy.features[feature.id], `Feature adapter: ${feature.id}`);
-      assert.ok(guide?.steps?.items.length, `Missing guided layout: ${feature.id}`);
+      assert.ok(detail.guide?.steps?.items.length, `Missing guided layout: ${feature.id}`);
       checkRendered(`/features/${feature.id}?lang=zh-tw`, [detail.title, detail.body]);
     }
     const chatGuide = strings(featureDetails["zh-tw"].features.chat.guide).join(" ");
@@ -308,9 +263,9 @@ export async function checkMainContent() {
     for (const [locale, choices] of Object.entries(toneChoices)) {
       const abilities = featureDetails[locale].features.text.guide.abilities.items;
       assert.ok(abilities.some(({ body }) => choices.every((choice) => body.includes(choice))),
-        `Text guide uses all six App tone labels: ${locale}`);
+        `Text guide uses the configured App tone labels: ${locale}`);
     }
-    console.log(`Six tone labels checked for ${Object.keys(toneChoices).length} locales${sourceVerified ? ` against App release ${toneLabelSourceCommit}` : ""}.`);
+    console.log(`App tone labels checked for ${Object.keys(toneChoices).length} locales${sourceVerified ? ` against App release ${appCopySourceCommit}` : ""}.`);
     for (const item of zh.cases) checkRendered(`/use-cases/${item.id}?lang=zh-tw`, copy.workflows[item.id]);
     for (const article of zh.articles)
       checkRendered(`/blog/${article.slug}?lang=zh-tw`, ["intro", "tip", "limit"].map((suffix) => article.id === "document" ? copy.documentArticle[suffix] : copy.articles[`${article.id}.${suffix}`]));

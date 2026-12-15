@@ -66,7 +66,7 @@
     "affiliate.status": "Vi tar gjerne imot forslag til samarbeid.",
     "affiliate.dashboard": "Allerede med? Se inntektene dine",
     "faq.FreeQ": "Kan jeg prøve gratis?",
-    "faq.FreeA": "Prøv oversettelse, KI-assistent, tale og widgetens grunninnhold gratis; se kvoter i appen. Et betalt abonnement støtter flersideskanning, flere Helper-innstillinger og eget læringsinnhold. Pro gir også flere minutter.",
+    "faq.FreeA": "Last ned gratis og prøv oversettelse, KI-assistent og tale. Se kvoter i appen. Hvert kort du repeterer, teller som én tekstoversetting.",
     "faq.AgentQ": "Hva er forskjellen på KI-assistentens stemme og taleoversettelse?",
     "faq.AgentA": "Bruk taleoversettelse ansikt til ansikt med tospråklig teksting og naturlig KI-opplesning. Bruk KI-assistentens stemme til spørsmål og taleøving: lytt til eksempler og øv videre. De har separate minuttkvoter.",
     "voice.eyebrow": "Naturlig KI-stemme",
@@ -74,7 +74,7 @@
     "voice.body": "En ny generasjon KI-stemmer gir naturlig tonefall og rytme. Lytt til en setning og gjenta, bli kjent med uttale og aksent, og øv deretter på samtaler med KI.",
     "voice.action": "Utforsk taleoversettelse",
     "faq.ScanQ": "Når velger jeg meny, dokument eller tabell?",
-    "faq.ScanA": "Meny lar deg velge retter og tillegg og vise bestillingen på originalspråket. Dokument ordner avsnitt sidevis. Tabell bevarer rader og kolonner. Gratis: 1 bilde om gangen. Et betalt abonnement: opptil 10 per gruppe. Finn resultatene i skannehistorikken.",
+    "faq.ScanA": "Meny lar deg velge retter og tillegg og vise bestillingen på originalspråket. Dokument ordner avsnitt sidevis. Tabell bevarer rader og kolonner. Opptil 10 bilder per gruppe med alle abonnementer.",
     "faq.AccuracyQ": "Hvordan sjekker jeg russiske og tyske kasus og endelser?",
     "faq.AccuracyA": "Bruk Helpers Grammatikk, Vanlige feil og Ord for ord for å forstå russiske og tyske kasus og endelser. Skal originalsetningen endres, be KI-assistenten korrekturlese og forklare hvorfor.",
     "article.work": "Skriving på tvers av språk: russisk og tysk bøying og tonen i svaret",
@@ -88,24 +88,27 @@
     "home.statement": "Fra å forstå en setning til å snakke selv.",
     "home.statementBody": "Finn hovedpunkter i bilder, svar med tolkehjelp og lytt til naturlige KI-eksempler før reisen eller jobbintervjuet. Tilbakemelding og repetisjon tar nyttige uttrykk inn i hverdagen.",
     "case.study.title": "Øv på det du vil si, til du kan si det høyt.",
-    "case.study.body": "Velg mål for reise, jobb eller hverdag, eller lag egne scenarioer og mål. Snakk med KI, se tilbakemeldinger og øv igjen for å bruke uttrykkene du har forberedt.",
+    "case.study.body": "Fortell KI hva du vil øve på til reise, jobb eller hverdag. Snakk med KI, be om tips og øv igjen, så du får brukt de nye uttrykkene.",
     "article.chat": "Språkcoachen din på farten: bilder, tolking og taleøving",
     "article.learning": "Ta øvde setninger med inn i hverdagen.",
     "feature.screen-translation": "Oversettelse i alle apper",
     "feature.browser-translation": "Oversettelse i nettleseren",
     "article.screen": "Teksting og nettsider på tvers av apper",
     "case.media.title": "Se videoer og les nettsider med oversettelsen ved siden av.",
-    "case.media.body": "Videoen fortsetter, og du leser videre på nettsiden. Sammenlign teksting eller synlig tekst i bilde i bilde, og spør KI-assistenten om setninger du vil forstå bedre."
+    "case.media.body": "Videoen fortsetter, og du leser videre på nettsiden. Sammenlign teksting eller synlig tekst i bilde i bilde, og spør KI-assistenten om setninger du vil forstå bedre.",
+    "faq.InviteQ": "Hvordan inviterer jeg en venn?",
+    "faq.InviteA": "Venner som aldri har hatt abonnement, eller som har et utløpt abonnement, kan skrive inn koden din og løse inn tilbudet i App Store for å få 7 dager med Plus gratis. Gratisperioden avsluttes automatisk, uten at noen belastes. Belønningen din er 7 dager med abonnementet du har nå, eller 7 dager med Plus hvis du ikke har abonnement.",
+    "feature.helper": "Tilpasset kunnskap"
   },
   "features": {
     "text": {
       "title": "Tekstoversettelse: tydelig mening og riktig tone.",
-      "summary": "Seks toner til meldinger og e-post etter mottakeren. Forstå russisk og tysk bøying med Helper, og la KI-assistenten korrekturlese originalen.",
+      "summary": "Velg en tone for meldinger og e-post. Forstå russisk og tysk bøying med Tilpasset kunnskap, og la KI-assistenten korrekturlese originalen.",
       "heading": "Velg en tone som passer mottakeren.",
-      "body": "Skriv høflige jobbforespørsler, snakk naturlig med venner eller kort ned lange meldinger. Lytt til KI-uttale og lagre gode setninger. Helper forklarer russiske og tyske kasus og endelser; KI-assistenten hjelper med korrektur.",
+      "body": "Skriv høflige jobbforespørsler, snakk naturlig med venner eller kort ned lange meldinger. Lytt til KI-uttale og lagre gode setninger. Tilpasset kunnskap forklarer russiske og tyske kasus og endelser; KI-assistenten hjelper med korrektur.",
       "steps": [
-        "Seks toner, fra formelle brev til hverdagssamtaler.",
-        "Helper forklarer russisk og tysk bøying, og KI-assistenten korrekturleser originalsetningen ved behov.",
+        "Velg en tone som passer til mottakeren.",
+        "Tilpasset kunnskap forklarer russisk og tysk bøying, og KI-assistenten korrekturleser originalsetningen ved behov.",
         "Lytt til naturlig KI-uttale, lagre setninger eller ta teksten med som utkast i KI-assistenten."
       ],
       "guide": {
@@ -134,20 +137,20 @@
           "title": "Dette kan du gjøre",
           "items": [
             {
-              "title": "Seks toner til ulike anledninger",
-              "body": "«Automatisk» følger sammenhengen, «Høflig» passer til forespørsler, og «Humor» letter stemningen. «Formell» passer til formelle e-poster, «Uformell» til hverdagssamtaler, og «Kortfattet» kutter ned på ord."
+              "title": "Velg en tone som passer",
+              "body": "Automatisk, Rydd i diktert tekst, Høflig, Humor, Formell, Uformell, Kortfattet, Kvinne med pondus, Bestemt sjef, Kjærlig."
             },
             {
               "title": "Forstå russisk og tysk grammatikk",
               "body": "Bruk «Grammatikk», «Vanlige feil» og «Ord for ord» under «Tilpasset kunnskap» for å forstå kasus, artikler og endelser. Be KI-assistenten korrekturlese originalsetningen."
             },
             {
-              "title": "Behold tekst som allerede er på målspråket",
-              "body": "«Automatisk» lar hele teksten stå uendret hvis den allerede er på målspråket."
+              "title": "Flaggsnarveier",
+              "body": "Lagre språkparene du bruker ofte som snarveier med flagg, og trykk på en snarvei for å bytte språkpar."
             },
             {
-              "title": "Lytt, lagre eller kopier",
-              "body": "Spill av KI-uttalen, lagre nyttige uttrykk eller kopier oversettelsen til KI-assistenten."
+              "title": "Tekstoversetting uten nett",
+              "body": "Ja, på iPhone med iOS 18 eller nyere. Last ned begge språkene i Innstillinger › Apper › Oversett."
             }
           ]
         },
@@ -199,7 +202,7 @@
           "items": [
             {
               "title": "Oversett tekst i kamerabildet i sanntid",
-              "body": "Rett kameraet mot lesbar tekst og se oversettelsen der teksten står."
+              "body": "Rett kameraet mot lesbar tekst og se oversettelsen der teksten står. Bytt mellom modusene Direkte, Dokument, Meny, Produkt og Tabell."
             },
             {
               "title": "Oversett et stillbilde",
@@ -210,8 +213,8 @@
               "body": "Trykk på en tekstblokk for å sammenligne originalen med oversettelsen i detaljvisningen."
             },
             {
-              "title": "Zoom inn på bildet",
-              "body": "Spre to fingre for å zoome inn på liten skrift i bildet."
+              "title": "Loddrett japansk og kinesisk",
+              "body": "Bildeoversetting leser loddrett japansk og kinesisk (iOS 26+)."
             }
           ]
         },
@@ -274,12 +277,12 @@
               "body": "Bruk «Lytt privat» med ørehøyttaleren eller hodetelefoner, eller velg «Bare undertekster»."
             },
             {
-              "title": "Lytt til naturlig KI-tale",
-              "body": "Lytt til tonefallet og rytmen. Spill av en replikk på nytt for å bli kjent med uttalen og aksenten."
+              "title": "Bytt språk under opptaket",
+              "body": "Bytt språk midt i et opptak i taleoversetting."
             },
             {
-              "title": "Se gjennom sammendraget",
-              "body": "Gå tilbake til samtalen etterpå, og kopier eller del sammendraget."
+              "title": "Lenke til opptak og tekst",
+              "body": "Lag en nettlenke med utskriften og sammendraget av samtalen. Du kan ta med opptaket, slik at mottakerne kan spille det av eller laste det ned. Inkludert i Pro-abonnementet."
             }
           ]
         },
@@ -314,7 +317,7 @@
           "items": [
             {
               "title": "Skann menyen",
-              "body": "Velg «Meny» under «Organiser», legg til et bilde og start skanningen."
+              "body": "Velg «Meny» med modusvelgeren på kameraet. Ta bilder eller legg dem til fra biblioteket, og start skanningen."
             },
             {
               "title": "Les oversettelsen",
@@ -382,7 +385,7 @@
           "items": [
             {
               "title": "Skann et dokument",
-              "body": "Velg «Dokument» under «Organiser», legg til bildene av sidene i riktig rekkefølge og start skanningen."
+              "body": "Velg «Dokument» med modusvelgeren på kameraet. Ta bilder eller legg dem til fra biblioteket, og start skanningen."
             },
             {
               "title": "Les oversettelsen",
@@ -403,7 +406,7 @@
             },
             {
               "title": "Skann flere sider samtidig",
-              "body": "Legg til bildene av sidene i riktig rekkefølge og organiser dem samlet."
+              "body": "Legg til bildene av sidene i riktig rekkefølge og organiser dem samlet. Opptil 10 bilder per gruppe med alle abonnementer."
             },
             {
               "title": "Åpne en tidligere skanning",
@@ -463,7 +466,7 @@
             },
             {
               "title": "Juster tonen",
-              "body": "Velg en tone for å oversette teksten i feltet på nytt."
+              "body": "Velg en tone for å oversette teksten i feltet på nytt. Oversettelsestastaturet får arabisk og tastestørrelser som systemtastaturet på flere iPhone-modeller. Hver tone har nå en kort beskrivelse."
             },
             {
               "title": "Oversett tekst fra utklippstavlen",
@@ -487,7 +490,7 @@
       }
     },
     "helper": {
-      "title": "Helper forklarer grammatikk og bruk.",
+      "title": "Tilpasset kunnskap forklarer grammatikk og bruk.",
       "summary": "Lær russiske kasus og tyske endelser på ditt språk. Lagre egne forklaringsønsker én gang og bruk dem med nye setninger.",
       "heading": "Forstå uttrykkene og lær hvordan de brukes.",
       "body": "Kasus, endelser og setningsmønstre i original og oversettelse forklares på ditt språk. Velg grammatikk, vanlige feil eller ordanalyse. Lagre fagområde, læringsmål og forklaringsdybde som egne instrukser til neste setning.",
@@ -531,7 +534,7 @@
             },
             {
               "title": "Lagre instruksjoner til senere",
-              "body": "Lagre en instruksjon for fagområdet, læringsmålet eller detaljnivået ditt, og bruk den igjen med nye setninger."
+              "body": "Lagre en instruksjon for fagområdet, læringsmålet eller detaljnivået ditt, og bruk den igjen med nye setninger. Legg til forslag med ett trykk, og lag så mange du vil (med Gratis teller hver bruk som én oversettelse)."
             }
           ]
         },
@@ -586,8 +589,8 @@
               "body": "Trykk på høyttaleren på kortet for å høre uttalen, og gjenta uttrykket."
             },
             {
-              "title": "Hold oversikt over repetisjonen",
-              "body": "Merk kortet som lært eller velg å repetere det på nytt for å oppdatere når det vises igjen."
+              "title": "Lær og repeter",
+              "body": "Skjul svaret til du trykker, se dagens fremgang, og åpne tale- eller bildeoversetting fra låseskjermen eller Kontrollsenter (iOS 18+). Hvert kort du repeterer, teller som én tekstoversetting."
             },
             {
               "title": "Velg hva du vil repetere",
@@ -630,7 +633,7 @@
           "items": [
             {
               "title": "Skann en tabell",
-              "body": "Velg «Tabell» under «Organiser», legg til et bilde og start skanningen."
+              "body": "Velg «Tabell» med modusvelgeren på kameraet. Ta bilder eller legg dem til fra biblioteket, og start skanningen."
             },
             {
               "title": "Følg radene og kolonnene",
@@ -682,10 +685,10 @@
       "title": "KI-assistent",
       "summary": "Finn hovedpunkter i bilder, få tolking i sanntid og øv tale med naturlig KI-stemme. En språkcoach på reisen, på jobb og i hverdagen.",
       "heading": "Språkcoachen på farten hjelper deg å bruke språket.",
-      "body": "Øv bestilling før reisen og formuleringer før jobb, eller spør om et uklart bilde. Naturlig KI-stemme snakker med deg og viser eksempler. Sanntidstolking og scenarioøvelser tar deg fra forståelse til å tørre å snakke.",
+      "body": "Øv bestilling før reisen og formuleringer før jobb, eller spør om et uklart bilde. Naturlig KI-stemme snakker med deg og viser eksempler. Sanntidstolking og virkelighetsnære samtaler tar deg fra forståelse til å tørre å snakke.",
       "steps": [
         "Finn hovedpunkter i bilder og forstå skilt, meldinger og foto.",
-        "Øv scenarioer og mål for reise, jobb og hverdag.",
+        "Si hva du vil øve på til reise, jobb og hverdag.",
         "Lytt til naturlige eksempler, gjenta og øv på nytt, og lagre nyttige uttrykk."
       ],
       "guide": {
@@ -714,7 +717,7 @@
           "title": "Dette kan du gjøre",
           "items": [
             {
-              "title": "Smart samtale",
+              "title": "Start en prat",
               "body": "Skriv eller send et bilde. Der tale er tilgjengelig, kan du spørre høyt, be om tolking eller be om å få høre et eksempel saktere."
             },
             {
@@ -722,12 +725,12 @@
               "body": "Send et bilde av et skilt, et oppslag eller en melding, og be om hovedpunkter, påminnelser eller neste steg."
             },
             {
-              "title": "Øv på en situasjon eller et mål",
-              "body": "Angi rolle, situasjon og mål i samtalen. Start med ett uttrykk, og bruk det i en samtale."
+              "title": "Lær mens du prater",
+              "body": "Under svarene får du ordkort, svarforslag, quizer og kulturkort. Den husker det du forteller den, og du kan lagre fraser og kort i favoritter."
             },
             {
-              "title": "Sammenlign formuleringer og gå tilbake til samtalen",
-              "body": "Be KI forklare rettelser i en kort russisk eller tysk setning. Kopier nyttige formuleringer eller åpne samtalen på nytt fra historikken."
+              "title": "Personlighet og stemme",
+              "body": "Velg personlighet (Venn, Morsom, Frekk kompis, Tålmodig lærer, Streng trener) og vanskelighetsgrad. Talechatten har seks stemmer."
             }
           ]
         },
@@ -790,8 +793,8 @@
               "body": "Åpne for eksempel Wikipedia, Reddit og BBC News fra startsiden."
             },
             {
-              "title": "Oversettelse av nettsider",
-              "body": "Les oversettelsen direkte på siden og bytt tilbake til originalen når du trenger det."
+              "title": "Nettsider, bilder og undertekster",
+              "body": "Nettoversetting dekker nå menyer, knappetekst, skjemaetiketter og små bilder med tekst, og det du skriver i skjemaer, blir stående som det er. Oversett tekst i bilder på nettsider og i nettserier, både i Safari og i nettleseren i appen."
             },
             {
               "title": "Videoundertekster",
@@ -800,6 +803,14 @@
             {
               "title": "Oversettelse i tekstfelt",
               "body": "Oversett et utkast i et kompatibelt felt på nettstedet, og les gjennom før du sender."
+            },
+            {
+              "title": "Oversett PDF og EPUB",
+              "body": "Del PDF-dokumenter og EPUB-bøker med AnyTranslator for å oversette dem."
+            },
+            {
+              "title": "Oversetting i Safari",
+              "body": "Oversetting i Safari – oversett tekst på nettsider direkte i Safari. Trykk på det flytende flagget for å vise originalen eller bytte språk, og la nettsteder du tillater, oversettes automatisk. For å oversette i Safari trenger du Pro."
             }
           ]
         },
@@ -903,7 +914,7 @@
     ],
     "work": [
       "Velg tonen i jobbmeldinger etter mottakeren: høflige forespørsler eller korte svar.",
-      "Forstå russiske og tyske kasus og endelser med Helper og be KI-assistenten korrekturlese originalen.",
+      "Forstå russiske og tyske kasus og endelser med Tilpasset kunnskap og be KI-assistenten korrekturlese originalen.",
       "Gi bakgrunn for å sammenligne svar og gå tilbake til den opprinnelige appen for å sende."
     ],
     "dining": [
@@ -919,11 +930,11 @@
     "reading": [
       "Velg Dokument til oppslag, brosjyrer og flersidige papirer og les avsnitt, lister og tabeller sidevis.",
       "Velg Tabell til rutetabeller og prislister, bla vannrett og sjekk originaltekst og enheter.",
-      "Ta vanskelige setninger med til tekstoversettelse og la Helper forklare bruken."
+      "Ta vanskelige setninger med til tekstoversettelse og la Tilpasset kunnskap forklare bruken."
     ],
     "study": [
-      "Øv scenarioer og sett mål med KI-assistenten før neste virkelige samtale.",
-      "Forstå grammatikk, ord og eksempler med Helper og avklar det vanskelige.",
+      "Øv på virkelige situasjoner med KI-assistenten før neste ekte samtale.",
+      "Forstå grammatikk, ord og eksempler med Tilpasset kunnskap og avklar det vanskelige.",
       "Lytt til KI-uttale og gjenta vanlige setninger i læringswidgeten når du har små pauser."
     ],
     "media": [
@@ -936,12 +947,12 @@
     "voice.intro": "Til samtaler ansikt til ansikt: tospråklig teksting og naturlig KI-opplesning. Til eksempler og taleøving: KI-assistentens stemme. For videoer i andre apper velger du videoteksting i Oversettelse i alle apper.",
     "voice.tip": "Velg begge språk og lydmodus før samtalen. Spill av KI-oversettelsen igjen og øv tonefall og rytme. Se gjennom samtalen og sammendraget og lagre nyttige uttrykk.",
     "voice.limit": "Toveissamtale passer ansikt til ansikt. Lytt privat bruker ørehøyttaler eller hodetelefoner; Bare teksting passer når lyd ikke kan spilles av. Start videoteksting fra Oversettelse i alle apper. iOS avgjør hvilket innhold som kan fanges opp.",
-    "menu.intro": "Velg Meny under Organiser på bildesiden. Legg til rette, tydelige bilder av hele siden for å ordne navn, ingredienser, porsjoner og priser som retter.",
+    "menu.intro": "Velg «Meny» med modusvelgeren på kameraet. Ta bilder eller legg dem til fra biblioteket, og start skanningen.",
     "menu.tip": "Les retter og priser, velg antall, størrelse og tilgjengelige tillegg og legg til merknader. Åpne originalbestillingen og vis retter, valg og antall til betjeningen.",
     "menu.limit": "Kjente priser summeres separat per valuta. Ukjente priser gir ingen sikker totalsum. Bekreft ingredienser, allergener og tilberedning direkte med betjeningen, og vis så bestillingen selv.",
-    "work.intro": "Oversett først russisk eller tysk for å forstå og velg deretter svartone. Helper forklarer kasus og endelser. Be uttrykkelig KI-assistenten korrekturlese originalsetningen.",
-    "work.tip": "Velg tone etter mottaker: Høflig for jobbforespørsler, Formell for formelle e-poster og Vennlig for kjente. La Helper forklare vanskelige setninger og gi KI-assistenten bakgrunn for å sammenligne svar.",
-    "work.limit": "Automatisk tone bevarer originalen når hele teksten allerede er på målspråket. For å endre kasus, endelser eller grammatikk, forstå årsaken med Helper og be så uttrykkelig KI-assistenten om korrektur.",
+    "work.intro": "Oversett først russisk eller tysk for å forstå og velg deretter svartone. Tilpasset kunnskap forklarer kasus og endelser. Be uttrykkelig KI-assistenten korrekturlese originalsetningen.",
+    "work.tip": "Velg tone etter mottaker: Høflig for jobbforespørsler, Formell for formelle e-poster og Vennlig for kjente. La Tilpasset kunnskap forklare vanskelige setninger og gi KI-assistenten bakgrunn for å sammenligne svar.",
+    "work.limit": "Automatisk tone bevarer originalen når hele teksten allerede er på målspråket. For å endre kasus, endelser eller grammatikk, forstå årsaken med Tilpasset kunnskap og be så uttrykkelig KI-assistenten om korrektur.",
     "mac.intro": "Oversett tekst og spør KI også på Mac. Sjekk først i App Store om modellen og systemet støtter nedlasting.",
     "mac.tip": "Etter nedlasting kan du oversette tekst og bruke KI-assistenten. På bildesiden kan du velge en bildefil eller lime inn et bilde. Se kompatible modeller og systemkrav på enhetens butikkside.",
     "mac.limit": "Oversettelsestastatur, widget og oversettelse i andre apper er hovedsakelig for støttede iPhone-/iPad-enheter. Tilgjengelige funksjoner vises i appen på hver plattform.",
@@ -949,10 +960,10 @@
     "keyboard.tip": "Skriv utkastet eller bruk innebygd iOS-diktering og velg språk og tone. Verktøyene kan også oversette utklippstavlen, kopiere oversettelsen eller sette den inn ved markøren.",
     "keyboard.limit": "Tastatur og diktering avhenger av app, iOS og språk. Skriv i stedet eller oversett i hovedappen ved behov. Inndataspråkpakker kan lastes ned etter veiledningen.",
     "chat.intro": "Bruk KI-assistenten som språkcoach på farten: forstå bilder, få sanntidstolking eller øv tale for reise og jobb. Start med et spørsmål og ta forberedelsen med inn i hverdagen.",
-    "chat.tip": "Begynn med scenarioer og mål som bestilling eller jobbintervju, eller lag egne. Be KI vise eksempler saktere, øv tonefall og rytme, fortsett samtalen, se tilbakemeldinger og lagre setninger for ny øving.",
-    "chat.limit": "Krever nett og brukskvote, samt mikrofontillatelse for tale. Funksjoner avhenger av versjon, språk og tjenestestatus. Kontroller viktige opplysninger mot kildene. Egne mål erstatter eksisterende plan og fremdrift. Se gjenværende kvote i appen.",
-    "learning.intro": "Øv den neste samtalen du faktisk skal ha. Velg mål og scenarioer med KI-assistenten og gjør setningene til dine egne gjennom tilbakemeldinger og repetisjon.",
-    "learning.tip": "Fokuser på én situasjon om gangen: svar først og sammenlign med en naturlig formulering. Be KI vise tonefall og rytme, forstå bruken med Helper og gjenta med læringswidgeten.",
+    "chat.tip": "Fortell KI hva du vil øve på, som å bestille mat eller ta et jobbintervju. Be om et saktere eksempel, og etterlign tonefall og rytme. Snakk videre, be om tips og lagre setninger for ny øving.",
+    "chat.limit": "Krever nett og brukskvote, samt mikrofontillatelse for tale. Funksjoner avhenger av versjon, språk og tjenestestatus. Kontroller viktige opplysninger mot kildene. Se gjenværende kvote i appen.",
+    "learning.intro": "Øv den neste samtalen du faktisk skal ha. Øv på virkelige situasjoner med KI-assistenten, still flere spørsmål og gjenta til setningene blir dine egne.",
+    "learning.tip": "Fokuser på én situasjon om gangen: svar først og sammenlign med en naturlig formulering. Be KI vise tonefall og rytme, forstå bruken med Tilpasset kunnskap og gjenta med læringswidgeten.",
     "learning.limit": "KI-øving krever nett og brukskvote. Læringswidgeten krever iOS 17 eller nyere. Eget innhold og innstillinger avhenger av abonnement.",
     "screen.intro": "Hold oversettelsen synlig når du ser video og leser nettsider. Forstå lyd med teksting og innhold med skjermtekst, og sammenlign i bilde i bilde. Viktige uttrykk kan leses igjen senere.",
     "screen.tip": "Bruk teksting til video og skjermtekst til nettsider. Flytt bilde i bilde-vinduet eller bla på originalsiden til neste avsnitt. Stopp skjermkringkastingen etterpå og åpne ønskede uttrykk fra historikken.",
@@ -964,20 +975,20 @@
   },
   "documentArticle": {
     "title": "Dokumentskanning: ordne sider og les med originalen ved siden av",
-    "intro": "Velg Dokument under Organiser på bildesiden for papiroppslag, reisebrosjyrer eller flersidige dokumenter. Legg til bilder i rekkefølge. Sammenlign ordnede avsnitt, lister og tabeller med originalen.",
+    "intro": "Velg «Dokument» med modusvelgeren på kameraet. Ta bilder eller legg dem til fra biblioteket, og start skanningen.",
     "tip": "Ta tydelige bilder av alle sider, sjekk rekkefølgen og send samlet. Trykk på tekst for originalen eller åpne originalbildet til hver side. Bla vannrett i brede tabeller, og søk historikken etter tittel eller innholdstype.",
     "limit": "Velg Meny for retter, Tabell for rutetabeller og prislister og Dokument for andre sider. Sammenlign uklare steder med originalbildet eller ta et nytt bilde."
   },
   "pricing": {
     "standardTitle": "Plus",
     "freeAllowance": "Last ned gratis og prøv oversettelse, KI-assistent og tale. Se kvoter i appen.",
-    "freeScan": "Behandle 1 bilde om gangen",
-    "freeHelper": "Lagre 1 egen Helper-innstilling",
+    "freeScan": "Opptil 10 bilder per gruppe med alle abonnementer.",
+    "freeHelper": "Legg til forslag med ett trykk, og lag så mange du vil (med Gratis teller hver bruk som én oversettelse).",
     "unlimitedTranslations": "Betalte abonnementer har ubegrensede oversettelser for tekst, bilder, skrevne KI-spørsmål og skjermtekst.",
-    "scanAllowance": "Opptil 10 bilder per gruppe",
-    "helperAllowance": "Gjeldende betalte abonnementer kan lagre 5 Helper-innstillinger",
+    "scanAllowance": "Opptil 10 bilder per gruppe med alle abonnementer.",
+    "helperAllowance": "Lagre så mange elementer med tilpasset kunnskap som du vil.",
     "annualQuotaNote": "Årlig betaling er faktureringsperioden; tale- og KI-assistentkvoter oppdateres fortsatt månedlig.",
-    "quotaNote": "Vanlige tekst- og bildespørsmål bruker oversettelser. Under KI-assistentens taleforbindelse deler tekst, tale og bilder assistentminutter. Videoteksting og taleoversettelse deler taleminutter; skjermtekst bruker oversettelser.",
+    "quotaNote": "Vanlige tekst- og bildespørsmål bruker oversettelser. Under KI-assistentens taleforbindelse deler tekst, tale og bilder assistentminutter. Videoteksting og taleoversettelse deler taleminutter; skjermtekst bruker oversettelser. Hvert kort du repeterer, teller som én tekstoversetting. Opptil 10 bilder per gruppe med alle abonnementer.",
     "legacyNote": "Eldre abonnementer og gratisplaner kan ha andre kvoter. Se saldo og neste oppdatering på appens brukskort.",
     "voiceLabel": "Taleoversettelse og videoteksting",
     "chatVoiceLabel": "KI-assistentens talesamtaler",
@@ -1145,11 +1156,11 @@
         "scenarios": [
           {
             "id": "practice",
-            "context": "Jobbintervju · Reisesamtaler · Egne læringsmål",
+            "context": "Jobbintervju · Reisesamtaler · Hverdagssamtaler",
             "title": "Øv med KI før viktige øyeblikk.",
             "body": "Intervju, innsjekking og bestilling: KI-roller øver med deg. Spør om et uklart bilde og snakk videre med stemmen.",
             "points": [
-              "Målbasert læring med umiddelbare tilbakemeldinger tar deg fra uttrykk til scenarioer."
+              "Spør og få tips fra KI underveis i praten, fra de første uttrykkene til ekte samtaler."
             ],
             "action": "Se KI-assistenten"
           },
@@ -1168,7 +1179,7 @@
       {
         "id": "see-and-understand",
         "title": "Forstå teksten og bruken.",
-        "body": "Les teksten i bilder og la Helper forklare bruken.",
+        "body": "Les teksten i bilder og la Tilpasset kunnskap forklare bruken.",
         "scenarios": [
           {
             "id": "photos",
@@ -1184,11 +1195,11 @@
             "id": "helper",
             "context": "Russisk · Tysk · Grammatikkorrektur og egne forklaringer",
             "title": "Forstå både meningen og grammatikken.",
-            "body": "La Helper forklare russiske kasus og tyske endelser på ditt språk. Avklar grammatikk, vanlige feil og bruken av hvert ord.",
+            "body": "La Tilpasset kunnskap forklare russiske kasus og tyske endelser på ditt språk. Avklar grammatikk, vanlige feil og bruken av hvert ord.",
             "points": [
               "Lagre fagområde og forklaringsønsker for din egen språkhjelper."
             ],
-            "action": "Se Helper-forklaringer"
+            "action": "Se Tilpasset kunnskap-forklaringer"
           }
         ]
       }
@@ -1204,7 +1215,7 @@
       "reply": {
         "label": "Tekstoversettelse og tone",
         "title": "Riktig mening.\nRiktig tone.",
-        "body": "Profesjonell når det trengs, vennlig når det passer. Seks toner får hver setning til å høres ut som deg.",
+        "body": "Velg en tone som passer til mottakeren.",
         "action": "Utforsk tekstoversettelse"
       },
       "practice": {
@@ -1325,7 +1336,7 @@
     "imageAlt": {
       "voice.primary": "Taleoversettelse: spørsmål om museets stengetid og siste inngang med engelske og norske undertekster.",
       "text.primary": "Tekstoversettelse: engelsk melding om endret tidspunkt oversatt til russisk med grammatikkforklaring på norsk.",
-      "helper.primary": "Helper-grammatikk: betingelsesform, tid og kasus i en russisk jobbmelding forklart på norsk.",
+      "helper.primary": "Tilpasset kunnskap-grammatikk: betingelsesform, tid og kasus i en russisk jobbmelding forklart på norsk.",
       "photos.primary": "Bildeoversettelse: norsk oversettelse over en ekte drikkemeny med engelsk originaltekst.",
       "table.primary": "Tabelloversettelse: offentlig Zion-shuttlerute med tre datoperioder og første og siste avgang.",
       "document.primary": "Dokumentoversettelse: offentlig transportbrosjyre fra parken ordnet i norske avsnitt om sykling og kjøring.",

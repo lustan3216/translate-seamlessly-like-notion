@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "AIで外国語の会話練習 | AnyTranslator",
-    "description": "旅行や職場、日常の場面を選んで、AnyTranslatorと外国語を話す練習。AIからのフィードバックを見ながら、使いたい表現を繰り返せます。"
+    "description": "旅行や仕事、日常で練習したい会話をAnyTranslatorのAIアシスタントに伝えます。実際に話し、コツを聞いて繰り返せます。"
   },
   "/use-cases/messages": {
     "title": "チャット・メッセージ翻訳 | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "翻訳を生かした会話の練習法 | AnyTranslator",
-    "description": "AnyTranslatorで訳した表現を実際の会話で使う方法を紹介。AIと話す場面や目標を決め、フィードバックを読みながら練習を繰り返します。"
+    "description": "翻訳した表現を実際の会話で使いましょう。AnyTranslatorのAIアシスタントに言い方を聞き、役立つフレーズを保存して復習できます。"
   },
   "/blog/anytranslator-on-mac": {
     "title": "Macで使う翻訳アプリ | AnyTranslator",

@@ -66,7 +66,7 @@
     "affiliate.status": "Partnership inquiries are welcome.",
     "affiliate.dashboard": "Already joined? View your earnings",
     "faq.FreeQ": "Can I try it for free?",
-    "faq.FreeA": "Try translation, the AI assistant, voice and basic Widget content for free; check the App for allowances. A paid plan adds multi-page scans, more Helper settings and custom learning content. Pro includes more minutes.",
+    "faq.FreeA": "Download free and try translation, the AI assistant and voice. Check the App for allowances. Every reviewed card uses one text translation.",
     "faq.AgentQ": "How is AI assistant voice different from voice translation?",
     "faq.AgentA": "For face-to-face chats, use voice translation for bilingual subtitles and natural AI speech. For questions or speaking practice, talk to the AI assistant and follow its examples. They use separate minute allowances.",
     "voice.eyebrow": "Natural AI speech",
@@ -74,9 +74,9 @@
     "voice.body": "A new generation of AI speech brings natural tone and rhythm. Listen, repeat and get familiar with pronunciation and accents. Then practise with AI and put your words to work.",
     "voice.action": "Explore voice translation",
     "faq.ScanQ": "Should I choose Menu, Document or Table?",
-    "faq.ScanA": "Menu lets you choose dishes and extras, then show an order in the original language. Document organises paragraphs by page; Table keeps rows and columns. Scan 1 photo at a time for free, or up to 10 per batch with a paid plan. Reopen results from scan history.",
+    "faq.ScanA": "Menu lets you choose dishes and extras, then show an order in the original language. Document organises paragraphs by page; Table keeps rows and columns. Up to 10 photos per batch on every plan.",
     "faq.AccuracyQ": "How can I check Russian and German cases and endings?",
-    "faq.AccuracyA": "Use Helper's Grammar, Common mistakes and Word-by-word analysis to understand Russian and German cases and endings. To revise your source sentence, ask the AI assistant to proofread it and explain why.",
+    "faq.AccuracyA": "Use Custom Knowledge's Grammar, Common mistakes and Word-by-word analysis to understand Russian and German cases and endings. To revise your source sentence, ask the AI assistant to proofread it and explain why.",
     "article.work": "Writing across languages: Russian and German grammar, and the right tone",
     "about.body": "Translate, understand and practise—so you can focus on the conversation.",
     "about.story": "Once you understand, reply, ask a follow-up, order a meal or remember a useful phrase. AnyTranslator makes that next step easier.",
@@ -88,24 +88,27 @@
     "home.statement": "From understanding a sentence to speaking for yourself.",
     "home.statementBody": "Get the key points from a photo, keep a conversation going with interpreting, then follow natural AI examples for your next trip or interview. Feedback and review help useful phrases stick.",
     "case.study.title": "Practise what you want to say—until you're ready to say it.",
-    "case.study.body": "Choose a goal for travel, work or everyday life, or create your own scene and goal. Speak with AI, review feedback and repeat, then use your new expressions for real.",
+    "case.study.body": "Tell AI the travel, work or everyday situation you want to practise. Speak with it, ask for suggestions and repeat, then use your new expressions for real.",
     "article.chat": "Your pocket language coach: photos, interpreting and speaking practice",
     "article.learning": "Bring the phrases you've practised into everyday life.",
     "feature.screen-translation": "Cross-App translation",
     "feature.browser-translation": "Browser translation",
     "article.screen": "Subtitles and web reading across Apps",
     "case.media.title": "Watch videos. Read websites. Keep translation with you.",
-    "case.media.body": "Keep watching or reading. Compare subtitles or visible text in Picture in Picture, then ask the AI assistant about a sentence you want to understand better."
+    "case.media.body": "Keep watching or reading. Compare subtitles or visible text in Picture in Picture, then ask the AI assistant about a sentence you want to understand better.",
+    "faq.InviteQ": "How do I invite a friend?",
+    "faq.InviteA": "Friends who have never subscribed or whose subscription has expired can enter your code and redeem the offer in the App Store for 7 free days of Plus. The free period ends automatically, with no charge. Your reward is 7 days on your current plan, or 7 days of Plus if you don’t have a subscription.",
+    "feature.helper": "Custom Knowledge"
   },
   "features": {
     "text": {
       "title": "Text translation: the right meaning, in the right tone.",
-      "summary": "Messages and email in six tones to suit the reader. Use Helper to understand Russian and German endings, then ask the AI assistant to proofread your source text.",
+      "summary": "Choose a tone for messages and email. Use Custom Knowledge to understand Russian and German endings, then ask the AI assistant to proofread your source text.",
       "heading": "Match your tone to the person you're writing to.",
-      "body": "Make work requests polite, chats friendly and long messages concise. Listen to AI pronunciation and save useful phrases. Let Helper explain Russian and German grammar, or ask the AI assistant to proofread.",
+      "body": "Make work requests polite, chats friendly and long messages concise. Listen to AI pronunciation and save useful phrases. Let Custom Knowledge explain Russian and German grammar, or ask the AI assistant to proofread.",
       "steps": [
-        "Six tones, from formal letters to everyday chats.",
-        "Helper explains Russian and German endings; ask the AI assistant to revise your source sentence.",
+        "Choose a tone for your reader.",
+        "Custom Knowledge explains Russian and German endings; ask the AI assistant to revise your source sentence.",
         "Listen to natural AI speech, save phrases and bring them into an AI assistant draft."
       ],
       "guide": {
@@ -134,20 +137,20 @@
           "title": "What you can do",
           "items": [
             {
-              "title": "Six tones for different occasions",
-              "body": "Automatic follows the context, Polite suits requests, and Humor lightens the mood. Formal fits formal emails, Casual suits everyday chats, and Concise trims wording."
+              "title": "Choose a tone for the occasion",
+              "body": "Automatic, Clean Up Dictation, Polite, Humor, Formal, Casual, Concise, Boss Lady, Dominant CEO, Intimate."
             },
             {
               "title": "Understand Russian and German grammar",
-              "body": "Use Helper’s Grammar, Common mistakes and Word-by-word analysis for cases, articles and endings. Ask the AI assistant to proofread your source sentence."
+              "body": "Use Custom Knowledge’s Grammar, Common mistakes and Word-by-word analysis for cases, articles and endings. Ask the AI assistant to proofread your source sentence."
             },
             {
-              "title": "Keep text already in the target language",
-              "body": "Automatic keeps a whole passage unchanged if it is already in the target language."
+              "title": "Flag shortcuts",
+              "body": "Save your favorite language pairs as flag shortcuts and tap a shortcut to switch pairs."
             },
             {
-              "title": "Listen, save or copy",
-              "body": "Play the AI pronunciation, save useful phrases or copy the translation into the AI assistant."
+              "title": "Offline text translation",
+              "body": "On iPhone with iOS 18 or later, download Apple’s language packs for both languages in Settings › Apps › Translate. Text translation can then work offline."
             }
           ]
         },
@@ -160,7 +163,7 @@
             },
             {
               "title": "Reply to a friend",
-              "body": "Compare a long message with its original, then use Friendly for your reply."
+              "body": "Compare a long message with its original, then use Casual for your reply."
             }
           ]
         }
@@ -199,7 +202,7 @@
           "items": [
             {
               "title": "Translate live camera text",
-              "body": "Point the camera at readable text and see the translation in place."
+              "body": "Point the camera at readable text and see the translation in place. Switch between Live, Document, Menu, Product, and Table modes."
             },
             {
               "title": "Translate a still image",
@@ -210,8 +213,8 @@
               "body": "Tap a text block to compare the original and its translation in the details."
             },
             {
-              "title": "Zoom in on the photo",
-              "body": "Pinch to zoom in on small print in a photo."
+              "title": "Vertical Japanese and Chinese",
+              "body": "Photo translation reads vertical Japanese and Chinese (iOS 26+)."
             }
           ]
         },
@@ -274,12 +277,12 @@
               "body": "Use Private listening with the earpiece or headphones, or choose Captions only."
             },
             {
-              "title": "Hear natural AI speech",
-              "body": "Listen to the tone and rhythm. Replay a line to get familiar with its pronunciation and accent."
+              "title": "Change language while recording",
+              "body": "Change languages mid-recording in voice translation."
             },
             {
-              "title": "Review the summary",
-              "body": "Revisit the conversation afterward, and copy or share the summary."
+              "title": "Recording & transcript link",
+              "body": "Share a web link to the transcript and summary, with the recording if you choose. Included with Pro."
             }
           ]
         },
@@ -314,7 +317,7 @@
           "items": [
             {
               "title": "Scan the menu",
-              "body": "In Organise, choose Menu, add a photo and start the scan."
+              "body": "On the camera dial, choose Menu. Take photos or add them from your library, then start the scan."
             },
             {
               "title": "Read the translation",
@@ -382,7 +385,7 @@
           "items": [
             {
               "title": "Scan a document",
-              "body": "Choose Document in Organise, add the page photos in order and start the scan."
+              "body": "On the camera dial, choose Document. Take photos or add them from your library, then start the scan."
             },
             {
               "title": "Read the translation",
@@ -403,7 +406,7 @@
             },
             {
               "title": "Scan multiple pages together",
-              "body": "Add your page photos in order and organise them in one batch."
+              "body": "Add your page photos in order and organise them in one batch. Up to 10 photos per batch on every plan."
             },
             {
               "title": "Reopen a past scan",
@@ -463,7 +466,7 @@
             },
             {
               "title": "Adjust the tone",
-              "body": "Pick a tone to retranslate the text in the field."
+              "body": "Pick a tone to retranslate text in the field. Each tone has a short description. The keyboard supports Arabic."
             },
             {
               "title": "Translate clipboard text",
@@ -487,7 +490,7 @@
       }
     },
     "helper": {
-      "title": "Helper explains grammar and usage.",
+      "title": "Custom Knowledge explains grammar and usage.",
       "summary": "Unpack Russian cases and German endings in your language. Save your preferred explanations once and reuse them with the next sentence.",
       "heading": "Understand the phrase—and how to use it.",
       "body": "Break down cases, endings and sentence patterns in source text and translations. Choose grammar, common mistakes or word-by-word analysis, then save instructions for your field, goals and preferred level of detail.",
@@ -506,7 +509,7 @@
             },
             {
               "title": "Choose an explanation",
-              "body": "In Helper, choose an instruction such as Grammar."
+              "body": "In Custom Knowledge, choose an instruction such as Grammar."
             },
             {
               "title": "Read how the sentence works",
@@ -527,11 +530,11 @@
             },
             {
               "title": "Switch between original and translation",
-              "body": "Switch Helper’s source to explain the original or the translation."
+              "body": "Switch Custom Knowledge’s source to explain the original or the translation."
             },
             {
               "title": "Save instructions for reuse",
-              "body": "Save an instruction for your subject, learning goal or level of detail, then reuse it with new sentences."
+              "body": "Add a preset with one tap or save your own instructions. Keep as many as you need. On Free, each use counts as one text translation."
             }
           ]
         },
@@ -586,8 +589,8 @@
               "body": "Use the speaker on the card to hear the pronunciation and repeat it."
             },
             {
-              "title": "Track your reviews",
-              "body": "Mark a card as remembered or due for another review to update its schedule."
+              "title": "Learn and review",
+              "body": "Hide the answer until you tap, see today's progress, and open voice or photo translation from the Lock Screen or Control Center (iOS 18+). Every reviewed card uses one text translation."
             },
             {
               "title": "Choose what to review",
@@ -630,7 +633,7 @@
           "items": [
             {
               "title": "Scan a table",
-              "body": "Choose Table in Organise, add a photo and start the scan."
+              "body": "On the camera dial, choose Table. Take photos or add them from your library, then start the scan."
             },
             {
               "title": "Follow rows and columns",
@@ -682,10 +685,10 @@
       "title": "AI assistant",
       "summary": "Understand photos, interpret conversations and practise with natural AI speech. A language coach for travel, work and everyday life, whenever you need one.",
       "heading": "A language coach in your pocket. Put your words to use.",
-      "body": "Practise ordering before a trip or speaking before work. Ask about a photo you don't understand. Natural AI voice, interpreting and scenario practice help you move from understanding to speaking.",
+      "body": "Practise ordering before a trip or speaking before work. Ask about a photo you don't understand. Natural AI voice, interpreting and real-life conversations help you move from understanding to speaking.",
       "steps": [
         "Ask about photos to understand signs, messages and key details.",
-        "Practise scenes and goals for travel, work and daily conversations.",
+        "Say what you want to practise, and get ready to speak on trips, at work and every day.",
         "Listen, repeat and practise again; save expressions you'll use."
       ],
       "guide": {
@@ -714,7 +717,7 @@
           "title": "What you can do",
           "items": [
             {
-              "title": "Conversation mode",
+              "title": "Start a conversation",
               "body": "Type or send a photo. Where voice is available, ask aloud, request interpreting or ask for a slower example."
             },
             {
@@ -722,12 +725,12 @@
               "body": "Send a photo of a sign, notice or message and ask for key points, reminders or next steps."
             },
             {
-              "title": "Practise a scene or goal",
-              "body": "Set the role, situation and goal in the chat. Start with one phrase, then use it in a conversation."
+              "title": "Learn as you chat",
+              "body": "Word cards, suggested replies, quizzes and culture cards appear under answers. The assistant remembers what you share. Save phrases and cards to Favorites."
             },
             {
-              "title": "Compare wording and review",
-              "body": "Ask AI to explain corrections to a short Russian or German sentence. Copy useful wording or revisit the chat in history."
+              "title": "Personality and voice",
+              "body": "Choose Friend, Funny, Savage friend, Patient teacher or Strict coach, and set the difficulty. Voice chat has six voices."
             }
           ]
         },
@@ -790,8 +793,8 @@
               "body": "Open sites such as Wikipedia, Reddit and BBC News from the start page."
             },
             {
-              "title": "Webpage translation",
-              "body": "Read translated text right on the page and switch back to the original when you need it."
+              "title": "Web text and images",
+              "body": "Translate menu and button text, form labels, and text in web images and online comics. Text entered in forms stays as you typed it."
             },
             {
               "title": "Video subtitles",
@@ -800,6 +803,14 @@
             {
               "title": "Input field translation",
               "body": "Translate a draft in a compatible website field, then review it before sending."
+            },
+            {
+              "title": "Translate PDFs and EPUBs",
+              "body": "Share a PDF document or EPUB book from another app to AnyTranslator to translate it."
+            },
+            {
+              "title": "Safari translation",
+              "body": "Translate webpages in Safari. Tap the floating flag to see the original or change languages. Allow a site to translate it automatically. Requires Pro."
             }
           ]
         },
@@ -903,7 +914,7 @@
     ],
     "work": [
       "Choose the tone for the reader: polite work requests or concise replies.",
-      "Use Helper to understand Russian and German cases and endings, then ask the AI assistant to proofread.",
+      "Use Custom Knowledge to understand Russian and German cases and endings, then ask the AI assistant to proofread.",
       "Add context, compare replies and return to the original App to send yours."
     ],
     "dining": [
@@ -919,11 +930,11 @@
     "reading": [
       "Choose Document for notices, leaflets and multi-page papers; read paragraphs, lists and tables by page.",
       "Choose Table for timetables and price lists; scroll across rows and columns and compare the source and units.",
-      "Bring difficult sentences into text translation and let Helper explain their usage."
+      "Bring difficult sentences into text translation and let Custom Knowledge explain their usage."
     ],
     "study": [
-      "Practise scenes and set goals with the AI assistant before your next real conversation.",
-      "Use Helper to understand grammar, vocabulary and examples wherever you get stuck.",
+      "Practise real situations with the AI assistant before your next real conversation.",
+      "Use Custom Knowledge to understand grammar, vocabulary and examples wherever you get stuck.",
       "Listen and review useful phrases with the learning Widget, turning spare moments into practice."
     ],
     "media": [
@@ -936,12 +947,12 @@
     "voice.intro": "Use bilingual subtitles and natural AI speech for in-person conversations. Choose AI assistant voice for examples and practice. For other Apps' videos, use Video subtitles in Cross-App translation.",
     "voice.tip": "Choose both languages and an audio mode before you start. Replay AI speech and follow its tone and rhythm; revisit the conversation and summary to keep useful expressions.",
     "voice.limit": "Two-way conversation suits face-to-face chats. Private listening uses an earpiece or headphones; Subtitles only suits quiet settings. Start video subtitles from Cross-App translation; capturable content depends on iOS.",
-    "menu.intro": "In Photos, choose Organise, then Menu. Add clear, straight-on photos of the full menu to organise names, ingredients, portions and prices into dishes.",
+    "menu.intro": "On the camera dial, choose Menu. Take photos or add them from your library, then start the scan.",
     "menu.tip": "Read the dishes and prices, choose quantities, sizes or available extras, and add notes. Open the original-language order to show items, options and quantities to staff.",
     "menu.limit": "Known prices are totalled separately by currency; no definite total is given for unclear prices. Confirm ingredients, allergens and preparation directly with staff before showing your order.",
-    "work.intro": "Translate Russian or German to understand it, then choose a tone for your reply. Helper explains cases and endings; explicitly ask the AI assistant if you want your original sentence proofread.",
-    "work.tip": "Match the tone to your reader: Polite for work requests, Formal for formal emails and Friendly for familiar chats. Ask Helper about difficult sentences, then give the AI assistant context to compare replies.",
-    "work.limit": "Automatic tone preserves a whole passage already in the target language. For changes to cases, endings or grammar, use Helper to understand why, then explicitly ask the AI assistant to proofread.",
+    "work.intro": "Translate Russian or German to understand it, then choose a tone for your reply. Custom Knowledge explains cases and endings; explicitly ask the AI assistant if you want your original sentence proofread.",
+    "work.tip": "Match the tone to your reader: Polite for work requests, Formal for formal emails and Casual for familiar chats. Ask Custom Knowledge about difficult sentences, then give the AI assistant context to compare replies.",
+    "work.limit": "Automatic tone preserves a whole passage already in the target language. For changes to cases, endings or grammar, use Custom Knowledge to understand why, then explicitly ask the AI assistant to proofread.",
     "mac.intro": "Translate text and ask AI questions on your Mac too. Check the App Store to see whether your model and system are supported.",
     "mac.tip": "Once downloaded, translate text or use the AI assistant. Choose an image file or paste an image in Photos. Check your device's store page for compatibility and system requirements.",
     "mac.limit": "The translation keyboard, Widget and Cross-App translation are primarily for supported iPhones/iPads. Available features depend on the actual App on each platform.",
@@ -949,10 +960,10 @@
     "keyboard.tip": "Type or use native iOS dictation to draft, then choose a language and tone. Tools can also translate clipboard text, copy the result or insert it at the cursor.",
     "keyboard.limit": "Keyboard and dictation availability depend on the App, iOS and language. Type instead or return to the main App when needed; download input language packs as guided.",
     "chat.intro": "Treat the AI assistant as your pocket language coach: understand photos, interpret live or rehearse for travel and work. Start with a question and take that preparation into daily life.",
-    "chat.tip": "Start with a scene or goal, such as ordering or an interview, or create your own. Ask AI to slow down, follow its tone and rhythm, then talk, review feedback and save phrases to practise again.",
-    "chat.limit": "Internet and allowance required; voice needs microphone permission. Availability varies by version, language and service status. Verify important information. A custom goal replaces your current plan and progress. Check the App for remaining allowance.",
-    "learning.intro": "Practise the conversations you'll actually have. Choose goals and scenes with the AI assistant, then use feedback and review to make the phrases your own.",
-    "learning.tip": "Focus on one setting at a time: answer first, then compare natural wording. Ask AI to model tone and rhythm, use Helper to understand usage, and repeat with the learning Widget.",
+    "chat.tip": "Tell AI what you want to practise, such as ordering or an interview. Ask it to slow down, follow its tone and rhythm, then talk, ask for suggestions and save phrases to practise again.",
+    "chat.limit": "Internet and allowance required; voice needs microphone permission. Availability varies by version, language and service status. Verify important information. Check the App for remaining allowance.",
+    "learning.intro": "Practise the conversations you'll actually have. Work through real situations with the AI assistant, then ask follow-up questions and review to make the phrases your own.",
+    "learning.tip": "Focus on one setting at a time: answer first, then compare natural wording. Ask AI to model tone and rhythm, use Custom Knowledge to understand usage, and repeat with the learning Widget.",
     "learning.limit": "AI practice requires internet and allowance. The learning Widget requires iOS 17 or later; custom content and settings vary by plan.",
     "screen.intro": "Keep translation in view while watching videos or reading webpages. Use subtitles for audio and screen text for visible content, then compare in Picture in Picture and revisit important lines later.",
     "screen.tip": "Choose subtitles for videos and screen text for webpages. Move Picture in Picture or scroll the original page to read the next passage. Stop the screen broadcast when done; reopen useful lines from history.",
@@ -964,20 +975,20 @@
   },
   "documentArticle": {
     "title": "Scan documents by page. Read alongside the source.",
-    "intro": "For notices, travel leaflets or multi-page documents, choose Organise, then Document in Photos and add images in order. Once paragraphs, lists and tables are organised, compare them with the original anytime.",
+    "intro": "On the camera dial, choose Document. Take photos or add them from your library, then start the scan.",
     "tip": "Photograph each page clearly, check the order and submit the batch. Tap text to see the source or return to each page's image. Scroll wide tables sideways and search history by title or content type.",
     "limit": "Choose the right type first: Menu for dishes, Table for timetables and price lists in rows and columns, and Document for other pages. Check unclear parts against the image or retake the photo."
   },
   "pricing": {
     "standardTitle": "Plus",
     "freeAllowance": "Download free and try translation, the AI assistant and voice. Check the App for allowances.",
-    "freeScan": "Organise 1 photo at a time",
-    "freeHelper": "Save 1 set of custom Helper settings",
+    "freeScan": "Up to 10 photos per batch on every plan.",
+    "freeHelper": "Add presets in one tap and create as many as you like (on Free, each use counts as a translation).",
     "unlimitedTranslations": "Paid plans offer unlimited translation requests for text, photos, typed AI assistant chats and screen text.",
-    "scanAllowance": "Organise up to 10 photos per batch",
-    "helperAllowance": "Current paid plans can save 5 sets of custom Helper settings",
+    "scanAllowance": "Up to 10 photos per batch on every plan.",
+    "helperAllowance": "Save as many Custom Knowledge items as you need.",
     "annualQuotaNote": "Annual is a billing period; voice and AI assistant allowances still reset monthly.",
-    "quotaNote": "Regular AI assistant text and photos use translation credits. During a voice session, text, speech and photos share AI assistant minutes. Video subtitles and voice translation share voice minutes; screen text uses translation credits.",
+    "quotaNote": "Regular AI assistant text and photos use translation credits. During a voice session, text, speech and photos share AI assistant minutes. Video subtitles and voice translation share voice minutes; screen text uses translation credits. Every reviewed card uses one text translation. Up to 10 photos per batch on every plan.",
     "legacyNote": "Existing subscriptions and free plans may have different allowances. Check your usage card for your balance and next reset date.",
     "voiceLabel": "Voice translation and video subtitles",
     "chatVoiceLabel": "AI assistant voice conversation",
@@ -1145,11 +1156,11 @@
         "scenarios": [
           {
             "id": "practice",
-            "context": "Job interviews · Travel speaking · Custom learning goals",
+            "context": "Job interviews · Travel speaking · Everyday conversation",
             "title": "Practise with AI before the moment matters.",
             "body": "Rehearse interviews, check-in and ordering with AI characters. Ask about a photo, then keep talking by voice.",
             "points": [
-              "Goal-based learning and instant feedback take you from phrases to scenes."
+              "Ask questions as you chat and get suggestions from AI at any time, from first phrases to real conversations."
             ],
             "action": "See the AI assistant"
           },
@@ -1168,7 +1179,7 @@
       {
         "id": "see-and-understand",
         "title": "Read the text. Understand the usage.",
-        "body": "Photos translate the words; Helper explains how they work.",
+        "body": "Photos translate the words; Custom Knowledge explains how they work.",
         "scenarios": [
           {
             "id": "photos",
@@ -1184,11 +1195,11 @@
             "id": "helper",
             "context": "Russian · German · Grammar checks and custom explanations",
             "title": "Understand the meaning—and the grammar.",
-            "body": "Let Helper unpack Russian cases and German endings in your language. Clear up grammar, common mistakes and word-by-word usage.",
+            "body": "Let Custom Knowledge unpack Russian cases and German endings in your language. Clear up grammar, common mistakes and word-by-word usage.",
             "points": [
               "Save your field and explanation preferences to build a language assistant of your own."
             ],
-            "action": "See Helper explanations"
+            "action": "See Custom Knowledge explanations"
           }
         ]
       }
@@ -1204,7 +1215,7 @@
       "reply": {
         "label": "Text translation and tone",
         "title": "The meaning is right.\nThe tone fits too.",
-        "body": "Professional when it matters. Friendly when it fits. Six tones help every sentence sound like you.",
+        "body": "Choose a tone for your reader.",
         "action": "Explore text translation"
       },
       "practice": {
@@ -1325,15 +1336,15 @@
     "imageAlt": {
       "voice.primary": "Voice translation: asking about museum closing and last-entry times, with English and Traditional Chinese subtitles.",
       "text.primary": "Text translation: an English rescheduling message translated into Russian, with grammar explanations in English.",
-      "helper.primary": "Helper grammar explanation: Russian conditional phrasing, times and cases in a work rescheduling message, explained in English.",
+      "helper.primary": "Grammar in Custom Knowledge: Russian conditional phrasing, times and cases in a work rescheduling message, explained in English.",
       "photos.primary": "Photo translation: Traditional Chinese text overlays on a real drinks menu, alongside the English source.",
       "table.primary": "Table translation: a public Zion shuttle timetable with three date ranges and first and last departure times.",
       "document.primary": "Document translation: a public park transport guide organized into English paragraphs, covering cycling and driving.",
       "document.original": "Original document image: the three-column Getting Around leaflet, showing page 1 of 1 of the same document.",
       "menu.primary": "Menu translation: coffee drinks and prices, with 2 selected lattes and a total of 7.80.",
-      "chat.primary": "AI assistant restaurant scenario: a beginner English waiter opening, with conversation tasks and key phrases.",
-      "chat.chat-entry": "AI assistant modes: Smart conversation, Goal practice and Scenario practice; choose a language and difficulty before starting.",
-      "keyboard.primary": "Native iOS keys and the AnyTranslator translation toolbar, with an English work-message draft in the composer.",
+      "chat.primary": "English chat with the AI assistant at the Blue Olive restaurant, with a waiter’s greeting and four ordering phrases.",
+      "chat.chat-entry": "AI assistant start screen with suggested topics for dining out, travel and meetings.",
+      "keyboard.primary": "AnyTranslator keyboard below an AI assistant chat, with an English reply being drafted.",
       "widget.primary": "Native Learning Widget preview: a large coffee card with a Chinese sentence, Pinyin, English gloss and usage tip, plus review controls.",
       "screen-translation.primary": "Screen text translation: a public English park-driving guide in Preview, with a Traditional Chinese picture-in-picture translation."
     }

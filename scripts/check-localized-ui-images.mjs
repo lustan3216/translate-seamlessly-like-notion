@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import sharp from "sharp";
 import { SITE_LOCALES } from "../src/lib/site-config.mjs";
 import { localizedUiAspectLimit } from "./localized-ui-aspect-policy.mjs";
@@ -10,7 +11,8 @@ const read = (file) => readFileSync(new URL(file, root));
 const json = (file) => JSON.parse(read(file).toString("utf8"));
 const sha = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const registry = json("src/data/localized-ui-screens.json");
-const adopted = json("output/imagegen-localization-220/adopted.json");
+const nativeOnly = process.argv.includes("--native-only");
+const adopted = nativeOnly ? undefined : json("output/imagegen-localization-220/adopted.json");
 const native = json("public/app-preview/native/manifest.json");
 const index = json("src/data/native-product-screens.json");
 const sourcesFor = (entries) => Object.values(entries).flatMap((screen) =>
@@ -19,17 +21,39 @@ const publishedSources = new Set(Object.values(index).flatMap(sourcesFor));
 const approvedKeyboard = registry["zh-tw"]?.find((image) => native.captures.some((capture) => capture.src === image.sourceNative && capture.feature === "keyboard"));
 const seen = new Set();
 let count = 0;
+let nativeCount = 0;
 for (const [locale, images] of Object.entries(registry)) {
   assert.ok(SITE_LOCALES.some(({ code }) => code === locale), "Unknown localized image locale.");
   for (const image of images) {
-    assert.deepEqual(Object.keys(image).sort(), [...(image.displayCropBottom ? ["displayCropBottom"] : []), "height", "kind", "sourceNative", "src", "width"]);
-    assert.equal(image.kind, "gpt-image-ui-edit");
+    const nativeCapture = image.kind === "native-app-screenshot";
+    if (nativeOnly && !nativeCapture) continue;
+    assert.deepEqual(Object.keys(image).sort(), [...(nativeCapture ? ["captureSource"] : []), ...(image.displayCropBottom ? ["displayCropBottom"] : []),
+      "height", "kind", ...(nativeCapture ? ["sha256"] : []), "sourceNative", "src", "width"]);
     assert.match(image.src, /^\/app-preview\/localized-ui\/[a-z0-9/-]+\.webp$/);
     assert.match(image.sourceNative, /^\/app-preview\/native\/[a-z0-9/-]+\.webp$/);
     assert.ok(publishedSources.has(image.sourceNative), `Localized image refers to an unselected native source: ${image.sourceNative}`);
     const identity = `${locale}:${image.sourceNative}`;
     assert.ok(!seen.has(identity), "Each locale/source pair can have only one approved derivative.");
     seen.add(identity);
+    if (nativeCapture) {
+      const bytes = read(`public${image.src}`);
+      const capturePath = `design/media-refresh-233/website/${locale}/${image.src.split("/").at(-1)}`;
+      assert.equal(image.captureSource, capturePath);
+      assert.equal(sha(bytes), image.sha256, `Native localized screenshot changed: ${image.src}`);
+      if (process.env.ANYTRANSLATOR_APP_REPO) {
+        assert.equal(sha(readFileSync(join(process.env.ANYTRANSLATOR_APP_REPO, capturePath))), image.sha256, image.src);
+      }
+      const decoded = sharp(bytes);
+      const { format, width, height } = await decoded.metadata();
+      await decoded.raw().toBuffer();
+      assert.deepEqual([format, width, height], ["webp", image.width, image.height], image.src);
+      assert.ok(width >= 2 * 360, image.src);
+      assert.ok(!image.displayCropBottom || (Number.isInteger(image.displayCropBottom) &&
+        image.displayCropBottom > 0 && image.displayCropBottom < height), image.src);
+      nativeCount++;
+      continue;
+    }
+    assert.equal(image.kind, "gpt-image-ui-edit");
     const proof = adopted.images.find((entry) => entry.src === image.src && entry.sourceNative === image.sourceNative);
     assert.ok(proof, `Missing local review metadata: ${image.src}`);
     assert.equal(proof.review.status, "visually-accepted");
@@ -79,4 +103,4 @@ if (process.argv.includes("--complete")) {
       assert.ok(shared.has(source) || registry[code]?.some((image) => image.sourceNative === source), `Missing reviewed localized image: ${code}:${source}`);
   console.log(`Presentation image coverage passed: ${SITE_LOCALES.length} locales; native source language stays explicit for shared document examples.`);
 }
-console.log(`Localized UI checks passed: ${count} reviewed derivative(s), exact native source/hash, generated-output hash, actual dimensions and aspect ratio. These are edited UI images, not unedited native captures.`);
+console.log(`Localized UI checks passed: ${nativeCount} native screenshots and ${count} reviewed GPT Image edits.`);

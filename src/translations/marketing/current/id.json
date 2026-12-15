@@ -66,7 +66,7 @@
     "affiliate.status": "Kami menerima usulan kerja sama.",
     "affiliate.dashboard": "Sudah bergabung? Lihat penghasilan Anda",
     "faq.FreeQ": "Bisa mencoba gratis?",
-    "faq.FreeA": "Coba terjemahan, Asisten AI, suara, dan konten dasar Widget secara gratis; lihat kuota di aplikasi. Paket berbayar mendukung pemindaian banyak halaman, lebih banyak pengaturan Helper, dan konten belajar khusus. Paket Pro menawarkan lebih banyak menit.",
+    "faq.FreeA": "Unduh gratis untuk mencoba terjemahan, Asisten AI, dan suara. Lihat kuota di aplikasi. Setiap kartu yang diulas dihitung sebagai satu terjemahan teks.",
     "faq.AgentQ": "Apa beda suara Asisten AI dan terjemahan suara?",
     "faq.AgentA": "Untuk percakapan langsung, gunakan terjemahan suara dengan subtitel dua bahasa dan suara AI alami. Untuk bertanya atau berlatih bicara, gunakan suara Asisten AI: dengarkan contoh, lalu coba. Keduanya memakai kuota menit terpisah.",
     "voice.eyebrow": "Suara AI alami",
@@ -74,9 +74,9 @@
     "voice.body": "Suara AI generasi baru dengan intonasi dan ritme alami. Dengarkan satu kalimat, tirukan, dan kenali pelafalan serta aksennya. Lalu berlatih percakapan dengan AI agar berani bicara.",
     "voice.action": "Jelajahi terjemahan suara",
     "faq.ScanQ": "Kapan memakai menu, dokumen, atau tabel?",
-    "faq.ScanA": "Gunakan Menu untuk memilih hidangan dan tambahan, lalu tampilkan pesanan dalam bahasa asli. Dokumen menata paragraf per halaman; Tabel menampilkan baris dan kolom. Gratis: 1 foto per proses. Paket berbayar: hingga 10 foto. Buka kembali hasilnya dari riwayat pindai.",
+    "faq.ScanA": "Gunakan Menu untuk memilih hidangan dan tambahan, lalu tampilkan pesanan dalam bahasa asli. Dokumen menata paragraf per halaman; Tabel menampilkan baris dan kolom. Maksimal 10 foto per proses untuk semua paket.",
     "faq.AccuracyQ": "Bagaimana memeriksa kasus dan akhiran Rusia atau Jerman?",
-    "faq.AccuracyA": "Gunakan Tata bahasa, Kesalahan umum, dan Analisis per kata di Helper untuk memahami kasus serta akhiran Rusia/Jerman. Untuk mengubah kalimat asli, minta Asisten AI mengoreksi dan menjelaskan alasannya.",
+    "faq.AccuracyA": "Gunakan Tata bahasa, Kesalahan umum, dan Analisis per kata di Pengetahuan Kustom untuk memahami kasus serta akhiran Rusia/Jerman. Untuk mengubah kalimat asli, minta Asisten AI mengoreksi dan menjelaskan alasannya.",
     "article.work": "Menulis lintas bahasa: deklinasi Rusia/Jerman dan nada balasan",
     "about.body": "Terjemahan, penjelasan, dan latihan terhubung, agar Anda fokus berkomunikasi.",
     "about.story": "Setelah paham, ada balasan, pertanyaan, pesanan, atau kalimat yang ingin diingat. AnyTranslator memudahkan langkah berikutnya.",
@@ -88,24 +88,27 @@
     "home.statement": "Dari memahami kalimat, hingga berani mengucapkannya.",
     "home.statementBody": "Pahami inti foto, sambung percakapan dengan penerjemahan lisan, lalu dengarkan contoh AI alami untuk latihan perjalanan atau wawancara. Umpan balik dan ulasan membantu Anda memakai ungkapan di kehidupan nyata.",
     "case.study.title": "Latih yang ingin dikatakan, sampai bisa diucapkan.",
-    "case.study.body": "Pilih tujuan untuk perjalanan, pekerjaan, atau keseharian; buat situasi dan tujuan sendiri juga bisa. Bicara dengan AI, baca umpan balik, lalu ulangi agar siap memakai ungkapannya.",
+    "case.study.body": "Beri tahu AI situasi yang ingin Anda latih untuk perjalanan, pekerjaan, atau keseharian. Bicara dengan AI, minta saran, lalu ulangi agar siap memakai ungkapannya.",
     "article.chat": "Pelatih bahasa saku: foto, penerjemahan lisan, dan latihan bicara",
     "article.learning": "Bawa kalimat yang dilatih ke kehidupan sehari-hari.",
     "feature.screen-translation": "Terjemahan di aplikasi lain",
     "feature.browser-translation": "Terjemahan di peramban",
     "article.screen": "Baca subtitel dan web lintas aplikasi",
     "case.media.title": "Tonton video dan baca web, sambil tetap memahami.",
-    "case.media.body": "Video tetap berjalan, halaman tetap terbuka. Bandingkan subtitel atau teks yang terlihat lewat Gambar dalam Gambar. Tanyakan kalimat yang menarik kepada Asisten AI."
+    "case.media.body": "Video tetap berjalan, halaman tetap terbuka. Bandingkan subtitel atau teks yang terlihat lewat Gambar dalam Gambar. Tanyakan kalimat yang menarik kepada Asisten AI.",
+    "faq.InviteQ": "Bagaimana cara mengundang teman?",
+    "faq.InviteA": "Teman yang belum pernah berlangganan atau langganannya sudah berakhir bisa mendapatkan Plus gratis selama 7 hari dengan memasukkan kode undangan Anda dan menukarkan penawaran di App Store. Masa gratis berakhir otomatis tanpa biaya. Hadiah Anda adalah 7 hari untuk paket yang sedang digunakan, atau 7 hari Plus jika Anda tidak berlangganan.",
+    "feature.helper": "Pengetahuan Kustom"
   },
   "features": {
     "text": {
       "title": "Terjemahan teks: makna jelas, nada pas.",
-      "summary": "Pesan dan email dengan enam pilihan nada. Pahami deklinasi Rusia/Jerman bersama Helper, lalu minta Asisten AI mengoreksi kalimat asli.",
+      "summary": "Pilih nada untuk pesan dan email. Pahami deklinasi Rusia/Jerman bersama Pengetahuan Kustom, lalu minta Asisten AI mengoreksi kalimat asli.",
       "heading": "Pilih nada yang pas untuk penerimanya.",
-      "body": "Permintaan kerja yang sopan, obrolan teman yang alami, atau pesan panjang yang ringkas. Dengarkan pelafalan AI dan simpan kalimat pilihan. Gunakan Helper atau koreksi Asisten AI untuk kasus dan akhiran Rusia/Jerman.",
+      "body": "Permintaan kerja yang sopan, obrolan teman yang alami, atau pesan panjang yang ringkas. Dengarkan pelafalan AI dan simpan kalimat pilihan. Gunakan Pengetahuan Kustom atau koreksi Asisten AI untuk kasus dan akhiran Rusia/Jerman.",
       "steps": [
-        "Enam nada, dari surat formal hingga obrolan sehari-hari.",
-        "Pahami deklinasi Rusia/Jerman dengan Helper; minta koreksi kalimat asli kepada Asisten AI.",
+        "Sesuaikan gaya bahasa dengan penerima.",
+        "Pahami deklinasi Rusia/Jerman dengan Pengetahuan Kustom; minta koreksi kalimat asli kepada Asisten AI.",
         "Dengarkan suara AI alami, simpan kalimat, atau bawa ke draf Asisten AI."
       ],
       "guide": {
@@ -134,20 +137,20 @@
           "title": "Yang bisa dilakukan",
           "items": [
             {
-              "title": "Enam nada untuk berbagai situasi",
-              "body": "“Otomatis” mengikuti konteks, “Sopan” cocok untuk permintaan, dan “Humor” mencairkan suasana. “Formal” cocok untuk email resmi, “Santai” untuk obrolan sehari-hari, dan “Ringkas” mempersingkat kalimat."
+              "title": "Pilih nada sesuai situasi",
+              "body": "Otomatis, Rapikan hasil dikte, Sopan, Humor, Formal, Santai, Ringkas, Mbak Berkelas, CEO dominan, Penuh kasih."
             },
             {
               "title": "Pahami tata bahasa Rusia dan Jerman",
               "body": "Gunakan “Tata bahasa”, “Kesalahan umum”, dan “Kata per kata” di “Pengetahuan Kustom” untuk memahami kasus, kata sandang, dan akhiran. Minta Asisten AI memeriksa kalimat asli Anda."
             },
             {
-              "title": "Pertahankan teks yang sudah dalam bahasa tujuan",
-              "body": "“Otomatis” mempertahankan seluruh teks jika sejak awal sudah dalam bahasa tujuan."
+              "title": "Pintasan bendera",
+              "body": "Simpan pasangan bahasa yang sering digunakan sebagai pintasan berbendera, lalu ketuk pintasan untuk beralih pasangan bahasa."
             },
             {
-              "title": "Dengarkan, simpan, atau salin",
-              "body": "Putar pelafalan AI, simpan ungkapan yang berguna, atau salin terjemahan ke Asisten AI."
+              "title": "Terjemahan teks offline",
+              "body": "Bisa, di iPhone dengan iOS 18 atau versi lebih baru. Unduh kedua bahasa di Pengaturan › App › Terjemahkan."
             }
           ]
         },
@@ -199,7 +202,7 @@
           "items": [
             {
               "title": "Terjemahkan teks langsung lewat kamera",
-              "body": "Arahkan kamera ke teks yang terbaca dan lihat terjemahan di tempat teks itu muncul."
+              "body": "Arahkan kamera ke teks yang terbaca dan lihat terjemahan di tempat teks itu muncul. Beralih di antara mode Langsung, Dokumen, Menu, Produk dan Tabel."
             },
             {
               "title": "Terjemahkan foto",
@@ -210,8 +213,8 @@
               "body": "Ketuk satu blok teks untuk membandingkan teks asli dan terjemahannya di tampilan detail."
             },
             {
-              "title": "Perbesar foto",
-              "body": "Rentangkan dua jari untuk memperbesar tulisan kecil di foto."
+              "title": "Teks Jepang dan Mandarin vertikal",
+              "body": "Terjemahan foto bisa membaca teks Jepang dan Mandarin vertikal (iOS 26+)."
             }
           ]
         },
@@ -274,12 +277,12 @@
               "body": "Pilih “Dengarkan secara pribadi” untuk mendengarkan lewat lubang suara ponsel atau headphone, atau pilih “Hanya teks”."
             },
             {
-              "title": "Dengarkan suara AI yang alami",
-              "body": "Dengarkan intonasi dan ritmenya. Putar ulang satu kalimat agar terbiasa dengan pelafalan dan aksennya."
+              "title": "Ganti bahasa saat merekam",
+              "body": "Ganti bahasa di tengah perekaman pada terjemahan suara."
             },
             {
-              "title": "Tinjau ringkasan",
-              "body": "Lihat lagi percakapan setelah selesai, lalu salin atau bagikan ringkasannya."
+              "title": "Tautan rekaman dan transkrip",
+              "body": "Buat tautan web berisi transkrip dan ringkasan percakapan ini. Termasuk dalam paket Pro."
             }
           ]
         },
@@ -314,7 +317,7 @@
           "items": [
             {
               "title": "Pindai menu",
-              "body": "Di “Rapikan”, pilih “Menu”, tambahkan foto, lalu mulai pindai."
+              "body": "Di pemilih mode kamera, pilih “Menu”. Ambil foto atau tambahkan dari galeri, lalu mulai pemindaian."
             },
             {
               "title": "Baca terjemahan",
@@ -382,7 +385,7 @@
           "items": [
             {
               "title": "Pindai dokumen",
-              "body": "Di “Rapikan”, pilih “Dokumen”, tambahkan foto halaman secara berurutan, lalu mulai pindai."
+              "body": "Di pemilih mode kamera, pilih “Dokumen”. Ambil foto atau tambahkan dari galeri, lalu mulai pemindaian."
             },
             {
               "title": "Baca terjemahan",
@@ -403,7 +406,7 @@
             },
             {
               "title": "Pindai beberapa halaman sekaligus",
-              "body": "Tambahkan foto halaman secara berurutan dan rapikan semuanya sekaligus."
+              "body": "Tambahkan foto halaman secara berurutan dan rapikan semuanya sekaligus. Maksimal 10 foto per proses untuk semua paket."
             },
             {
               "title": "Buka kembali hasil pindai",
@@ -463,7 +466,7 @@
             },
             {
               "title": "Sesuaikan nada",
-              "body": "Pilih nada untuk menerjemahkan ulang teks di kolom input."
+              "body": "Pilih nada untuk menerjemahkan ulang teks di kolom input. Papan Ketik Terjemahan kini mendukung bahasa Arab, dengan ukuran tombol yang sama seperti papan ketik bawaan di lebih banyak iPhone. Setiap gaya bahasa kini punya deskripsi singkat."
             },
             {
               "title": "Terjemahkan teks dari papan klip",
@@ -487,7 +490,7 @@
       }
     },
     "helper": {
-      "title": "Helper mengurai tata bahasa dan pemakaian.",
+      "title": "Pengetahuan Kustom mengurai tata bahasa dan pemakaian.",
       "summary": "Pahami kasus Rusia dan akhiran Jerman dalam bahasa Anda. Simpan gaya penjelasan sekali, pakai lagi untuk kalimat berikutnya.",
       "heading": "Pahami maknanya, pelajari cara memakainya.",
       "body": "Kasus, akhiran, dan pola kalimat asli maupun terjemahan dijelaskan dalam bahasa Anda. Pilih tata bahasa, kesalahan umum, atau analisis per kata. Simpan bidang, tujuan belajar, dan kedalaman penjelasan sebagai instruksi pribadi.",
@@ -531,7 +534,7 @@
             },
             {
               "title": "Simpan instruksi untuk dipakai lagi",
-              "body": "Simpan instruksi sesuai bidang, tujuan belajar, atau tingkat detail yang diinginkan, lalu pakai lagi untuk kalimat baru."
+              "body": "Simpan instruksi sesuai bidang, tujuan belajar, atau tingkat detail yang diinginkan, lalu pakai lagi untuk kalimat baru. tambahkan preset dengan sekali ketuk dan buat sebanyak yang Anda mau (di paket Gratis, setiap penggunaan dihitung sebagai satu terjemahan)."
             }
           ]
         },
@@ -586,8 +589,8 @@
               "body": "Ketuk pengeras suara di kartu untuk mendengar pelafalan, lalu tirukan."
             },
             {
-              "title": "Catat progres ulasan",
-              "body": "Tandai kartu sebagai sudah hafal atau perlu diulang untuk memperbarui jadwalnya."
+              "title": "Belajar dan ulas",
+              "body": "Sembunyikan jawaban sampai Anda mengetuknya, lihat progres hari ini, dan buka terjemahan suara atau foto dari Layar Terkunci atau Pusat Kontrol (iOS 18+). Setiap kartu yang diulas dihitung sebagai satu terjemahan teks."
             },
             {
               "title": "Pilih yang ingin diulas",
@@ -630,7 +633,7 @@
           "items": [
             {
               "title": "Pindai tabel",
-              "body": "Di “Rapikan”, pilih “Tabel”, tambahkan foto, lalu mulai pindai."
+              "body": "Di pemilih mode kamera, pilih “Tabel”. Ambil foto atau tambahkan dari galeri, lalu mulai pemindaian."
             },
             {
               "title": "Baca sesuai baris dan kolom",
@@ -682,10 +685,10 @@
       "title": "Asisten AI",
       "summary": "Pahami inti foto, gunakan penerjemahan lisan langsung, dan latih bicara dengan suara AI alami. Pelatih bahasa untuk perjalanan, kerja, dan keseharian.",
       "heading": "Pelatih bahasa saku untuk benar-benar memakainya.",
-      "body": "Latih pemesanan sebelum perjalanan atau ungkapan sebelum bekerja. Tanyakan foto yang tidak dipahami. Percakapan dan contoh AI alami, penerjemahan lisan, serta latihan situasi membantu Anda dari paham menjadi berani bicara.",
+      "body": "Latih pemesanan sebelum perjalanan atau ungkapan sebelum bekerja. Tanyakan foto yang tidak dipahami. Percakapan dan contoh AI alami, penerjemahan lisan, serta percakapan nyata membantu Anda dari paham menjadi berani bicara.",
       "steps": [
         "Temukan inti foto untuk memahami rambu, pesan, dan gambar.",
-        "Latih situasi dan tujuan untuk perjalanan, pekerjaan, serta keseharian.",
+        "Sampaikan apa yang ingin dilatih untuk perjalanan, pekerjaan, dan keseharian.",
         "Dengarkan contoh alami, tirukan, ulangi, dan simpan ungkapan berguna."
       ],
       "guide": {
@@ -714,7 +717,7 @@
           "title": "Yang bisa dilakukan",
           "items": [
             {
-              "title": "Mode percakapan",
+              "title": "Mulai percakapan",
               "body": "Ketik atau kirim foto. Jika suara tersedia, tanyakan dengan suara, minta bantuan penerjemahan lisan, atau minta contoh yang diucapkan lebih pelan."
             },
             {
@@ -722,12 +725,12 @@
               "body": "Kirim foto rambu, pengumuman, atau pesan, lalu tanyakan poin penting, hal yang perlu diingat, atau langkah berikutnya."
             },
             {
-              "title": "Berlatih untuk situasi atau tujuan",
-              "body": "Tentukan peran, situasi, dan tujuan dalam obrolan. Mulai dengan satu ungkapan, lalu gunakan dalam percakapan."
+              "title": "Belajar sambil mengobrol",
+              "body": "Kartu kosakata, saran balasan, kuis, dan kartu budaya muncul di bawah jawabannya. Ia mengingat apa yang Anda ceritakan, dan Anda bisa menyimpan frasa serta kartu ke Favorit."
             },
             {
-              "title": "Bandingkan ungkapan dan tinjau lagi",
-              "body": "Minta AI menjelaskan koreksi pada kalimat pendek berbahasa Rusia atau Jerman. Salin ungkapan yang berguna atau buka kembali obrolan dari riwayat."
+              "title": "Kepribadian dan suara",
+              "body": "Pilih kepribadian (Teman, Lucu, Teman ceplas-ceplos, Guru yang sabar, Pelatih yang tegas) dan tingkat kesulitan. Obrolan suara punya enam pilihan suara."
             }
           ]
         },
@@ -790,8 +793,8 @@
               "body": "Buka situs seperti Wikipedia, Reddit, dan BBC News dari halaman awal."
             },
             {
-              "title": "Terjemahan halaman web",
-              "body": "Baca terjemahan langsung di halaman, lalu kembali ke teks asli jika perlu."
+              "title": "Halaman web, gambar, dan takarir",
+              "body": "Terjemahan web kini mencakup menu, teks tombol, label formulir, dan gambar kecil berisi teks, sementara isian Anda di formulir tetap seperti aslinya. Anda dapat menerjemahkan teks dalam gambar di halaman web dan komik online, baik di Safari maupun di browser dalam aplikasi."
             },
             {
               "title": "Subtitle video",
@@ -800,6 +803,14 @@
             {
               "title": "Terjemahan di kolom teks",
               "body": "Terjemahkan draf di kolom yang kompatibel pada situs web dan periksa sebelum mengirimkannya."
+            },
+            {
+              "title": "Terjemahkan PDF dan EPUB",
+              "body": "Bagikan dokumen PDF dan buku EPUB ke AnyTranslator untuk menerjemahkannya."
+            },
+            {
+              "title": "Terjemahan di Safari",
+              "body": "Terjemahan di Safari. Terjemahkan teks di halaman web langsung di Safari. Ketuk bendera mengambang untuk menampilkan teks asli atau mengganti bahasa, dan situs yang Anda izinkan akan diterjemahkan otomatis. Terjemahan di Safari memerlukan paket Pro."
             }
           ]
         },
@@ -903,7 +914,7 @@
     ],
     "work": [
       "Sesuaikan nada pesan kerja dengan penerima, dari permintaan sopan hingga balasan ringkas.",
-      "Pahami kasus serta akhiran Rusia/Jerman dengan Helper, lalu minta koreksi kalimat asli kepada Asisten AI.",
+      "Pahami kasus serta akhiran Rusia/Jerman dengan Pengetahuan Kustom, lalu minta koreksi kalimat asli kepada Asisten AI.",
       "Sertakan konteks untuk membandingkan balasan; kirim di aplikasi asal saat siap."
     ],
     "dining": [
@@ -919,11 +930,11 @@
     "reading": [
       "Pilih Dokumen untuk pengumuman, brosur, dan berkas beberapa halaman; baca paragraf, daftar, serta tabel per halaman.",
       "Pilih Tabel untuk jadwal dan daftar harga; geser, cocokkan baris/kolom, teks asli, serta satuannya.",
-      "Bawa kalimat sulit ke terjemahan teks dan pahami pemakaiannya lewat Helper."
+      "Bawa kalimat sulit ke terjemahan teks dan pahami pemakaiannya lewat Pengetahuan Kustom."
     ],
     "study": [
-      "Latih situasi dan tentukan tujuan bersama Asisten AI untuk percakapan nyata berikutnya.",
-      "Pahami tata bahasa, kosakata, dan contoh dengan Helper untuk mengatasi kebingungan.",
+      "Latih situasi nyata bersama Asisten AI untuk percakapan berikutnya.",
+      "Pahami tata bahasa, kosakata, dan contoh dengan Pengetahuan Kustom untuk mengatasi kebingungan.",
       "Dengarkan pelafalan AI dan tirukan kalimat di Widget belajar; jadikan waktu luang sebagai latihan."
     ],
     "media": [
@@ -936,12 +947,12 @@
     "voice.intro": "Untuk percakapan langsung, gunakan subtitel dua bahasa dan suara AI alami. Untuk contoh dan latihan bicara, gunakan suara Asisten AI. Untuk video di aplikasi lain, pilih subtitel pada Terjemahan di aplikasi lain.",
     "voice.tip": "Pilih bahasa kedua pihak dan mode suara sebelum mulai. Sesudahnya, putar ulang suara AI dan ikuti intonasi serta ritmenya. Baca percakapan dan ringkasan untuk menyimpan ungkapan berguna.",
     "voice.limit": "Percakapan dua arah cocok untuk tatap muka. Dengarkan pribadi lewat lubang suara atau earphone; pilih subtitel saja jika tidak bisa memutar suara. Mulai subtitel video dari Terjemahan di aplikasi lain. Konten yang bisa ditangkap bergantung pada iOS.",
-    "menu.intro": "Pada halaman Foto, pilih Atur lalu Menu. Tambahkan foto lurus, jelas, dan mencakup seluruh halaman untuk menata nama hidangan, bahan, porsi, serta harga.",
+    "menu.intro": "Di pemilih mode kamera, pilih “Menu”. Ambil foto atau tambahkan dari galeri, lalu mulai pemindaian.",
     "menu.tip": "Baca hidangan dan harga, pilih jumlah, ukuran, atau tambahan yang tersedia, lalu tambahkan catatan. Buka pesanan asli untuk memperlihatkan hidangan, opsi, dan jumlah kepada staf.",
     "menu.limit": "Harga yang diketahui dijumlahkan per mata uang; harga yang tidak jelas tidak menghasilkan total pasti. Pastikan bahan, alergen, dan cara memasak langsung kepada staf sebelum menampilkan pesanan.",
-    "work.intro": "Terjemahkan Rusia atau Jerman untuk memahami, lalu pilih nada balasan. Helper menjelaskan kasus dan akhiran; minta koreksi kalimat asli secara jelas kepada Asisten AI.",
-    "work.tip": "Sesuaikan dengan penerima: Sopan untuk permintaan kerja, Formal untuk email resmi, Teman untuk orang dekat. Pahami kalimat sulit lewat Helper, lalu sertakan konteks untuk membandingkan balasan dengan Asisten AI.",
-    "work.limit": "Nada Otomatis mempertahankan teks yang seluruhnya sudah dalam bahasa tujuan. Untuk memperbaiki kasus, akhiran, atau tata bahasa, pahami alasannya dengan Helper dan minta koreksi secara jelas kepada Asisten AI.",
+    "work.intro": "Terjemahkan Rusia atau Jerman untuk memahami, lalu pilih nada balasan. Pengetahuan Kustom menjelaskan kasus dan akhiran; minta koreksi kalimat asli secara jelas kepada Asisten AI.",
+    "work.tip": "Sesuaikan dengan penerima: Sopan untuk permintaan kerja, Formal untuk email resmi, Teman untuk orang dekat. Pahami kalimat sulit lewat Pengetahuan Kustom, lalu sertakan konteks untuk membandingkan balasan dengan Asisten AI.",
+    "work.limit": "Nada Otomatis mempertahankan teks yang seluruhnya sudah dalam bahasa tujuan. Untuk memperbaiki kasus, akhiran, atau tata bahasa, pahami alasannya dengan Pengetahuan Kustom dan minta koreksi secara jelas kepada Asisten AI.",
     "mac.intro": "Terjemahkan teks dan tanyakan kepada AI di Mac juga. Periksa dukungan model dan sistem Anda di App Store terlebih dahulu.",
     "mac.tip": "Setelah mengunduh, gunakan terjemahan teks dan Asisten AI; pada halaman Foto, pilih file gambar atau tempelkan gambar. Lihat model yang kompatibel dan syarat sistem di halaman toko perangkat tersebut.",
     "mac.limit": "Keyboard terjemahan, Widget, dan Terjemahan di aplikasi lain terutama untuk iPhone／iPad yang didukung. Fitur tiap platform mengikuti tampilan aplikasi yang tersedia.",
@@ -949,10 +960,10 @@
     "keyboard.tip": "Buat draf dengan mengetik atau dikte bawaan iOS, lalu pilih bahasa dan nada. Alat juga dapat menerjemahkan papan klip, menyalin terjemahan, atau menyisipkannya di posisi kursor.",
     "keyboard.limit": "Dukungan keyboard dan dikte berbeda menurut aplikasi, iOS, dan bahasa. Bila perlu, ketik atau kembali ke aplikasi utama untuk menerjemahkan. Unduh paket bahasa input sesuai petunjuk.",
     "chat.intro": "Jadikan Asisten AI pelatih bahasa saku: pahami foto, gunakan penerjemahan lisan langsung, atau latih bicara untuk perjalanan dan kerja. Mulai dari satu pertanyaan, lalu bawa persiapan ke kehidupan nyata.",
-    "chat.tip": "Mulai dari situasi dan tujuan seperti memesan makanan atau wawancara, atau buat sendiri. Minta contoh perlahan, ikuti intonasi dan ritme, lalu mengobrol, baca umpan balik, simpan kalimat, dan latih lagi.",
-    "chat.limit": "Memerlukan internet dan kuota; suara memerlukan izin mikrofon. Fitur mengikuti versi, bahasa, dan status layanan. Verifikasi sumber informasi penting. Tujuan khusus mengganti rencana serta progres sebelumnya. Lihat sisa kuota di aplikasi.",
-    "learning.intro": "Agar bahasa berguna sehari-hari, latih percakapan yang benar-benar akan Anda hadapi. Pilih tujuan dan situasi bersama Asisten AI, lalu gunakan umpan balik serta ulasan untuk menjadikan kalimat sebagai ungkapan Anda sendiri.",
-    "learning.tip": "Fokus pada satu situasi setiap kali. Jawab, lalu bandingkan dengan ungkapan alami. Minta contoh intonasi dan ritme dari AI, pahami pemakaian lewat Helper, dan ulangi melalui Widget belajar agar kalimat lebih melekat.",
+    "chat.tip": "Beri tahu AI apa yang ingin Anda latih, misalnya memesan makanan atau wawancara. Minta contoh yang lebih pelan, ikuti intonasi dan ritme, lalu mengobrol, minta saran, dan simpan kalimat untuk dilatih lagi.",
+    "chat.limit": "Memerlukan internet dan kuota; suara memerlukan izin mikrofon. Fitur mengikuti versi, bahasa, dan status layanan. Verifikasi sumber informasi penting. Lihat sisa kuota di aplikasi.",
+    "learning.intro": "Agar bahasa berguna sehari-hari, latih percakapan yang benar-benar akan Anda hadapi. Latih situasi nyata bersama Asisten AI, lalu ajukan pertanyaan lanjutan dan ulangi latihannya agar kalimat itu menjadi ungkapan Anda sendiri.",
+    "learning.tip": "Fokus pada satu situasi setiap kali. Jawab, lalu bandingkan dengan ungkapan alami. Minta contoh intonasi dan ritme dari AI, pahami pemakaian lewat Pengetahuan Kustom, dan ulangi melalui Widget belajar agar kalimat lebih melekat.",
     "learning.limit": "Latihan AI memerlukan internet dan kuota. Widget belajar memerlukan iOS 17 ke atas; konten serta pengaturan khusus mengikuti paket.",
     "screen.intro": "Tonton video atau baca web dengan terjemahan di depan Anda. Pahami suara lewat subtitel dan tulisan lewat teks layar, lalu bandingkan dengan Gambar dalam Gambar. Ungkapan penting bisa dibaca lagi nanti.",
     "screen.tip": "Gunakan subtitel untuk video, teks layar untuk web. Geser Gambar dalam Gambar atau gulir halaman asli untuk bagian berikutnya. Hentikan siaran layar setelah selesai; buka ungkapan yang ingin diulang dari riwayat.",
@@ -964,20 +975,20 @@
   },
   "documentArticle": {
     "title": "Pindai dokumen: tata per halaman, baca bersama teks asli",
-    "intro": "Untuk pengumuman, brosur wisata, atau dokumen beberapa halaman, pilih Atur lalu Dokumen pada halaman Foto dan tambahkan foto berurutan. Sesudah paragraf, daftar, dan tabel ditata, bandingkan teks asli kapan saja.",
+    "intro": "Di pemilih mode kamera, pilih “Dokumen”. Ambil foto atau tambahkan dari galeri, lalu mulai pemindaian.",
     "tip": "Foto tiap halaman dengan jelas dan periksa urutan sebelum mengirim sekaligus. Ketuk teks untuk melihat aslinya atau kembali ke foto tiap halaman. Geser tabel lebar; cari riwayat berdasarkan judul atau jenis konten.",
     "limit": "Pilih jenis sesuai isi: Menu untuk makanan, Tabel untuk jadwal dan daftar harga berbaris/berkolom, Dokumen untuk halaman lainnya. Cocokkan bagian buram dengan foto asli atau ambil ulang."
   },
   "pricing": {
     "standardTitle": "Plus",
     "freeAllowance": "Unduh gratis untuk mencoba terjemahan, Asisten AI, dan suara. Lihat kuota di aplikasi.",
-    "freeScan": "Atur 1 foto per proses",
-    "freeHelper": "Simpan 1 pengaturan khusus Helper",
+    "freeScan": "Maksimal 10 foto per proses untuk semua paket.",
+    "freeHelper": "Tambahkan preset dengan sekali ketuk dan buat sebanyak yang Anda mau (di paket Gratis, setiap penggunaan dihitung sebagai satu terjemahan).",
     "unlimitedTranslations": "Paket berbayar menawarkan terjemahan tanpa batas untuk teks, foto, input teks Asisten AI, dan teks layar.",
-    "scanAllowance": "Atur hingga 10 foto per proses",
-    "helperAllowance": "Paket berbayar saat ini dapat menyimpan 5 pengaturan khusus Helper",
+    "scanAllowance": "Maksimal 10 foto per proses untuk semua paket.",
+    "helperAllowance": "Simpan item Pengetahuan Kustom sebanyak yang Anda perlukan.",
     "annualQuotaNote": "Tahunan adalah periode pembayaran; kuota suara dan Asisten AI tetap diperbarui setiap bulan.",
-    "quotaNote": "Teks dan foto Asisten AI biasa memakai kuota terjemahan. Saat sesi suara aktif, teks, suara, dan foto berbagi menit Asisten AI. Subtitel video dan terjemahan suara berbagi menit suara; teks layar memakai kuota terjemahan.",
+    "quotaNote": "Teks dan foto Asisten AI biasa memakai kuota terjemahan. Saat sesi suara aktif, teks, suara, dan foto berbagi menit Asisten AI. Subtitel video dan terjemahan suara berbagi menit suara; teks layar memakai kuota terjemahan. Setiap kartu yang diulas dihitung sebagai satu terjemahan teks. Maksimal 10 foto per proses untuk semua paket.",
     "legacyNote": "Langganan lama dan paket gratis mungkin memiliki kuota berbeda. Lihat sisa kuota dan tanggal pembaruan berikutnya di kartu penggunaan aplikasi.",
     "voiceLabel": "Terjemahan suara dan subtitel video",
     "chatVoiceLabel": "Percakapan suara Asisten AI",
@@ -1145,11 +1156,11 @@
         "scenarios": [
           {
             "id": "practice",
-            "context": "Wawancara kerja・percakapan perjalanan・tujuan belajar khusus",
+            "context": "Wawancara kerja・percakapan perjalanan・obrolan sehari-hari",
             "title": "Sebelum momen penting, berlatih dengan AI.",
             "body": "Latih wawancara, check-in, atau pemesanan bersama peran AI. Tanyakan foto yang membingungkan, lalu lanjutkan lewat suara.",
             "points": [
-              "Belajar bertujuan dengan umpan balik langsung, dari ungkapan hingga situasi."
+              "Saat mengobrol, minta saran AI kapan saja, dari ungkapan awal hingga percakapan nyata."
             ],
             "action": "Lihat Asisten AI"
           },
@@ -1168,7 +1179,7 @@
       {
         "id": "see-and-understand",
         "title": "Pahami tulisannya, pahami pemakaiannya.",
-        "body": "Baca teks lewat foto, pelajari pemakaian lewat Helper.",
+        "body": "Baca teks lewat foto, pelajari pemakaian lewat Pengetahuan Kustom.",
         "scenarios": [
           {
             "id": "photos",
@@ -1184,11 +1195,11 @@
             "id": "helper",
             "context": "Rusia・Jerman・koreksi tata bahasa dan penjelasan khusus",
             "title": "Paham makna, juga tata bahasanya.",
-            "body": "Urai kasus Rusia dan akhiran Jerman bersama Helper. Pahami tata bahasa, kesalahan umum, dan pemakaian setiap kata.",
+            "body": "Urai kasus Rusia dan akhiran Jerman bersama Pengetahuan Kustom. Pahami tata bahasa, kesalahan umum, dan pemakaian setiap kata.",
             "points": [
               "Simpan bidang dan preferensi penjelasan untuk asisten bahasa pribadi."
             ],
-            "action": "Lihat penjelasan Helper"
+            "action": "Lihat penjelasan Pengetahuan Kustom"
           }
         ]
       }
@@ -1204,7 +1215,7 @@
       "reply": {
         "label": "Terjemahan teks dan nada",
         "title": "Makna tersampaikan,\nnada pun sesuai.",
-        "body": "Profesional saat perlu, ramah saat tepat. Enam nada agar setiap kalimat terasa seperti ucapan Anda.",
+        "body": "Sesuaikan gaya bahasa dengan penerima.",
         "action": "Jelajahi terjemahan teks"
       },
       "practice": {
@@ -1325,7 +1336,7 @@
     "imageAlt": {
       "voice.primary": "Terjemahan suara: menanyakan jam tutup dan batas masuk museum, dengan subtitel Inggris dan Indonesia.",
       "text.primary": "Terjemahan teks: pesan penjadwalan ulang berbahasa Inggris diterjemahkan ke Rusia dengan penjelasan tata bahasa dalam bahasa Indonesia.",
-      "helper.primary": "Penjelasan Helper: mengurai kondisi, waktu, dan kasus dalam pesan kerja Rusia tentang perubahan jadwal, menggunakan bahasa Indonesia.",
+      "helper.primary": "Penjelasan Pengetahuan Kustom: mengurai kondisi, waktu, dan kasus dalam pesan kerja Rusia tentang perubahan jadwal, menggunakan bahasa Indonesia.",
       "photos.primary": "Terjemahan foto: terjemahan Indonesia di atas menu minuman nyata, dibandingkan dengan teks Inggris.",
       "table.primary": "Terjemahan tabel: jadwal publik shuttle Zion dengan tiga rentang tanggal serta waktu keberangkatan pertama dan terakhir.",
       "document.primary": "Terjemahan dokumen: panduan transportasi taman publik ditata dalam paragraf bahasa Indonesia, termasuk info sepeda dan berkendara.",

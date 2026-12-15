@@ -73,71 +73,71 @@
   },
   "en": {
     "screen-translation": {
-      "src": "/app-preview/videos/20261124/en/screen-translation.mp4",
-      "poster": "/app-preview/videos/20261124/en/screen-translation-poster.webp",
+      "src": "/app-preview/videos/20261215/en/screen-translation.mp4",
+      "poster": "/app-preview/videos/20261215/en/screen-translation-poster.webp",
       "width": 720,
       "height": 1560,
-      "alt": "Screen translation in two modes: captions for a Japanese news video on YouTube, then on-screen text of a Japanese web page"
+      "alt": "AnyTranslator translates Japanese video captions and webpage text in Picture in Picture."
     },
     "browser-translation": {
-      "src": "/app-preview/videos/20261124/en/browser-translation.mp4",
-      "poster": "/app-preview/videos/20261124/en/browser-translation-poster.webp",
+      "src": "/app-preview/videos/20261215/en/browser-translation.mp4",
+      "poster": "/app-preview/videos/20261215/en/browser-translation-poster.webp",
       "width": 720,
       "height": 1560,
       "alt": "AnyTranslator's built-in browser translates the Japanese Wikipedia page 京都市 into English, turns the Japanese captions on an ANN News YouTube video into English, and changes \"Kiyomizu Temple\" in the Wikipedia search box to 清水寺."
     },
     "text": {
-      "src": "/app-preview/videos/20261124/en/text.mp4",
-      "poster": "/app-preview/videos/20261124/en/text-poster.webp",
+      "src": "/app-preview/videos/20261215/en/text.mp4",
+      "poster": "/app-preview/videos/20261215/en/text-poster.webp",
       "width": 720,
       "height": 1560,
       "alt": "A late check-in message translated into Japanese, then switched from a casual to a polite tone"
     },
     "photos": {
-      "src": "/app-preview/videos/20261124/en/photos.mp4",
-      "poster": "/app-preview/videos/20261124/en/photos-poster.webp",
+      "src": "/app-preview/videos/20261215/en/photos.mp4",
+      "poster": "/app-preview/videos/20261215/en/photos-poster.webp",
       "width": 720,
       "height": 1560,
       "alt": "A Japanese sign photo with the English translation over the text"
     },
     "menu": {
-      "src": "/app-preview/videos/20261124/en/menu.mp4",
-      "poster": "/app-preview/videos/20261124/en/menu-poster.webp",
+      "src": "/app-preview/videos/20261215/en/menu.mp4",
+      "poster": "/app-preview/videos/20261215/en/menu-poster.webp",
       "width": 720,
       "height": 1560,
       "alt": "A Japanese menu organised into dishes, then shown to staff"
     },
     "document": {
-      "src": "/app-preview/videos/20261124/en/document.mp4",
-      "poster": "/app-preview/videos/20261124/en/document-poster.webp",
+      "src": "/app-preview/videos/20261215/en/document.mp4",
+      "poster": "/app-preview/videos/20261215/en/document-poster.webp",
       "width": 720,
       "height": 1560,
       "alt": "A Japanese notice organised into paragraphs with the original on tap"
     },
     "table": {
-      "src": "/app-preview/videos/20261124/en/table.mp4",
-      "poster": "/app-preview/videos/20261124/en/table-poster.webp",
+      "src": "/app-preview/videos/20261215/en/table.mp4",
+      "poster": "/app-preview/videos/20261215/en/table-poster.webp",
       "width": 720,
       "height": 1560,
       "alt": "A bus timetable organised into a table you can scroll and check"
     },
     "helper": {
-      "src": "/app-preview/videos/20261124/en/helper.mp4",
-      "poster": "/app-preview/videos/20261124/en/helper-poster.webp",
+      "src": "/app-preview/videos/20261215/en/helper.mp4",
+      "poster": "/app-preview/videos/20261215/en/helper-poster.webp",
       "width": 720,
       "height": 1560,
-      "alt": "A Russian sentence translated with a grammar breakdown in English"
+      "alt": "Custom Knowledge explains the grammar of a Russian sentence in English."
     },
     "chat": {
-      "src": "/app-preview/videos/20261124/en/chat.mp4",
-      "poster": "/app-preview/videos/20261124/en/chat-poster.webp",
+      "src": "/app-preview/videos/20261215/en/chat.mp4",
+      "poster": "/app-preview/videos/20261215/en/chat-poster.webp",
       "width": 720,
       "height": 1560,
       "alt": "Asking the AI assistant for izakaya phrases, which dishes on a menu photo have no raw fish, then a line to read to staff"
     },
     "voice": {
-      "src": "/app-preview/videos/20261124/en/voice.mp4",
-      "poster": "/app-preview/videos/20261124/en/voice-poster.webp",
+      "src": "/app-preview/videos/20261215/en/voice.mp4",
+      "poster": "/app-preview/videos/20261215/en/voice-poster.webp",
       "width": 720,
       "height": 1560,
       "alt": "Live voice translation between Japanese and English at a restaurant, with captions in both languages"

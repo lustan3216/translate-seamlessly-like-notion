@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "用 AI 練習外語口說 | AnyTranslator",
-    "description": "用 AnyTranslator 設定旅行、工作或日常對話目標，和 AI 練習開口。看過回饋後再試一次，把練習過的句子用到真正的對話裡。"
+    "description": "告訴 AnyTranslator 的 AI 助手你想練的旅行、工作或日常對話，開口試一遍，再請它給建議，反覆練習後把新說法用出來。"
   },
   "/use-cases/messages": {
     "title": "聊天訊息與回覆翻譯 | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "用 AI 翻譯練習外語 | AnyTranslator",
-    "description": "把 AnyTranslator 翻過的句子用在下一次外語對話。先選擇想練習的情境與目標，和 AI 開口練習，再依回饋重複練習有用的說法。"
+    "description": "把 AnyTranslator 翻過的句子用在下一次外語對話。向 AI 助手問清楚用法，收藏實用句子，有空時再複習、練說。"
   },
   "/blog/anytranslator-on-mac": {
     "title": "Mac 翻譯 App 教學 | AnyTranslator",

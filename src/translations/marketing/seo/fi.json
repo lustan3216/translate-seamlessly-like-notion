@@ -9,7 +9,7 @@
   },
   "/features/text": {
     "title": "Tekstikääntäjä kuudella sävyllä | AnyTranslator",
-    "description": "Käännä viestejä, sähköposteja ja pidempiä tekstejä AnyTranslatorilla. Valitse kuudesta sävystä ja pyydä selitys kieliopista tai sanavalinnoista."
+    "description": "Käännä viestejä, sähköposteja ja pidempiä tekstejä AnyTranslatorilla. Valitse sopiva sävy ja pyydä selitys kieliopista tai sanavalinnoista."
   },
   "/features/photos": {
     "title": "Käännä kuvasta iPhonen kameralla | AnyTranslator",
@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "Harjoittele puhumista tekoälyn kanssa | AnyTranslator",
-    "description": "Valitse tavoite keskusteluun matkalla, töissä tai arjessa. Puhu AnyTranslatorin tekoälyavustajan kanssa, lue palaute ja kokeile uudelleen."
+    "description": "Kerro AnyTranslatorin tekoälyavustajalle, mitä keskustelua haluat harjoitella matkaa, työtä tai arkea varten. Puhu, pyydä vinkkejä ja kokeile uudelleen."
   },
   "/use-cases/messages": {
     "title": "Käännä viestejä ja chat-vastauksia | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "Opi kieltä käännetyistä lauseista | AnyTranslator",
-    "description": "Valitse keskustelulle tavoite ja harjoittele ilmauksia, joita oikeasti tarvitset. Puhu AnyTranslatorin tekoälyavustajan kanssa ja hyödynnä palaute."
+    "description": "Käytä kääntämiäsi ilmauksia tositilanteissa. Kysy AnyTranslatorin tekoälyavustajalta sanavalinnoista, tallenna hyvät fraasit ja kertaa niitä myöhemmin."
   },
   "/blog/anytranslator-on-mac": {
     "title": "AnyTranslatorin käyttö Macilla",

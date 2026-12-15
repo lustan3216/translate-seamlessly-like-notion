@@ -107,7 +107,7 @@ for (const [file, text] of [
 assert.ok(screen.includes("native-product-screens.json"));
 assert.ok(screen.includes("localized-ui-screens.json"));
 assert.match(screen, /entry\.sourceNative === screen\.src/);
-assert.match(screen, /data-image-source=\{localizedScreen \? "gpt-image-ui-edit" : "native-app-screenshot"\}/);
+assert.match(screen, /data-image-source=\{localizedScreen\?\.kind \?\? "native-app-screenshot"\}/);
 assert.ok(
   !/screens\.en|["']@\/data\/product-screens\.json|feature-artwork/.test(screen),
   "Do not substitute another language or a legacy image.",

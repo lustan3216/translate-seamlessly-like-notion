@@ -32,6 +32,7 @@ for (const { code } of SITE_LOCALES.filter(({ code }) => code !== "zh-tw")) {
     assert.equal(sha(await readFile(proof.sourceRaw)), source.sourceRawSHA256, candidatePath);
     const images = registry[code] ||= [];
     const index = images.findIndex((image) => image.sourceNative === entry.sourceNative);
+    if (images[index]?.kind === "native-app-screenshot") continue;
     if (index === -1) { images.push(entry); added++; }
     else images[index] = entry;
     adopted.images = adopted.images.filter((image) => image.src !== entry.src);

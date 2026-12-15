@@ -66,7 +66,7 @@
     "affiliate.status": "Yhteistyöehdotukset ovat tervetulleita.",
     "affiliate.dashboard": "Jo mukana? Katso tulosi",
     "faq.FreeQ": "Voinko kokeilla ilmaiseksi?",
-    "faq.FreeA": "Kokeile kääntämistä, tekoälyavustajaa, puhetta ja widgetin perussisältöjä ilmaiseksi. Kiintiöt näkyvät apissa. Maksullinen tilaus tukee monisivuisia skannauksia, useampia Helper-asetuksia ja omia oppimissisältöjä. Pro-tilauksessa on enemmän minuutteja.",
+    "faq.FreeA": "Lataa ilmaiseksi ja kokeile käännöksiä, tekoälyavustajaa ja puhetta. Kiintiöt näkyvät apissa. Jokainen kerrattu kortti lasketaan yhdeksi tekstikäännökseksi.",
     "faq.AgentQ": "Miten tekoälyavustajan puhe eroaa puhekäännöksestä?",
     "faq.AgentA": "Kasvokkain keskusteltaessa puhekäännös näyttää kaksikieliset tekstitykset ja toistaa luonnollisen tekoälykäännöksen. Kysymyksiin ja puheharjoitteluun käytä tekoälyavustajan puhetta: kuuntele esimerkki ja harjoittele. Näillä on erilliset minuuttikiintiöt.",
     "voice.eyebrow": "Luonnollinen tekoälypuhe",
@@ -74,9 +74,9 @@
     "voice.body": "Uuden sukupolven tekoälypuhe tuo luonnollisen sävelkulun ja rytmin. Kuuntele lause ja toista perässä, tutustu ääntämiseen ja aksenttiin ja harjoittele sitten keskustelua tekoälyn kanssa.",
     "voice.action": "Tutustu puhekäännökseen",
     "faq.ScanQ": "Milloin valitsen ruokalistan, asiakirjan tai taulukon?",
-    "faq.ScanA": "Ruokalista auttaa valitsemaan annokset ja lisukkeet sekä näyttämään tilauksen alkuperäiskielellä. Asiakirja jäsentää kappaleet sivuittain, taulukko säilyttää rivit ja sarakkeet. Ilmaiseksi 1 kuva kerralla, maksullisella tilauksella enintään 10 kuvaa erässä. Tulokset löytyvät skannaushistoriasta.",
+    "faq.ScanA": "Ruokalista auttaa valitsemaan annokset ja lisukkeet sekä näyttämään tilauksen alkuperäiskielellä. Asiakirja jäsentää kappaleet sivuittain, taulukko säilyttää rivit ja sarakkeet. Enintään 10 kuvaa erässä kaikilla tilauksilla.",
     "faq.AccuracyQ": "Miten tarkistan venäjän ja saksan sijamuodot ja päätteet?",
-    "faq.AccuracyA": "Helperin Kielioppi-, Tavalliset virheet- ja Sana sanalta -selitykset avaavat venäjän ja saksan sijamuotoja ja päätteitä. Jos haluat korjata alkuperäisen lauseen, pyydä tekoälyavustajaa oikolukemaan se ja selittämään muutokset.",
+    "faq.AccuracyA": "Mukautettujen tietojen Kielioppi-, Tavalliset virheet- ja Sana sanalta -selitykset avaavat venäjän ja saksan sijamuotoja ja päätteitä. Jos haluat korjata alkuperäisen lauseen, pyydä tekoälyavustajaa oikolukemaan se ja selittämään muutokset.",
     "article.work": "Kirjoita yli kielirajojen: venäjän ja saksan taivutus sekä vastausten sävy",
     "about.body": "Kääntäminen, selitykset ja harjoittelu yhdistyvät, jotta voit keskittyä viestintään.",
     "about.story": "Kun ymmärrät, voit vastata, kysyä lisää, tilata tai muistaa uuden ilmauksen. AnyTranslator tekee seuraavista askelista sujuvampia.",
@@ -88,24 +88,27 @@
     "home.statement": "Lauseen ymmärtämisestä itse puhumiseen.",
     "home.statementBody": "Poimi kuvan pääasiat, jatka keskustelua tulkkauksen avulla ja kuuntele luonnollisia tekoälyesimerkkejä valmistautuaksesi matkaan tai haastatteluun. Palaute ja kertaus tuovat hyödylliset ilmaukset arkeen.",
     "case.study.title": "Harjoittele sanottavasi puheeksi.",
-    "case.study.body": "Valitse tavoite matkaa, työtä tai arkea varten tai luo oma tilanne ja tavoite. Puhu tekoälyn kanssa, tutki palautetta ja harjoittele uudelleen, jotta valmiit ilmaukset tulevat käyttöön.",
+    "case.study.body": "Kerro tekoälylle, mitä haluat harjoitella matkaa, työtä tai arkea varten. Puhu sen kanssa, pyydä vinkkejä ja harjoittele uudelleen, jotta osaat käyttää ilmauksia tositilanteissa.",
     "article.chat": "Kielivalmentajasi mukana: kuvat, tulkkaus ja puheharjoittelu",
     "article.learning": "Tuo harjoitellut lauseet arkeen.",
     "feature.screen-translation": "Kääntäminen missä tahansa apissa",
     "feature.browser-translation": "Käännös selaimessa",
     "article.screen": "Tekstitykset ja verkkosivut yli appirajojen",
     "case.media.title": "Katso videoita ja lue sivuja käännöksen kanssa.",
-    "case.media.body": "Video jatkuu ja verkkosivu pysyy luettavana. Vertaa tekstityksiä tai näkyvää tekstiä kuva kuvassa -ikkunassa ja kysy kiinnostavasta lauseesta lisää tekoälyavustajalta."
+    "case.media.body": "Video jatkuu ja verkkosivu pysyy luettavana. Vertaa tekstityksiä tai näkyvää tekstiä kuva kuvassa -ikkunassa ja kysy kiinnostavasta lauseesta lisää tekoälyavustajalta.",
+    "faq.InviteQ": "Miten kutsun ystävän?",
+    "faq.InviteA": "Jos ystävälläsi ei ole koskaan ollut tilausta tai hänen tilauksensa on päättynyt, hän voi syöttää koodisi ja lunastaa tarjouksen App Storessa. Hän saa 7 päivää Plus-tilausta maksutta. Maksuton jakso päättyy automaattisesti, eikä siitä veloiteta mitään. Palkkiosi on 7 päivää nykyistä tilaustasi tai 7 päivää Plus-tilausta, jos sinulla ei ole tilausta.",
+    "feature.helper": "Mukautetut tiedot"
   },
   "features": {
     "text": {
       "title": "Tekstikäännös: selkeä merkitys ja sopiva sävy.",
-      "summary": "Kuusi sävyä viesteihin ja sähköposteihin vastaanottajan mukaan. Ymmärrä venäjän ja saksan taivutus Helperin avulla ja pyydä tekoälyavustajaa oikolukemaan alkuperäinen lause.",
+      "summary": "Valitse sopiva sävy viesteihin ja sähköposteihin. Ymmärrä venäjän ja saksan taivutus Mukautettujen tietojen avulla ja pyydä tekoälyavustajaa oikolukemaan alkuperäinen lause.",
       "heading": "Valitse vastaanottajalle sopiva sävy.",
-      "body": "Kirjoita työpyynnöt kohteliaasti ja ystäville luontevasti tai tiivistä pitkä viesti. Kuuntele käännöksen tekoälyääntämys ja tallenna hyvät lauseet. Helper selittää venäjän ja saksan sijamuodot ja päätteet, tekoälyavustaja auttaa oikoluvussa.",
+      "body": "Kirjoita työpyynnöt kohteliaasti ja ystäville luontevasti tai tiivistä pitkä viesti. Kuuntele käännöksen tekoälyääntämys ja tallenna hyvät lauseet. Mukautetut tiedot selittävät venäjän ja saksan sijamuodot ja päätteet, tekoälyavustaja auttaa oikoluvussa.",
       "steps": [
-        "Kuusi sävyä virallisista kirjeistä arkiseen keskusteluun.",
-        "Helper selittää venäjän ja saksan taivutusta, ja tekoälyavustaja oikolukee alkuperäisen lauseen pyynnöstäsi.",
+        "Valitse vastaanottajalle sopiva sävy.",
+        "Mukautetut tiedot selittävät venäjän ja saksan taivutusta, ja tekoälyavustaja oikolukee alkuperäisen lauseen pyynnöstäsi.",
         "Kuuntele luonnollista tekoälyääntämystä, tallenna lauseita tai tuo teksti tekoälyavustajan luonnokseen."
       ],
       "guide": {
@@ -134,20 +137,20 @@
           "title": "Mitä voit tehdä",
           "items": [
             {
-              "title": "Kuusi sävyä eri tilanteisiin",
-              "body": "Automaattinen mukautuu asiayhteyteen, Kohtelias sopii pyyntöihin ja Huumori keventää tunnelmaa. Muodollinen sopii virallisiin sähköposteihin, Rento arkiseen jutteluun, ja Tiivis lyhentää tekstiä."
+              "title": "Valitse tilanteeseen sopiva sävy",
+              "body": "Automaattinen, Siisti saneltu teksti, Kohtelias, Huumori, Muodollinen, Rento, Tiivis, Itsevarma nainen, Määrätietoinen pomo, Hellämielinen."
             },
             {
               "title": "Ymmärrä venäjän ja saksan kielioppia",
               "body": "Kohdassa Mukautetut tiedot voit tutkia sijamuotoja, artikkeleita ja päätteitä valinnoilla Kielioppi, Yleiset virheet ja Sana sanalta. Pyydä tekoälyavustajaa oikolukemaan alkuperäinen lause."
             },
             {
-              "title": "Säilytä kohdekielellä oleva teksti",
-              "body": "Automaattinen säilyttää koko tekstin ennallaan, jos se on jo kohdekielellä."
+              "title": "Lippupikavalinnat",
+              "body": "Tallenna usein käyttämäsi kieliparit lipuilla merkittyihin pikavalintoihin. Vaihda kieliparia napauttamalla pikavalintaa."
             },
             {
-              "title": "Kuuntele, tallenna tai kopioi",
-              "body": "Kuuntele tekoälyn ääntämä käännös, tallenna hyödylliset ilmaukset tai kopioi käännös tekoälyavustajalle."
+              "title": "Tekstin käännös ilman verkkoyhteyttä",
+              "body": "Kyllä, iPhonella, jossa on iOS 18 tai uudempi. Lataa molemmat kielet kohdassa Asetukset › Apit › Käännä."
             }
           ]
         },
@@ -199,7 +202,7 @@
           "items": [
             {
               "title": "Käännä kamerassa näkyvää tekstiä reaaliajassa",
-              "body": "Suuntaa kamera luettavaan tekstiin, niin käännös näkyy samassa kohdassa."
+              "body": "Suuntaa kamera luettavaan tekstiin, niin käännös näkyy samassa kohdassa. Valitse tila vaihtoehdoista Live, Asiakirja, Ruokalista, Tuote ja Taulukko."
             },
             {
               "title": "Käännä valokuvan teksti",
@@ -210,8 +213,8 @@
               "body": "Napauta tekstialuetta ja vertaa alkuperäistä ja käännöstä lisätiedoissa."
             },
             {
-              "title": "Suurenna kuvaa",
-              "body": "Suurenna kuvaa levittämällä kahta sormea, niin näet pienenkin tekstin."
+              "title": "Pystysuuntainen japani ja kiina",
+              "body": "Kuvakäännös lukee pystysuoraa japania ja kiinaa (iOS 26+)."
             }
           ]
         },
@@ -274,12 +277,12 @@
               "body": "Valitse Kuuntele yksityisesti ja käytä puhelimen kuulokaiutinta tai kuulokkeita. Voit myös valita Vain tekstitys."
             },
             {
-              "title": "Kuuntele luonnollista tekoälyääntä",
-              "body": "Kuuntele sävyä ja rytmiä. Kuuntele repliikki uudelleen, jotta sen ääntämys ja aksentti tulevat tutuiksi."
+              "title": "Vaihda kieltä äänityksen aikana",
+              "body": "Vaihda kieltä kesken äänityksen puheen käännöksessä."
             },
             {
-              "title": "Palaa yhteenvetoon",
-              "body": "Palaa keskusteluun myöhemmin ja kopioi tai jaa yhteenveto."
+              "title": "Linkki tallenteeseen ja tekstiin",
+              "body": "Luo verkkolinkki, jossa on keskustelun litterointi ja yhteenveto. Voit liittää mukaan tallenteen, jonka vastaanottajat voivat toistaa tai ladata. Sisältyy Pro-tilaukseen."
             }
           ]
         },
@@ -314,7 +317,7 @@
           "items": [
             {
               "title": "Skannaa ruokalista",
-              "body": "Avaa Järjestä-tila, valitse Ruokalista, lisää kuva ja aloita skannaus."
+              "body": "Valitse kameran tilavalitsimesta Ruokalista. Ota kuvat tai lisää ne kirjastosta ja aloita skannaus."
             },
             {
               "title": "Lue käännös",
@@ -382,7 +385,7 @@
           "items": [
             {
               "title": "Skannaa asiakirja",
-              "body": "Avaa Järjestä-tila, valitse Asiakirja, lisää sivukuvat järjestyksessä ja aloita skannaus."
+              "body": "Valitse kameran tilavalitsimesta Asiakirja. Ota kuvat tai lisää ne kirjastosta ja aloita skannaus."
             },
             {
               "title": "Lue käännös",
@@ -403,7 +406,7 @@
             },
             {
               "title": "Skannaa useita sivuja kerralla",
-              "body": "Lisää sivujen kuvat järjestyksessä ja anna apin järjestää ne yhdessä erässä."
+              "body": "Lisää sivujen kuvat järjestyksessä ja anna apin järjestää ne yhdessä erässä. Enintään 10 kuvaa erässä kaikilla tilauksilla."
             },
             {
               "title": "Avaa aiempi skannaus",
@@ -463,7 +466,7 @@
             },
             {
               "title": "Säädä sävyä",
-              "body": "Valitse sävy, niin kentän teksti käännetään uudelleen."
+              "body": "Valitse sävy, niin kentän teksti käännetään uudelleen. Käännösnäppäimistöön tuli arabia, ja näppäinkoot vastaavat järjestelmän näppäimistöä useammissa iPhone-malleissa. Jokaisella sävyllä on nyt lyhyt kuvaus."
             },
             {
               "title": "Käännä leikepöydän teksti",
@@ -487,7 +490,7 @@
       }
     },
     "helper": {
-      "title": "Helper selittää kieliopin ja käytön.",
+      "title": "Kielioppi ja käyttö mukautetuilla tiedoilla.",
       "summary": "Opi venäjän sijamuodot ja saksan päätteet omalla kielelläsi. Tallenna oma selitystapasi kerran ja käytä sitä uusien lauseiden kanssa.",
       "heading": "Ymmärrä ilmaukset ja opi käyttämään niitä.",
       "body": "Alkuperäistekstin ja käännöksen sijamuodot, päätteet ja rakenteet voidaan selittää omalla kielelläsi. Valitse kielioppi, tavalliset virheet tai sanakohtainen analyysi. Tallenna ala, oppimistavoite ja selityksen syvyys omiksi ohjeiksesi ja käytä uudelleen.",
@@ -531,7 +534,7 @@
             },
             {
               "title": "Tallenna ohje myöhempää käyttöä varten",
-              "body": "Tallenna oma ohje aiheesta, oppimistavoitteesta tai selityksen tarkkuudesta ja käytä sitä uusien lauseiden kanssa."
+              "body": "Tallenna oma ohje aiheesta, oppimistavoitteesta tai selityksen tarkkuudesta ja käytä sitä uusien lauseiden kanssa. lisää valmiit vaihtoehdot yhdellä napautuksella ja luo niitä niin monta kuin haluat (Ilmaisessa versiossa jokainen käyttökerta lasketaan käännökseksi)."
             }
           ]
         },
@@ -586,8 +589,8 @@
               "body": "Kuuntele ääntämys kortin kaiutinpainikkeella ja toista perässä."
             },
             {
-              "title": "Seuraa kertausta",
-              "body": "Merkitse kortti opituksi tai kerrattavaksi, niin sen kertausaikataulu päivittyy."
+              "title": "Opi ja kertaa",
+              "body": "Piilota vastaus napautukseen asti, näe päivän edistyminen ja avaa puhe- tai kuvakäännös lukitusnäytöltä tai Ohjauskeskuksesta (iOS 18+). Jokainen kerrattu kortti lasketaan yhdeksi tekstikäännökseksi."
             },
             {
               "title": "Valitse kerrattava sisältö",
@@ -630,7 +633,7 @@
           "items": [
             {
               "title": "Skannaa taulukko",
-              "body": "Avaa Järjestä-tila, valitse Taulukko, lisää kuva ja aloita skannaus."
+              "body": "Valitse kameran tilavalitsimesta Taulukko. Ota kuvat tai lisää ne kirjastosta ja aloita skannaus."
             },
             {
               "title": "Seuraa rivejä ja sarakkeita",
@@ -682,10 +685,10 @@
       "title": "Tekoälyavustaja",
       "summary": "Poimi kuvien pääasiat, tulkkaa reaaliajassa ja harjoittele puhumista luonnollisen tekoälyäänen kanssa. Kielivalmentaja mukana matkoilla, töissä ja arjessa.",
       "heading": "Mukana kulkeva kielivalmentaja auttaa käyttämään kieltä.",
-      "body": "Harjoittele tilaamista ennen matkaa ja ilmaisuja ennen työtilannetta tai kysy epäselvästä kuvasta. Tekoäly keskustelee luonnollisella äänellä ja näyttää mallia. Reaaliaikainen tulkkaus ja tilanneharjoittelu vievät ymmärtämisestä uskallukseen puhua.",
+      "body": "Harjoittele tilaamista ennen matkaa ja ilmaisuja ennen työtilannetta tai kysy epäselvästä kuvasta. Tekoäly keskustelee luonnollisella äänellä ja näyttää mallia. Reaaliaikainen tulkkaus ja tosielämän keskustelut vievät ymmärtämisestä uskallukseen puhua.",
       "steps": [
         "Poimi kuvista pääasiat ja ymmärrä kyltit, viestit ja valokuvat.",
-        "Harjoittele tilanteita ja tavoitteita matkaa, työtä ja arjen puhetta varten.",
+        "Kerro, mitä haluat harjoitella matkaa, työtä ja arkipuhetta varten.",
         "Kuuntele luonteva malli, toista ja harjoittele uudelleen sekä tallenna hyödylliset ilmaukset."
       ],
       "guide": {
@@ -714,7 +717,7 @@
           "title": "Mitä voit tehdä",
           "items": [
             {
-              "title": "Älykäs keskustelu",
+              "title": "Aloita keskustelu",
               "body": "Kirjoita viesti tai lähetä kuva. Jos puhe on käytettävissä, kysy ääneen, pyydä tulkkausta tai pyydä hitaampi esimerkki."
             },
             {
@@ -722,12 +725,12 @@
               "body": "Lähetä kuva kyltistä, ilmoituksesta tai viestistä ja kysy pääasioista, huomioitavista kohdista tai seuraavista askelista."
             },
             {
-              "title": "Harjoittele tilannetta tai tavoitetta varten",
-              "body": "Määritä keskustelussa rooli, tilanne ja tavoite. Aloita yhdestä ilmauksesta ja käytä sitä sitten keskustelussa."
+              "title": "Opi keskustellessa",
+              "body": "Vastausten alla on sanakortteja, vastausehdotuksia, visoja ja kulttuurikortteja. Se muistaa, mitä kerrot sille, ja voit tallentaa fraaseja ja kortteja suosikkeihin."
             },
             {
-              "title": "Vertaa ilmauksia ja palaa niihin",
-              "body": "Pyydä tekoälyä perustelemaan lyhyeen venäjän- tai saksankieliseen lauseeseen tehdyt korjaukset. Kopioi hyödylliset ilmaukset tai avaa keskustelu historiasta."
+              "title": "Persoonallisuus ja ääni",
+              "body": "Valitse persoonallisuus (Ystävä, Hauska, Piikittelevä kaveri, Kärsivällinen opettaja, Tiukka valmentaja) ja vaikeustaso. Äänikeskustelussa on kuusi ääntä."
             }
           ]
         },
@@ -790,8 +793,8 @@
               "body": "Avaa aloitussivulta esimerkiksi Wikipedia, Reddit tai BBC News."
             },
             {
-              "title": "Verkkosivujen käännös",
-              "body": "Lue käännös suoraan sivulla ja vaihda tarvittaessa takaisin alkuperäiseen."
+              "title": "Verkkosivut, kuvat ja tekstitykset",
+              "body": "Verkkosivujen käännös kattaa nyt valikot, painikkeiden tekstit, lomakkeiden otsikot ja pienet tekstikuvat, ja lomakkeisiin kirjoittamasi teksti pysyy ennallaan. Voit kääntää verkkosivujen kuvissa ja verkkosarjakuvissa näkyvää tekstiä sekä Safarissa että sovelluksen selaimessa."
             },
             {
               "title": "Videoiden tekstitys",
@@ -800,6 +803,14 @@
             {
               "title": "Käännös tekstikentässä",
               "body": "Käännä luonnos yhteensopivassa verkkosivun kentässä ja lue se läpi ennen lähettämistä."
+            },
+            {
+              "title": "Käännä PDF- ja EPUB-tiedostoja",
+              "body": "Jaa PDF-asiakirjoja ja EPUB-kirjoja AnyTranslatoriin käännettäviksi."
+            },
+            {
+              "title": "Käännös Safarissa",
+              "body": "Käännös Safarissa – käännä verkkosivujen tekstiä suoraan Safarissa. Napauta kelluvaa lippua nähdäksesi alkuperäisen tekstin tai vaihtaaksesi kieltä, ja anna sallimiesi sivustojen kääntyä automaattisesti. Kääntäminen Safarissa edellyttää Pro-tilausta."
             }
           ]
         },
@@ -922,7 +933,7 @@
       "Siirrä vaikea lause tekstikäännökseen ja pyydä Helperiä selittämään käyttö."
     ],
     "study": [
-      "Harjoittele tilanteita ja aseta tavoitteita tekoälyavustajalla seuraavaa aitoa keskustelua varten.",
+      "Harjoittele tositilanteita tekoälyavustajan kanssa ennen seuraavaa oikeaa keskusteluasi.",
       "Ymmärrä kielioppi, sanat ja esimerkit Helperillä ja selvitä hankalat kohdat.",
       "Kuuntele tekoälyääntämystä oppimiswidgetissä ja toista tavallisia lauseita pienten taukojen aikana."
     ],
@@ -936,12 +947,12 @@
     "voice.intro": "Kasvokkain keskusteluun kaksikieliset tekstitykset ja luonnollinen tekoälykäännös; mallin kuunteluun ja puheharjoitteluun tekoälyavustajan puhe. Muiden appien videoihin valitse videotekstitykset toiminnosta Kääntäminen missä tahansa apissa.",
     "voice.tip": "Valitse molempien kielet ja äänitila ennen keskustelua. Kuuntele tekoälykäännös uudelleen ja harjoittele sävelkulkua ja rytmiä. Kertaa keskustelu ja yhteenveto ja säilytä hyödylliset ilmaukset.",
     "voice.limit": "Kaksisuuntainen keskustelu sopii kasvokkain. Kuuntele yksityisesti toimii puhelimen kuulokkeella tai kuulokkeilla, Vain tekstitykset silloin kun ääntä ei voi toistaa. Käynnistä videotekstitykset toiminnosta Kääntäminen missä tahansa apissa. iOS määrittää tallennettavan sisällön.",
-    "menu.intro": "Valitse kuvasivun Järjestä-kohdasta Ruokalista ja lisää suora, terävä kuva koko sivusta. Annokset jäsentyvät nimien, ainesten, annoskokojen ja hintojen mukaan.",
+    "menu.intro": "Valitse kameran tilavalitsimesta Ruokalista. Ota kuvat tai lisää ne kirjastosta ja aloita skannaus.",
     "menu.tip": "Lue annokset ja hinnat, valitse määrät, koot ja saatavilla olevat lisukkeet ja lisää huomautukset. Avaa alkuperäiskielinen tilaus ja näytä annokset, valinnat ja määrät henkilökunnalle.",
     "menu.limit": "Tiedossa olevat hinnat lasketaan yhteen valuutoittain. Epäselvistä hinnoista ei anneta varmaa loppusummaa. Varmista ainekset, allergeenit ja valmistustapa suoraan henkilökunnalta ja näytä sitten tilaus itse.",
-    "work.intro": "Käännä ensin venäjä tai saksa ymmärtääksesi ja valitse sitten vastauksen sävy. Helper selittää sijamuodot ja päätteet. Pyydä alkuperäisen lauseen oikolukua nimenomaisesti tekoälyavustajalta.",
-    "work.tip": "Valitse sävy vastaanottajan mukaan: Kohtelias työpyyntöihin, Muodollinen virallisiin sähköposteihin ja Ystävällinen tuttaville. Helper selittää vaikeat lauseet, ja tekoälyavustaja vertaa vastauksia taustatietojen avulla.",
-    "work.limit": "Automaattinen sävy säilyttää kokonaan kohdekielellä olevan alkuperäistekstin. Jos haluat muuttaa sijamuotoja, päätteitä tai kielioppia, tarkista syyt Helperistä ja pyydä sitten tekoälyavustajalta oikolukua.",
+    "work.intro": "Käännä ensin venäjä tai saksa ymmärtääksesi ja valitse sitten vastauksen sävy. Mukautetut tiedot selittävät sijamuodot ja päätteet. Pyydä alkuperäisen lauseen oikolukua nimenomaisesti tekoälyavustajalta.",
+    "work.tip": "Valitse sävy vastaanottajan mukaan: Kohtelias työpyyntöihin, Muodollinen virallisiin sähköposteihin ja Ystävällinen tuttaville. Mukautetut tiedot selittävät vaikeat lauseet, ja tekoälyavustaja vertaa vastauksia taustatietojen avulla.",
+    "work.limit": "Automaattinen sävy säilyttää kokonaan kohdekielellä olevan alkuperäistekstin. Jos haluat muuttaa sijamuotoja, päätteitä tai kielioppia, tarkista syyt Mukautetuista tiedoista ja pyydä sitten tekoälyavustajalta oikolukua.",
     "mac.intro": "Käännä tekstiä ja kysy tekoälyltä myös Macilla. Tarkista ensin App Storesta, tukeeko malli ja järjestelmä lataamista.",
     "mac.tip": "Latauksen jälkeen voit kääntää tekstiä ja käyttää tekoälyavustajaa. Kuvasivulla voit valita kuvatiedoston tai liittää kuvan. Tuetut mallit ja järjestelmävaatimukset näkyvät laitteen kauppasivulla.",
     "mac.limit": "Käännösnäppäimistö, widget ja kääntäminen muissa apeissa ovat ensisijaisesti tuettuja iPhone-/iPad-toimintoja. Käytettävissä olevat toiminnot näkyvät kunkin alustan apissa.",
@@ -949,9 +960,9 @@
     "keyboard.tip": "Valmistele luonnos kirjoittamalla tai iOS:n omalla sanelulla ja valitse kieli ja sävy. Työkaluilla voit myös kääntää leikepöydän tekstin, kopioida käännöksen tai lisätä sen kohdistimen kohdalle.",
     "keyboard.limit": "Näppäimistön ja sanelun saatavuus riippuu apista, iOS:stä ja kielestä. Kirjoita tarvittaessa tai käännä pääapissa. Syöttökielen paketit voi ladata ohjeiden mukaan.",
     "chat.intro": "Tekoälyavustaja on mukana kulkeva kielivalmentaja: ymmärrä kuvan pääasiat, tulkkaa reaaliajassa tai harjoittele puhumista matkaa ja työtä varten. Aloita kysymyksestä ja vie valmistautuminen arkeen.",
-    "chat.tip": "Aloita tilaamisesta, haastattelusta tai muusta tilanteesta ja tavoitteesta tai luo oma. Pyydä tekoälyä hidastamaan esimerkkiä, harjoittele sävelkulkua ja rytmiä ja jatka keskusteluun. Lue palaute ja tallenna lauseita uudelleen harjoiteltaviksi.",
-    "chat.limit": "Vaatii verkon ja käyttökiintiötä, puhe myös mikrofoniluvan. Toiminnot riippuvat versiosta, kielestä ja palvelun tilasta. Tarkista tärkeät tiedot lähteistä. Oma tavoite korvaa aiemman suunnitelman ja edistymisen. Jäljellä oleva käyttö näkyy apissa.",
-    "learning.intro": "Harjoittele seuraavaa oikeaa keskusteluasi tuodaksesi kielen arkeen. Valitse tavoite ja tilanne tekoälyavustajassa ja tee lauseista omiasi palautteen ja kertauksen avulla.",
+    "chat.tip": "Kerro tekoälylle, mitä haluat harjoitella, kuten tilaamista tai työhaastattelua. Pyydä hitaampi malli ja jäljittele sävelkulkua ja rytmiä. Keskustele, pyydä vinkkejä ja tallenna lauseita kertausta varten.",
+    "chat.limit": "Vaatii verkon ja käyttökiintiötä, puhe myös mikrofoniluvan. Toiminnot riippuvat versiosta, kielestä ja palvelun tilasta. Tarkista tärkeät tiedot lähteistä. Jäljellä oleva käyttö näkyy apissa.",
+    "learning.intro": "Harjoittele seuraavaa oikeaa keskusteluasi tuodaksesi kielen arkeen. Harjoittele tositilanteita tekoälyavustajan kanssa, kysy lisää ja kertaa, kunnes lauseet tuntuvat omilta.",
     "learning.tip": "Keskity yhteen tilanteeseen kerrallaan: vastaa ensin ja vertaa luontevaan ilmaisuun. Pyydä tekoälyltä sävelkulun ja rytmin malli, ymmärrä käyttö Helperillä ja kertaa perässä oppimiswidgetin avulla.",
     "learning.limit": "Tekoälyharjoittelu vaatii verkon ja käyttökiintiötä. Oppimiswidget vaatii iOS 17:n tai uudemman. Omat sisällöt ja asetukset vaihtelevat paketin mukaan.",
     "screen.intro": "Pidä käännös näkyvissä videoita katsellessa ja verkkosivuja lukiessa. Ymmärrä ääni tekstityksistä, sisältö näytön tekstin avulla ja vertaa kuva kuvassa -ikkunassa. Tärkeät ilmaukset voi lukea myöhemmin uudelleen.",
@@ -964,20 +975,20 @@
   },
   "documentArticle": {
     "title": "Asiakirjaskannaus: sivut järjestykseen ja alkuperäinen rinnalle",
-    "intro": "Valitse kuvasivun Järjestä-kohdasta Asiakirja paperi-ilmoituksia, esitteitä tai monisivuisia asiakirjoja varten ja lisää kuvat järjestyksessä. Jäsennettyjä kappaleita, luetteloita ja taulukoita voi verrata alkuperäiseen.",
+    "intro": "Valitse kameran tilavalitsimesta Asiakirja. Ota kuvat tai lisää ne kirjastosta ja aloita skannaus.",
     "tip": "Kuvaa sivut tarkasti, varmista järjestys ja lähetä erä. Napauta tekstiä lukeaksesi alkuperäisen tai palaa kunkin sivun kuvaan. Leveitä taulukoita voi vierittää sivuttain ja historiasta hakea otsikolla tai sisältötyypillä.",
     "limit": "Valitse tyypiksi Ruokalista annoksille, Taulukko aikatauluille ja hinnastoille ja Asiakirja muille sivuille. Tarkista epäselvät kohdat alkuperäiskuvasta tai ota uusi kuva."
   },
   "pricing": {
     "standardTitle": "Plus",
     "freeAllowance": "Lataa ilmaiseksi ja kokeile käännöksiä, tekoälyavustajaa ja puhetta. Kiintiöt näkyvät apissa.",
-    "freeScan": "1 kuva käsittelyä kohden",
-    "freeHelper": "Tallenna 1 oma Helper-asetus",
+    "freeScan": "Enintään 10 kuvaa erässä kaikilla tilauksilla.",
+    "freeHelper": "Lisää valmiit vaihtoehdot yhdellä napautuksella ja luo niitä niin monta kuin haluat (Ilmaisessa versiossa jokainen käyttökerta lasketaan käännökseksi).",
     "unlimitedTranslations": "Maksullisissa paketeissa rajattomasti käännöksiä: teksti, kuvat, tekoälyavustajan kirjoitetut kysymykset ja näytön teksti.",
-    "scanAllowance": "Enintään 10 kuvaa erässä",
-    "helperAllowance": "Nykyisissä maksullisissa paketeissa 5 omaa Helper-asetusta",
+    "scanAllowance": "Enintään 10 kuvaa erässä kaikilla tilauksilla.",
+    "helperAllowance": "Tallenna niin monta mukautettua tietoa kuin tarvitset.",
     "annualQuotaNote": "Vuositilaus määrittää laskutuksen; puhe- ja avustajakiintiöt päivittyvät kuukausittain.",
-    "quotaNote": "Tavalliset avustajan teksti- ja kuvakysymykset käyttävät käännöskertoja. Puheyhteyden aikana teksti, puhe ja kuvat jakavat avustajaminuutit. Videotekstitykset ja puhekäännös jakavat puheminuutit; näytön teksti käyttää käännöskertoja.",
+    "quotaNote": "Tavalliset avustajan teksti- ja kuvakysymykset käyttävät käännöskertoja. Puheyhteyden aikana teksti, puhe ja kuvat jakavat avustajaminuutit. Videotekstitykset ja puhekäännös jakavat puheminuutit; näytön teksti käyttää käännöskertoja. Jokainen kerrattu kortti lasketaan yhdeksi tekstikäännökseksi. Enintään 10 kuvaa erässä kaikilla tilauksilla.",
     "legacyNote": "Aiemmilla tilauksilla ja ilmaispaketeilla voi olla eri kiintiöt. Tarkista saldo ja seuraava päivityspäivä apin käyttökortista.",
     "voiceLabel": "Puhekäännös ja videotekstitykset",
     "chatVoiceLabel": "Tekoälyavustajan puhekeskustelut",
@@ -1146,11 +1157,11 @@
         "scenarios": [
           {
             "id": "practice",
-            "context": "Työhaastattelu · Matkapuhe · Omat oppimistavoitteet",
+            "context": "Työhaastattelu · Matkapuhe · Arkikeskustelu",
             "title": "Harjoittele tekoälyn kanssa ennen tärkeää hetkeä.",
             "body": "Haastattelu, sisäänkirjautuminen tai tilaus: tekoälyroolit harjoittelevat kanssasi. Kysy epäselvästä kuvasta ja jatka puheella.",
             "points": [
-              "Tavoitteellinen oppiminen ja välitön palaute vievät ilmauksista tilanteisiin."
+              "Kysy ja pyydä tekoälyltä vinkkejä jutellessa, ensifraaseista oikeisiin keskusteluihin."
             ],
             "action": "Tutustu tekoälyavustajaan"
           },
@@ -1169,7 +1180,7 @@
       {
         "id": "see-and-understand",
         "title": "Ymmärrä teksti ja sen käyttö.",
-        "body": "Kuvat avaavat tekstin, Helper käytön.",
+        "body": "Kuvat avaavat tekstin, Mukautetut tiedot käytön.",
         "scenarios": [
           {
             "id": "photos",
@@ -1185,11 +1196,11 @@
             "id": "helper",
             "context": "Venäjä · Saksa · Kieliopin oikoluku ja omat selitykset",
             "title": "Ymmärrä merkityksen lisäksi kielioppi.",
-            "body": "Anna Helperin avata venäjän sijamuodot ja saksan päätteet omalla kielelläsi. Selvitä kielioppi, tavalliset virheet ja sanojen käyttö.",
+            "body": "Anna Mukautettujen tietojen avata venäjän sijamuodot ja saksan päätteet omalla kielelläsi. Selvitä kielioppi, tavalliset virheet ja sanojen käyttö.",
             "points": [
               "Tallenna oma ala ja selitystoiveet henkilökohtaiseksi kieliavuksi."
             ],
-            "action": "Tutustu Helperin selityksiin"
+            "action": "Tutustu Mukautettujen tietojen selityksiin"
           }
         ]
       }
@@ -1205,7 +1216,7 @@
       "reply": {
         "label": "Tekstikäännös ja sävy",
         "title": "Merkitys kohdalleen,\nsävy sopivaksi.",
-        "body": "Ammattimainen tarvittaessa, ystävällinen sopivassa hetkessä. Kuusi sävyä saa jokaisen lauseen kuulostamaan sinulta.",
+        "body": "Valitse vastaanottajalle sopiva sävy.",
         "action": "Tutustu tekstikäännökseen"
       },
       "practice": {
@@ -1326,7 +1337,7 @@
     "imageAlt": {
       "voice.primary": "Puhekäännös: kysymys museon sulkemisesta ja viimeisestä sisäänpääsystä englannin- ja suomenkielisillä tekstityksillä.",
       "text.primary": "Tekstikäännös: englanninkielinen aikataulumuutosviesti venäjäksi sekä kielioppiselitys suomeksi.",
-      "helper.primary": "Helperin kielioppiselitys: venäjän työviestin ehtomuoto, aika ja sijamuodot selitettyinä suomeksi.",
+      "helper.primary": "Mukautettujen tietojen kielioppiselitys: venäjän työviestin ehtomuoto, aika ja sijamuodot selitettyinä suomeksi.",
       "photos.primary": "Kuvakäännös: suomenkielinen käännöspeite oikean juomalistan englanninkielisen tekstin päällä.",
       "table.primary": "Taulukkokäännös: Zionin bussien julkinen aikataulu, kolme ajanjaksoa sekä ensimmäiset ja viimeiset lähdöt.",
       "document.primary": "Asiakirjakäännös: julkinen puiston liikenne-esite suomenkielisiksi kappaleiksi jäsennettynä sekä pyöräily- ja ajo-ohjeet.",

@@ -9,7 +9,7 @@
   },
   "/features/text": {
     "title": "Översätt text med sex olika tonlägen | AnyTranslator",
-    "description": "Översätt meddelanden, mejl och längre texter med AnyTranslator. Välj mellan sex tonlägen och få hjälp med grammatik eller ordval du undrar över."
+    "description": "Översätt meddelanden, mejl och längre texter med AnyTranslator. Välj ett passande tonläge och få hjälp med grammatik eller ordval du undrar över."
   },
   "/features/photos": {
     "title": "Översätt bilder med iPhone-kameran | AnyTranslator",
@@ -37,7 +37,7 @@
   },
   "/features/helper": {
     "title": "Hjälp med grammatik och översättning | AnyTranslator",
-    "description": "Använd Helper i AnyTranslator för att få grammatik, böjningar och ordval förklarade. Spara egna instruktioner för nästa gång du vill ha hjälp."
+    "description": "Använd Anpassad kunskap i AnyTranslator för att få grammatik, böjningar och ordval förklarade. Spara egna instruktioner för nästa gång du vill ha hjälp."
   },
   "/features/widget": {
     "title": "Lär dig språk med en widget för iPhone | AnyTranslator",
@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "Öva på att tala ett språk med AI | AnyTranslator",
-    "description": "Välj ett mål för ett samtal på resan, jobbet eller i vardagen. Prata med AI-assistenten i AnyTranslator, läs återkopplingen och försök igen."
+    "description": "Berätta för AI-assistenten i AnyTranslator vilket samtal du vill öva på inför resan, jobbet eller vardagen. Prata, be om tips och försök igen."
   },
   "/use-cases/messages": {
     "title": "Översätt meddelanden och chattsvar | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "Lär dig språk med översatta meningar | AnyTranslator",
-    "description": "Välj ett samtalsmål och öva på uttryck du faktiskt vill använda. Prata med AI-assistenten i AnyTranslator och öva vidare med återkopplingen."
+    "description": "Använd översatta fraser i riktiga samtal. Fråga AI-assistenten i AnyTranslator hur du kan säga något, spara användbara fraser och repetera dem senare."
   },
   "/blog/anytranslator-on-mac": {
     "title": "Använd AnyTranslator på Mac",

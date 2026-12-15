@@ -9,7 +9,7 @@
   },
   "/features/text": {
     "title": "Traducir textos con el tono adecuado | AnyTranslator",
-    "description": "Traduce mensajes y correos y elige entre seis tonos. Si alguna frase te plantea dudas, consulta una explicación sobre su gramática o su vocabulario."
+    "description": "Traduce mensajes y correos y elige un tono adecuado. Si alguna frase te plantea dudas, consulta una explicación sobre su gramática o su vocabulario."
   },
   "/features/photos": {
     "title": "Traductor por foto con la cámara | AnyTranslator",
@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "Practicar conversación con IA | AnyTranslator",
-    "description": "Elige una situación de viaje, trabajo o de la vida cotidiana, practica con una voz de IA y repasa las expresiones a partir de los comentarios."
+    "description": "Dile al asistente de IA de AnyTranslator qué conversación quieres ensayar para viajar, trabajar o el día a día. Habla con él y pídele sugerencias."
   },
   "/use-cases/messages": {
     "title": "Traducir mensajes y conversaciones | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "Aprender idiomas con traducciones | AnyTranslator",
-    "description": "Elige una situación de tu día a día, practica con el asistente de IA y repasa las expresiones que quieres incorporar a tus conversaciones."
+    "description": "Usa lo que has traducido en una conversación real. Consulta expresiones con el asistente de IA de AnyTranslator, guarda frases útiles y repásalas."
   },
   "/blog/anytranslator-on-mac": {
     "title": "Cómo usar la traducción en Mac | AnyTranslator",

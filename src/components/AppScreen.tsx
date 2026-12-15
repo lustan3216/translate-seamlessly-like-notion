@@ -177,9 +177,9 @@ const AppScreen = ({
   const screen = shotId
     ? product?.gallery?.find((shot) => shot.shotId === shotId)
     : product;
-  // A missing new capture stays absent instead of silently displaying an old or generated App UI.
+  // sourceNative identifies the same feature and shot across localized captures.
   const localizedScreen = screen && localizedScreens[currentLanguage.code]?.find((entry) =>
-    entry.sourceNative === screen.src && entry.kind === "gpt-image-ui-edit"
+    entry.sourceNative === screen.src
   );
   const displayedScreen = video || localizedScreen || screen;
   if (!displayedScreen) return <span hidden data-native-capture-pending={feature} />;
@@ -208,7 +208,7 @@ const AppScreen = ({
         key={video.src}
         src={video.src}
         poster={video.poster}
-        aria-label={label}
+        aria-label={alt || (currentLanguage.code === "en" ? video.alt : label)}
         priority={priority}
       />
     );
@@ -222,10 +222,10 @@ const AppScreen = ({
       alt={label}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
-      data-image-source={localizedScreen ? "gpt-image-ui-edit" : "native-app-screenshot"}
-      data-source-native={localizedScreen?.sourceNative}
-      data-native-locale={localizedScreen ? undefined : nativeLocale}
-      data-example-languages={sharedExample ? "en,zh-Hant" : undefined}
+      data-image-source={localizedScreen?.kind ?? "native-app-screenshot"}
+      data-source-native={localizedScreen?.kind === "gpt-image-ui-edit" ? localizedScreen.sourceNative : undefined}
+      data-native-locale={localizedScreen?.kind === "native-app-screenshot" ? currentLanguage.code : localizedScreen ? undefined : nativeLocale}
+      data-example-languages={sharedExample && localizedScreen?.kind !== "native-app-screenshot" ? "en,zh-Hant" : undefined}
       data-display-crop-bottom={localizedScreen?.displayCropBottom}
     />
   );

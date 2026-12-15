@@ -9,7 +9,7 @@
   },
   "/features/text": {
     "title": "Oversett tekst med seks tonevalg | AnyTranslator",
-    "description": "Oversett meldinger, e-poster og lengre tekster med AnyTranslator. Velg mellom seks toner, og få forklart grammatikk eller ordbruk du lurer på."
+    "description": "Oversett meldinger, e-poster og lengre tekster med AnyTranslator. Velg en tone, og få forklart grammatikk eller ordbruk du lurer på."
   },
   "/features/photos": {
     "title": "Oversett bilder med iPhone-kameraet | AnyTranslator",
@@ -37,7 +37,7 @@
   },
   "/features/helper": {
     "title": "Hjelp med grammatikk og oversettelse | AnyTranslator",
-    "description": "Bruk Helper i AnyTranslator til å få forklart grammatikk, bøyninger og ordbruk. Lagre egne instruksjoner til neste gang du ber om en forklaring."
+    "description": "Bruk Tilpasset kunnskap i AnyTranslator til å få forklart grammatikk, bøyninger og ordbruk. Lagre egne instruksjoner til neste gang du ber om en forklaring."
   },
   "/features/widget": {
     "title": "Lær språk med en widget for iPhone | AnyTranslator",
@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "Øv på å snakke et språk med KI | AnyTranslator",
-    "description": "Velg et samtalemål for reisen, jobben eller hverdagen. Snakk med KI-assistenten til AnyTranslator, les tilbakemeldingen og prøv på nytt."
+    "description": "Fortell KI-assistenten i AnyTranslator hvilken samtale du vil øve på til reise, jobb eller hverdag. Snakk med den, be om tips og prøv på nytt."
   },
   "/use-cases/messages": {
     "title": "Oversett meldinger og svar i chat | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "Lær et språk med oversatte setninger | AnyTranslator",
-    "description": "Velg et samtalemål og øv på fraser du faktisk vil bruke. Snakk med KI-assistenten i AnyTranslator og bruk tilbakemeldingen til å øve videre."
+    "description": "Bruk oversatte setninger i virkelige samtaler. Spør KI-assistenten i AnyTranslator om ordvalg, lagre nyttige uttrykk og repeter dem senere."
   },
   "/blog/anytranslator-on-mac": {
     "title": "Bruk AnyTranslator på Mac",

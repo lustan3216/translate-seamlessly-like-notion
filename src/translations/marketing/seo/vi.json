@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "Luyện nói ngoại ngữ với AI | AnyTranslator",
-    "description": "Chọn mục tiêu cho chuyến đi, công việc hoặc cuộc sống hằng ngày. Luyện nói với AI, đọc phản hồi và lặp lại những cách nói muốn dùng trong thực tế."
+    "description": "Cho Trợ lý AI của AnyTranslator biết bạn muốn tập cuộc trò chuyện nào khi đi du lịch, đi làm hay trong đời sống. Nói thử, xin gợi ý rồi tập lại."
   },
   "/use-cases/messages": {
     "title": "Dịch tin nhắn và soạn câu trả lời | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "Luyện hội thoại từ những câu đã dịch | AnyTranslator",
-    "description": "Dùng các câu đã dịch trong cuộc trò chuyện thật. Chọn bối cảnh và mục tiêu, luyện nói với trợ lý AI rồi đọc phản hồi để tập lại các câu hữu ích."
+    "description": "Dùng câu đã dịch trong cuộc trò chuyện thật. Hỏi Trợ lý AI của AnyTranslator về cách nói, lưu các câu hữu ích rồi ôn lại để sẵn sàng sử dụng."
   },
   "/blog/anytranslator-on-mac": {
     "title": "Cách dùng ứng dụng dịch trên Mac | AnyTranslator",

@@ -9,7 +9,7 @@
   },
   "/features/text": {
     "title": "Oversæt tekst med seks tonevalg | AnyTranslator",
-    "description": "Oversæt beskeder, e-mails og længere tekster med AnyTranslator. Vælg mellem seks toner, og få forklaret uklar grammatik eller ordbrug."
+    "description": "Oversæt beskeder, e-mails og længere tekster med AnyTranslator. Vælg en tone, og få forklaret uklar grammatik eller ordbrug."
   },
   "/features/photos": {
     "title": "Oversæt billeder med iPhone-kameraet | AnyTranslator",
@@ -37,7 +37,7 @@
   },
   "/features/helper": {
     "title": "Hjælp til grammatik og oversættelse | AnyTranslator",
-    "description": "Få forklaret grammatik, endelser og ordbrug i en oversættelse med Helper i AnyTranslator. Gem dine egne instruktioner til næste gang."
+    "description": "Få forklaret grammatik, endelser og ordbrug i en oversættelse med Tilpasset viden i AnyTranslator. Gem dine egne instruktioner til næste gang."
   },
   "/features/widget": {
     "title": "Lær sprog med en widget til iPhone | AnyTranslator",
@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "Øv dig i at tale et fremmedsprog med AI | AnyTranslator",
-    "description": "Vælg et mål for en samtale på rejsen, arbejdet eller i hverdagen. Tal med AnyTranslators AI-assistent, læs feedbacken, og prøv igen."
+    "description": "Fortæl AI-assistenten i AnyTranslator, hvilken samtale du vil øve til rejse, arbejde eller hverdag. Tal med den, bed om forslag, og prøv igen."
   },
   "/use-cases/messages": {
     "title": "Oversæt beskeder og svar i chatten | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "Lær et sprog med oversatte sætninger | AnyTranslator",
-    "description": "Vælg et mål for samtalen, og øv udtryk, du faktisk vil bruge. Tal med AI-assistenten i AnyTranslator, og brug feedbacken til at øve videre."
+    "description": "Brug oversatte sætninger i rigtige samtaler. Spørg AI-assistenten i AnyTranslator om formuleringer, gem de nyttige udtryk, og repetér dem senere."
   },
   "/blog/anytranslator-on-mac": {
     "title": "Brug AnyTranslator på din Mac",

@@ -66,7 +66,7 @@
     "affiliate.status": "Vos propositions de partenariat sont les bienvenues.",
     "affiliate.dashboard": "Déjà inscrit ? Consultez vos gains",
     "faq.FreeQ": "Puis-je commencer gratuitement ?",
-    "faq.FreeA": "Essayez gratuitement la traduction, l’assistant IA, la voix et le contenu de base du widget ; quotas dans l’app. La formule payante ajoute le scan multipage, davantage de réglages Helper et du contenu d’apprentissage personnalisé. L’offre Pro inclut plus de minutes.",
+    "faq.FreeA": "Téléchargez gratuitement pour essayer traduction, assistant IA et voix. Quotas dans l’app. Chaque carte révisée compte comme une traduction de texte.",
     "faq.AgentQ": "Quelle différence entre l’assistant IA vocal et la traduction vocale ?",
     "faq.AgentA": "En face à face, la traduction vocale affiche les deux langues et fait entendre une voix IA naturelle. Pour poser des questions ou pratiquer, utilisez l’assistant IA vocal : écoutez un modèle, puis entraînez-vous. Leurs quotas de minutes sont distincts.",
     "voice.eyebrow": "Voix IA naturelle",
@@ -74,9 +74,9 @@
     "voice.body": "La nouvelle génération de voix IA apporte intonation et rythme naturels. Écoutez une phrase, répétez-la et familiarisez-vous avec la prononciation et l’accent. Puis dialoguez avec l’IA pour passer à l’oral.",
     "voice.action": "Découvrir la traduction vocale",
     "faq.ScanQ": "Menu, document ou tableau : que choisir ?",
-    "faq.ScanA": "« Menu » permet de choisir plats et suppléments, puis de montrer la commande originale. « Document » organise les paragraphes par page ; « Tableau » conserve lignes et colonnes. 1 photo par envoi gratuit, jusqu’à 10 par lot avec une formule payante. Retrouvez les résultats dans l’historique des scans.",
+    "faq.ScanA": "Le mode Menu permet de choisir des plats et de montrer la commande dans la langue d’origine. Le mode Document organise les paragraphes par page. Le mode Tableau conserve les lignes et les colonnes. Jusqu’à 10 photos par lot, avec toutes les formules.",
     "faq.AccuracyQ": "Comment vérifier les cas et terminaisons en russe et en allemand ?",
-    "faq.AccuracyA": "Avec « Grammaire », « Erreurs courantes » et « Analyse mot à mot » de Helper, comprenez les cas et terminaisons russes et allemands. Pour corriger la phrase originale, demandez à l’assistant IA de la relire et d’expliquer ses choix.",
+    "faq.AccuracyA": "Avec « Grammaire », « Erreurs courantes » et « Analyse mot à mot » de Connaissances personnalisées, comprenez les cas et terminaisons russes et allemands. Pour corriger la phrase originale, demandez à l’assistant IA de la relire et d’expliquer ses choix.",
     "article.work": "Écrire dans une autre langue : déclinaisons et ton des réponses",
     "about.body": "Traduction, explications et pratique se suivent pour vous laisser vous concentrer sur l’échange.",
     "about.story": "Une fois le sens compris, répondez, précisez, commandez ou retenez une expression. AnyTranslator facilite chaque étape.",
@@ -88,24 +88,27 @@
     "home.statement": "De la phrase comprise aux mots prononcés.",
     "home.statementBody": "Repérez l’essentiel d’une photo, poursuivez l’échange avec l’interprétation et écoutez des modèles IA naturels pour préparer un voyage ou un entretien. Retours et révisions font entrer les expressions utiles dans votre quotidien.",
     "case.study.title": "Entraînez-vous jusqu’à trouver vos mots.",
-    "case.study.body": "Choisissez un objectif pour le voyage, le travail ou le quotidien, ou créez vos propres scènes et objectifs. Parlez avec l’IA, consultez les retours, recommencez et utilisez ce que vous avez préparé.",
+    "case.study.body": "Dites à l’IA ce que vous voulez pratiquer en voyage, au travail ou au quotidien. Parlez avec elle, demandez-lui des conseils et répétez pour réutiliser vos nouvelles expressions.",
     "article.chat": "Votre coach de langue de poche : photos, interprétation et pratique orale",
     "article.learning": "Faites vivre les phrases que vous avez apprises.",
     "feature.screen-translation": "Traduction dans toute app",
     "feature.browser-translation": "Traduction dans le navigateur",
     "article.screen": "Sous-titres et lecture web entre les apps",
     "case.media.title": "Vidéos et pages web : la traduction vous suit.",
-    "case.media.body": "Continuez la vidéo ou la lecture. Comparez sous-titres et texte visible en image dans l’image ; pour approfondir une phrase, passez à l’assistant IA."
+    "case.media.body": "Continuez la vidéo ou la lecture. Comparez sous-titres et texte visible en image dans l’image ; pour approfondir une phrase, passez à l’assistant IA.",
+    "faq.InviteQ": "Comment inviter un ami ?",
+    "faq.InviteA": "Un ami qui n’a jamais été abonné ou dont l’abonnement a expiré peut saisir votre code et activer l’offre dans l’App Store pour bénéficier de 7 jours gratuits avec Plus. La période gratuite prend fin automatiquement, sans frais. Votre récompense est de 7 jours avec votre formule actuelle ou avec Plus si vous n’avez pas d’abonnement.",
+    "feature.helper": "Connaissances personnalisées"
   },
   "features": {
     "text": {
       "title": "Traduction de texte : le sens juste, le ton adapté.",
-      "summary": "Messages et e-mails : six tons selon votre destinataire. Helper explique les déclinaisons russes et allemandes ; l’assistant IA peut relire la phrase originale.",
+      "summary": "Adaptez le ton de vos messages et e-mails. Connaissances personnalisées explique les déclinaisons russes et allemandes ; l’assistant IA peut relire la phrase originale.",
       "heading": "À chaque destinataire, le bon ton.",
-      "body": "Une demande polie au travail, un échange naturel entre amis, un long message plus concis. Après traduction, écoutez la voix IA et enregistrez les bonnes phrases. Helper explique les cas et terminaisons ; l’assistant IA peut les corriger.",
+      "body": "Une demande polie au travail, un échange naturel entre amis, un long message plus concis. Après traduction, écoutez la voix IA et enregistrez les bonnes phrases. Connaissances personnalisées explique les cas et terminaisons ; l’assistant IA peut les corriger.",
       "steps": [
-        "Six tons, du courrier formel à la conversation quotidienne.",
-        "Helper explique les déclinaisons russes et allemandes ; l’assistant IA relit l’original sur demande.",
+        "Choisissez un ton qui convient à votre destinataire.",
+        "Connaissances personnalisées explique les déclinaisons russes et allemandes ; l’assistant IA relit l’original sur demande.",
         "Écoutez la voix IA naturelle, enregistrez des phrases ou préparez un brouillon pour l’assistant IA."
       ],
       "guide": {
@@ -134,20 +137,20 @@
           "title": "Ce que vous pouvez faire",
           "items": [
             {
-              "title": "Six tons selon la situation",
-              "body": "« Automatique » suit le contexte, « Poli » convient aux demandes et « Humour » rend l’échange plus léger. « Formel » convient aux e-mails formels, « Décontracté » aux échanges familiers et « Concis » raccourcit le texte."
+              "title": "Choisissez un ton adapté",
+              "body": "Automatique, Dictée mise au propre, Poli, Humour, Formel, Décontracté, Concis, Femme de caractère, PDG dominateur, Tendre."
             },
             {
               "title": "Comprendre la grammaire russe et allemande",
               "body": "Dans « Connaissances personnalisées », utilisez « Grammaire », « Erreurs courantes » et « Mot à mot » pour comprendre les cas, les articles et les terminaisons. Demandez à l’assistant IA de relire votre phrase d’origine."
             },
             {
-              "title": "Conserver le texte déjà dans la langue cible",
-              "body": "Le ton « Automatique » laisse le passage entier intact s’il est déjà dans la langue cible."
+              "title": "Raccourcis avec drapeaux",
+              "body": "Enregistrez vos paires de langues habituelles sous forme de raccourcis avec des drapeaux et touchez un raccourci pour changer de paire."
             },
             {
-              "title": "Écouter, enregistrer ou copier",
-              "body": "Écoutez la prononciation générée par l’IA, enregistrez les phrases utiles ou copiez la traduction pour la coller dans l’assistant IA."
+              "title": "Traduction de texte hors ligne",
+              "body": "Sur iPhone avec iOS 18 ou une version ultérieure, téléchargez les deux langues dans Réglages › Apps › Traduire pour traduire des textes hors ligne."
             }
           ]
         },
@@ -199,7 +202,7 @@
           "items": [
             {
               "title": "Traduire en direct avec l’appareil photo",
-              "body": "Visez un texte lisible et voyez la traduction à la place de l’original."
+              "body": "Visez un texte lisible et voyez la traduction à la place de l’original. Choisissez parmi les modes Direct, Document, Menu, Produit et Tableau."
             },
             {
               "title": "Traduire une photo",
@@ -210,8 +213,8 @@
               "body": "Touchez un bloc de texte pour comparer l’original et sa traduction dans les détails."
             },
             {
-              "title": "Agrandir la photo",
-              "body": "Écartez deux doigts sur la photo pour agrandir les petits caractères."
+              "title": "Japonais et chinois à la verticale",
+              "body": "La traduction de photos lit le japonais et le chinois écrits verticalement (iOS 26+)."
             }
           ]
         },
@@ -274,12 +277,12 @@
               "body": "Utilisez « Écoute privée » avec l’écouteur du téléphone ou un casque, ou choisissez « Sous-titres seuls »."
             },
             {
-              "title": "Écouter une voix IA naturelle",
-              "body": "Écoutez l’intonation et le rythme. Réécoutez une réplique pour vous familiariser avec la prononciation et l’accent."
+              "title": "Changez de langue pendant l’enregistrement",
+              "body": "Changez de langue en cours d’enregistrement dans la traduction vocale."
             },
             {
-              "title": "Relire le résumé",
-              "body": "Revenez sur l’échange après coup et copiez ou partagez le résumé."
+              "title": "Lien vers l’audio et la transcription",
+              "body": "Créez un lien web avec la transcription et le résumé de cette conversation. Vous pouvez inclure l’enregistrement pour qu’elle puisse l’écouter ou le télécharger. Inclus dans l’offre Pro."
             }
           ]
         },
@@ -314,7 +317,7 @@
           "items": [
             {
               "title": "Scanner le menu",
-              "body": "Dans « Organiser », choisissez « Menu », ajoutez une photo et lancez le scan."
+              "body": "Sur le sélecteur de l’appareil photo, choisissez « Menu ». Prenez des photos ou ajoutez-les depuis la photothèque, puis lancez le scan."
             },
             {
               "title": "Lire la traduction",
@@ -382,7 +385,7 @@
           "items": [
             {
               "title": "Scanner un document",
-              "body": "Dans « Organiser », choisissez « Document », ajoutez les photos des pages dans l’ordre et lancez le scan."
+              "body": "Sur le sélecteur de l’appareil photo, choisissez « Document ». Prenez des photos ou ajoutez-les depuis la photothèque, puis lancez le scan."
             },
             {
               "title": "Lire la traduction",
@@ -403,7 +406,7 @@
             },
             {
               "title": "Scanner plusieurs pages à la fois",
-              "body": "Ajoutez les photos des pages dans l’ordre et organisez-les en un seul lot."
+              "body": "Ajoutez les photos des pages dans l’ordre et organisez-les en un seul lot. Jusqu’à 10 photos par lot, avec toutes les formules."
             },
             {
               "title": "Rouvrir un ancien scan",
@@ -463,7 +466,7 @@
             },
             {
               "title": "Ajuster le ton",
-              "body": "Choisissez un ton pour retraduire le texte dans le champ."
+              "body": "Choisissez un ton pour retraduire le texte dans le champ. Le Clavier de traduction prend en charge l’arabe, avec des touches de taille native sur davantage d’iPhone. Chaque ton est désormais accompagné d’une courte description."
             },
             {
               "title": "Traduire le texte du presse-papiers",
@@ -487,7 +490,7 @@
       }
     },
     "helper": {
-      "title": "Helper décrypte grammaire et usages.",
+      "title": "Les connaissances personnalisées expliquent grammaire et usages.",
       "summary": "Cas russes, terminaisons allemandes : apprenez avec des explications dans votre langue. Enregistrez vos préférences une fois, réutilisez-les sur la phrase suivante.",
       "heading": "Comprenez les mots. Apprenez à les utiliser.",
       "body": "Cas, terminaisons et structures du texte source ou traduit s’expliquent dans votre langue. Choisissez grammaire, erreurs courantes ou analyse mot à mot. Enregistrez domaine, objectif et niveau de détail dans vos instructions pour continuer avec d’autres phrases.",
@@ -531,7 +534,7 @@
             },
             {
               "title": "Enregistrer des consignes pour les réutiliser",
-              "body": "Enregistrez une consigne adaptée au sujet, à votre objectif d’apprentissage ou au niveau de détail souhaité, puis réutilisez-la sur de nouvelles phrases."
+              "body": "Enregistrez une consigne adaptée au sujet, à votre objectif d’apprentissage ou au niveau de détail souhaité, puis réutilisez-la sur de nouvelles phrases. ajoutez des modèles en un geste et créez-en autant que vous voulez (avec l’offre gratuite, chaque utilisation compte comme une traduction)."
             }
           ]
         },
@@ -586,8 +589,8 @@
               "body": "Touchez le haut-parleur de la carte pour écouter la prononciation et répétez la phrase."
             },
             {
-              "title": "Suivre vos révisions",
-              "body": "Indiquez que vous connaissez la carte ou qu’elle est à revoir pour mettre à jour son calendrier de révision."
+              "title": "Apprenez et révisez",
+              "body": "Masquez la réponse jusqu’à ce que vous touchiez, suivez votre progression du jour et ouvrez la traduction vocale ou de photos depuis l’écran verrouillé ou le Centre de contrôle (iOS 18+). Chaque carte révisée compte comme une traduction de texte."
             },
             {
               "title": "Choisir quoi réviser",
@@ -630,7 +633,7 @@
           "items": [
             {
               "title": "Scanner un tableau",
-              "body": "Dans « Organiser », choisissez « Tableau », ajoutez une photo et lancez le scan."
+              "body": "Sur le sélecteur de l’appareil photo, choisissez « Tableau ». Prenez des photos ou ajoutez-les depuis la photothèque, puis lancez le scan."
             },
             {
               "title": "Suivre les lignes et les colonnes",
@@ -682,10 +685,10 @@
       "title": "Assistant IA",
       "summary": "Comprenez une image, profitez de l’interprétation en direct et pratiquez avec une voix IA naturelle. Votre coach de langue vous accompagne en voyage, au travail et au quotidien.",
       "heading": "Votre coach de poche pour parler vraiment.",
-      "body": "Préparez une commande avant de partir, une présentation avant le travail, ou posez une question sur une photo. Dialoguez avec une voix IA naturelle, écoutez des modèles et entraînez-vous avec l’interprétation et les scènes pour passer de comprendre à oser parler.",
+      "body": "Préparez une commande avant de partir, une présentation avant le travail, ou posez une question sur une photo. Dialoguez avec une voix IA naturelle, écoutez des modèles et entraînez-vous avec l’interprétation et les conversations du quotidien pour passer de comprendre à oser parler.",
       "steps": [
         "Repérez l’essentiel des panneaux, messages et photos.",
-        "Pratiquez des scènes et objectifs pour parler en voyage, au travail et au quotidien.",
+        "Dites ce que vous voulez pratiquer pour parler en voyage, au travail ou au quotidien.",
         "Écoutez des modèles naturels, répétez, recommencez et enregistrez les expressions utiles."
       ],
       "guide": {
@@ -714,7 +717,7 @@
           "title": "Ce que vous pouvez faire",
           "items": [
             {
-              "title": "Mode conversation",
+              "title": "Lancer un dialogue",
               "body": "Écrivez ou envoyez une photo. Si la voix est disponible, posez votre question à voix haute, demandez une interprétation ou un exemple prononcé plus lentement."
             },
             {
@@ -722,12 +725,12 @@
               "body": "Envoyez une photo de panneau, d’annonce ou de message et demandez les points clés, les rappels ou les prochaines étapes."
             },
             {
-              "title": "S’entraîner dans une situation ou avec un objectif",
-              "body": "Indiquez le rôle, la situation et l’objectif dans la conversation. Commencez par une phrase, puis utilisez-la dans l’échange."
+              "title": "Apprenez en discutant",
+              "body": "Fiches de vocabulaire, suggestions de réponses, quiz et fiches culturelles s’affichent sous ses réponses. Il se souvient de ce que vous lui dites, et vous pouvez enregistrer phrases et fiches dans vos Favoris."
             },
             {
-              "title": "Comparer des formulations et les revoir",
-              "body": "Demandez à l’IA d’expliquer les corrections d’une courte phrase en russe ou en allemand. Copiez les formulations utiles ou retrouvez la conversation dans l’historique."
+              "title": "Personnalité et voix",
+              "body": "Choisissez une personnalité (Ami, Drôle, Pote sans filtre, Prof patient, Coach exigeant) et le niveau de difficulté. Le chat vocal propose six voix."
             }
           ]
         },
@@ -766,7 +769,7 @@
           "items": [
             {
               "title": "Ouvrir le Navigateur Any",
-            "body": "Sur iPhone ou iPad, ouvrez le Navigateur Any depuis « Outils ». Choisissez un raccourci ou saisissez une adresse web."
+              "body": "Sur iPhone ou iPad, ouvrez le Navigateur Any depuis « Outils ». Choisissez un raccourci ou saisissez une adresse web."
             },
             {
               "title": "Choisir la langue de lecture",
@@ -790,8 +793,8 @@
               "body": "Ouvrez Wikipédia, Reddit, BBC News et d’autres sites depuis la page de démarrage."
             },
             {
-              "title": "Traduction de pages web",
-              "body": "Lisez la traduction directement sur la page et revenez à l’original quand vous en avez besoin."
+              "title": "Pages web, images et sous-titres",
+              "body": "La traduction web prend désormais en charge les menus, le texte des boutons, les libellés de formulaire et les petites images contenant du texte, sans modifier ce que vous saisissez dans les formulaires. Traduisez le texte des images de pages web et des bandes dessinées en ligne, dans Safari comme dans le navigateur intégré à l’app."
             },
             {
               "title": "Sous-titres vidéo",
@@ -800,6 +803,14 @@
             {
               "title": "Traduction dans les champs de saisie",
               "body": "Traduisez votre brouillon dans un champ compatible, puis relisez-le avant de l’envoyer."
+            },
+            {
+              "title": "Traduisez des PDF et des EPUB",
+              "body": "Partagez des documents PDF et des livres EPUB avec AnyTranslator pour les traduire."
+            },
+            {
+              "title": "Traduction dans Safari",
+              "body": "Traduction dans Safari. Traduisez le texte des pages web directement dans Safari. Touchez le drapeau flottant pour afficher l’original ou changer de langue, et traduisez automatiquement les sites que vous autorisez. La traduction dans Safari nécessite Pro."
             }
           ]
         },
@@ -903,7 +914,7 @@
     ],
     "work": [
       "Adaptez le ton professionnel à votre destinataire, d’une demande polie à une réponse concise.",
-      "Helper explique les cas et terminaisons russes et allemands ; demandez ensuite à l’assistant IA de relire l’original.",
+      "Connaissances personnalisées explique les cas et terminaisons russes et allemands ; demandez ensuite à l’assistant IA de relire l’original.",
       "Ajoutez le contexte pour comparer les réponses, puis retournez dans votre app pour envoyer."
     ],
     "dining": [
@@ -919,11 +930,11 @@
     "reading": [
       "Choisissez « Document » pour annonces, brochures et documents multipages ; lisez paragraphes, listes et tableaux page par page.",
       "Choisissez « Tableau » pour horaires et tarifs, faites défiler les colonnes et vérifiez original et unités.",
-      "Transférez les phrases difficiles à la traduction de texte pour que Helper en explique l’usage."
+      "Transférez les phrases difficiles à la traduction de texte pour que Les connaissances personnalisées en expliquent l’usage."
     ],
     "study": [
-      "Pratiquez des scènes et définissez des objectifs avec l’assistant IA pour préparer le prochain échange réel.",
-      "Helper explique grammaire, vocabulaire et exemples pour lever vos blocages.",
+      "Entraînez-vous avec l’assistant IA dans des situations concrètes avant votre prochain échange.",
+      "Connaissances personnalisées explique grammaire, vocabulaire et exemples pour lever vos blocages.",
       "Écoutez la voix IA et répétez les phrases courantes avec le widget d’apprentissage, même entre deux activités."
     ],
     "media": [
@@ -936,12 +947,12 @@
     "voice.intro": "Pour parler en face à face, utilisez les sous-titres bilingues et la voix IA naturelle. Pour écouter des modèles et pratiquer, utilisez l’assistant IA vocal. Pour les vidéos d’autres apps, choisissez les sous-titres dans « Traduction dans toute app ».",
     "voice.tip": "Avant de parler, choisissez les deux langues et le mode audio. Ensuite, réécoutez une traduction IA et répétez son intonation et son rythme. Revoyez échange et résumé pour garder les expressions utiles.",
     "voice.limit": "Conversation bidirectionnelle convient aux échanges en personne. Écoute privée utilise l’écouteur ou un casque ; Sous-titres seuls évite la lecture audio. Les sous-titres vidéo se lancent depuis « Traduction dans toute app » ; la capture disponible dépend d’iOS.",
-    "menu.intro": "Dans la page Photos, ouvrez « Organiser », puis « Menu ». Ajoutez une photo nette, prise de face et couvrant toute la page pour organiser plats, ingrédients, portions et prix.",
+    "menu.intro": "Sur le sélecteur de l’appareil photo, choisissez « Menu ». Prenez des photos ou ajoutez-les depuis la photothèque, puis lancez le scan.",
     "menu.tip": "Lisez les plats et prix, choisissez quantités, tailles ou suppléments disponibles, puis ajoutez une note. Ouvrez la commande originale pour montrer plats, options et quantités au personnel.",
     "menu.limit": "Les prix connus sont additionnés par devise. Aucun total certain n’est fourni si des prix manquent. Confirmez ingrédients, allergènes et cuisson avec le personnel, puis montrez vous-même la commande.",
-    "work.intro": "Traduisez d’abord pour comprendre le russe ou l’allemand, puis choisissez le ton de réponse. Helper explique cas et terminaisons ; demandez explicitement à l’assistant IA de corriger l’original si nécessaire.",
-    "work.tip": "Choisissez le ton selon le destinataire : Poli pour une demande professionnelle, Formel pour un e-mail formel, Amical entre proches. Faites expliquer une phrase difficile par Helper, puis donnez le contexte à l’assistant IA pour comparer les réponses.",
-    "work.limit": "Le ton Automatique conserve un passage déjà entièrement dans la langue cible. Pour modifier cas, terminaisons ou grammaire, consultez les explications de Helper puis demandez explicitement une correction à l’assistant IA.",
+    "work.intro": "Traduisez d’abord pour comprendre le russe ou l’allemand, puis choisissez le ton de réponse. Connaissances personnalisées explique cas et terminaisons ; demandez explicitement à l’assistant IA de corriger l’original si nécessaire.",
+    "work.tip": "Choisissez le ton selon le destinataire : Poli pour une demande professionnelle, Formel pour un e-mail formel, Amical entre proches. Faites expliquer une phrase difficile par Connaissances personnalisées, puis donnez le contexte à l’assistant IA pour comparer les réponses.",
+    "work.limit": "Le ton Automatique conserve un passage déjà entièrement dans la langue cible. Pour modifier cas, terminaisons ou grammaire, consultez les explications de Connaissances personnalisées puis demandez explicitement une correction à l’assistant IA.",
     "mac.intro": "Traduisez aussi des textes et posez vos questions à l’IA sur Mac. Vérifiez d’abord dans l’App Store si votre modèle et votre système sont compatibles.",
     "mac.tip": "Après téléchargement, traduisez du texte et utilisez l’assistant IA. Dans Photos, choisissez un fichier image ou collez-en un. Consultez la fiche du store de votre appareil pour les modèles et systèmes compatibles.",
     "mac.limit": "Le clavier de traduction, le widget et la traduction dans toute app sont principalement destinés aux iPhone/iPad compatibles. Les fonctions disponibles dépendent de la plateforme et de l’app installée.",
@@ -949,10 +960,10 @@
     "keyboard.tip": "Rédigez d’abord en tapant ou avec la dictée native iOS, puis choisissez langue et ton. Les outils permettent aussi de traduire le presse-papiers, copier la traduction ou l’insérer au curseur.",
     "keyboard.limit": "La disponibilité du clavier et de la dictée dépend de l’app, d’iOS et de la langue. Si nécessaire, tapez ou revenez à l’app principale. Téléchargez les packs de langue de saisie selon les instructions.",
     "chat.intro": "Votre assistant IA devient un coach de langue de poche : comprendre une photo, interpréter en direct ou préparer un voyage et le travail à l’oral. Une question suffit pour commencer à vous préparer.",
-    "chat.tip": "Commencez par une scène ou un objectif, comme commander ou passer un entretien, ou créez le vôtre. Demandez un modèle plus lent, répétez intonation et rythme, puis dialoguez, consultez les retours et enregistrez les phrases à retravailler.",
-    "chat.limit": "Internet et un quota sont nécessaires, ainsi que l’accès au micro pour la voix. La disponibilité dépend de la version, de la langue et du service. Vérifiez les informations importantes. Un objectif personnalisé remplace le plan et la progression existants ; solde dans l’app.",
-    "learning.intro": "Pour vivre dans une autre langue, pratiquez le prochain échange qui vous attend. Choisissez un objectif et une scène avec l’assistant IA, puis utilisez retours et révisions pour vous approprier les phrases.",
-    "learning.tip": "Travaillez une seule situation à la fois : répondez, puis comparez une formulation naturelle. Demandez une démonstration d’intonation et de rythme, comprenez l’usage avec Helper et répétez avec le widget pour mieux retenir.",
+    "chat.tip": "Dites à l’IA ce que vous voulez pratiquer, comme commander ou passer un entretien. Demandez un modèle plus lent, imitez l’intonation et le rythme, puis dialoguez, demandez des conseils et gardez les phrases à retravailler.",
+    "chat.limit": "Internet et un quota sont nécessaires, ainsi que l’accès au micro pour la voix. La disponibilité dépend de la version, de la langue et du service. Vérifiez les informations importantes. Solde dans l’app.",
+    "learning.intro": "Pour vivre dans une autre langue, pratiquez le prochain échange qui vous attend. Pratiquez des situations réelles avec l’assistant IA, posez d’autres questions et révisez pour vous approprier les phrases.",
+    "learning.tip": "Travaillez une seule situation à la fois : répondez, puis comparez une formulation naturelle. Demandez une démonstration d’intonation et de rythme, comprenez l’usage avec Connaissances personnalisées et répétez avec le widget pour mieux retenir.",
     "learning.limit": "La pratique IA nécessite Internet et un quota. Le widget d’apprentissage nécessite iOS 17 ou version ultérieure ; les contenus et réglages personnalisés varient selon l’offre.",
     "screen.intro": "Gardez la traduction sous les yeux pendant les vidéos et la lecture web. Les sous-titres traduisent le son, le texte à l’écran traduit la lecture ; comparez en image dans l’image et retrouvez les phrases importantes plus tard.",
     "screen.tip": "Utilisez les sous-titres pour une vidéo et le texte à l’écran pour une page web. Déplacez la fenêtre ou faites défiler la page pour lire la suite. Arrêtez la diffusion d’écran à la fin et rouvrez les passages utiles dans l’historique.",
@@ -964,20 +975,20 @@
   },
   "documentArticle": {
     "title": "Scan de documents : organiser les pages, comparer l’original",
-    "intro": "Pour une annonce papier, une brochure ou un document multipage, ouvrez « Organiser » puis « Document » dans Photos et ajoutez les images dans l’ordre. Après traitement des paragraphes, listes et tableaux, comparez l’original à tout moment.",
+    "intro": "Sur le sélecteur de l’appareil photo, choisissez « Document ». Prenez des photos ou ajoutez-les depuis la photothèque, puis lancez le scan.",
     "tip": "Photographiez chaque page nettement et vérifiez l’ordre avant l’envoi groupé. Touchez le texte pour voir l’original ou revenez à l’image de chaque page. Faites défiler les grands tableaux horizontalement et recherchez l’historique par titre ou type de contenu.",
     "limit": "Choisissez selon le contenu : « Menu » pour les plats, « Tableau » pour horaires et tarifs en lignes et colonnes, « Document » pour les autres pages. Comparez les zones floues à l’original ou reprenez la photo."
   },
   "pricing": {
     "standardTitle": "Plus",
     "freeAllowance": "Téléchargez gratuitement pour essayer traduction, assistant IA et voix. Quotas dans l’app.",
-    "freeScan": "Organisez 1 photo par envoi",
-    "freeHelper": "Enregistrez 1 configuration Helper personnalisée",
+    "freeScan": "Jusqu’à 10 photos par lot, avec toutes les formules.",
+    "freeHelper": "Ajoutez des modèles en un geste et créez-en autant que vous voulez (avec l’offre gratuite, chaque utilisation compte comme une traduction).",
     "unlimitedTranslations": "Les offres payantes incluent des traductions illimitées pour texte, photos, saisie dans l’assistant IA et texte à l’écran.",
-    "scanAllowance": "Organisez jusqu’à 10 photos par lot",
-    "helperAllowance": "Les offres payantes actuelles enregistrent 5 configurations Helper personnalisées",
+    "scanAllowance": "Jusqu’à 10 photos par lot, avec toutes les formules.",
+    "helperAllowance": "Enregistrez autant d’éléments de connaissances personnalisées que vous le souhaitez.",
     "annualQuotaNote": "Le paiement annuel change la facturation ; les quotas vocaux et de l’assistant IA se renouvellent toujours chaque mois.",
-    "quotaNote": "Hors session vocale, texte et photos de l’assistant IA consomment des traductions. Pendant une session vocale, texte, voix et photos partagent ses minutes. Sous-titres et traduction vocale partagent les minutes vocales ; le texte à l’écran utilise des traductions.",
+    "quotaNote": "Hors session vocale, texte et photos de l’assistant IA consomment des traductions. Pendant une session vocale, texte, voix et photos partagent ses minutes. Sous-titres et traduction vocale partagent les minutes vocales ; le texte à l’écran utilise des traductions. Chaque carte révisée compte comme une traduction de texte. Jusqu’à 10 photos par lot, avec toutes les formules.",
     "legacyNote": "Les abonnements existants et l’offre gratuite peuvent avoir d’autres quotas. Consultez le solde et la prochaine date de renouvellement sur la carte d’utilisation de l’app.",
     "voiceLabel": "Traduction vocale et sous-titres vidéo",
     "chatVoiceLabel": "Conversation vocale avec l’assistant IA",
@@ -1145,11 +1156,11 @@
         "scenarios": [
           {
             "id": "practice",
-            "context": "Entretiens d’embauche · pratique en voyage · objectifs personnalisés",
+            "context": "Entretiens d’embauche · pratique en voyage · conversations du quotidien",
             "title": "Pour les moments qui comptent, préparez-vous avec l’IA.",
             "body": "Entretien, arrivée, commande : des personnages IA vous font pratiquer. Posez une question sur une photo et poursuivez à l’oral.",
             "points": [
-              "Objectifs et retours en direct vous guident des phrases aux situations."
+              "Des premières phrases aux vrais échanges, posez vos questions et demandez conseil à l’IA."
             ],
             "action": "Voir l’assistant IA"
           },
@@ -1168,7 +1179,7 @@
       {
         "id": "see-and-understand",
         "title": "Comprenez les mots et leur usage.",
-        "body": "Les photos révèlent le texte. Helper en explique l’usage.",
+        "body": "Les photos révèlent le texte. Les connaissances personnalisées en expliquent l’usage.",
         "scenarios": [
           {
             "id": "photos",
@@ -1184,11 +1195,11 @@
             "id": "helper",
             "context": "Russe · allemand · correction et explications personnalisées",
             "title": "Comprenez le sens, puis la grammaire.",
-            "body": "Helper explique dans votre langue les cas russes et terminaisons allemandes. Grammaire, erreurs courantes et usages mot à mot deviennent clairs.",
+            "body": "Connaissances personnalisées explique dans votre langue les cas russes et terminaisons allemandes. Grammaire, erreurs courantes et usages mot à mot deviennent clairs.",
             "points": [
               "Enregistrez domaine et préférences d’explication pour créer votre propre assistant linguistique."
             ],
-            "action": "Voir les explications Helper"
+            "action": "Voir les explications Connaissances personnalisées"
           }
         ]
       }
@@ -1204,7 +1215,7 @@
       "reply": {
         "label": "Traduction de texte et ton",
         "title": "Le bon sens.\nLe bon ton.",
-        "body": "Professionnel quand il le faut, chaleureux quand vous le voulez. Six tons pour que chaque phrase vous ressemble.",
+        "body": "Choisissez un ton qui convient à votre destinataire.",
         "action": "Découvrir la traduction de texte"
       },
       "practice": {
@@ -1325,7 +1336,7 @@
     "imageAlt": {
       "voice.primary": "Traduction vocale : question sur la fermeture et la dernière entrée au musée, avec sous-titres anglais et français.",
       "text.primary": "Traduction de texte : version russe d’un message anglais de report, accompagnée d’explications grammaticales en français.",
-      "helper.primary": "Explications Helper : conditionnel, temps et cas d’un message professionnel russe de report, expliqués en français.",
+      "helper.primary": "Explications Connaissances personnalisées : conditionnel, temps et cas d’un message professionnel russe de report, expliqués en français.",
       "photos.primary": "Traduction de photos : traduction française superposée à un vrai menu de boissons, avec la carte originale.",
       "table.primary": "Traduction de tableaux : horaires publics de la navette de Zion, avec trois périodes et les premiers et derniers départs.",
       "document.primary": "Traduction de document : brochure publique de transport du parc organisée en paragraphes français, avec informations vélo et voiture.",

@@ -9,7 +9,7 @@
   },
   "/features/text": {
     "title": "Text Translator with Six Writing Tones | AnyTranslator",
-    "description": "Translate messages, emails and longer text with AnyTranslator. Choose from six tones and ask for an explanation when grammar or wording is unclear."
+    "description": "Translate messages, emails and longer text with AnyTranslator. Choose a tone and ask for an explanation when grammar or wording is unclear."
   },
   "/features/photos": {
     "title": "Photo Translator for Signs and Labels | AnyTranslator",
@@ -36,8 +36,8 @@
     "description": "Ask AnyTranslator’s AI assistant about photos or wording, use it to interpret a conversation, or rehearse what you want to say in another language."
   },
   "/features/helper": {
-    "title": "Translation Helper for Grammar and Usage | AnyTranslator",
-    "description": "Use AnyTranslator’s Helper to understand grammar, word endings and usage in a translation. Save your preferred instructions for later examples."
+    "title": "Custom Knowledge for Grammar and Usage | AnyTranslator",
+    "description": "Use AnyTranslator’s Custom Knowledge to understand grammar, word endings and usage in a translation. Save your preferred instructions for later examples."
   },
   "/features/widget": {
     "title": "Language Learning Widget for iPhone | AnyTranslator",
@@ -61,7 +61,7 @@
   },
   "/use-cases/study": {
     "title": "Practice Speaking a Language with AI | AnyTranslator",
-    "description": "Rehearse a real conversation for travel, work or daily life. Set a goal with the AnyTranslator AI assistant, speak, review feedback and try again."
+    "description": "Tell the AnyTranslator AI assistant which conversation you want to rehearse for travel, work or daily life. Speak, ask for a suggestion and try again."
   },
   "/use-cases/messages": {
     "title": "Translate Messages and Chat Replies | AnyTranslator",
@@ -113,7 +113,7 @@
   },
   "/blog/learn-from-translations": {
     "title": "How to Learn a Language from Translations | AnyTranslator",
-    "description": "Practice the expressions you expect to use. Choose a conversation goal, speak with AnyTranslator’s AI assistant and review the feedback."
+    "description": "Bring useful translations into real conversations. Ask AnyTranslator’s AI assistant about wording, save the phrases you need and review them later."
   },
   "/blog/anytranslator-on-mac": {
     "title": "Use the AnyTranslator App on Mac",

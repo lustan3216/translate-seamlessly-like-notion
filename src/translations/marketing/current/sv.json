@@ -66,7 +66,7 @@
     "affiliate.status": "Vi välkomnar förslag på samarbeten.",
     "affiliate.dashboard": "Redan med? Se dina intäkter",
     "faq.FreeQ": "Kan jag börja gratis?",
-    "faq.FreeA": "Prova översättning, AI-assistent, röst och widgetens grundinnehåll gratis; se kvoter i appen. Ett betalabonnemang stöder flersidig skanning, fler Helper-inställningar och eget inlärningsinnehåll. Pro ger också fler minuter.",
+    "faq.FreeA": "Hämta gratis och prova översättning, AI-assistent och tal. Se kvoter i appen. Varje kort du repeterar räknas som en textöversättning.",
     "faq.AgentQ": "Vad skiljer AI-assistentens röst från talöversättning?",
     "faq.AgentA": "Använd talöversättning ansikte mot ansikte med tvåspråkiga undertexter och naturlig AI-uppläsning. Använd AI-assistentens röst för frågor och talövning: lyssna på exempel och öva vidare. De använder separata minutkvoter.",
     "voice.eyebrow": "Naturlig AI-röst",
@@ -74,7 +74,7 @@
     "voice.body": "En ny generation AI-röster ger naturlig intonation och rytm. Lyssna på en mening och härma, bli bekant med uttal och accent och öva sedan samtal med AI.",
     "voice.action": "Utforska talöversättning",
     "faq.ScanQ": "När väljer jag meny, dokument eller tabell?",
-    "faq.ScanA": "Meny låter dig välja rätter och tillval och visa beställningen på originalspråket. Dokument ordnar stycken sida för sida. Tabell bevarar rader och kolumner. Gratis: 1 bild åt gången. Ett betalabonnemang: upp till 10 per omgång. Hitta resultaten i skanningshistoriken.",
+    "faq.ScanA": "Meny låter dig välja rätter och tillval och visa beställningen på originalspråket. Dokument ordnar stycken sida för sida. Tabell bevarar rader och kolumner. Upp till 10 foton per omgång med alla abonnemang.",
     "faq.AccuracyQ": "Hur kontrollerar jag ryska och tyska kasus och ändelser?",
     "faq.AccuracyA": "Använd Helpers Grammatik, Vanliga fel och Ord för ord för att förstå ryska och tyska kasus och ändelser. Om originalmeningen ska ändras ber du AI-assistenten korrekturläsa och förklara varför.",
     "article.work": "Skriv över språkgränserna: rysk och tysk böjning och tonen i svaret",
@@ -88,24 +88,27 @@
     "home.statement": "Från att förstå en mening till att prata själv.",
     "home.statementBody": "Hitta huvudpunkter i foton, svara med tolkhjälp och lyssna på naturliga AI-exempel inför resan eller intervjun. Återkoppling och repetition tar användbara uttryck in i vardagen.",
     "case.study.title": "Öva på det du vill säga tills du kan säga det högt.",
-    "case.study.body": "Välj ett mål för resor, arbete eller vardag, eller skapa egna scenarier och mål. Prata med AI, se återkoppling och öva igen så att dina förberedda uttryck kommer till användning.",
+    "case.study.body": "Säg till AI vad du vill öva på inför resan, jobbet eller vardagen. Prata med AI, be om tips och öva igen så att du kan använda de nya uttrycken.",
     "article.chat": "Din språkcoach på språng: bilder, tolkning och talövning",
     "article.learning": "Ta med de övade meningarna in i vardagen.",
     "feature.screen-translation": "Översättning i alla appar",
     "feature.browser-translation": "Översättning i webbläsaren",
     "article.screen": "Undertexter och webbsidor över appgränserna",
     "case.media.title": "Se videor och läs webbsidor med översättningen intill.",
-    "case.media.body": "Videon fortsätter och webbsidan är kvar. Jämför undertexter eller synlig text i bild-i-bild och fråga AI-assistenten om meningar du vill förstå bättre."
+    "case.media.body": "Videon fortsätter och webbsidan är kvar. Jämför undertexter eller synlig text i bild-i-bild och fråga AI-assistenten om meningar du vill förstå bättre.",
+    "faq.InviteQ": "Hur bjuder jag in en vän?",
+    "faq.InviteA": "Vänner som aldrig har prenumererat eller vars prenumeration har löpt ut kan ange din kod och lösa in erbjudandet i App Store för att få 7 dagar med Plus gratis. Gratisperioden tar slut automatiskt, utan kostnad. Din belöning är 7 dagar med din nuvarande prenumeration, eller 7 dagar med Plus om du inte har någon prenumeration.",
+    "feature.helper": "Anpassad kunskap"
   },
   "features": {
     "text": {
       "title": "Textöversättning: tydlig betydelse och rätt ton.",
-      "summary": "Sex toner för meddelanden och mejl efter mottagaren. Förstå rysk och tysk böjning med Helper och låt AI-assistenten korrekturläsa originalmeningen.",
+      "summary": "Välj ton för meddelanden och mejl. Förstå rysk och tysk böjning med Anpassad kunskap och låt AI-assistenten korrekturläsa originalmeningen.",
       "heading": "Välj ton efter vem du skriver till.",
-      "body": "Skriv artiga arbetsförfrågningar, prata naturligt med vänner eller korta ned långa meddelanden. Lyssna på AI-uttal och spara bra meningar. Helper förklarar ryska och tyska kasus och ändelser; AI-assistenten hjälper med korrektur.",
+      "body": "Skriv artiga arbetsförfrågningar, prata naturligt med vänner eller korta ned långa meddelanden. Lyssna på AI-uttal och spara bra meningar. Anpassad kunskap förklarar ryska och tyska kasus och ändelser; AI-assistenten hjälper med korrektur.",
       "steps": [
-        "Sex toner från formella brev till vardagssamtal.",
-        "Helper förklarar rysk och tysk böjning, och AI-assistenten korrekturläser originalmeningen på begäran.",
+        "Välj en ton som passar mottagaren.",
+        "Anpassad kunskap förklarar rysk och tysk böjning, och AI-assistenten korrekturläser originalmeningen på begäran.",
         "Lyssna på naturligt AI-uttal, spara meningar eller ta med text som utkast till AI-assistenten."
       ],
       "guide": {
@@ -134,20 +137,20 @@
           "title": "Det här kan du göra",
           "items": [
             {
-              "title": "Sex toner för olika tillfällen",
-              "body": "”Automatisk” följer sammanhanget, ”Artig” passar för förfrågningar och ”Humor” lättar upp samtalet. ”Formell” passar för formella mejl, ”Ledig” för vardagssamtal och ”Koncist” kortar ned texten."
+              "title": "Välj en ton som passar",
+              "body": "Automatisk, Ordna dikterad text, Artig, Humor, Formell, Ledig, Koncist, Kvinna med pondus, Bestämd chef, Kärleksfull."
             },
             {
               "title": "Förstå rysk och tysk grammatik",
               "body": "Använd ”Grammatik”, ”Vanliga fel” och ”Ord för ord” i ”Anpassad kunskap” för att förstå kasus, artiklar och ändelser. Be AI-assistenten korrekturläsa originalmeningen."
             },
             {
-              "title": "Behåll text som redan är på målspråket",
-              "body": "”Automatisk” låter hela texten vara oförändrad om den redan är på målspråket."
+              "title": "Flagggenvägar",
+              "body": "Spara språkparen du använder ofta som genvägar med flaggor och tryck på en genväg för att byta språkpar."
             },
             {
-              "title": "Lyssna, spara eller kopiera",
-              "body": "Lyssna på AI-uttalet, spara användbara fraser eller kopiera översättningen till AI-assistenten."
+              "title": "Textöversättning utan nät",
+              "body": "Ja, på iPhone med iOS 18 eller senare. Hämta båda språken i Inställningar › Appar › Översätt."
             }
           ]
         },
@@ -199,7 +202,7 @@
           "items": [
             {
               "title": "Översätt text direkt med kameran",
-              "body": "Rikta kameran mot tydlig text och läs översättningen där texten står."
+              "body": "Rikta kameran mot tydlig text och läs översättningen där texten står. Växla mellan lägena Live, Dokument, Meny, Produkt och Tabell."
             },
             {
               "title": "Översätt text på ett foto",
@@ -210,8 +213,8 @@
               "body": "Tryck på ett textblock för att jämföra originalet med översättningen i detaljvyn."
             },
             {
-              "title": "Zooma in på fotot",
-              "body": "Dra isär två fingrar för att förstora finstilt text på fotot."
+              "title": "Lodrät japanska och kinesiska",
+              "body": "Fotoöversättning läser lodrät japanska och kinesiska (iOS 26+)."
             }
           ]
         },
@@ -274,12 +277,12 @@
               "body": "Välj ”Lyssna privat” för att lyssna i telefonens öronhögtalare eller i hörlurar, eller välj ”Bara undertexter”."
             },
             {
-              "title": "Lyssna på naturligt AI-tal",
-              "body": "Lyssna på tonfallet och rytmen. Spela upp en replik igen för att vänja dig vid uttalet och accenten."
+              "title": "Byt språk under inspelning",
+              "body": "Byt språk mitt i en inspelning i röstöversättning."
             },
             {
-              "title": "Läs sammanfattningen",
-              "body": "Gå tillbaka till samtalet efteråt och kopiera eller dela sammanfattningen."
+              "title": "Länk till inspelning och text",
+              "body": "Skapa en webblänk med utskriften och sammanfattningen av det här samtalet. Du kan ta med inspelningen så att mottagarna kan spela upp eller ladda ner den. Ingår i abonnemanget Pro."
             }
           ]
         },
@@ -314,7 +317,7 @@
           "items": [
             {
               "title": "Skanna menyn",
-              "body": "Välj ”Meny” under ”Ordna”, lägg till ett foto och starta skanningen."
+              "body": "Välj ”Meny” med kamerans lägesväljare. Ta bilder eller lägg till dem från biblioteket och starta skanningen."
             },
             {
               "title": "Läs översättningen",
@@ -382,7 +385,7 @@
           "items": [
             {
               "title": "Skanna ett dokument",
-              "body": "Välj ”Dokument” under ”Ordna”, lägg till foton av sidorna i rätt ordning och starta skanningen."
+              "body": "Välj ”Dokument” med kamerans lägesväljare. Ta bilder eller lägg till dem från biblioteket och starta skanningen."
             },
             {
               "title": "Läs översättningen",
@@ -403,7 +406,7 @@
             },
             {
               "title": "Skanna flera sidor samtidigt",
-              "body": "Lägg till fotona av sidorna i ordning och ordna dem i samma omgång."
+              "body": "Lägg till fotona av sidorna i ordning och ordna dem i samma omgång. Upp till 10 foton per omgång med alla abonnemang."
             },
             {
               "title": "Öppna ett tidigare skanningsresultat",
@@ -463,7 +466,7 @@
             },
             {
               "title": "Ändra tonen",
-              "body": "Välj en ton för att översätta texten i fältet på nytt."
+              "body": "Välj en ton för att översätta texten i fältet på nytt. Översättningstangentbordet får arabiska och tangentstorlekar som systemets på fler iPhone-modeller. Varje ton har nu en kort beskrivning."
             },
             {
               "title": "Översätt text från urklipp",
@@ -487,7 +490,7 @@
       }
     },
     "helper": {
-      "title": "Helper förklarar grammatik och användning.",
+      "title": "Anpassad kunskap förklarar grammatik och användning.",
       "summary": "Lär dig ryska kasus och tyska ändelser på ditt språk. Spara egna förklaringsönskemål en gång och använd dem för nya meningar.",
       "heading": "Förstå uttrycken och lär dig använda dem.",
       "body": "Kasus, ändelser och meningsmönster i original och översättning förklaras på ditt språk. Välj grammatik, vanliga fel eller ordanalys. Spara fackområde, inlärningsmål och förklaringsdjup som egna instruktioner för nästa mening.",
@@ -531,7 +534,7 @@
             },
             {
               "title": "Spara instruktioner för senare",
-              "body": "Spara en instruktion för ditt ämne, inlärningsmål eller önskad detaljnivå och återanvänd den för nya meningar."
+              "body": "Spara en instruktion för ditt ämne, inlärningsmål eller önskad detaljnivå och återanvänd den för nya meningar. lägg till förval med ett tryck och skapa hur många du vill (i Gratis räknas varje användning som en översättning)."
             }
           ]
         },
@@ -586,8 +589,8 @@
               "body": "Tryck på högtalaren på kortet för att höra uttalet och säg efter."
             },
             {
-              "title": "Håll koll på repetitionerna",
-              "body": "Markera om du kan kortet eller behöver repetera det, så uppdateras tiden för nästa repetition."
+              "title": "Lär dig och repetera",
+              "body": "Dölj svaret tills du trycker, se dagens framsteg och öppna röst- eller fotoöversättning från låsskärmen eller Kontrollcenter (iOS 18+). Varje kort du repeterar räknas som en textöversättning."
             },
             {
               "title": "Välj vad du vill repetera",
@@ -630,7 +633,7 @@
           "items": [
             {
               "title": "Skanna en tabell",
-              "body": "Välj ”Tabell” under ”Ordna”, lägg till ett foto och starta skanningen."
+              "body": "Välj ”Tabell” med kamerans lägesväljare. Ta bilder eller lägg till dem från biblioteket och starta skanningen."
             },
             {
               "title": "Följ rader och kolumner",
@@ -682,10 +685,10 @@
       "title": "AI-assistent",
       "summary": "Hitta huvudpunkter i bilder, få tolkning i realtid och öva tal med naturlig AI-röst. En språkcoach för resor, arbete och vardag.",
       "heading": "Språkcoachen på språng hjälper dig att använda språket.",
-      "body": "Öva beställningar före resan och formuleringar före jobbet eller fråga om en oklar bild. AI samtalar naturligt och visar exempel. Realtidstolkning och scenarioövningar tar dig från förståelse till att våga prata.",
+      "body": "Öva beställningar före resan och formuleringar före jobbet eller fråga om en oklar bild. AI samtalar naturligt och visar exempel. Realtidstolkning och verklighetstrogna samtal tar dig från förståelse till att våga prata.",
       "steps": [
         "Hitta huvudpunkter i foton och förstå skyltar, meddelanden och bilder.",
-        "Öva scenarier och mål för resor, arbete och vardag.",
+        "Säg vad du vill öva på för resor, jobb och vardag.",
         "Lyssna på naturliga exempel, härma och öva igen samt spara användbara uttryck."
       ],
       "guide": {
@@ -714,7 +717,7 @@
           "title": "Det här kan du göra",
           "items": [
             {
-              "title": "Smart chatt",
+              "title": "Börja chatta",
               "body": "Skriv eller skicka ett foto. Där röst stöds kan du fråga högt, be om tolkning eller be om ett exempel i lugnare tempo."
             },
             {
@@ -722,12 +725,12 @@
               "body": "Skicka ett foto av en skylt, ett anslag eller ett meddelande och fråga efter huvudpunkter, påminnelser eller nästa steg."
             },
             {
-              "title": "Öva på en situation eller mot ett mål",
-              "body": "Ange roll, situation och mål i chatten. Börja med en fras och använd den sedan i ett samtal."
+              "title": "Lär dig medan du chattar",
+              "body": "Under svaren får du ordkort, svarsförslag, quiz och kulturkort. Den minns vad du berättar, och du kan spara fraser och kort i favoriter."
             },
             {
-              "title": "Jämför formuleringar och repetera",
-              "body": "Be AI förklara rättningar i en kort rysk eller tysk mening. Kopiera formuleringar du vill spara eller öppna chatten igen via historiken."
+              "title": "Personlighet och röst",
+              "body": "Välj personlighet (Vän, Rolig, Fräck kompis, Tålmodig lärare, Sträng coach) och svårighetsgrad. Röstchatten har sex röster."
             }
           ]
         },
@@ -790,8 +793,8 @@
               "body": "Öppna webbplatser som Wikipedia, Reddit och BBC News från startsidan."
             },
             {
-              "title": "Översättning av webbsidor",
-              "body": "Läs översättningen direkt på sidan och växla tillbaka till originalet när det behövs."
+              "title": "Webbsidor, bilder och undertexter",
+              "body": "Webböversättningen täcker nu menyer, knapptexter, formuläretiketter och små bilder med text, och lämnar det du skriver i formulär orört. Översätt text i bilder på webbsidor och i webbserier, både i Safari och i webbläsaren i appen."
             },
             {
               "title": "Videoundertexter",
@@ -800,6 +803,14 @@
             {
               "title": "Översättning i textfält",
               "body": "Översätt ditt utkast i ett kompatibelt fält på en webbplats och läs igenom det innan du skickar."
+            },
+            {
+              "title": "Översätt PDF och EPUB",
+              "body": "Dela PDF-dokument och EPUB-böcker med AnyTranslator för att översätta dem."
+            },
+            {
+              "title": "Översättning i Safari",
+              "body": "Översättning i Safari – översätt text på webbsidor direkt i Safari. Tryck på den flytande flaggan för att visa originalet eller byta språk, och låt sajter du godkänner översättas automatiskt. För att översätta i Safari behöver du Pro."
             }
           ]
         },
@@ -903,7 +914,7 @@
     ],
     "work": [
       "Välj tonen i arbetsmeddelanden efter mottagaren: artiga förfrågningar eller korta svar.",
-      "Förstå ryska och tyska kasus och ändelser med Helper och låt AI-assistenten korrekturläsa originalet.",
+      "Förstå ryska och tyska kasus och ändelser med Anpassad kunskap och låt AI-assistenten korrekturläsa originalet.",
       "Ge bakgrund för att jämföra svar och gå tillbaka till den ursprungliga appen för att skicka."
     ],
     "dining": [
@@ -919,11 +930,11 @@
     "reading": [
       "Välj Dokument för anslag, broschyrer och flersidiga papper och läs stycken, listor och tabeller sida för sida.",
       "Välj Tabell för tidtabeller och prislistor, rulla vågrätt och kontrollera originaltext och enheter.",
-      "Ta svåra meningar till textöversättning och låt Helper förklara användningen."
+      "Ta svåra meningar till textöversättning och låt Anpassad kunskap förklara användningen."
     ],
     "study": [
-      "Öva scenarier och sätt mål med AI-assistenten inför nästa riktiga samtal.",
-      "Förstå grammatik, ord och exempel med Helper och red ut det svåra.",
+      "Öva verkliga situationer med AI-assistenten inför nästa riktiga samtal.",
+      "Förstå grammatik, ord och exempel med Anpassad kunskap och red ut det svåra.",
       "Lyssna på AI-uttal och härma vanliga meningar i inlärningswidgeten under korta pauser."
     ],
     "media": [
@@ -936,12 +947,12 @@
     "voice.intro": "För samtal ansikte mot ansikte: tvåspråkiga undertexter och naturlig AI-uppläsning. För exempel och talövning: AI-assistentens röst. Välj videoundertexter i Översättning i alla appar för videor från andra appar.",
     "voice.tip": "Välj bådas språk och ljudläge före samtalet. Spela upp AI-översättningen igen och öva intonation och rytm. Gå igenom samtal och sammanfattning och spara nyttiga uttryck.",
     "voice.limit": "Tvåvägssamtal passar ansikte mot ansikte. Lyssna privat använder öronhögtalare eller hörlurar; Endast undertexter passar när ljud inte kan spelas upp. Starta videoundertexter från Översättning i alla appar. iOS avgör vilket innehåll som kan fångas.",
-    "menu.intro": "Välj Meny under Ordna på fotosidan. Lägg till raka, tydliga foton av hela sidan för att ordna namn, ingredienser, portioner och priser som rätter.",
+    "menu.intro": "Välj ”Meny” med kamerans lägesväljare. Ta bilder eller lägg till dem från biblioteket och starta skanningen.",
     "menu.tip": "Läs rätter och priser, välj antal, storlekar och tillgängliga tillval och lägg till kommentarer. Öppna originalbeställningen och visa rätter, val och antal för personalen.",
     "menu.limit": "Kända priser summeras separat per valuta. Okända priser ger ingen säker totalsumma. Bekräfta ingredienser, allergener och tillagning direkt med personalen och visa sedan beställningen själv.",
-    "work.intro": "Översätt först ryska eller tyska för att förstå och välj sedan svarets ton. Helper förklarar kasus och ändelser. Be uttryckligen AI-assistenten korrekturläsa originalmeningen.",
-    "work.tip": "Välj ton efter mottagare: Artig för arbetsförfrågningar, Formell för formella mejl och Vänlig för bekanta. Låt Helper förklara svåra meningar och ge AI-assistenten bakgrund för att jämföra svar.",
-    "work.limit": "Automatisk ton bevarar originalet när hela texten redan är på målspråket. För att ändra kasus, ändelser eller grammatik, förstå orsaken med Helper och be sedan uttryckligen AI-assistenten om korrektur.",
+    "work.intro": "Översätt först ryska eller tyska för att förstå och välj sedan svarets ton. Anpassad kunskap förklarar kasus och ändelser. Be uttryckligen AI-assistenten korrekturläsa originalmeningen.",
+    "work.tip": "Välj ton efter mottagare: Artig för arbetsförfrågningar, Formell för formella mejl och Vänlig för bekanta. Låt Anpassad kunskap förklara svåra meningar och ge AI-assistenten bakgrund för att jämföra svar.",
+    "work.limit": "Automatisk ton bevarar originalet när hela texten redan är på målspråket. För att ändra kasus, ändelser eller grammatik, förstå orsaken med Anpassad kunskap och be sedan uttryckligen AI-assistenten om korrektur.",
     "mac.intro": "Översätt text och fråga AI även på Mac. Kontrollera först i App Store om din modell och ditt system stöder hämtning.",
     "mac.tip": "Efter hämtningen kan du översätta text och använda AI-assistenten. På fotosidan kan du välja en bildfil eller klistra in en bild. Se kompatibla modeller och systemkrav på enhetens butikssida.",
     "mac.limit": "Översättningstangentbord, widget och översättning i andra appar är främst för kompatibla iPhone-/iPad-enheter. Tillgängliga funktioner visas i appen på respektive plattform.",
@@ -949,10 +960,10 @@
     "keyboard.tip": "Skriv utkastet eller använd inbyggd iOS-diktering och välj språk och ton. Verktygen kan också översätta urklipp, kopiera översättningen eller infoga den vid markören.",
     "keyboard.limit": "Tangentbord och diktering beror på app, iOS och språk. Skriv i stället eller översätt i huvudappen vid behov. Språkpaket för inmatning kan hämtas enligt guiden.",
     "chat.intro": "Använd AI-assistenten som språkcoach på språng: förstå bilder, få realtidstolkning eller öva tal för resor och arbete. Börja med en fråga och ta med förberedelserna ut i vardagen.",
-    "chat.tip": "Börja med scenarier och mål som beställning eller jobbintervju, eller skapa egna. Be AI visa långsammare, öva intonation och rytm, fortsätt samtalet, se återkoppling och spara meningar för ny övning.",
-    "chat.limit": "Kräver nät och användningskvot samt mikrofonbehörighet för tal. Funktioner beror på version, språk och tjänstens status. Kontrollera viktiga uppgifter mot källorna. Egna mål ersätter befintlig plan och framsteg. Se återstående kvot i appen.",
-    "learning.intro": "Öva på nästa samtal du faktiskt ska ha. Välj mål och scenarier med AI-assistenten och gör meningarna till dina egna genom återkoppling och repetition.",
-    "learning.tip": "Fokusera på en situation åt gången: svara först och jämför med en naturlig formulering. Be AI visa intonation och rytm, förstå användningen med Helper och repetera med inlärningswidgeten.",
+    "chat.tip": "Säg till AI vad du vill öva på, till exempel att beställa mat eller gå på jobbintervju. Be om ett långsammare exempel och härma tonfall och rytm. Prata vidare, be om tips och spara meningar att öva på.",
+    "chat.limit": "Kräver nät och användningskvot samt mikrofonbehörighet för tal. Funktioner beror på version, språk och tjänstens status. Kontrollera viktiga uppgifter mot källorna. Se återstående kvot i appen.",
+    "learning.intro": "Öva på nästa samtal du faktiskt ska ha. Öva verkliga situationer med AI-assistenten, ställ följdfrågor och repetera tills meningarna känns som dina egna.",
+    "learning.tip": "Fokusera på en situation åt gången: svara först och jämför med en naturlig formulering. Be AI visa intonation och rytm, förstå användningen med Anpassad kunskap och repetera med inlärningswidgeten.",
     "learning.limit": "AI-övning kräver nät och användningskvot. Inlärningswidgeten kräver iOS 17 eller senare. Eget innehåll och inställningar beror på abonnemang.",
     "screen.intro": "Ha översättningen synlig när du ser videor och läser webbsidor. Förstå ljud med undertexter och innehåll med skärmtext och jämför i bild-i-bild. Viktiga uttryck kan läsas igen senare.",
     "screen.tip": "Använd undertexter för video och skärmtext för webbsidor. Flytta bild-i-bild-fönstret eller rulla originalsidan till nästa stycke. Stoppa skärmsändningen efteråt och öppna önskade uttryck från historiken.",
@@ -964,20 +975,20 @@
   },
   "documentArticle": {
     "title": "Dokumentskanning: ordna sidor och läs med originalet intill",
-    "intro": "Välj Dokument under Ordna på fotosidan för pappersanslag, resebroschyrer eller flersidiga dokument. Lägg till bilder i ordning. Jämför ordnade stycken, listor och tabeller med originalet.",
+    "intro": "Välj ”Dokument” med kamerans lägesväljare. Ta bilder eller lägg till dem från biblioteket och starta skanningen.",
     "tip": "Ta tydliga bilder av alla sidor, kontrollera ordningen och skicka tillsammans. Tryck på text för originalet eller öppna varje sidas originalbild. Rulla vågrätt i breda tabeller och sök historiken efter titel eller innehållstyp.",
     "limit": "Välj Meny för rätter, Tabell för tidtabeller och prislistor och Dokument för övriga sidor. Jämför otydliga delar med originalbilden eller ta ett nytt foto."
   },
   "pricing": {
     "standardTitle": "Plus",
     "freeAllowance": "Hämta gratis och prova översättning, AI-assistent och tal. Se kvoter i appen.",
-    "freeScan": "Bearbeta 1 foto åt gången",
-    "freeHelper": "Spara 1 egen Helper-inställning",
+    "freeScan": "Upp till 10 foton per omgång med alla abonnemang.",
+    "freeHelper": "Lägg till förval med ett tryck och skapa hur många du vill (i Gratis räknas varje användning som en översättning).",
     "unlimitedTranslations": "Betalda abonnemang har obegränsade översättningar av text, foton, skrivna AI-frågor och skärmtext.",
-    "scanAllowance": "Upp till 10 foton per omgång",
-    "helperAllowance": "Nuvarande betalda abonnemang kan spara 5 Helper-inställningar",
+    "scanAllowance": "Upp till 10 foton per omgång med alla abonnemang.",
+    "helperAllowance": "Spara så många objekt med anpassad kunskap du vill.",
     "annualQuotaNote": "Årlig betalning är faktureringsperioden; röst- och AI-assistentkvoter uppdateras ändå månadsvis.",
-    "quotaNote": "Vanliga text- och bildfrågor använder översättningar. Under AI-assistentens röstanslutning delar text, tal och foton assistentminuter. Videoundertexter och talöversättning delar talminuter; skärmtext använder översättningar.",
+    "quotaNote": "Vanliga text- och bildfrågor använder översättningar. Under AI-assistentens röstanslutning delar text, tal och foton assistentminuter. Videoundertexter och talöversättning delar talminuter; skärmtext använder översättningar. Varje kort du repeterar räknas som en textöversättning. Upp till 10 foton per omgång med alla abonnemang.",
     "legacyNote": "Äldre abonnemang och gratisplaner kan ha andra kvoter. Se saldo och nästa uppdatering på appens användningskort.",
     "voiceLabel": "Talöversättning och videoundertexter",
     "chatVoiceLabel": "Röstsamtal med AI-assistenten",
@@ -1145,11 +1156,11 @@
         "scenarios": [
           {
             "id": "practice",
-            "context": "Jobbintervju · Resesamtal · Egna inlärningsmål",
+            "context": "Jobbintervju · Resesamtal · Vardagssamtal",
             "title": "Öva med AI inför viktiga ögonblick.",
             "body": "Intervju, incheckning och beställning: AI-roller övar med dig. Fråga om ett oklart foto och fortsätt med rösten.",
             "points": [
-              "Målbaserat lärande med direkt återkoppling tar dig från uttryck till scenarier."
+              "Fråga och be AI om tips medan du pratar, från de första fraserna till riktiga samtal."
             ],
             "action": "Se AI-assistenten"
           },
@@ -1168,7 +1179,7 @@
       {
         "id": "see-and-understand",
         "title": "Förstå texten och hur den används.",
-        "body": "Läs texten i foton och låt Helper förklara användningen.",
+        "body": "Läs texten i foton och låt Anpassad kunskap förklara användningen.",
         "scenarios": [
           {
             "id": "photos",
@@ -1184,11 +1195,11 @@
             "id": "helper",
             "context": "Ryska · Tyska · Grammatikkorrektur och egna förklaringar",
             "title": "Förstå både betydelsen och grammatiken.",
-            "body": "Låt Helper förklara ryska kasus och tyska ändelser på ditt språk. Red ut grammatik, vanliga fel och ordens användning.",
+            "body": "Låt Anpassad kunskap förklara ryska kasus och tyska ändelser på ditt språk. Red ut grammatik, vanliga fel och ordens användning.",
             "points": [
               "Spara fackområde och förklaringsönskemål för din egen språkhjälpare."
             ],
-            "action": "Se Helper-förklaringar"
+            "action": "Se Anpassad kunskap-förklaringar"
           }
         ]
       }
@@ -1204,7 +1215,7 @@
       "reply": {
         "label": "Textöversättning och ton",
         "title": "Rätt betydelse.\nRätt ton.",
-        "body": "Professionell när det behövs, vänlig när det passar. Sex toner får varje mening att låta som dina egna ord.",
+        "body": "Välj en ton som passar mottagaren.",
         "action": "Utforska textöversättning"
       },
       "practice": {
@@ -1325,7 +1336,7 @@
     "imageAlt": {
       "voice.primary": "Talöversättning: fråga om museets stängning och sista insläpp med engelska och svenska undertexter.",
       "text.primary": "Textöversättning: engelskt meddelande om ändrad tid översatt till ryska med grammatikförklaring på svenska.",
-      "helper.primary": "Helper-grammatik: villkorsform, tid och kasus i ett ryskt arbetsmeddelande förklarade på svenska.",
+      "helper.primary": "Anpassad kunskap-grammatik: villkorsform, tid och kasus i ett ryskt arbetsmeddelande förklarade på svenska.",
       "photos.primary": "Fotoöversättning: svensk översättning ovanpå en riktig dryckesmeny med engelsk originaltext.",
       "table.primary": "Tabellöversättning: offentlig Zion-busstidtabell med tre datumperioder samt första och sista avgång.",
       "document.primary": "Dokumentöversättning: offentlig transportbroschyr från parken ordnad i svenska stycken om cykling och bilkörning.",
