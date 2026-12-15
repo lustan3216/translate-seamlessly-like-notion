@@ -25,7 +25,6 @@ import { currentMainCopies, getCurrentMainCopy } from "@/data/current-copy";
 import { getHomeScenarioGroups } from "@/data/home-scenarios";
 import { localeForCode } from "@/lib/site-config.mjs";
 import currentPricing from "@/data/main-pricing.json";
-import screenTranslationExample from "@/data/screen-translation-example.json";
 import { ProductStoryPanels } from "@/components/marketing/ProductStoryPanels";
 import { HardLanguages } from "@/components/marketing/HardLanguages";
 import MacDownloadArt from "@/components/marketing/MacDownloadArt";
@@ -135,25 +134,9 @@ function FeatureGrid({ ids }: { ids?: string[] }) {
             </div>
             <h3>{m(`feature.${id}`)}</h3>
             <p>{details.features[id].summary}</p>
-            {id === "screen-translation" ? (
-              <figure className={`mk-card-screen mk-card-translation-context ${photoForFeature(id, currentLanguage.code)}`}>
-                <figcaption dir="auto">{screenTranslationExample.copy[currentLanguage.code].label}</figcaption>
-                <img
-                  src={screenTranslationExample.image.src}
-                  srcSet={screenTranslationExample.image.srcSet}
-                  sizes="(max-width: 360px) calc(100vw - 80px), 240px"
-                  width={screenTranslationExample.image.width}
-                  height={screenTranslationExample.image.height}
-                  alt={screenTranslationExample.copy[currentLanguage.code].alt}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-            ) : (
-              <div className={`mk-card-screen mk-card-artwork ${photoForFeature(id, currentLanguage.code)}`}>
-                <AppScreen feature={id as ScreenFeature} />
-              </div>
-            )}
+            <div className={`mk-card-screen mk-card-artwork ${photoForFeature(id, currentLanguage.code)}`}>
+              <AppScreen feature={id as ScreenFeature} />
+            </div>
           </Link>
         );
       })}
