@@ -15,7 +15,7 @@ const toneLabelSourceCommit = "40ae885b83aacd313bc233b995dd7771380af67f";
 const websiteToneChoices = ["自動", "禮貌", "幽默", "正式", "朋友", "精簡"];
 const read = (file) => readFileSync(path.join(root, file), "utf8");
 const json = (file) => JSON.parse(read(file));
-const pricingCopy = json("src/translations/marketing/pricing.json");
+const planComparison = json("src/translations/marketing/plan-comparison.json");
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const ids = (entries) => entries.map(({ id }) => id).sort();
 const unique = (entries, label) => assert.equal(new Set(entries).size, entries.length, `Duplicate ${label}`);
@@ -82,6 +82,18 @@ function sourceSnapshot() {
   let toneChoices = { "zh-tw": websiteToneChoices };
   if (hasAppRepo) {
     const source = (file, commit = mainSourceCommit) => execFileSync("git", ["-C", appRepo, "show", `${commit}:${file}`], { maxBuffer: 16 * 1024 * 1024 });
+    const paywallCommit = "17cfc924f5fb6484819038af1b72a970392fee00";
+    const paywall = source("lib/components/paywall_feature.dart", paywallCommit).toString("utf8");
+    const groups = [...paywall.matchAll(/^  (\w+)\('(\w+)'\)[,;]/gm)].map(([, id, titleKey]) => [id, titleKey]);
+    assert.deepEqual(planComparison.groups.map(({ id, titleKey }) => [id, titleKey]), groups, "App paywall group order and titles");
+    const features = [...paywall.matchAll(/^  (\w+)\(\s*_(\w+),\s*\d+,\s*'\w+',\s*'(\w+)',\s*'\w+'([^)]*)\)/gm)]
+      .map(([, id, group, title, options]) => [id, group, title, options.match(/detailKey: '(\w+)'/)?.[1], options.includes("needsVoicePlan: true")]);
+    assert.deepEqual(planComparison.groups.flatMap(({ id: group, features }) =>
+      features.map(({ id, titleKey, detailKey, needsVoicePlan }) => [id, group, titleKey, detailKey, needsVoicePlan === true])),
+      features, "App paywall feature order, titles, details and Pro access");
+    const minus = source("assets/icons/Stroke/minus-sign.svg", paywallCommit).toString("utf8").match(/<path d="([^"]+)"/)[1];
+    assert.ok(read("src/components/HugeIcon.tsx").includes(`["minus-sign", ["${minus}"]]`), "App minus icon path");
+
     const raw = source("anytranslator-api/config/default-prompt.public.json");
     const config = JSON.parse(raw.toString("utf8"));
     const ui = config.uiInformation;
@@ -258,10 +270,6 @@ export async function checkMainContent() {
     for (const [key, value] of Object.entries(copy.pricing)) nonempty(value, `pricing.${key}`);
     assert.doesNotMatch(copy.pricing.freeAllowance, /每週|每月|每日|每天/, "Do not fix one reset policy for every Free user");
     const numbers = (value) => (value.match(/\d[\d,]*/g) ?? []).map((n) => Number(n.replaceAll(",", "")));
-    for (const [key, id] of [["standardWeeklyAllowance", "basic.1week"], ["standardMonthlyAllowance", "basic.1month"], ["voiceWeeklyAllowance", "voice.1week"], ["voiceMonthlyAllowance", "voice.1month"]]) {
-      const plan = snapshot.plans[`com.gpt.langpt.${id}`];
-      assert.deepEqual(numbers(copy.pricing[key]), [plan.audioMinutes, plan.voiceAgentMinutes], `Chinese plan allowances: ${key}`);
-    }
     assert.deepEqual(numbers(copy.pricing.freeScan), [scan.free]);
     assert.deepEqual(numbers(copy.pricing.scanAllowance), [scan.paid]);
     assert.deepEqual(numbers(copy.pricing.freeHelper), [snapshot.plans.free.helperCount]);
@@ -308,48 +316,11 @@ export async function checkMainContent() {
       checkRendered(`/blog/${article.slug}?lang=zh-tw`, ["intro", "tip", "limit"].map((suffix) => article.id === "document" ? copy.documentArticle[suffix] : copy.articles[`${article.id}.${suffix}`]));
     for (const url of ["/", "/features/text"])
       assert.doesNotMatch(render(url).html, /data-developer-accuracy|98\.3%/, `Removed unverified accuracy panel: ${url}`);
-    const pricingCopy = json("src/translations/marketing/pricing.json");
-    const zhPricing = pricingCopy["zh-tw"];
-    const currentPricing = checkRendered("/pricing?lang=zh-tw", [copy.pricing.freeAllowance, copy.pricing.quotaNote]);
-    const priceCards = (html) => [...html.matchAll(/<article\b[^>]*class="[^"]*mk-price-card[^"]*"[^>]*>([\s\S]*?)<\/article>/g)].map((match) => text(match[1]));
-    const currentCards = priceCards(currentPricing);
-    assert.equal(currentCards.length, 3, "Current pricing card count");
-    assert.doesNotMatch(currentCards[0], /每週|每月|每日|每天/, "Current Free card must leave reset policy conditional");
-    const comparisonTable = (html) => html.match(/<table\b[^>]*class="mk-price-comparison-table"[^>]*>([\s\S]*?)<\/table>/)?.[1];
-    const table = comparisonTable(currentPricing);
-    assert.ok(table, "Current pricing has a semantic comparison table");
-    assert.doesNotMatch([...currentCards, text(table)].join(" "), /Voice Agent|語音代理/, "Current pricing must describe Chat instead of the retired Agent");
-    const zhNumber = new Intl.NumberFormat("zh-tw");
-    const headers = [...table.matchAll(/<th scope="col">([\s\S]*?)<\/th>/g)].map((match) => text(match[1]));
-    assert.deepEqual(headers, [marketing["nav.features"], marketing["pricing.free"], copy.pricing.standardTitle, copy.pricing.voiceTitle]);
-    const rows = new Map([...table.matchAll(/<th scope="row">([\s\S]*?)<\/th>([\s\S]*?)<\/tr>/g)].map((match) => [
-      text(match[1]), [...match[2].matchAll(/<td>([\s\S]*?)<\/td>/g)].map((cell) => text(cell[1])),
-    ]));
-    assert.equal(rows.size, 9, "Current pricing comparison row count");
-    for (const values of rows.values()) assert.equal(values.length, 3, "Each feature compares all three plans");
-    assert.deepEqual(rows.get(pricingCopy["zh-tw"].shareRecordings), ["—", "—", pricingCopy["zh-tw"].included], "Only Voice shares conversation links with recordings");
-    const free = snapshot.plans.free;
-    const zhPeriod = free.periodDays === 1 ? "每天" : free.periodDays === 7 ? "每週" :
-      free.periodDays === 30 ? "每月" : `每 ${zhNumber.format(free.periodDays)} 天`;
-    for (const label of [marketing["feature.text"], marketing["feature.photos"], copy.pricing.aiTextLabel])
-      assert.equal(rows.get(label)?.[0], `${zhPeriod} ${zhNumber.format(free.translateCount)} 次`, `Shared Free translation allowance: ${label}`);
-    for (const [label, value] of [[copy.pricing.voiceLabel, free.audioMinutes], [copy.pricing.chatVoiceLabel, free.voiceAgentMinutes]])
-      assert.equal(rows.get(label)?.[0], `${zhPeriod} ${zhNumber.format(value)} 分鐘`, `Free minutes: ${label}`);
-    const english = render("/pricing").html;
-    assert.match(text(comparisonTable(english)), /\b1 photo per batch 10 photos per batch 10 photos per batch\b/, "English scan allowance singular and plural");
-    for (const [index, tier, title] of [[1, "basic", copy.pricing.standardTitle], [2, "voice", copy.pricing.voiceTitle]]) {
-      const plan = snapshot.plans[`com.gpt.langpt.${tier}.1month`];
-      assert.ok(currentCards[index].includes(title), `Current rendered plan name: ${tier}`);
-      for (const [label, value] of [[copy.pricing.voiceLabel, plan.audioMinutes], [copy.pricing.chatVoiceLabel, plan.voiceAgentMinutes]])
-        assert.equal(rows.get(label)?.[index], text(`${zhNumber.format(value)} ${zhPricing.minutes} ${zhPricing.perMonth}`), `Current monthly allowance: ${tier}/${value}`);
-      for (const period of ["week", "month", "year"])
-        assert.equal(snapshot.plans[`com.gpt.langpt.${tier}.1${period}`].helperCount, plan.helperCount, `Shared rendered Helper count across billing: ${tier}/${period}`);
-    }
-    for (const [index, helper, photos] of [[0, snapshot.plans.free.helperCount, scan.free], [1, snapshot.plans["com.gpt.langpt.basic.1month"].helperCount, scan.paid], [2, snapshot.plans["com.gpt.langpt.voice.1month"].helperCount, scan.paid]]) {
-      assert.equal(rows.get(zhPricing.profiles)?.[index], zhNumber.format(helper), `Current rendered Helper allowance: ${index}`);
-      assert.equal(rows.get(copy.pricing.scanLabel)?.[index], text(`${photos} 張／批`), `Current rendered scan allowance: ${index}`);
-      if (index !== 0) assert.equal(rows.get(copy.pricing.aiTextLabel)?.[index], zhPricing.unlimited, `Current assistant text/photo scope: ${index}`);
-      assert.equal(rows.get(marketing["feature.widget"])?.[index], text(index === 0 ? copy.pricing.freeWidget : copy.pricing.widgetAllowance), `Current Widget upgrade benefit: ${index}`);
+    for (const plan of ["plus", "pro"]) {
+      const url = `/pricing?lang=zh-tw${plan === "pro" ? "&plan=pro" : ""}`;
+      const html = checkRendered(url, [copy.pricing.freeAllowance, copy.pricing.quotaNote, copy.pricing.annualQuotaNote]);
+      assert.match(html, new RegExp(`<table[^>]*data-selected="${plan}"`), `Selected comparison column: ${plan}`);
+      assert.match(html, /mk-price-free/, `Visible free card: ${plan}`);
     }
     const currentRoutes = SITE_ROUTES.filter((route) => localesForPath(route).some(({ code }) => code === "zh-tw"));
     for (const route of currentRoutes) {

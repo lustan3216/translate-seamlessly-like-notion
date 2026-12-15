@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "Download gratis en probeer vertaling, de AI-assistent en spraak. Bekijk limieten in de app.",
     "freeScan": "Verwerk 1 foto per keer",
     "freeHelper": "Bewaar 1 eigen Helper-instelling",
-    "standardWeeklyAllowance": "Per week 150 minuten spraakvertaling/video-ondertitels en 10 minuten AI-assistentstem.",
-    "standardMonthlyAllowance": "Maand- en jaarabonnementen: per maand 600 minuten spraakvertaling/video-ondertitels en 30 minuten AI-assistentstem.",
-    "voiceWeeklyAllowance": "Per week 600 minuten spraakvertaling/video-ondertitels en 45 minuten AI-assistentstem.",
-    "voiceMonthlyAllowance": "Maand- en jaarabonnementen: per maand 2.400 minuten spraakvertaling/video-ondertitels en 135 minuten AI-assistentstem.",
     "unlimitedTranslations": "Betaalde abonnementen hebben onbeperkte vertalingen voor tekst, foto's, getypte AI-vragen en schermtekst.",
     "scanAllowance": "Verwerk maximaal 10 foto's per batch",
     "helperAllowance": "Huidige betaalde abonnementen bewaren 5 eigen Helper-instellingen",
-    "widgetAllowance": "Kies inhoud, onderwerp en niveau",
     "annualQuotaNote": "Jaarlijks is de facturatieperiode; spraak- en assistenttegoed worden nog steeds maandelijks aangevuld.",
     "quotaNote": "Gewone tekst- en fotovragen gebruiken vertaalbeurten. Tijdens een assistentspraakverbinding delen tekst, spraak en foto's assistentminuten. Video-ondertitels en spraakvertaling delen spraakminuten; schermtekst gebruikt vertaalbeurten.",
     "legacyNote": "Bestaande abonnementen en gratis pakketten kunnen andere limieten hebben. Bekijk tegoed en de volgende aanvuldatum op de gebruikskaart in de app.",
-    "standardNote": "Dagelijks vertalen, foto's lezen en talen oefenen met de vertrouwde hulpmiddelen bij elkaar.",
-    "voiceNote": "Meer tijd om te spreken met spraakvertaling, video-ondertitels en AI-oefeningen.",
     "voiceLabel": "Spraakvertaling en video-ondertitels",
     "chatVoiceLabel": "Spraakgesprekken met de AI-assistent",
-    "aiTextLabel": "Tekst- en fotovragen aan de AI-assistent",
-    "freeWidget": "Basisherhaling van woorden en zinnen",
-    "scanLabel": "Menu's, documenten en tabellen scannen",
     "freeAccess": "Gratis proberen"
   },
   "extras": {
@@ -1332,9 +1321,6 @@
     },
     "macArt": {
       "ariaLabel": "AnyTranslator-merkillustratie voor macOS-download met het echte apppictogram en de tekst Mac App Store"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "{count} foto's/batch"
     },
     "imageAlt": {
       "voice.primary": "Spraakvertaling: vraag naar de sluitingstijd en laatste toegang van een museum met Engelse en Nederlandse ondertitels.",

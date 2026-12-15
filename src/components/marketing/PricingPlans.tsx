@@ -1,18 +1,19 @@
 /// <reference lib="es2021.intl" />
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import AppStoreLink from "@/components/AppStoreLink";
 import HugeIcon from "@/components/HugeIcon";
-import { useSearchParams } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { track } from "@/lib/analytics";
 import { trackBeginCheckout, trackCreemOfferList } from "@/lib/checkout-analytics";
-import { formatCreemPrice, useCreemOffer, type BillingPeriod, type CreemOffer } from "@/lib/shared-account-preview";
+import { creemPrice } from "@/lib/creem-price";
+import { useCreemOffer, type BillingPeriod, type CreemOffer } from "@/lib/shared-account-preview";
 import { accountRequest, AccountRequestError, clearStoredCheckoutAttempt, readCheckoutAttempt, visitCreem } from "@/lib/shared-account-client";
 import { sharedAccountCopy } from "@/translations/marketing/shared-account";
 import { guestCheckoutCopy } from "@/translations/marketing/shared-account-guest";
 import creemCopy from "@/translations/marketing/creem-preview.json";
 import { Arrow, useMarketing } from "./MarketingShell";
 import pricing from "@/translations/marketing/pricing.json";
-import { formerPlanLabels } from "@/translations/marketing/shared-account-subscription";
+import comparison from "@/translations/marketing/plan-comparison.json";
 import currentPricing from "@/data/main-pricing.json";
 import ascPrices from "@/data/asc-prices.json";
 import { snapshotQuote } from "@/data/asc-price-snapshot.mjs";
@@ -24,10 +25,49 @@ type Storefront = { territory: string; currency: string; prices: Record<string, 
 type PriceQuote = Storefront & { fetchedAt: string; region: string };
 type PlanQuotas = typeof currentPricing.plans;
 type PlanId = keyof PlanQuotas;
-type PlanQuota = PlanQuotas[PlanId];
+const tiers = {
+  plus: { name: "Plus", product: "basic", offer: "standard", subscribe: "subscribePlus" },
+  pro: { name: "Pro", product: "voice", offer: "voice", subscribe: "subscribePro" },
+} as const;
+type Tier = keyof typeof tiers;
+type PaidProduct = Exclude<PlanId, "free">;
+type ShownPrice = { amount: number; currency: string; label: string };
 const copy: Record<string, Record<string, string>> = pricing;
+const comparisonCopy: Record<string, Record<string, string>> = comparison.locales;
+const tierOrder = ["plus", "pro"] as const;
+const subscribeToPrerender = () => () => {};
 const offerPeriods: Record<Billing, BillingPeriod> = { week: "weekly", month: "monthly", year: "yearly" };
 const pricePeriods: Record<Billing, string> = { week: "perWeek", month: "perMonth", year: "perYear" };
+
+function productId(tier: Tier, billing: Billing): PaidProduct {
+  return `com.gpt.langpt.${tiers[tier].product}.1${billing}`;
+}
+
+function shownPrice(locale: string, product: PaidProduct, offer?: CreemOffer, storefront?: Storefront): ShownPrice | undefined {
+  if (offer) {
+    const { formatter, value } = creemPrice(offer, locale);
+    return { amount: value, currency: offer.currency, label: formatter.format(value) };
+  }
+  const amount = Number(storefront?.prices[product]);
+  if (!storefront || !Number.isFinite(amount) || amount <= 0) return undefined;
+  const { currency } = storefront;
+  const label = new Intl.NumberFormat(locale, {
+    style: "currency",
+    currency,
+    currencyDisplay: "code",
+    ...(Number.isInteger(amount) && { minimumFractionDigits: 0 }),
+  }).format(amount);
+  return { amount, currency, label };
+}
+
+// Keep the twelve-month anchor and the rounded 5% threshold from the App.
+function annualSavings(month?: ShownPrice, year?: ShownPrice) {
+  if (!month || !year || month.currency !== year.currency) return undefined;
+  const anchor = month.amount * 12;
+  if (anchor <= 0 || year.amount >= anchor) return undefined;
+  const percent = Math.round(100 * (1 - year.amount / anchor));
+  return percent >= 5 ? percent : undefined;
+}
 
 function isRegion(value: unknown): value is string {
   return typeof value === "string" && /^[A-Z]{2}$/.test(value);
@@ -68,8 +108,13 @@ export default function PricingPlans() {
   const mainCopy = currentCopy.pricing;
   const locale = currentLanguage.code;
   const messages = creemCopy[locale];
-  const [query, setQuery] = useSearchParams();
-  const billing = billingOptions.find((period) => period === query.get("term")) ?? "month";
+  const { search, hash } = useLocation();
+  const navigate = useNavigate();
+  const requested: Tier = new URLSearchParams(search).get("plan") === "pro" ? "pro" : "plus";
+  // The host serves the canonical Plus prerender for both query variants.
+  const selected = useSyncExternalStore(subscribeToPrerender, () => requested, (): Tier =>
+    typeof document !== "undefined" && document.querySelector('#root[data-prerendered] .mk-price-comparison-table[data-selected="plus"]')
+      ? "plus" : requested);
   const [selectedRegion, setSelectedRegion] = useState<string>();
   const [liveQuotes, setLiveQuotes] = useState<Record<string, PriceQuote>>({});
   const [quotas, setQuotas] = useState<PlanQuotas>(currentPricing.plans);
@@ -77,28 +122,37 @@ export default function PricingPlans() {
   const [checkoutError, setCheckoutError] = useState<{ id: CreemOffer["id"]; code: string }>();
   const request = useRef<AbortController | null>(null);
   const attempts = useRef(new Map<CreemOffer["id"], string>());
-  const trackedOfferList = useRef(false);
+  const trackedOfferLists = useRef(new Set<Tier>());
   const catalog = useCreemOffer();
-  const plans = (["free", "basic", "voice"] as const).map((id) => {
-    const free = id === "free";
-    const product = free ? "free" : `com.gpt.langpt.${id}.1${billing}`;
-    const title = free ? m("pricing.free") : mainCopy[id === "basic" ? "standardTitle" : "voiceTitle"];
-    const offerId = free ? undefined : `${id === "basic" ? "standard" : "voice"}-${offerPeriods[billing]}` as const;
-    const offer = catalog.guestCheckoutEnabled && offerId
-      ? catalog.offers?.find(({ id }) => id === offerId) : undefined;
-    return { id, free, product, title, quota: quotas[product], offerId, offer };
+  const tier = tiers[selected];
+  const plans = billingOptions.map((billing) => {
+    const product = productId(selected, billing);
+    const offerId = `${tier.offer}-${offerPeriods[billing]}` as const;
+    const offer = catalog.guestCheckoutEnabled ? catalog.offers?.find(({ id }) => id === offerId) : undefined;
+    return { billing, product, quota: quotas[product], offerId, offer };
   });
-  const needsApplePrices = !catalog.loading && plans.some(({ free, offer }) => !free && !offer);
+  const needsApplePrices = !catalog.loading && plans.some(({ offer }) => !offer);
   const p = (key: string) => copy[locale][key];
-  const number = new Intl.NumberFormat(locale);
+  const app = comparisonCopy[locale];
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
   const snapshot = selectedRegion && snapshotQuote(ascPrices, selectedRegion);
-  const live = liveQuotes[selectedRegion];
+  const live = selectedRegion ? liveQuotes[selectedRegion] : undefined;
   const storefront = live && (!snapshot || live.fetchedAt >= snapshot.fetchedAt) ? live : snapshot;
 
   useEffect(() => {
-    if (trackedOfferList.current || catalog.loading) return;
-    trackedOfferList.current = trackCreemOfferList(plans.flatMap(({ offer }) => offer ? [offer] : []));
-  }, [catalog.loading, plans]);
+    const next = new URLSearchParams(search);
+    if (!next.has("term") && !(requested === "plus" && next.has("plan"))) return;
+    next.delete("term");
+    if (requested === "plus") next.delete("plan");
+    navigate({ search: next.toString(), hash }, { replace: true });
+  }, [search, hash, requested, navigate]);
+
+  useEffect(() => {
+    if (trackedOfferLists.current.has(selected) || catalog.loading) return;
+    if (trackCreemOfferList(plans.flatMap(({ offer }) => offer ? [offer] : []))) {
+      trackedOfferLists.current.add(selected);
+    }
+  }, [catalog.loading, plans, selected]);
 
   useEffect(() => {
     if (!needsApplePrices || selectedRegion) return;
@@ -197,152 +251,169 @@ export default function PricingPlans() {
     }
   }
 
-  const plural = new Intl.PluralRules(locale);
-  const freeDays = quotas.free.periodDays;
+  const prices = plans.map(({ product, offer }) => shownPrice(locale, product, offer, storefront || undefined));
+  const savings = catalog.loading ? undefined : annualSavings(prices[1], prices[2]);
+  const free = quotas.free;
+  const freeDays = free.periodDays;
   const freeQuota = p(freeDays === 1 ? "freeQuotaDay" : freeDays === 7 ? "freeQuotaWeek" :
     freeDays === 30 ? "freeQuotaMonth" : "freeQuotaDays");
-  function withQuotaPeriod(amount: string, free: boolean, quota: PlanQuota) {
-    return free ? freeQuota.replace("{amount}", amount).replace("{days}", number.format(freeDays))
-      : `${amount} ${p(quota.quotaPeriod === "week" ? "perWeek" : "perMonth")}`;
+  function freeAllowance(value: number, amount: string) {
+    return value === -1 ? p("unlimited")
+      : freeQuota.replace("{amount}", amount).replace("{days}", number.format(freeDays));
   }
-  const translationValues = plans.map(({ free, quota }) => {
-    if (quota.translateCount === -1) return p("unlimited");
-    const category = plural.select(quota.translateCount);
-    const unit = p(category === "one" ? "translationCountOne" :
-      category === "few" ? "translationCountFew" : "translationCountOther");
-    return withQuotaPeriod(unit.replace("{count}", number.format(quota.translateCount)), free, quota);
-  });
-  const minuteValues = (key: "audioMinutes" | "voiceAgentMinutes") => plans.map(({ free, quota }) =>
-    quota[key] === -1 ? p("unlimited") : withQuotaPeriod(`${number.format(quota[key])} ${p("minutes")}`, free, quota));
-  const comparisonRows = [
-    [m("feature.text"), translationValues],
-    [m("feature.photos"), translationValues],
-    [mainCopy.aiTextLabel, translationValues],
-    [mainCopy.voiceLabel, minuteValues("audioMinutes")],
-    [mainCopy.chatVoiceLabel, minuteValues("voiceAgentMinutes")],
-    [p("profiles"), plans.map(({ quota }) => number.format(quota.helperCount))],
-    [mainCopy.scanLabel, plans.map(({ free }) => {
-      const count = free ? 1 : 10;
-      const template = plural.select(count) === "one" ? p("photoBatchOne") : currentCopy.extras.pricingUnit.perBatchTemplate;
-      return template.replace("{count}", number.format(count));
-    })],
-    [m("feature.widget"), plans.map(({ free }) => free ? mainCopy.freeWidget : mainCopy.widgetAllowance)],
-    // Mirrors the App paywall: only the voice tier lists shareRecordingLinks in the remote config.
-    [p("shareRecordings"), plans.map(({ id }) => id === "voice"
-      ? <><HugeIcon name="tick-02" className="mk-price-included" /><span className="mk-sr-only">{p("included")}</span></>
-      : "—")],
-  ] as const;
+  const category = new Intl.PluralRules(locale).select(free.translateCount);
+  const translations = p(category === "one" ? "translationCountOne" :
+    category === "few" ? "translationCountFew" : "translationCountOther");
+  function paidMinutes(feature: string, value: number, period: PlanQuotas[PaidProduct]["quotaPeriod"]) {
+    return app[period === "week" ? "PlanFeatureMinutesPerWeek" : "PlanFeatureMinutesPerMonth"]
+      .replace(/@feature/g, feature).replace(/@minutes/g, number.format(value));
+  }
 
   return (
     <>
       <div className="mk-wrap">
-        <div className="mk-blog-filters mk-pricing-periods" role="group" aria-label={p("billing")}>
-          {billingOptions.map((option) => (
+        <div className="mk-blog-filters mk-pricing-tiers" role="group" aria-label={m("pricing.title")}>
+          {tierOrder.map((option) => (
             <button
               key={option}
               type="button"
-              aria-pressed={billing === option}
-              className={billing === option ? "is-active" : ""}
+              aria-pressed={selected === option}
+              className={selected === option ? "is-active" : ""}
               disabled={!!submitting}
               onClick={() => {
-                if (option !== billing) track("pricing_period_select", { period: offerPeriods[option], plan: "all" });
-                const next = new URLSearchParams(query);
-                if (option === "month") next.delete("term");
-                else next.set("term", option);
-                setQuery(next, { replace: true });
+                if (option === selected) return;
+                track("pricing_plan_select", { plan: tiers[option].offer });
+                const next = new URLSearchParams(search);
+                next.delete("term");
+                if (option === "plus") next.delete("plan");
+                else next.set("plan", "pro");
+                navigate({ search: next.toString(), hash }, { replace: true });
               }}
             >
-              {p(option)}
+              {tiers[option].name}
             </button>
           ))}
         </div>
-        {billing === "year" && <p className="mk-small">{mainCopy.annualQuotaNote}</p>}
       </div>
-      <section
-        className="mk-wrap mk-pricing-grid"
-        aria-label={m("nav.pricing")}
-      >
-        {plans.map(({ id, free, product, title, offerId, offer }) => {
-          const amount = !free && !offer ? Number(storefront?.prices[product]) : 0;
-          const price = offer ? formatCreemPrice(locale, offer)
-            : storefront && Number.isFinite(amount) && amount > 0
-              ? new Intl.NumberFormat(locale, {
-                style: "currency",
-                currency: storefront.currency,
-                currencyDisplay: "code",
-                ...(Number.isInteger(amount) && { minimumFractionDigits: 0 }),
-              }).format(amount)
-              : null;
-          const waiting = !free && catalog.loading;
-          const period = p(pricePeriods[billing]);
-          const errorCode = !free && checkoutError?.id === offerId ? checkoutError.code : undefined;
-          const actionClass = id === "basic" ? "mk-button" : "mk-button mk-button-secondary";
+      <section className="mk-wrap mk-pricing-grid" aria-label={m("nav.pricing")}>
+        {plans.map(({ billing, quota, offerId, offer }, index) => {
+          const price = prices[index];
+          const waiting = catalog.loading;
+          const pricePending = waiting || (!offer && !selectedRegion);
+          const monthly = billing === "month";
+          const errorCode = checkoutError?.id === offerId ? checkoutError.code : undefined;
+          const actionClass = monthly ? "mk-button" : "mk-button mk-button-secondary";
           return (
-            <article
-              key={id}
-              className={`mk-price-card ${id === "basic" ? "mk-price-pro" : ""}`}
-            >
+            <article key={offerId} className={`mk-price-card ${monthly ? "mk-price-pro" : ""}`.trimEnd()}>
               <div className="mk-card-top">
-                <h2>{free ? title : formerPlanLabels[locale][id === "basic" ? "standard" : "voice"]}</h2>
-                {id === "voice" && !waiting && !offer && (
-                  <span className="mk-badge">{p("voiceBadge")}</span>
+                <h2>{p(billing)}</h2>
+                {billing === "year" && savings !== undefined && (
+                  <span className="mk-price-savings"><bdi>{new Intl.NumberFormat(locale, { style: "percent" }).format(-savings / 100)}</bdi></span>
                 )}
               </div>
-              <p>
-                {free
-                  ? mainCopy.freeAllowance
-                  : mainCopy[id === "basic" ? "standardNote" : "voiceNote"]}
-              </p>
-              <div className="mk-price-details" aria-live="polite" aria-busy={waiting || (!free && !offer && !selectedRegion)}>
-                <h3>
-                  {free ? m("pricing.freePrice") : waiting || (!offer && !selectedRegion)
+              <div className="mk-price-details" aria-live="polite" aria-busy={pricePending}>
+                <p className="mk-price-amount">
+                  {pricePending
                     ? <span className="mk-price-placeholder" aria-hidden="true" />
                     : price
-                      ? <><bdi>{price}</bdi> <span className="mk-price-period">{period}</span></>
+                      ? <><bdi>{price.label}</bdi> <span className="mk-price-period">{p(pricePeriods[billing])}</span></>
                       : <span className="mk-price-period">{p("priceUnavailable")}</span>}
-                </h3>
+                </p>
                 {offer && <p className="mk-small">{messages.taxAtCheckout}</p>}
               </div>
+              <ul className="mk-price-allowances">
+                <li>{quota.audioMinutes < 0 ? app.PlanQuotaUnlimitedAudio
+                  : paidMinutes(app.AudioQuotaLabel, quota.audioMinutes, quota.quotaPeriod)}</li>
+                <li>{quota.voiceAgentMinutes < 0 ? `${app.VoiceAgentAgent} · ${app.UsageUnlimited}`
+                  : paidMinutes(app.VoiceAgentAgent, quota.voiceAgentMinutes, quota.quotaPeriod)}</li>
+              </ul>
+              {billing === "year" && <p className="mk-small">{mainCopy.annualQuotaNote}</p>}
               {errorCode && <p role="alert">{errorCode === "creem_quote_changed" ? messages.quoteChanged
                 : errorCode === "creem_checkout_expired" ? guestCheckoutCopy[locale].checkoutExpired
                 : sharedAccountCopy(locale).error}</p>}
-              {waiting ? <div className="mk-price-action-placeholder" aria-hidden="true" /> : offer ? (
-                <button className={actionClass} type="button" disabled={!!submitting}
-                  aria-busy={submitting === offer.id} onClick={() => void startCheckout(offer)}>
-                  {p(id === "basic" ? "subscribeStandard" : "subscribeVoice")}
-                  <Arrow />
-                </button>
-              ) : (
-                <AppStoreLink source={`pricing-${id}-${billing}`}
-                  className={actionClass}>
-                  {free ? m("download.ios") : p("subscribeInApp")}
-                  <Arrow />
-                </AppStoreLink>
-              )}
+              <div className="mk-price-action">
+                {waiting ? <div className="mk-price-action-placeholder" aria-hidden="true" /> : offer ? (
+                  <button className={actionClass} type="button" disabled={!!submitting}
+                    aria-busy={submitting === offer.id} onClick={() => void startCheckout(offer)}>
+                    {p(tier.subscribe)} <span className="mk-sr-only">· {p(billing)}</span>
+                    <Arrow />
+                  </button>
+                ) : (
+                  <AppStoreLink source={`pricing-${tier.product}-${billing}`} className={actionClass}>
+                    {p(tier.subscribe)} <span className="mk-sr-only">· {p(billing)} ({p("subscribeInApp")})</span>
+                    <Arrow />
+                  </AppStoreLink>
+                )}
+              </div>
             </article>
           );
         })}
+        <article className="mk-price-card mk-price-free">
+          <h2>{m("pricing.free")}</h2>
+          <p>{mainCopy.freeAllowance}</p>
+          <p className="mk-price-amount">{m("pricing.freePrice")}</p>
+          <ul className="mk-price-allowances">
+            <li>{m("feature.text")} · {freeAllowance(free.translateCount, translations.replace("{count}", number.format(free.translateCount)))}</li>
+            <li>{mainCopy.voiceLabel} · {freeAllowance(free.audioMinutes, `${number.format(free.audioMinutes)} ${p("minutes")}`)}</li>
+            <li>{mainCopy.chatVoiceLabel} · {freeAllowance(free.voiceAgentMinutes, `${number.format(free.voiceAgentMinutes)} ${p("minutes")}`)}</li>
+          </ul>
+          <div className="mk-price-action">
+            <AppStoreLink source="pricing-free-month" className="mk-button mk-button-secondary">
+              {m("download.ios")}
+              <Arrow />
+            </AppStoreLink>
+          </div>
+        </article>
       </section>
       <section className="mk-wrap mk-price-comparison" aria-labelledby="pricing-comparison-heading">
-        <h2 id="pricing-comparison-heading" className="mk-section-title">{m("pricing.compare")}</h2>
-        <div className="mk-price-comparison-frame">
-          <table className="mk-price-comparison-table" aria-labelledby="pricing-comparison-heading">
-            <thead>
-              <tr>
-                <th scope="col">{m("nav.features")}</th>
-                {plans.map(({ id, title }) => <th key={id} scope="col">{title}</th>)}
+        <table className="mk-price-comparison-table" aria-labelledby="pricing-comparison-heading" data-selected={selected}>
+          <thead>
+            <tr>
+              <th scope="col" id="pricing-comparison-heading">
+                {app.PlanComparisonEntry.replace(/@plus/g, tiers.plus.name).replace(/@pro/g, tiers.pro.name)}
+              </th>
+              {tierOrder.map((option) => <th key={option} scope="col">{tiers[option].name}</th>)}
+            </tr>
+          </thead>
+          {comparison.groups.map(({ id, titleKey, quotaKey, features }) => (
+            <tbody key={id}>
+              <tr className="mk-price-group">
+                <th scope="rowgroup">{app[titleKey]}</th>
+                {tierOrder.map((option) => {
+                  const quota = quotas[productId(option, "month")];
+                  const amount = quota[quotaKey as "translateCount" | "audioMinutes" | "voiceAgentMinutes"];
+                  return (
+                    <td key={option}>
+                      {amount < 0 ? app.PlanComparisonUnlimited : (
+                        <>
+                          {id === "text" ? number.format(amount) : `${number.format(amount)} ${app.comparisonMinutesUnit}`}
+                          <small>{app[quota.quotaPeriod === "week" ? "PlanComparisonPerWeek" : "PlanComparisonPerMonth"]}</small>
+                        </>
+                      )}
+                    </td>
+                  );
+                })}
               </tr>
-            </thead>
-            <tbody>
-              {comparisonRows.map(([label, values]) => (
-                <tr key={label}>
-                  <th scope="row">{label}</th>
-                  {values.map((value, index) => <td key={plans[index].id}>{value}</td>)}
+              {features.map(({ id: featureId, titleKey: featureTitle, detailKey, needsVoicePlan }) => (
+                <tr key={featureId}>
+                  <th scope="row">
+                    {app[featureTitle]}
+                    {detailKey && <small>{app[detailKey]}</small>}
+                  </th>
+                  {tierOrder.map((option) => {
+                    const included = !needsVoicePlan || option === "pro";
+                    return (
+                      <td key={option}>
+                        <HugeIcon name={included ? "tick-02" : "minus-sign"} className="mk-price-mark" />
+                        <span className="mk-sr-only">{app[included ? "PlanComparisonIncluded" : "PlanComparisonNotIncluded"]}</span>
+                      </td>
+                    );
+                  })}
                 </tr>
               ))}
             </tbody>
-          </table>
-        </div>
+          ))}
+        </table>
       </section>
       <div className="mk-wrap mk-pricing-note">
         {needsApplePrices && (
@@ -353,9 +424,7 @@ export default function PricingPlans() {
           </p>
         )}
         <p className="mk-small">{mainCopy.legacyNote}</p>
-        <p className="mk-small">
-          {mainCopy.quotaNote}
-        </p>
+        <p className="mk-small">{mainCopy.quotaNote}</p>
       </div>
     </>
   );

@@ -6,7 +6,7 @@ import * as jsxRuntime from "react/jsx-runtime";
 import ts from "typescript";
 import { SITE_LOCALES } from "../src/lib/site-config.mjs";
 import * as policy from "../src/pages/account-subscription-policy.ts";
-import { formerPlanLabels, subscriptionCopy } from "../src/translations/marketing/shared-account-subscription.ts";
+import { subscriptionCopy } from "../src/translations/marketing/shared-account-subscription.ts";
 
 async function compile(path) {
   const source = await readFile(new URL(path, import.meta.url), "utf8");
@@ -149,7 +149,7 @@ function mountSubscription(appPage, { currentId = "voice-yearly", levels = {}, s
     "@/translations/marketing/shared-account": {
       sharedAccountCopy: () => ({ cancel: "Cancel", retry: "Retry", error: "Something went wrong", paidUntil: "Paid until {date}" }),
     },
-    "@/translations/marketing/shared-account-subscription": { formerPlanLabels, subscriptionCopy },
+    "@/translations/marketing/shared-account-subscription": { subscriptionCopy },
     "@/translations/marketing/pricing.json": { default: { [locale]: {} } },
     "@/translations/marketing/creem-preview.json": { default: { [locale]: {} } },
     "./account-subscription-policy": policy,
@@ -291,7 +291,7 @@ test("the web account retains the benefits disclosure and the App shows a quota 
 
 const offerRadio = (tree, id) => find(tree, (node) => node.props.type === "radio" && node.props.value === id);
 const namedButton = (tree, title) => find(tree, (node) => node.type === "button" && node.props.children === title);
-const tierButton = (tree, tier) => namedButton(tree, copy.names[tier]) ?? namedButton(tree, formerPlanLabels.en[tier]);
+const tierButton = (tree, tier) => namedButton(tree, copy.names[tier]);
 const billingButton = (tree) => find(tree, (node) => node.type === "button" && node.props["aria-labelledby"] === "subscription-portal-label");
 const primary = (tree) => find(tree, (node) => node.props.className === "mk-subscription-primary");
 const changeDialog = (tree) => find(primary(tree), (node) => node.type === "AlertDialogContent");
@@ -498,8 +498,8 @@ test("the web card uses App quota copy and shows annual savings only against a c
     const tree = render();
     const monthly = row(tree, "standard-monthly");
     const annual = row(tree, yearly);
-    assert.ok(namedButton(tree, "Plus（原標準版）"));
-    assert.ok(namedButton(tree, "Pro（原語音版）"));
+    assert.ok(namedButton(tree, "Plus"));
+    assert.ok(namedButton(tree, "Pro"));
     assert.ok(find(monthly, (node) => node.type === "strong" && node.props.children === "Plus · 月繳"));
     assert.equal(monthly.props["data-selected"], undefined);
     assert.equal(offerRadio(monthly, "standard-monthly").props.checked, false);
@@ -613,7 +613,7 @@ test("scheduled changes appear in the summary card or fall back to a notice when
       const tree = fixture.render(scheduled);
       assert.equal(summary(tree), undefined);
       const notice = find(tree, (node) => node.props.className === "mk-account-notice");
-      assert.ok(find(notice, note(formerPlanLabels.en.voice)));
+      assert.ok(find(notice, note(copy.names.voice)));
       assert.ok(namedButton(notice, copy.cancelChange));
       tierButton(tree, "standard").props.onClick();
     }

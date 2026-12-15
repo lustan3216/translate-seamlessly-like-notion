@@ -3,14 +3,14 @@ import { useLocation } from "react-router-dom";
 import { APP_STORE_URL } from "@/components/AppStoreLink";
 import LanguagePicker from "@/components/marketing/LanguagePicker";
 import ThemeToggle from "@/components/marketing/ThemeToggle";
-import { useLanguage } from "@/contexts/LanguageContext";
+import { useMarketing } from "@/components/marketing/MarketingShell";
 import { appClaimUrl, claimTokenFromHash } from "@/lib/creem-app-claim.mjs";
 import claimCopy from "@/translations/marketing/app-claim.json";
 import "@/marketing.css";
 import "./SharedAccountPage.css";
 
 export default function AppClaimPage() {
-  const { currentLanguage } = useLanguage();
+  const { currentLanguage, m } = useMarketing();
   const { hash } = useLocation();
   const copy = claimCopy[currentLanguage.code as keyof typeof claimCopy];
   const token = claimTokenFromHash(hash);
@@ -33,7 +33,7 @@ export default function AppClaimPage() {
           {token && (
             <div className="mk-account-actions">
               <a className="mk-button" href={`${appClaimUrl}#token=${token}`} referrerPolicy="no-referrer">{copy.open}</a>
-              <a className="mk-button mk-button-secondary" href={APP_STORE_URL} rel="noreferrer">{copy.download}</a>
+              <a className="mk-button mk-button-secondary" href={APP_STORE_URL} rel="noreferrer">{m("download.ios")}</a>
             </div>
           )}
         </section>

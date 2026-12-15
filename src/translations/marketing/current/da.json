@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "Hent gratis og prøv oversættelse, AI-assistent og tale. Se kvoter i appen.",
     "freeScan": "Behandl 1 foto ad gangen",
     "freeHelper": "Gem 1 brugerdefineret Helper-indstilling",
-    "standardWeeklyAllowance": "150 minutter taleoversættelse/videoundertekster og 10 minutter AI-assistentstemme om ugen.",
-    "standardMonthlyAllowance": "Måneds- og årsabonnementer: 600 minutter taleoversættelse/videoundertekster og 30 minutter AI-assistentstemme om måneden.",
-    "voiceWeeklyAllowance": "600 minutter taleoversættelse/videoundertekster og 45 minutter AI-assistentstemme om ugen.",
-    "voiceMonthlyAllowance": "Måneds- og årsabonnementer: 2.400 minutter taleoversættelse/videoundertekster og 135 minutter AI-assistentstemme om måneden.",
     "unlimitedTranslations": "Betalte abonnementer har ubegrænsede oversættelser af tekst, billeder, skrevne AI-spørgsmål og skærmtekst.",
     "scanAllowance": "Op til 10 fotos pr. batch",
     "helperAllowance": "Nuværende betalte abonnementer kan gemme 5 Helper-indstillinger",
-    "widgetAllowance": "Vælg indhold, emne og niveau",
     "annualQuotaNote": "Årlig betaling er faktureringsperioden; tale- og AI-assistentkvoter opdateres stadig månedligt.",
     "quotaNote": "Almindelige tekst- og billedspørgsmål bruger oversættelser. Under AI-assistentens stemmeforbindelse deler tekst, tale og billeder assistentminutter. Videoundertekster og taleoversættelse deler taleminutter; skærmtekst bruger oversættelser.",
     "legacyNote": "Ældre abonnementer og gratis planer kan have andre kvoter. Se saldo og næste opdatering på appens forbrugskort.",
-    "standardNote": "Hverdagsoversættelse, billedlæsning og sprogtræning med alle de almindelige værktøjer samlet.",
-    "voiceNote": "Mere tid til at tale med taleoversættelse, videoundertekster og AI-træning.",
     "voiceLabel": "Taleoversættelse og videoundertekster",
     "chatVoiceLabel": "AI-assistentens stemmesamtaler",
-    "aiTextLabel": "Tekst- og billedspørgsmål til AI-assistenten",
-    "freeWidget": "Grundlæggende repetition af ord og sætninger",
-    "scanLabel": "Scanning af menuer, dokumenter og tabeller",
     "freeAccess": "Prøv gratis"
   },
   "extras": {
@@ -1332,9 +1321,6 @@
     },
     "macArt": {
       "ariaLabel": "AnyTranslator-illustration til macOS-download med det rigtige appikon og teksten Mac App Store"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "{count} fotos/batch"
     },
     "imageAlt": {
       "voice.primary": "Taleoversættelse: spørgsmål om museets lukketid og sidste adgang med engelske og danske undertekster.",

@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "Hämta gratis och prova översättning, AI-assistent och tal. Se kvoter i appen.",
     "freeScan": "Bearbeta 1 foto åt gången",
     "freeHelper": "Spara 1 egen Helper-inställning",
-    "standardWeeklyAllowance": "150 minuter talöversättning/videoundertexter och 10 minuter AI-assistentröst per vecka.",
-    "standardMonthlyAllowance": "Månads- och årsabonnemang: 600 minuter talöversättning/videoundertexter och 30 minuter AI-assistentröst per månad.",
-    "voiceWeeklyAllowance": "600 minuter talöversättning/videoundertexter och 45 minuter AI-assistentröst per vecka.",
-    "voiceMonthlyAllowance": "Månads- och årsabonnemang: 2 400 minuter talöversättning/videoundertexter och 135 minuter AI-assistentröst per månad.",
     "unlimitedTranslations": "Betalda abonnemang har obegränsade översättningar av text, foton, skrivna AI-frågor och skärmtext.",
     "scanAllowance": "Upp till 10 foton per omgång",
     "helperAllowance": "Nuvarande betalda abonnemang kan spara 5 Helper-inställningar",
-    "widgetAllowance": "Välj innehåll, ämne och nivå",
     "annualQuotaNote": "Årlig betalning är faktureringsperioden; röst- och AI-assistentkvoter uppdateras ändå månadsvis.",
     "quotaNote": "Vanliga text- och bildfrågor använder översättningar. Under AI-assistentens röstanslutning delar text, tal och foton assistentminuter. Videoundertexter och talöversättning delar talminuter; skärmtext använder översättningar.",
     "legacyNote": "Äldre abonnemang och gratisplaner kan ha andra kvoter. Se saldo och nästa uppdatering på appens användningskort.",
-    "standardNote": "Vardagsöversättning, bildläsning och språkövning med de vanliga verktygen samlade.",
-    "voiceNote": "Mer tid att prata med talöversättning, videoundertexter och AI-övning.",
     "voiceLabel": "Talöversättning och videoundertexter",
     "chatVoiceLabel": "Röstsamtal med AI-assistenten",
-    "aiTextLabel": "Text- och bildfrågor till AI-assistenten",
-    "freeWidget": "Grundläggande repetition av ord och meningar",
-    "scanLabel": "Skanning av menyer, dokument och tabeller",
     "freeAccess": "Prova gratis"
   },
   "extras": {
@@ -1332,9 +1321,6 @@
     },
     "macArt": {
       "ariaLabel": "AnyTranslator-illustration för macOS-hämtning med den riktiga appikonen och texten Mac App Store"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "{count} foton/omgång"
     },
     "imageAlt": {
       "voice.primary": "Talöversättning: fråga om museets stängning och sista insläpp med engelska och svenska undertexter.",

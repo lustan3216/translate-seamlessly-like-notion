@@ -10,6 +10,32 @@ const source = readJson("src/translations/marketing/current/zh-tw.json");
 const legalSource = readJson("src/translations/legal/en.json");
 const returnCopy = readJson("src/translations/marketing/billing-return.json");
 const liveCheckout = process.env.VITE_SHARED_ACCOUNT_LIVE === "1";
+const { groups, locales: comparison } = readJson("src/translations/marketing/plan-comparison.json");
+const pricingCopy = readJson("src/translations/marketing/pricing.json");
+const planData = readJson("src/data/main-pricing.json").plans;
+assert.deepEqual(groups.map(({ id, quotaKey, features }) => [id, quotaKey, features.length]), [
+  ["text", "translateCount", 12], ["audio", "audioMinutes", 6], ["agent", "voiceAgentMinutes", 3],
+], "Three groups and 21 ordered comparison features");
+const features = groups.flatMap(({ features }) => features);
+assert.equal(new Set(features.map(({ id }) => id)).size, 21, "Unique comparison features");
+assert.deepEqual(features.filter(({ needsVoicePlan }) => needsVoicePlan).map(({ id }) => id), ["safari", "share"]);
+assert.deepEqual(Object.keys(comparison).sort(), SITE_LOCALES.map(({ code }) => code).sort(), "Comparison locale coverage");
+const comparisonKeys = new Set([
+  "PlanComparisonEntry", "PlanComparisonIncluded", "PlanComparisonNotIncluded", "PlanComparisonUnlimited",
+  "PlanComparisonPerWeek", "PlanComparisonPerMonth", "comparisonMinutesUnit", "PlanFeatureMinutesPerWeek",
+  "PlanFeatureMinutesPerMonth", "UsageUnlimited", "VoiceAgentAgent", "AudioQuotaLabel", "PlanQuotaUnlimitedAudio",
+  ...groups.flatMap(({ titleKey, features }) => [
+    titleKey, ...features.flatMap(({ titleKey, detailKey }) => detailKey ? [titleKey, detailKey] : [titleKey]),
+  ]),
+]);
+for (const [locale, app] of Object.entries(comparison)) {
+  assert.deepEqual(Object.keys(app).sort(), [...comparisonKeys].sort(), locale);
+  assert.ok(Object.values(app).every((value) => typeof value === "string" && value.trim()), locale);
+  assert.deepEqual(app.PlanComparisonEntry.match(/@\w+/g)?.sort(), ["@plus", "@pro"], locale);
+  for (const key of ["PlanFeatureMinutesPerWeek", "PlanFeatureMinutesPerMonth"]) {
+    assert.deepEqual(app[key].match(/@\w+/g)?.sort(), ["@feature", "@minutes"], locale + "/" + key);
+  }
+}
 const placeholders = (value) => [...value.matchAll(/\{[a-zA-Z]+\}/g)].map(([match]) => match).sort();
 function compare(value, reference, label) {
   if (typeof reference === "string") {
@@ -61,6 +87,82 @@ const legalPacks = Object.fromEntries(SITE_LOCALES.map(({ code }) => {
 const server = await createPrerenderServer();
 const visible = (html) => html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ")
   .replace(/&(?:amp|lt|gt|quot|#x27|#39|nbsp);/g, (s) => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#x27;": "'", "&#39;": "'", "&nbsp;": " " })[s]).replace(/\s+/g, " ").trim();
+function checkPricing(html, locale, selected, marketing) {
+  const app = comparison[locale], p = pricingCopy[locale];
+  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const label = locale + "/" + selected;
+  const selectedProduct = selected === "plus" ? "basic" : "voice";
+  const tierName = selected === "plus" ? "Plus" : "Pro";
+  const product = (tier, period) => planData["com.gpt.langpt." + tier + ".1" + period];
+  assert.ok(html.includes('aria-pressed="true" class="is-active">' + tierName + '</button>'), "Selected tier: " + label);
+
+  const grid = html.match(/<section class="mk-wrap mk-pricing-grid"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+  assert.ok(grid, "Price grid: " + label);
+  const cards = [...grid.matchAll(/<article class="mk-price-card[^"]*">([\s\S]*?)<\/article>/g)];
+  assert.equal(cards.length, 4, "Three paid cards and one free card: " + label);
+  for (const [index, period] of ["week", "month", "year"].entries()) {
+    const [card, content] = cards[index];
+    const quota = product(selectedProduct, period);
+    assert.equal(visible(content.match(/<h2>([\s\S]*?)<\/h2>/)[1]), visible(p[period]), "Period order: " + label);
+    assert.equal(card.includes("mk-price-pro"), period === "month", "Monthly emphasis: " + label);
+    const template = app[quota.quotaPeriod === "week" ? "PlanFeatureMinutesPerWeek" : "PlanFeatureMinutesPerMonth"];
+    for (const [feature, amount] of [[app.AudioQuotaLabel, quota.audioMinutes], [app.VoiceAgentAgent, quota.voiceAgentMinutes]]) {
+      const allowance = visible(template.replaceAll("@feature", feature).replaceAll("@minutes", number.format(amount)));
+      assert.ok(visible(content).includes(allowance), "Price card allowance: " + label + "/" + period + "/" + allowance);
+    }
+    if (liveCheckout) {
+      assert.match(content, /mk-price-action-placeholder/, "Wait for catalog: " + label + "/" + period);
+    } else {
+      assert.ok(content.includes('data-download-source="pricing-' + selectedProduct + '-' + period + '"'), "Apple fallback: " + label + "/" + period);
+      assert.ok(visible(content).includes(visible(p[selected === "plus" ? "subscribePlus" : "subscribePro"])), "Localized subscribe CTA: " + label);
+    }
+  }
+
+  assert.match(cards[3][0], /mk-price-free/, "Free card: " + label);
+  assert.match(cards[3][1], /data-download-source="pricing-free-month"/, "Free iOS download: " + label);
+  const free = planData.free;
+  const period = p[({ 1: "freeQuotaDay", 7: "freeQuotaWeek", 30: "freeQuotaMonth" })[free.periodDays] ?? "freeQuotaDays"];
+  const category = new Intl.PluralRules(locale).select(free.translateCount);
+  const translations = p[category === "one" ? "translationCountOne" : category === "few" ? "translationCountFew" : "translationCountOther"];
+  const freeText = visible(cards[3][1]);
+  for (const [value, amount] of [
+    [free.translateCount, translations.replace("{count}", number.format(free.translateCount))],
+    [free.audioMinutes, number.format(free.audioMinutes) + " " + p.minutes],
+    [free.voiceAgentMinutes, number.format(free.voiceAgentMinutes) + " " + p.minutes],
+  ]) {
+    const allowance = value < 0 ? p.unlimited : period.replace("{amount}", amount).replace("{days}", number.format(free.periodDays));
+    assert.ok(freeText.includes(visible(allowance)), "Free allowance: " + label + "/" + allowance);
+  }
+  assert.ok(freeText.includes(visible(marketing["download.ios"])), "Localized download CTA: " + label);
+
+  const table = html.match(/<table class="mk-price-comparison-table"[^>]*>([\s\S]*?)<\/table>/);
+  assert.ok(table?.[0].includes('data-selected="' + selected + '"'), "Semantic table and selected column: " + label);
+  const cells = (row) => [...row.matchAll(/<td>([\s\S]*?)<\/td>/g)].map(([, cell]) => visible(cell));
+  const headers = [...table[1].matchAll(/<th scope="col"[^>]*>([\s\S]*?)<\/th>/g)].map(([, cell]) => visible(cell));
+  assert.deepEqual(headers, [visible(app.PlanComparisonEntry.replaceAll("@plus", "Plus").replaceAll("@pro", "Pro")), "Plus", "Pro"], label);
+  const sections = [...table[1].matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)];
+  assert.equal(sections.length, 3, "Rendered groups: " + label);
+  for (const [index, { id, quotaKey, titleKey, features }] of groups.entries()) {
+    const rows = [...sections[index][1].matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/g)].map(([, row]) => row);
+    assert.equal(rows.length, features.length + 1, "All feature rows expanded: " + label + "/" + id);
+    const getTitle = (row, scope) => visible(row.match(new RegExp('<th scope="' + scope + '">([\\s\\S]*?)</th>'))[1]);
+    assert.equal(getTitle(rows[0], "rowgroup"), visible(app[titleKey]), "Group title: " + label + "/" + id);
+    assert.deepEqual(cells(rows[0]), ["basic", "voice"].map((tier) => {
+      const quota = product(tier, "month");
+      if (quota[quotaKey] < 0) return visible(app.PlanComparisonUnlimited);
+      const amount = number.format(quota[quotaKey]);
+      const unit = id === "text" ? "" : " " + app.comparisonMinutesUnit;
+      return visible(amount + unit + " " + app[quota.quotaPeriod === "week" ? "PlanComparisonPerWeek" : "PlanComparisonPerMonth"]);
+    }), "Monthly quotas for both tiers: " + label + "/" + id);
+    for (const [index, feature] of features.entries()) {
+      const row = rows[index + 1], { id, titleKey, detailKey, needsVoicePlan } = feature;
+      assert.equal(getTitle(row, "row"), visible([app[titleKey], detailKey && app[detailKey]].filter(Boolean).join(" ")), "Feature title and detail: " + label + "/" + id);
+      assert.deepEqual(cells(row), [app[needsVoicePlan ? "PlanComparisonNotIncluded" : "PlanComparisonIncluded"], app.PlanComparisonIncluded].map(visible),
+        "Screen reader access marks: " + label + "/" + id);
+    }
+  }
+}
+
 let pages = 0;
 try {
   const { render } = await server.ssrLoadModule("/src/entry-server.tsx");
@@ -145,30 +247,24 @@ try {
     const privacy = check("/privacy-policy", Object.values(legal.privacy.nodes));
     assert.match(privacy.html, /id="web-subscription-data"/, `Web account data section: ${locale.code}`);
     assert.match(privacy.html, /href="https:\/\/www\.creem\.io\/privacy"/, `Creem privacy notice: ${locale.code}`);
-    const pricing = check("/pricing", [copy.pricing.freeAllowance, copy.pricing.quotaNote, copy.pricing.standardTitle, copy.pricing.voiceTitle]);
-    const appPlans = pricing.html.match(/<section class="mk-wrap mk-pricing-grid"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-    assert.ok(appPlans, `App Store pricing section: ${locale.code}`);
-    assert.equal((appPlans.match(/<article class="mk-price-card/g) || []).length, 3, `Three current plans: ${locale.code}`);
-    const p = readJson("src/translations/marketing/pricing.json")[locale.code], number = new Intl.NumberFormat(locale.code);
-    assert.doesNotMatch(pricing.html, /mk-live-subscription|pricing-storefront/, `Retired web card and storefront picker: ${locale.code}`);
-    assert.match(appPlans, /data-download-source="pricing-free-/, `Preserve the App download: ${locale.code}`);
-    if (liveCheckout) {
-      assert.equal((appPlans.match(/mk-price-action-placeholder/g) || []).length, 2, `Wait for the catalog: ${locale.code}`);
-    } else {
-      assert.equal((appPlans.match(/data-download-source="pricing-(?:basic|voice)-/g) || []).length, 2, `Apple fallback: ${locale.code}`);
-      assert.ok(visible(appPlans).includes(visible(p.subscribeInApp)), `Localized Apple CTA: ${locale.code}`);
-    }
-    const planData = readJson("src/data/main-pricing.json").plans;
-    for (const tier of ["basic", "voice"]) {
-      const plan = planData[`com.gpt.langpt.${tier}.1month`];
-      for (const minutes of [plan.audioMinutes, plan.voiceAgentMinutes])
-        assert.ok(pricing.text.includes(visible(`${number.format(minutes)} ${p.minutes} ${p.perMonth}`)), `Current monthly minutes: ${locale.code}/${tier}/${minutes}`);
-    }
+    const pricing = check("/pricing", [copy.pricing.freeAllowance, copy.pricing.quotaNote, copy.pricing.annualQuotaNote]);
+    const proPricing = render(localizedPath("/pricing", locale.code) + (locale.code === "en" ? "?" : "&") + "plan=pro");
+    checkPricing(pricing.html, locale.code, "plus", marketingCopy[locale.code]);
+    checkPricing(proPricing.html, locale.code, "pro", marketingCopy[locale.code]);
     for (const route of SITE_ROUTES.filter((route) => localesForPath(route).some(({ code }) => code === locale.code))) {
-      check(route);
+      const { html } = check(route);
+      const marketing = marketingCopy[locale.code];
+      for (const [, source, action] of html.matchAll(/<a\b[^>]*data-download-source="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
+        if (/^pricing-(?:basic|voice)-/.test(source)) continue;
+        const platform = /-mac(?:os)?$/.test(source) ? "mac" : "ios";
+        assert.equal(visible(action), visible(marketing[`download.${platform}`]), `Platform download: ${locale.code}/${route}/${source}`);
+      }
+      for (const [, action] of html.matchAll(/<a\b[^>]*class="[^"]*mk-button-android"[^>]*>([\s\S]*?)<\/a>/g)) {
+        assert.ok(visible(action).startsWith(visible(marketing["download.android"])), `Android download: ${locale.code}/${route}`);
+      }
       pages++;
     }
   }
   console.log(`Feature guide images checked: ${checkedStepImages.size} WebPs at 720×540 and ≤45 KB.`);
 } finally { await server.close(); }
-console.log(`Current localization checks passed: ${SITE_LOCALES.length} complete locale packs, exact keys/lists/IDs/placeholders, all current feature/case/article/manifesto copy, 10 home scenarios and current plan minutes; ${pages} localized route renders. Image and browser acceptance remain separate gates.`);
+console.log(`Current localization checks passed: ${SITE_LOCALES.length} complete locale packs, exact keys/lists/IDs/placeholders, all current feature/case/article/manifesto copy, 10 home scenarios and both paid tiers, all 21 comparison features and free quotas; ${pages} localized route renders. Image and browser acceptance remain separate gates.`);

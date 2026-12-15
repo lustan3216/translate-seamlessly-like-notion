@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "무료로 다운로드해 번역·AI 도우미·음성을 체험하세요. 제공량은 App에서 확인하세요.",
     "freeScan": "한 번에 사진 1장 정리",
     "freeHelper": "Helper 맞춤 설정 1개 저장",
-    "standardWeeklyAllowance": "매주 음성 번역／영상 자막 150분, AI 도우미 음성 10분.",
-    "standardMonthlyAllowance": "월간·연간 플랜은 매월 음성 번역／영상 자막 600분, AI 도우미 음성 30분.",
-    "voiceWeeklyAllowance": "매주 음성 번역／영상 자막 600분, AI 도우미 음성 45분.",
-    "voiceMonthlyAllowance": "월간·연간 플랜은 매월 음성 번역／영상 자막 2,400분, AI 도우미 음성 135분.",
     "unlimitedTranslations": "유료 플랜은 텍스트·사진·AI 도우미 입력·화면 텍스트의 번역 횟수가 무제한입니다.",
     "scanAllowance": "한 번에 사진 최대 10장 정리",
     "helperAllowance": "현재 유료 플랜은 Helper 맞춤 설정 5개 저장",
-    "widgetAllowance": "내용·주제·난이도 직접 선택",
     "annualQuotaNote": "연간은 결제 주기이며, 음성과 AI 도우미 제공량은 매월 갱신됩니다.",
     "quotaNote": "일반 AI 도우미 텍스트·사진은 번역 횟수를 사용합니다. AI 도우미 음성 연결 중에는 텍스트·음성·사진이 도우미 시간을 공유합니다. 영상 자막과 음성 번역은 음성 시간을 공유하며, 화면 텍스트는 번역 횟수를 사용합니다.",
     "legacyNote": "기존 구독과 무료 플랜은 제공량이 다를 수 있습니다. 잔여량과 다음 갱신일은 App 사용량 카드에서 확인하세요.",
-    "standardNote": "일상 번역, 사진 읽기, 외국어 연습에 필요한 도구를 한곳에.",
-    "voiceNote": "음성 번역·영상 자막·AI 연습까지, 말할 시간을 더 넉넉하게.",
     "voiceLabel": "음성 번역 및 영상 자막",
     "chatVoiceLabel": "AI 도우미 음성 대화",
-    "aiTextLabel": "AI 도우미 텍스트·사진 질문",
-    "freeWidget": "기본 단어·문장 복습",
-    "scanLabel": "메뉴·문서·표 스캔",
     "freeAccess": "무료 체험"
   },
   "extras": {
@@ -1333,9 +1322,6 @@
     },
     "macArt": {
       "ariaLabel": "실제 App 아이콘과 Mac App Store 문구를 사용한 AnyTranslator macOS 다운로드 브랜드 일러스트"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "한 번에 {count}장"
     },
     "imageAlt": {
       "voice.primary": "음성 번역: 박물관 폐관·마지막 입장 시간을 묻고 영어와 한국어 자막을 대조하는 화면.",

@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "Download free and try translation, the AI assistant and voice. Check the App for allowances.",
     "freeScan": "Organise 1 photo at a time",
     "freeHelper": "Save 1 set of custom Helper settings",
-    "standardWeeklyAllowance": "150 voice translation/video subtitle minutes and 10 AI assistant voice minutes per week.",
-    "standardMonthlyAllowance": "Monthly and annual plans include 600 voice translation/video subtitle minutes and 30 AI assistant voice minutes each month.",
-    "voiceWeeklyAllowance": "600 voice translation/video subtitle minutes and 45 AI assistant voice minutes per week.",
-    "voiceMonthlyAllowance": "Monthly and annual plans include 2,400 voice translation/video subtitle minutes and 135 AI assistant voice minutes each month.",
     "unlimitedTranslations": "Paid plans offer unlimited translation requests for text, photos, typed AI assistant chats and screen text.",
     "scanAllowance": "Organise up to 10 photos per batch",
     "helperAllowance": "Current paid plans can save 5 sets of custom Helper settings",
-    "widgetAllowance": "Choose content, topics and difficulty",
     "annualQuotaNote": "Annual is a billing period; voice and AI assistant allowances still reset monthly.",
     "quotaNote": "Regular AI assistant text and photos use translation credits. During a voice session, text, speech and photos share AI assistant minutes. Video subtitles and voice translation share voice minutes; screen text uses translation credits.",
     "legacyNote": "Existing subscriptions and free plans may have different allowances. Check your usage card for your balance and next reset date.",
-    "standardNote": "Everyday translation, photo reading and language practice—all your essentials together.",
-    "voiceNote": "Voice translation, video subtitles and AI practice. Make more time to speak.",
     "voiceLabel": "Voice translation and video subtitles",
     "chatVoiceLabel": "AI assistant voice conversation",
-    "aiTextLabel": "AI assistant text and photo questions",
-    "freeWidget": "Basic phrase review",
-    "scanLabel": "Menu, document and table scanning",
     "freeAccess": "Free to try"
   },
   "extras": {
@@ -1332,9 +1321,6 @@
     },
     "macArt": {
       "ariaLabel": "AnyTranslator macOS download artwork with the real App icon and Mac App Store label"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "{count} photos per batch"
     },
     "imageAlt": {
       "voice.primary": "Voice translation: asking about museum closing and last-entry times, with English and Traditional Chinese subtitles.",

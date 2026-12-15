@@ -16,7 +16,7 @@ import {
 } from "@/lib/shared-account-client";
 import { formatCreemPrice, type BillingPeriod, type BillingPlan, type CreemOffer, type useCreemOffer } from "@/lib/shared-account-preview";
 import { sharedAccountCopy } from "@/translations/marketing/shared-account";
-import { formerPlanLabels, subscriptionCopy } from "@/translations/marketing/shared-account-subscription";
+import { subscriptionCopy } from "@/translations/marketing/shared-account-subscription";
 import pricingCopy from "@/translations/marketing/pricing.json";
 import creemCopy from "@/translations/marketing/creem-preview.json";
 import { appAllowsPlanAction, appNextCharge, appPlanChangeTiming, appPlanOffers, planChangeTiming } from "./account-subscription-policy";
@@ -195,8 +195,8 @@ export default function AccountSubscription({
   };
   const number = new Intl.NumberFormat(locale);
 
-  function planTitle(plan: BillingPlan, period?: BillingPeriod, firstMention = false) {
-    const name = firstMention ? formerPlanLabels[locale][plan] : copy.names[plan];
+  function planTitle(plan: BillingPlan, period?: BillingPeriod) {
+    const name = copy.names[plan];
     return period ? [name, copy.names[period]].join(copy.names.separator) : name;
   }
   function selectTier(next: BillingPlan) {
@@ -304,8 +304,7 @@ export default function AccountSubscription({
 
   const nextOffer = confirmedChange && (quotaQuery.data?.billingOffers[confirmedChange.offerId]
     ?? offers.find(({ id }) => id === confirmedChange.offerId));
-  const summaryTier = showSummary ? currentTier : undefined;
-  const nextPlan = nextOffer && planTitle(nextOffer.plan, nextOffer.period, nextOffer.plan !== summaryTier);
+  const nextPlan = nextOffer && planTitle(nextOffer.plan, nextOffer.period);
   const nextDate = confirmedChange?.effectiveAt && Date.parse(confirmedChange.effectiveAt) > Date.now()
     ? displayDate(confirmedChange.effectiveAt) : undefined;
   const nextPlanNote = nextPlan && (state === "scheduledCancel"
@@ -516,7 +515,7 @@ export default function AccountSubscription({
       {showSummary && (
         <div className="mk-price-card mk-price-pro mk-subscription-summary">
           <div className="mk-card-top">
-            {currentTier && <SummaryTitle>{planTitle(currentTier, currentPeriod, true)}</SummaryTitle>}
+            {currentTier && <SummaryTitle>{planTitle(currentTier, currentPeriod)}</SummaryTitle>}
             {badges()}
           </div>
           {appPage && currentOffer && (
@@ -563,7 +562,7 @@ export default function AccountSubscription({
               {availableTiers.map((tab) => (
                 <button key={tab} type="button" aria-pressed={tier === tab} disabled={busy}
                   onClick={() => selectTier(tab)}>
-                  {planTitle(tab, undefined, tab !== summaryTier && tab !== nextOffer?.plan)}
+                  {planTitle(tab)}
                 </button>
               ))}
             </div>
@@ -629,7 +628,7 @@ export default function AccountSubscription({
           {canCheckout ? (
             <AccountActionButton className="mk-button" type="button" disabled={busy || !selected} pending={runningAction === "checkout"}
               onClick={() => selected && void checkout(selected)} icon={appPage ? undefined : { name: "crown", className: "h-5 w-5" }}>
-              {pricing[tier === "standard" ? "subscribeStandard" : "subscribeVoice"]}
+              {pricing[tier === "standard" ? "subscribePlus" : "subscribePro"]}
             </AccountActionButton>
           ) : confirmControl({
             label: switching ? copy[runningAction] : changeLabel,

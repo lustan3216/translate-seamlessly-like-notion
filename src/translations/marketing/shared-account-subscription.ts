@@ -1509,27 +1509,3 @@ type SubscriptionCopy = { [K in keyof typeof copy.en]:
 };
 
 export const subscriptionCopy: Record<keyof typeof creemCopy, SubscriptionCopy> = copy;
-
-// Use these labels only at the first mention on pricing and account subscription pages.
-export const formerPlanLabels = {
-  en: { standard: "Plus (formerly Standard)", voice: "Pro (formerly Voice)" },
-  ko: { standard: "Plus (이전 이름: 스탠다드)", voice: "Pro (이전 이름: 음성 플랜)" },
-  ja: { standard: "Plus（旧スタンダード）", voice: "Pro（旧音声プラン）" },
-  fr: { standard: "Plus (anciennement Standard)", voice: "Pro (anciennement Voix)" },
-  de: { standard: "Plus (früher Standard)", voice: "Pro (früher Sprache)" },
-  es: { standard: "Plus (antes Estándar)", voice: "Pro (antes Voz)" },
-  it: { standard: "Plus (ex Standard)", voice: "Pro (ex Voce)" },
-  "pt-br": { standard: "Plus (antes Padrão)", voice: "Pro (antes Voz)" },
-  fi: { standard: "Plus (aiemmin Vakio)", voice: "Pro (aiemmin Puhe)" },
-  da: { standard: "Plus (tidligere Standard)", voice: "Pro (tidligere Tale)" },
-  nl: { standard: "Plus (voorheen Standaard)", voice: "Pro (voorheen Spraak)" },
-  no: { standard: "Plus (tidligere Standard)", voice: "Pro (tidligere Tale)" },
-  sv: { standard: "Plus (tidigare Standard)", voice: "Pro (tidigare Röst)" },
-  "zh-cn": { standard: "Plus（原标准版）", voice: "Pro（原语音版）" },
-  "zh-tw": { standard: "Plus（原標準版）", voice: "Pro（原語音版）" },
-  id: { standard: "Plus (sebelumnya Standar)", voice: "Pro (sebelumnya Suara)" },
-  vi: { standard: "Plus (trước đây là Tiêu chuẩn)", voice: "Pro (trước đây là Giọng nói)" },
-  th: { standard: "Plus (เดิมคือมาตรฐาน)", voice: "Pro (เดิมคือเสียง)" },
-  ru: { standard: "Plus (ранее «Стандарт»)", voice: "Pro (ранее «Голос»)" },
-  uk: { standard: "Plus (раніше «Стандарт»)", voice: "Pro (раніше «Голос»)" },
-} satisfies Record<keyof typeof creemCopy, Record<"standard" | "voice", string>>;

@@ -1,5 +1,6 @@
 // Hugeicons Stroke Rounded, @hugeicons/core-free-icons 4.3.5.
 const embeddedPaths = new Map<string, string[]>([
+  ["minus-sign", ["M20 12L4 12"]],
   ["loading-03", [
     "M12 3V6",
     "M12 18V21",

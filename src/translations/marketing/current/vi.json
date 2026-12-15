@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "Tải miễn phí, trải nghiệm dịch, Trợ lý AI và giọng nói. Xem hạn mức trong ứng dụng.",
     "freeScan": "Sắp xếp 1 ảnh mỗi lần",
     "freeHelper": "Lưu 1 bộ cài đặt Helper tùy chỉnh",
-    "standardWeeklyAllowance": "Mỗi tuần: 150 phút dịch giọng nói／phụ đề video và 10 phút giọng nói Trợ lý AI.",
-    "standardMonthlyAllowance": "Gói tháng và năm: mỗi tháng 600 phút dịch giọng nói／phụ đề video và 30 phút giọng nói Trợ lý AI.",
-    "voiceWeeklyAllowance": "Mỗi tuần: 600 phút dịch giọng nói／phụ đề video và 45 phút giọng nói Trợ lý AI.",
-    "voiceMonthlyAllowance": "Gói tháng và năm: mỗi tháng 2.400 phút dịch giọng nói／phụ đề video và 135 phút giọng nói Trợ lý AI.",
     "unlimitedTranslations": "Gói trả phí có lượt dịch không giới hạn cho văn bản, ảnh, gõ với Trợ lý AI và chữ trên màn hình.",
     "scanAllowance": "Sắp xếp tối đa 10 ảnh mỗi đợt",
     "helperAllowance": "Gói trả phí hiện tại lưu được 5 bộ cài đặt Helper tùy chỉnh",
-    "widgetAllowance": "Tự chọn nội dung, chủ đề và độ khó",
     "annualQuotaNote": "Gói năm là chu kỳ thanh toán; hạn mức giọng nói và Trợ lý AI vẫn làm mới hằng tháng.",
     "quotaNote": "Văn bản, ảnh thông thường với Trợ lý AI dùng lượt dịch. Khi kết nối giọng nói, văn bản, giọng nói và ảnh dùng chung phút Trợ lý AI. Phụ đề video và dịch giọng nói dùng chung phút giọng nói; chữ trên màn hình dùng lượt dịch.",
     "legacyNote": "Thuê bao cũ và gói miễn phí có thể có hạn mức khác. Xem số dư và ngày làm mới tiếp theo trên thẻ mức sử dụng trong ứng dụng.",
-    "standardNote": "Dịch hằng ngày, đọc ảnh, luyện ngoại ngữ. Đủ công cụ thường dùng trong một nơi.",
-    "voiceNote": "Dịch giọng nói, phụ đề video, luyện cùng AI—thêm thời gian để cất lời.",
     "voiceLabel": "Dịch giọng nói và phụ đề video",
     "chatVoiceLabel": "Hội thoại giọng nói với Trợ lý AI",
-    "aiTextLabel": "Hỏi Trợ lý AI bằng văn bản và ảnh",
-    "freeWidget": "Ôn từ và câu cơ bản",
-    "scanLabel": "Quét thực đơn・tài liệu・bảng",
     "freeAccess": "Trải nghiệm miễn phí"
   },
   "extras": {
@@ -1332,9 +1321,6 @@
     },
     "macArt": {
       "ariaLabel": "Minh họa thương hiệu tải AnyTranslator cho macOS, dùng biểu tượng ứng dụng thật và chữ Mac App Store"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "{count} ảnh／đợt"
     },
     "imageAlt": {
       "voice.primary": "Dịch giọng nói: hỏi giờ đóng cửa và lượt vào cuối của bảo tàng, đối chiếu phụ đề tiếng Anh và tiếng Việt.",

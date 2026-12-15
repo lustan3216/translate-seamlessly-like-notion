@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "Last ned gratis og prøv oversettelse, KI-assistent og tale. Se kvoter i appen.",
     "freeScan": "Behandle 1 bilde om gangen",
     "freeHelper": "Lagre 1 egen Helper-innstilling",
-    "standardWeeklyAllowance": "150 minutter taleoversettelse/videoteksting og 10 minutter KI-assistentstemme per uke.",
-    "standardMonthlyAllowance": "Måneds- og årsabonnementer: 600 minutter taleoversettelse/videoteksting og 30 minutter KI-assistentstemme per måned.",
-    "voiceWeeklyAllowance": "600 minutter taleoversettelse/videoteksting og 45 minutter KI-assistentstemme per uke.",
-    "voiceMonthlyAllowance": "Måneds- og årsabonnementer: 2 400 minutter taleoversettelse/videoteksting og 135 minutter KI-assistentstemme per måned.",
     "unlimitedTranslations": "Betalte abonnementer har ubegrensede oversettelser for tekst, bilder, skrevne KI-spørsmål og skjermtekst.",
     "scanAllowance": "Opptil 10 bilder per gruppe",
     "helperAllowance": "Gjeldende betalte abonnementer kan lagre 5 Helper-innstillinger",
-    "widgetAllowance": "Velg innhold, tema og nivå",
     "annualQuotaNote": "Årlig betaling er faktureringsperioden; tale- og KI-assistentkvoter oppdateres fortsatt månedlig.",
     "quotaNote": "Vanlige tekst- og bildespørsmål bruker oversettelser. Under KI-assistentens taleforbindelse deler tekst, tale og bilder assistentminutter. Videoteksting og taleoversettelse deler taleminutter; skjermtekst bruker oversettelser.",
     "legacyNote": "Eldre abonnementer og gratisplaner kan ha andre kvoter. Se saldo og neste oppdatering på appens brukskort.",
-    "standardNote": "Hverdagsoversettelse, bildelesing og språkøving med de vanlige verktøyene samlet.",
-    "voiceNote": "Mer tid til å snakke med taleoversettelse, videoteksting og KI-øving.",
     "voiceLabel": "Taleoversettelse og videoteksting",
     "chatVoiceLabel": "KI-assistentens talesamtaler",
-    "aiTextLabel": "Tekst- og bildespørsmål til KI-assistenten",
-    "freeWidget": "Grunnleggende repetisjon av ord og setninger",
-    "scanLabel": "Skanning av menyer, dokumenter og tabeller",
     "freeAccess": "Prøv gratis"
   },
   "extras": {
@@ -1332,9 +1321,6 @@
     },
     "macArt": {
       "ariaLabel": "AnyTranslator-illustrasjon for macOS-nedlasting med det ekte appikonet og teksten Mac App Store"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "{count} bilder/gruppe"
     },
     "imageAlt": {
       "voice.primary": "Taleoversettelse: spørsmål om museets stengetid og siste inngang med engelske og norske undertekster.",

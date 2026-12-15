@@ -117,7 +117,7 @@ assert.deepEqual(
   "Pricing locale coverage",
 );
 const pricingKeys = Object.keys(pricing.en).sort();
-for (const key of ["perYear", "regionUnavailable", "priceUnavailable", "lastChecked", "subscribeStandard", "subscribeVoice", "subscribeInApp"]) {
+for (const key of ["perYear", "regionUnavailable", "priceUnavailable", "lastChecked", "subscribePlus", "subscribePro", "subscribeInApp"]) {
   assert.ok(pricingKeys.includes(key), `Missing pricing label: ${key}`);
 }
 for (const [locale, values] of Object.entries(pricing)) {

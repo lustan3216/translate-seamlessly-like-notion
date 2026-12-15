@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "Descarga gratis para probar traducción, asistente de IA y voz. Límites en la app.",
     "freeScan": "Organiza 1 foto por envío",
     "freeHelper": "Guarda 1 configuración personalizada de Helper",
-    "standardWeeklyAllowance": "Cada semana: 150 minutos de traducción de voz/subtítulos de vídeo y 10 minutos de voz del asistente de IA.",
-    "standardMonthlyAllowance": "Planes mensuales y anuales: cada mes, 600 minutos de traducción de voz/subtítulos de vídeo y 30 minutos de voz del asistente de IA.",
-    "voiceWeeklyAllowance": "Cada semana: 600 minutos de traducción de voz/subtítulos de vídeo y 45 minutos de voz del asistente de IA.",
-    "voiceMonthlyAllowance": "Planes mensuales y anuales: cada mes, 2400 minutos de traducción de voz/subtítulos de vídeo y 135 minutos de voz del asistente de IA.",
     "unlimitedTranslations": "Los planes de pago incluyen traducciones ilimitadas de texto, fotos, texto en el asistente de IA y texto en pantalla.",
     "scanAllowance": "Organiza hasta 10 fotos por lote",
     "helperAllowance": "Los planes de pago actuales guardan 5 configuraciones personalizadas de Helper",
-    "widgetAllowance": "Elige contenido, tema y dificultad",
     "annualQuotaNote": "El pago anual cambia la facturación; los límites de voz y del asistente de IA siguen renovándose cada mes.",
     "quotaNote": "Fuera de las sesiones de voz, texto y fotos del asistente de IA usan traducciones. Durante una sesión de voz, texto, voz y fotos comparten minutos del asistente. Los subtítulos y la traducción de voz comparten minutos de voz; el texto en pantalla usa traducciones.",
     "legacyNote": "Las suscripciones existentes y los planes gratuitos pueden tener otros límites. Consulta saldo y próxima renovación en la tarjeta de uso de la app.",
-    "standardNote": "Traducción diaria, lectura de fotos y práctica de idiomas: tus herramientas habituales, juntas.",
-    "voiceNote": "Traducción de voz, subtítulos y práctica con IA: más tiempo para hablar.",
     "voiceLabel": "Traducción de voz y subtítulos de vídeo",
     "chatVoiceLabel": "Conversación de voz con el asistente de IA",
-    "aiTextLabel": "Preguntas de texto y fotos al asistente de IA",
-    "freeWidget": "Repaso básico de palabras y frases",
-    "scanLabel": "Escaneo de cartas · documentos · tablas",
     "freeAccess": "Prueba gratuita"
   },
   "extras": {
@@ -1332,9 +1321,6 @@
     },
     "macArt": {
       "ariaLabel": "Ilustración de marca para descargar AnyTranslator en macOS con el icono real de la app y el texto Mac App Store"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "{count} fotos/lote"
     },
     "imageAlt": {
       "voice.primary": "Traducción de voz: pregunta por el cierre y la última entrada al museo, con subtítulos en inglés y español.",

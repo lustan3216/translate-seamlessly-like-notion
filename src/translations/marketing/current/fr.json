@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "Téléchargez gratuitement pour essayer traduction, assistant IA et voix. Quotas dans l’app.",
     "freeScan": "Organisez 1 photo par envoi",
     "freeHelper": "Enregistrez 1 configuration Helper personnalisée",
-    "standardWeeklyAllowance": "Chaque semaine : 150 minutes de traduction vocale/sous-titres vidéo et 10 minutes de voix avec l’assistant IA.",
-    "standardMonthlyAllowance": "Offres mensuelles et annuelles : chaque mois, 600 minutes de traduction vocale/sous-titres vidéo et 30 minutes de voix avec l’assistant IA.",
-    "voiceWeeklyAllowance": "Chaque semaine : 600 minutes de traduction vocale/sous-titres vidéo et 45 minutes de voix avec l’assistant IA.",
-    "voiceMonthlyAllowance": "Offres mensuelles et annuelles : chaque mois, 2 400 minutes de traduction vocale/sous-titres vidéo et 135 minutes de voix avec l’assistant IA.",
     "unlimitedTranslations": "Les offres payantes incluent des traductions illimitées pour texte, photos, saisie dans l’assistant IA et texte à l’écran.",
     "scanAllowance": "Organisez jusqu’à 10 photos par lot",
     "helperAllowance": "Les offres payantes actuelles enregistrent 5 configurations Helper personnalisées",
-    "widgetAllowance": "Choisissez contenu, thème et difficulté",
     "annualQuotaNote": "Le paiement annuel change la facturation ; les quotas vocaux et de l’assistant IA se renouvellent toujours chaque mois.",
     "quotaNote": "Hors session vocale, texte et photos de l’assistant IA consomment des traductions. Pendant une session vocale, texte, voix et photos partagent ses minutes. Sous-titres et traduction vocale partagent les minutes vocales ; le texte à l’écran utilise des traductions.",
     "legacyNote": "Les abonnements existants et l’offre gratuite peuvent avoir d’autres quotas. Consultez le solde et la prochaine date de renouvellement sur la carte d’utilisation de l’app.",
-    "standardNote": "Traduction quotidienne, lecture de photos et pratique des langues : les outils essentiels réunis.",
-    "voiceNote": "Traduction vocale, sous-titres et entraînement IA : davantage de temps pour parler.",
     "voiceLabel": "Traduction vocale et sous-titres vidéo",
     "chatVoiceLabel": "Conversation vocale avec l’assistant IA",
-    "aiTextLabel": "Questions texte et photo à l’assistant IA",
-    "freeWidget": "Révision de mots et phrases de base",
-    "scanLabel": "Scan de menus · documents · tableaux",
     "freeAccess": "Essai gratuit"
   },
   "extras": {
@@ -1332,9 +1321,6 @@
     },
     "macArt": {
       "ariaLabel": "Illustration de téléchargement macOS AnyTranslator avec l’icône réelle de l’app et le texte Mac App Store"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "{count} photos/lot"
     },
     "imageAlt": {
       "voice.primary": "Traduction vocale : question sur la fermeture et la dernière entrée au musée, avec sous-titres anglais et français.",

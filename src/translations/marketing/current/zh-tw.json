@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "免費下載，先體驗翻譯、AI 助手與語音，額度看 App。",
     "freeScan": "每次整理 1 張照片",
     "freeHelper": "可儲存 1 組 Helper 自訂設定",
-    "standardWeeklyAllowance": "每週 150 分鐘語音翻譯／影片字幕，以及 10 分鐘 AI 助手語音。",
-    "standardMonthlyAllowance": "月繳與年繳方案每月 600 分鐘語音翻譯／影片字幕，以及 30 分鐘 AI 助手語音。",
-    "voiceWeeklyAllowance": "每週 600 分鐘語音翻譯／影片字幕，以及 45 分鐘 AI 助手語音。",
-    "voiceMonthlyAllowance": "月繳與年繳方案每月 2,400 分鐘語音翻譯／影片字幕，以及 135 分鐘 AI 助手語音。",
     "unlimitedTranslations": "付費方案翻譯次數不限，適用文字、照片、AI 助手打字與畫面文字。",
     "scanAllowance": "每批整理最多 10 張照片",
     "helperAllowance": "現行付費方案可儲存 5 組 Helper 自訂設定",
-    "widgetAllowance": "自選內容、主題與難度",
     "annualQuotaNote": "年繳為計費週期，語音與 AI 助手額度仍按月更新。",
     "quotaNote": "一般 AI 助手文字、照片用翻譯次數；AI 助手語音連線時，文字、語音與照片共用 AI 助手分鐘。影片字幕與語音翻譯共用語音分鐘，畫面文字用翻譯次數。",
     "legacyNote": "既有訂閱與免費方案可能有不同額度；餘額及下次更新日期請看 App 用量卡。",
-    "standardNote": "日常翻譯、照片閱讀與外語練習，常用工具一次備齊。",
-    "voiceNote": "語音翻譯、影片字幕與 AI 陪練，留更多時間給開口。",
     "voiceLabel": "語音翻譯與影片字幕",
     "chatVoiceLabel": "AI 助手語音對話",
-    "aiTextLabel": "AI 助手文字與照片提問",
-    "freeWidget": "基本詞句複習",
-    "scanLabel": "菜單・文件・表格掃描",
     "freeAccess": "免費體驗"
   },
   "extras": {
@@ -1308,9 +1297,6 @@
     },
     "macArt": {
       "ariaLabel": "AnyTranslator macOS 下載品牌插圖，使用真實 App 圖示與 Mac App Store 字樣"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "{count} 張／批"
     },
     "imageAlt": {
       "voice.primary": "語音翻譯：詢問博物館關門與最後入場時間，對照英文及繁中字幕。",

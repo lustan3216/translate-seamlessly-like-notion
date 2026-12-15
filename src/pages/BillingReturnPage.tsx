@@ -8,7 +8,6 @@ import { appStoreQr } from "@/lib/app-store-qr";
 import { trackPurchase } from "@/lib/checkout-analytics";
 import { accountRequest } from "@/lib/shared-account-client";
 import { sharedAccountCopy } from "@/translations/marketing/shared-account";
-import claimCopy from "@/translations/marketing/app-claim.json";
 import returnCopy from "@/translations/marketing/billing-return.json";
 import "./SharedAccountPage.css";
 
@@ -17,9 +16,8 @@ const qr = appStoreQr(APP_STORE_URL);
 type PaymentStatus = "confirming" | "paid" | "delivered" | "processing";
 
 export default function BillingReturnPage({ checkoutId }: { checkoutId: string }) {
-  const { currentLanguage } = useMarketing();
+  const { currentLanguage, m } = useMarketing();
   const copy = returnCopy[currentLanguage.code as keyof typeof returnCopy];
-  const download = claimCopy[currentLanguage.code as keyof typeof claimCopy].download;
   const [paymentStatus, setPaymentStatus] = useState<PaymentStatus>("confirming");
   const [resending, setResending] = useState(false);
   const [resendAccepted, setResendAccepted] = useState(false);
@@ -112,7 +110,7 @@ export default function BillingReturnPage({ checkoutId }: { checkoutId: string }
     delivered: { title: copy.title, instructions: null },
     processing: { title: copy.processingTitle, instructions: copy.processingInstructions },
   }[paymentStatus];
-  const downloadLink = <AppStoreLink source="billing-return" className="mk-button">{download}</AppStoreLink>;
+  const downloadLink = <AppStoreLink source="billing-return" className="mk-button">{m("download.ios")}</AppStoreLink>;
   const downloadQr = (
     <svg className="mk-billing-return-qr" viewBox={`0 0 ${qr.size} ${qr.size}`} aria-hidden="true" shapeRendering="crispEdges">
       <rect width={qr.size} height={qr.size} fill="white" />

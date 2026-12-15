@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "Lataa ilmaiseksi ja kokeile käännöksiä, tekoälyavustajaa ja puhetta. Kiintiöt näkyvät apissa.",
     "freeScan": "1 kuva käsittelyä kohden",
     "freeHelper": "Tallenna 1 oma Helper-asetus",
-    "standardWeeklyAllowance": "Viikossa 150 minuuttia puhekäännöstä/videotekstityksiä ja 10 minuuttia tekoälyavustajan puhetta.",
-    "standardMonthlyAllowance": "Kuukausi- ja vuositilauksissa kuukaudessa 600 minuuttia puhekäännöstä/videotekstityksiä ja 30 minuuttia tekoälyavustajan puhetta.",
-    "voiceWeeklyAllowance": "Viikossa 600 minuuttia puhekäännöstä/videotekstityksiä ja 45 minuuttia tekoälyavustajan puhetta.",
-    "voiceMonthlyAllowance": "Kuukausi- ja vuositilauksissa kuukaudessa 2 400 minuuttia puhekäännöstä/videotekstityksiä ja 135 minuuttia tekoälyavustajan puhetta.",
     "unlimitedTranslations": "Maksullisissa paketeissa rajattomasti käännöksiä: teksti, kuvat, tekoälyavustajan kirjoitetut kysymykset ja näytön teksti.",
     "scanAllowance": "Enintään 10 kuvaa erässä",
     "helperAllowance": "Nykyisissä maksullisissa paketeissa 5 omaa Helper-asetusta",
-    "widgetAllowance": "Valitse sisältö, aihe ja vaikeus",
     "annualQuotaNote": "Vuositilaus määrittää laskutuksen; puhe- ja avustajakiintiöt päivittyvät kuukausittain.",
     "quotaNote": "Tavalliset avustajan teksti- ja kuvakysymykset käyttävät käännöskertoja. Puheyhteyden aikana teksti, puhe ja kuvat jakavat avustajaminuutit. Videotekstitykset ja puhekäännös jakavat puheminuutit; näytön teksti käyttää käännöskertoja.",
     "legacyNote": "Aiemmilla tilauksilla ja ilmaispaketeilla voi olla eri kiintiöt. Tarkista saldo ja seuraava päivityspäivä apin käyttökortista.",
-    "standardNote": "Arjen käännökset, kuvien lukeminen ja kieliharjoittelu yhdessä työkalupakissa.",
-    "voiceNote": "Enemmän aikaa puhumiselle: puhekäännös, videotekstitykset ja tekoälyharjoittelu.",
     "voiceLabel": "Puhekäännös ja videotekstitykset",
     "chatVoiceLabel": "Tekoälyavustajan puhekeskustelut",
-    "aiTextLabel": "Tekoälyavustajan teksti- ja kuvakysymykset",
-    "freeWidget": "Sanojen ja lauseiden peruskertaus",
-    "scanLabel": "Ruokalistojen, asiakirjojen ja taulukoiden skannaus",
     "freeAccess": "Ilmainen kokeilu"
   },
   "extras": {
@@ -1333,9 +1322,6 @@
     },
     "macArt": {
       "ariaLabel": "AnyTranslatorin macOS-latauskuvitus, jossa on oikea appikuvake ja Mac App Store -teksti"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "{count} kuvaa/erä"
     },
     "imageAlt": {
       "voice.primary": "Puhekäännös: kysymys museon sulkemisesta ja viimeisestä sisäänpääsystä englannin- ja suomenkielisillä tekstityksillä.",

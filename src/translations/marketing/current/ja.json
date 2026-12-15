@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "無料ダウンロードで、翻訳・AIアシスタント・音声を体験。利用枠はAppで確認。",
     "freeScan": "1回に写真1枚を整理",
     "freeHelper": "Helperのカスタム設定を1件保存",
-    "standardWeeklyAllowance": "毎週、音声翻訳／動画字幕150分とAIアシスタント音声10分。",
-    "standardMonthlyAllowance": "月額・年額プランは毎月、音声翻訳／動画字幕600分とAIアシスタント音声30分。",
-    "voiceWeeklyAllowance": "毎週、音声翻訳／動画字幕600分とAIアシスタント音声45分。",
-    "voiceMonthlyAllowance": "月額・年額プランは毎月、音声翻訳／動画字幕2,400分とAIアシスタント音声135分。",
     "unlimitedTranslations": "有料プランは文字・写真・AIアシスタントの文字入力・画面テキストの翻訳回数が無制限。",
     "scanAllowance": "1回に写真を最大10枚整理",
     "helperAllowance": "現在の有料プランではHelperのカスタム設定を5件保存",
-    "widgetAllowance": "内容・テーマ・難易度を選択",
     "annualQuotaNote": "年額プランも、音声とAIアシスタントの利用枠は毎月更新されます。",
     "quotaNote": "通常のAIアシスタントの文字・写真は翻訳回数を使用。音声接続中は文字・音声・写真でAIアシスタント分数を共有します。動画字幕と音声翻訳は音声分数を共有し、画面テキストは翻訳回数を使用します。",
     "legacyNote": "既存のサブスクリプションや無料プランは利用枠が異なる場合があります。残量と次回更新日はAppの利用状況カードでご確認ください。",
-    "standardNote": "日常の翻訳、写真の読み取り、外国語の練習。よく使うツールがひとつに。",
-    "voiceNote": "音声翻訳、動画字幕、AIとの練習に。話す時間を、もっと。",
     "voiceLabel": "音声翻訳と動画字幕",
     "chatVoiceLabel": "AIアシスタントとの音声会話",
-    "aiTextLabel": "AIアシスタントへの文字・写真の質問",
-    "freeWidget": "基本の単語・フレーズ復習",
-    "scanLabel": "メニュー・書類・表のスキャン",
     "freeAccess": "無料で体験"
   },
   "extras": {
@@ -1332,9 +1321,6 @@
     },
     "macArt": {
       "ariaLabel": "実際のAppアイコンとMac App Storeの文字を使用した、AnyTranslatorのmacOSダウンロード用ブランドイラスト"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "1回{count}枚"
     },
     "imageAlt": {
       "voice.primary": "音声翻訳：博物館の閉館・最終入場時刻を質問し、英語と日本語の字幕を照合。",

@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "Unduh gratis untuk mencoba terjemahan, Asisten AI, dan suara. Lihat kuota di aplikasi.",
     "freeScan": "Atur 1 foto per proses",
     "freeHelper": "Simpan 1 pengaturan khusus Helper",
-    "standardWeeklyAllowance": "Setiap minggu: 150 menit terjemahan suara／subtitel video dan 10 menit suara Asisten AI.",
-    "standardMonthlyAllowance": "Paket bulanan dan tahunan: 600 menit terjemahan suara／subtitel video dan 30 menit suara Asisten AI per bulan.",
-    "voiceWeeklyAllowance": "Setiap minggu: 600 menit terjemahan suara／subtitel video dan 45 menit suara Asisten AI.",
-    "voiceMonthlyAllowance": "Paket bulanan dan tahunan: 2.400 menit terjemahan suara／subtitel video dan 135 menit suara Asisten AI per bulan.",
     "unlimitedTranslations": "Paket berbayar menawarkan terjemahan tanpa batas untuk teks, foto, input teks Asisten AI, dan teks layar.",
     "scanAllowance": "Atur hingga 10 foto per proses",
     "helperAllowance": "Paket berbayar saat ini dapat menyimpan 5 pengaturan khusus Helper",
-    "widgetAllowance": "Pilih konten, topik, dan tingkat kesulitan",
     "annualQuotaNote": "Tahunan adalah periode pembayaran; kuota suara dan Asisten AI tetap diperbarui setiap bulan.",
     "quotaNote": "Teks dan foto Asisten AI biasa memakai kuota terjemahan. Saat sesi suara aktif, teks, suara, dan foto berbagi menit Asisten AI. Subtitel video dan terjemahan suara berbagi menit suara; teks layar memakai kuota terjemahan.",
     "legacyNote": "Langganan lama dan paket gratis mungkin memiliki kuota berbeda. Lihat sisa kuota dan tanggal pembaruan berikutnya di kartu penggunaan aplikasi.",
-    "standardNote": "Terjemahan harian, membaca foto, dan latihan bahasa. Semua alat penting dalam satu tempat.",
-    "voiceNote": "Terjemahan suara, subtitel video, dan latihan AI. Lebih banyak waktu untuk bicara.",
     "voiceLabel": "Terjemahan suara dan subtitel video",
     "chatVoiceLabel": "Percakapan suara Asisten AI",
-    "aiTextLabel": "Pertanyaan teks dan foto Asisten AI",
-    "freeWidget": "Ulasan dasar kata dan kalimat",
-    "scanLabel": "Pindai menu・dokumen・tabel",
     "freeAccess": "Coba gratis"
   },
   "extras": {
@@ -1332,9 +1321,6 @@
     },
     "macArt": {
       "ariaLabel": "Ilustrasi merek unduhan macOS AnyTranslator dengan ikon aplikasi asli dan tulisan Mac App Store"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "{count} foto／proses"
     },
     "imageAlt": {
       "voice.primary": "Terjemahan suara: menanyakan jam tutup dan batas masuk museum, dengan subtitel Inggris dan Indonesia.",

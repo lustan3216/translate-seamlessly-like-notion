@@ -1009,28 +1009,6 @@ html:has(.marketing-site) {
   background: var(--mk-surface);
   border-color: transparent;
 }
-.mk-badge {
-  font-size: 13px;
-  background: var(--mk-bg);
-  border-radius: var(--mk-radius-pill);
-  padding: 6px 10px;
-}
-.mk-comparison > div {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  gap: 24px;
-  padding: 24px;
-  border-bottom: 1px solid var(--mk-line);
-  font-size: 15px;
-}
-.mk-comparison-head {
-  font-weight: 500;
-  background: var(--mk-surface);
-  border-radius: 12px 12px 0 0;
-}
-.mk-comparison > div > span:not(:first-child) {
-  color: var(--mk-muted);
-}
 .mk-pricing-note {
   margin-top: 24px !important;
 }
@@ -1519,9 +1497,6 @@ html:has(.marketing-site) {
   .mk-price-card h2 {
     font-size: 25px;
   }
-  .mk-price-card .mk-badge {
-    display: none;
-  }
   .mk-price-card h3 {
     font-size: 24px;
   }
@@ -1857,12 +1832,6 @@ html:has(.marketing-site) {
   .mk-price-card h3 {
     margin-top: 24px;
   }
-  .mk-comparison > div {
-    font-size: 13px;
-    padding: 20px 12px;
-    gap: 12px;
-    grid-template-columns: 1.3fr 1fr 1fr;
-  }
   .mk-download-grid {
     grid-template-columns: minmax(0, 1fr);
     margin-bottom: 64px;
@@ -2085,9 +2054,6 @@ html:has(.marketing-site) {
 }
 .mk-price-card h2 {
   line-height: 1.25;
-}
-.mk-price-card .mk-badge {
-  white-space: nowrap;
 }
 .mk-pricing-note {
   padding-bottom: 48px;

@@ -970,28 +970,17 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "voiceTitle": "Pro",
     "freeAllowance": "Kostenlos laden und Übersetzung, KI-Assistent und Sprache testen. Kontingente in der App.",
     "freeScan": "1 Foto pro Vorgang aufbereiten",
     "freeHelper": "1 eigene Helper-Konfiguration speichern",
-    "standardWeeklyAllowance": "Wöchentlich 150 Minuten Sprachübersetzung/Video-Untertitel und 10 Minuten KI-Assistent per Sprache.",
-    "standardMonthlyAllowance": "Monats- und Jahrestarife: monatlich 600 Minuten Sprachübersetzung/Video-Untertitel und 30 Minuten KI-Assistent per Sprache.",
-    "voiceWeeklyAllowance": "Wöchentlich 600 Minuten Sprachübersetzung/Video-Untertitel und 45 Minuten KI-Assistent per Sprache.",
-    "voiceMonthlyAllowance": "Monats- und Jahrestarife: monatlich 2.400 Minuten Sprachübersetzung/Video-Untertitel und 135 Minuten KI-Assistent per Sprache.",
     "unlimitedTranslations": "Bezahlte Tarife bieten unbegrenzte Übersetzungen für Text, Fotos, Texteingaben beim KI-Assistenten und Bildschirmtext.",
     "scanAllowance": "Bis zu 10 Fotos pro Stapel aufbereiten",
     "helperAllowance": "Aktuelle Bezahltarife speichern 5 eigene Helper-Konfigurationen",
-    "widgetAllowance": "Inhalte, Themen und Schwierigkeit selbst wählen",
     "annualQuotaNote": "Jährliche Zahlung betrifft den Abrechnungszeitraum; Sprach- und KI-Assistent-Kontingente werden weiterhin monatlich erneuert.",
     "quotaNote": "Normale Texte und Fotos im KI-Assistenten zählen als Übersetzungen. In Sprachsitzungen teilen Text, Sprache und Fotos die KI-Assistent-Minuten. Video-Untertitel und Sprachübersetzung teilen Sprachminuten; Bildschirmtext zählt als Übersetzung.",
     "legacyNote": "Bestehende Abos und kostenlose Tarife können andere Kontingente haben. Restkontingent und nächstes Erneuerungsdatum findest du auf der Nutzungskarte in der App.",
-    "standardNote": "Alltagsübersetzung, Fotos lesen und Sprachen üben: die wichtigsten Werkzeuge zusammen.",
-    "voiceNote": "Sprachübersetzung, Video-Untertitel und KI-Training: mehr Zeit zum Sprechen.",
     "voiceLabel": "Sprachübersetzung und Video-Untertitel",
     "chatVoiceLabel": "Sprachgespräche mit dem KI-Assistenten",
-    "aiTextLabel": "Text- und Fotofragen an den KI-Assistenten",
-    "freeWidget": "Grundlegende Wort- und Satzwiederholung",
-    "scanLabel": "Speisekarten · Dokumente · Tabellen scannen",
     "freeAccess": "Kostenlos testen"
   },
   "extras": {
@@ -1332,9 +1321,6 @@
     },
     "macArt": {
       "ariaLabel": "AnyTranslator-Markenillustration zum macOS-Download mit echtem App-Symbol und Mac-App-Store-Schriftzug"
-    },
-    "pricingUnit": {
-      "perBatchTemplate": "{count} Fotos/Stapel"
     },
     "imageAlt": {
       "voice.primary": "Sprachübersetzung: Frage nach Museumsschließung und letztem Einlass mit englischen und deutschen Untertiteln.",
