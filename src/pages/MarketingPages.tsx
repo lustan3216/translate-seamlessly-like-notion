@@ -657,9 +657,15 @@ export function DownloadPage() {
               {m(`download.${platform}`)}
               {platform === "mac" && <Arrow />}
             </AppStoreLink>
-            {platform === "ios" && <AndroidSoonLink />}
           </article>
         ))}
+        <article className="mk-device-card mk-device-card-android mk-mint">
+          <div>
+            <p className="mk-eyebrow">Android</p>
+            <h2>{m("download.android")}</h2>
+          </div>
+          <AndroidSoonLink />
+        </article>
       </section>
       <FAQ />
     </MarketingShell>

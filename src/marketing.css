@@ -1038,8 +1038,18 @@ html:has(.marketing-site) {
 .mk-device-card > .mk-button {
   margin-top: 28px;
 }
-.mk-device-card > .mk-button-android {
+.mk-device-card-android {
+  grid-column: 1 / -1;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.mk-device-card-android h2 {
   margin-top: 12px;
+}
+.mk-device-card-android > .mk-button {
+  margin-top: 0;
 }
 .mk-laptop {
   margin: 48px auto 0;
