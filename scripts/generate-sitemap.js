@@ -53,6 +53,8 @@ const ruleFor = (route, code, fallback = false) => ({
 vercel.routes = [
   ...SITE_LOCALES.map(({ code }) => ({ src: "^/features/agent/?$", has: [{ type: "query", key: "lang", value: `^${code}$` }], headers: { Location: code === "en" ? "/features/chat" : `/features/chat?lang=${code}` }, status: 308 })),
   { src: "^/features/agent/?$", headers: { Location: "/features/chat" }, status: 308 },
+  // Keep /invite in WeChat so reopening it in Safari follows the existing App Store redirect.
+  { src: "^/invite/?$", has: [{ type: "header", key: "user-agent", value: ".*(?:iPhone|iPad|iPod).*MicroMessenger.*" }], dest: "/wechat-open/index.html", headers: { "Cache-Control": "private, no-store" } },
   { src: "^/invite/?$", has: [{ type: "header", key: "user-agent", value: ".*(?:iPhone|iPad|iPod).*" }], headers: { Location: "https://apps.apple.com/app/id6738693321", "Cache-Control": "private, no-store" }, status: 302 },
   // Once Google Play is public, change this Location to the Play Store URL and delete public/android-soon and its route below.
   // Point AndroidSoonLink to the Play Store URL and remove its release date at the same time.

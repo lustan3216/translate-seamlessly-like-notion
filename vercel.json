@@ -298,6 +298,20 @@
         {
           "type": "header",
           "key": "user-agent",
+          "value": ".*(?:iPhone|iPad|iPod).*MicroMessenger.*"
+        }
+      ],
+      "dest": "/wechat-open/index.html",
+      "headers": {
+        "Cache-Control": "private, no-store"
+      }
+    },
+    {
+      "src": "^/invite/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
           "value": ".*(?:iPhone|iPad|iPod).*"
         }
       ],
