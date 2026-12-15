@@ -309,11 +309,30 @@
     },
     {
       "src": "^/invite/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*Android.*"
+        }
+      ],
+      "headers": {
+        "Location": "/android-soon/",
+        "Cache-Control": "private, no-store"
+      },
+      "status": 302
+    },
+    {
+      "src": "^/invite/?$",
       "headers": {
         "Location": "/download",
         "Cache-Control": "private, no-store"
       },
       "status": 302
+    },
+    {
+      "src": "^/android-soon/?$",
+      "dest": "/android-soon/index.html"
     },
     {
       "src": "^//?$",

@@ -76,6 +76,7 @@ assert.ok(
 
 const sitemap = await read("public/sitemap.xml");
 assert.equal(await read("dist/sitemap.xml"), sitemap);
+assert.ok(!sitemap.includes("/android-soon"));
 assert.ok(sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"'));
 assert.equal(new Date(SITE_LAST_MODIFIED).toISOString().slice(0, 10), SITE_LAST_MODIFIED);
 assert.ok(
@@ -279,14 +280,28 @@ assert.deepEqual(
 );
 const inviteRules = routeRules.slice(retiredAgentRedirects.length).filter((rule) => rule.src === "^/invite/?$");
 assert.deepEqual(
-  inviteRules.map((rule) => [rule.has?.[0].key, rule.headers.Location, rule.headers["Cache-Control"], rule.status]),
+  inviteRules.map((rule) => [rule.has, rule.headers.Location, rule.headers["Cache-Control"], rule.status]),
   [
-    ["user-agent", "https://apps.apple.com/app/id6738693321", "private, no-store", 302],
+    [[{ type: "header", key: "user-agent", value: ".*(?:iPhone|iPad|iPod).*" }], "https://apps.apple.com/app/id6738693321", "private, no-store", 302],
+    [[{ type: "header", key: "user-agent", value: ".*Android.*" }], "/android-soon/", "private, no-store", 302],
     [undefined, "/download", "private, no-store", 302],
   ],
-  "The invite link must send iPhone to the App Store, everyone else to the download page, and never be cached.",
+  "The invite link must redirect iOS to the App Store, Android to the notice, and other visitors to the download page, with no caching.",
 );
-const filesystemIndex = expectedPageCount + retiredAgentRedirects.length + inviteRules.length;
+const androidRuleIndex = retiredAgentRedirects.length + inviteRules.length;
+assert.deepEqual(routeRules[androidRuleIndex], { src: "^/android-soon/?$", dest: "/android-soon/index.html" });
+const androidNotice = await read("dist/android-soon/index.html");
+assert.ok(tags(androidNotice, "meta").some((meta) => attr(meta, "name") === "robots" && attr(meta, "content") === "noindex"));
+const androidCopy = JSON.parse(androidNotice.match(/<script type="application\/json" id="android-copy">([\s\S]*?)<\/script>/)?.[1]);
+androidCopy.en = ["h1", "p", "a"].map((tag) =>
+  plainText(androidNotice.match(new RegExp(`<${tag}\\b[^>]*>([^<]*)</${tag}>`))?.[1] || ""),
+);
+assert.deepEqual(Object.keys(androidCopy).sort(), SITE_LOCALES.map(({ code }) => code).sort());
+for (const { code } of SITE_LOCALES) {
+  const fields = androidCopy[code];
+  assert.ok(Array.isArray(fields) && fields.length === 3 && fields.every((field) => typeof field === "string" && field.trim()), `Incomplete Android notice copy: ${code}`);
+}
+const filesystemIndex = expectedPageCount + androidRuleIndex + 1;
 assert.equal(
   routeRules.findIndex((rule) => rule.handle === "filesystem"),
   filesystemIndex,
