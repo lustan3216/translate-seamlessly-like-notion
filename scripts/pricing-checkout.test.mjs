@@ -231,11 +231,17 @@ test("live quotas update both tiers and regional App Store pricing still works",
   assert.deepEqual(matching(tree, ({ type }) => type === "bdi").map(({ props }) => props.children),
     ["JPY\u00a01,500", "-33%", "JPY\u00a012,000"]);
   const links = matching(tree, ({ props }) => props.source?.startsWith("pricing-"));
-  assert.deepEqual(links.map(({ props }) => props.source), ["pricing-basic-week", "pricing-basic-month", "pricing-basic-year", "pricing-free-month"]);
+  assert.deepEqual(links.map(({ props }) => props.source), ["pricing-basic-week", "pricing-basic-month", "pricing-basic-year"]);
   const [table] = nodesWith(tree, "mk-price-comparison-table");
   const groups = matching(table, ({ type }) => type === "tbody");
   assert.equal(matching(groups[1], ({ type }) => type === "td")[0].props.children.props.children[0], "678 min");
   assert.equal(matching(groups[2], ({ type }) => type === "td")[1].props.children.props.children[0], "147 min");
-  const [free] = nodesWith(tree, "mk-price-free");
+  assert.equal(nodesWith(tree, "mk-price-free").length, 0);
+  const [freeView] = matching(tree, ({ type, props }) => type === "button" && props.children === "pricing.free");
+  freeView.props.onClick();
+  assert.equal(new URLSearchParams(fixture.location.search).get("plan"), "free");
+  const freeTree = fixture.render();
+  assert.equal(matching(freeTree, ({ props }) => props.source?.startsWith("pricing-")).length, 1);
+  const [free] = nodesWith(freeTree, "mk-price-free");
   assert.ok(matching(free, ({ type }) => type === "li")[0].props.children.includes("111 translations every 11 days"));
 });
