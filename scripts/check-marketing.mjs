@@ -254,8 +254,8 @@ assert.equal(
 assert.match(appStoreSource, /href=\{APP_STORE_URL\}/);
 const shell = read("src/components/marketing/MarketingShell.tsx");
 const pages = read("src/pages/MarketingPages.tsx");
-assert.match(shell.match(/^export function DownloadButtons\b[\s\S]*?^}/m)?.[0] ?? "", /<AndroidSoonLink\s*\/>/);
-assert.match(pages.match(/^export function DownloadPage\b[\s\S]*?^}/m)?.[0] ?? "", /<AndroidSoonLink\s*\/>/);
+assert.match(shell.match(/^export function DownloadButtons\b[\s\S]*?^}/m)?.[0] ?? "", /<AndroidSoonButton\s*\/>/);
+assert.match(pages.match(/^export function DownloadPage\b[\s\S]*?^}/m)?.[0] ?? "", /<AndroidSoonButton openFromInvite\s*\/>/);
 assert.match(
   shell,
   /<AppStoreLink\b[^>]*source\s*=\s*\{`\$\{source\}-macos`\}/,

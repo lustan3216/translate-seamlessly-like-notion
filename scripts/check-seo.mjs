@@ -284,15 +284,13 @@ assert.deepEqual(
   [
     [[{ type: "header", key: "user-agent", value: ".*(?:iPhone|iPad|iPod).*MicroMessenger.*" }], "/wechat-open/index.html", undefined, "private, no-store", undefined],
     [[{ type: "header", key: "user-agent", value: ".*(?:iPhone|iPad|iPod).*" }], undefined, "https://apps.apple.com/app/id6738693321", "private, no-store", 302],
-    [[{ type: "header", key: "user-agent", value: ".*Android.*" }], undefined, "/android-soon/", "private, no-store", 302],
+    [[{ type: "header", key: "user-agent", value: ".*Android.*" }], undefined, "/download#android", "private, no-store", 302],
     [undefined, undefined, "/download", "private, no-store", 302],
   ],
   "The invite link must serve the WeChat notice before the existing redirects, with no caching.",
 );
-const androidRuleIndex = retiredAgentRedirects.length + inviteRules.length;
-assert.deepEqual(routeRules[androidRuleIndex], { src: "^/android-soon/?$", dest: "/android-soon/index.html" });
+const leadingRules = retiredAgentRedirects.length + inviteRules.length;
 for (const [page, copyId, copyTags] of [
-  ["android-soon", "android-copy", ["h1", "p", "a"]],
   ["wechat-open", "wechat-copy", ["h1", "p"]],
 ]) {
   const notice = await read(`dist/${page}/index.html`);
@@ -308,7 +306,7 @@ for (const [page, copyId, copyTags] of [
     assert.ok(Array.isArray(fields) && fields.length === copyTags.length && fields.every((field) => typeof field === "string" && field.trim()), `Incomplete notice copy: ${page} / ${code}`);
   }
 }
-const filesystemIndex = expectedPageCount + androidRuleIndex + 1;
+const filesystemIndex = expectedPageCount + leadingRules;
 assert.equal(
   routeRules.findIndex((rule) => rule.handle === "filesystem"),
   filesystemIndex,

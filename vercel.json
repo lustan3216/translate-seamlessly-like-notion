@@ -331,7 +331,7 @@
         }
       ],
       "headers": {
-        "Location": "/android-soon/",
+        "Location": "/download#android",
         "Cache-Control": "private, no-store"
       },
       "status": 302
@@ -343,10 +343,6 @@
         "Cache-Control": "private, no-store"
       },
       "status": 302
-    },
-    {
-      "src": "^/android-soon/?$",
-      "dest": "/android-soon/index.html"
     },
     {
       "src": "^//?$",

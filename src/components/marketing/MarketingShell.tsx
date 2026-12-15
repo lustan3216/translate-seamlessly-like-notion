@@ -10,6 +10,7 @@ import { useOpenSupportChat } from "@/components/support/SupportChat";
 import AppStoreLink from "@/components/AppStoreLink";
 import LanguagePicker from "./LanguagePicker";
 import ThemeToggle from "./ThemeToggle";
+import AndroidSoonButton from "./AndroidSoon";
 import FooterMediaCredits from "./FooterMediaCredits";
 import base from "@/translations/marketing/base.json";
 import asia from "@/translations/marketing/asia.json";
@@ -50,18 +51,6 @@ export function useMarketing() {
 export const Arrow = () => (
   <HugeIcon name="arrow-right-01-round" className="mk-arrow" />
 );
-export function AndroidSoonLink() {
-  const { currentLanguage, m } = useMarketing();
-  return (
-    <a
-      href={`/android-soon/?lang=${currentLanguage.code}`}
-      className="mk-button mk-button-secondary mk-button-android"
-    >
-      <span>{m("download.android")}</span>
-      <small>2027/1</small>
-    </a>
-  );
-}
 export function DownloadButtons({ source = "marketing" }: { source?: string }) {
   const { m } = useMarketing();
   return (
@@ -76,7 +65,7 @@ export function DownloadButtons({ source = "marketing" }: { source?: string }) {
       >
         {m("download.ios")}
       </AppStoreLink>
-      <AndroidSoonLink />
+      <AndroidSoonButton />
     </div>
   );
 }

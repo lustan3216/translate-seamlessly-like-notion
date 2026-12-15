@@ -4,7 +4,6 @@ import { Helmet } from "react-helmet-async";
 import MarketingShell, {
   useMarketing,
   Arrow,
-  AndroidSoonLink,
   DownloadButtons,
 } from "@/components/marketing/MarketingShell";
 import FaqDetails from "@/components/FaqDetails";
@@ -27,6 +26,7 @@ import { localeForCode } from "@/lib/site-config.mjs";
 import currentPricing from "@/data/main-pricing.json";
 import { ProductStoryPanels } from "@/components/marketing/ProductStoryPanels";
 import { HardLanguages } from "@/components/marketing/HardLanguages";
+import AndroidSoonButton from "@/components/marketing/AndroidSoon";
 import MacDownloadArt from "@/components/marketing/MacDownloadArt";
 import { CustomerRecommendations, AskAiPanel } from "@/components/marketing/CustomerRecommendations";
 import "@/home-scenarios.css";
@@ -278,36 +278,41 @@ export function HomePage() {
       </section>
       <section className="mk-demo-section mk-wrap" aria-label={m("home.demo")}>
         <div className={`mk-demo-stage mk-sand ${photoForFeature(demo, currentLanguage.code)}`}>
-          <div className="mk-demo-copy">
-            <p className="mk-eyebrow">AnyTranslator</p>
-            <h2>{m(`feature.${demo}`)}</h2>
-            <p>{details.features[demo].summary}</p>
-            <Link className="mk-text-link" to={href(`/features/${demo}`)}>
-              {m("readFeature")}
-              <Arrow />
-            </Link>
-            {demo === "voice" && (
-              <div className="mk-wave" aria-hidden="true">
-                {Array.from({ length: 28 }, (_, i) => (
-                  <i key={i} style={{ height: `${12 + ((i * 17) % 40)}px` }} />
-                ))}
+          {/* Every demo shares one grid cell, so the tallest sets a height that never changes. */}
+          {demoIds.map((id) => (
+            <div className="mk-demo-panel" data-active={id === demo} key={id}>
+              <div className="mk-demo-copy">
+                <p className="mk-eyebrow">AnyTranslator</p>
+                <h2>{m(`feature.${id}`)}</h2>
+                <p>{details.features[id].summary}</p>
+                <Link className="mk-text-link" to={href(`/features/${id}`)}>
+                  {m("readFeature")}
+                  <Arrow />
+                </Link>
+                {id === "voice" && (
+                  <div className="mk-wave" aria-hidden="true">
+                    {Array.from({ length: 28 }, (_, i) => (
+                      <i key={i} style={{ height: `${12 + ((i * 17) % 40)}px` }} />
+                    ))}
+                  </div>
+                )}
               </div>
-            )}
-          </div>
-          <div className="mk-demo-product">
-            {(["text", "menu", "document"].includes(demo) || demo === "chat") && (
-              <div className="mk-demo-back">
-                <AppScreen
-                  still
-                  feature={demo === "text" ? "helper" : demo}
-                  shotId={demo === "chat" ? "chat-entry" : demo === "document" ? "original" : undefined}
-                />
+              <div className="mk-demo-product">
+                {["chat", "text", "menu", "document"].includes(id) && (
+                  <div className="mk-demo-back">
+                    <AppScreen
+                      still
+                      feature={id === "text" ? "helper" : id}
+                      shotId={id === "chat" ? "chat-entry" : id === "document" ? "original" : undefined}
+                    />
+                  </div>
+                )}
+                <div className="mk-demo-front">
+                  <AppScreen feature={id} paused={id !== demo} />
+                </div>
               </div>
-            )}
-            <div className="mk-demo-front">
-              <AppScreen feature={demo} />
             </div>
-          </div>
+          ))}
         </div>
         <div className="mk-demo-tabs" role="group" aria-label={m("home.demo")}>
           {demoIds.map(
@@ -647,7 +652,7 @@ export function DownloadPage() {
             <p className="mk-eyebrow">Android</p>
             <h2>{m("download.android")}</h2>
           </div>
-          <AndroidSoonLink />
+          <AndroidSoonButton openFromInvite />
         </article>
       </section>
       <FAQ />

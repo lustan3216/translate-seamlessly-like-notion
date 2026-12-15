@@ -33,10 +33,11 @@ const screens: Record<
 > = nativeScreens;
 const localizedScreens: Record<string, Array<NativeScreen & { sourceNative: string; kind: string; displayCropBottom?: number }>> = localizedUiScreens;
 
-function AppDemoVideo({ className, width, height, priority, ...props }: ComponentPropsWithoutRef<"video"> & {
+function AppDemoVideo({ className, width, height, priority, paused, ...props }: ComponentPropsWithoutRef<"video"> & {
   width: number;
   height: number;
   priority: boolean;
+  paused: boolean;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const ring = useRef<SVGPathElement>(null);
@@ -45,7 +46,7 @@ function AppDemoVideo({ className, width, height, priority, ...props }: Componen
     const video = ref.current;
     const outline = ring.current;
     const screen = video?.parentElement;
-    if (!video || !outline || !screen || !("IntersectionObserver" in window)) return;
+    if (paused || !video || !outline || !screen || !("IntersectionObserver" in window)) return;
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let inView = false;
@@ -109,7 +110,7 @@ function AppDemoVideo({ className, width, height, priority, ...props }: Componen
       cancelAnimationFrame(frame);
       video.pause();
     };
-  }, []);
+  }, [paused]);
 
   return (
     <span className={`${className ?? ""} app-demo-frame`} style={{ "--app-demo-ratio": width / height } as CSSProperties}>
@@ -160,6 +161,7 @@ const AppScreen = ({
   priority = false,
   shotId,
   still = false,
+  paused = false,
 }: {
   feature: ScreenFeature;
   alt?: string;
@@ -167,6 +169,7 @@ const AppScreen = ({
   priority?: boolean;
   shotId?: string;
   still?: boolean;
+  paused?: boolean;
 }) => {
   const { currentLanguage, t } = useLanguage();
   const video = !shotId && !still
@@ -210,6 +213,7 @@ const AppScreen = ({
         poster={video.poster}
         aria-label={label}
         priority={priority}
+        paused={paused}
       />
     );
   }

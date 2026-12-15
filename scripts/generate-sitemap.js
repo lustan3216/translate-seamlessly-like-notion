@@ -56,11 +56,10 @@ vercel.routes = [
   // Keep /invite in WeChat so reopening it in Safari follows the existing App Store redirect.
   { src: "^/invite/?$", has: [{ type: "header", key: "user-agent", value: ".*(?:iPhone|iPad|iPod).*MicroMessenger.*" }], dest: "/wechat-open/index.html", headers: { "Cache-Control": "private, no-store" } },
   { src: "^/invite/?$", has: [{ type: "header", key: "user-agent", value: ".*(?:iPhone|iPad|iPod).*" }], headers: { Location: "https://apps.apple.com/app/id6738693321", "Cache-Control": "private, no-store" }, status: 302 },
-  // Once Google Play is public, change this Location to the Play Store URL and delete public/android-soon and its route below.
-  // Point AndroidSoonLink to the Play Store URL and remove its release date at the same time.
-  { src: "^/invite/?$", has: [{ type: "header", key: "user-agent", value: ".*Android.*" }], headers: { Location: "/android-soon/", "Cache-Control": "private, no-store" }, status: 302 },
+  // Once Google Play is public, change this Location to the Play Store URL.
+  // Replace AndroidSoonButton with a Play Store link at the same time.
+  { src: "^/invite/?$", has: [{ type: "header", key: "user-agent", value: ".*Android.*" }], headers: { Location: "/download#android", "Cache-Control": "private, no-store" }, status: 302 },
   { src: "^/invite/?$", headers: { Location: "/download", "Cache-Control": "private, no-store" }, status: 302 },
-  { src: "^/android-soon/?$", dest: "/android-soon/index.html" },
   ...SITE_ROUTES.flatMap((route) => {
     const [fallback, ...alternates] = localesForPath(route);
     return [...alternates.map((locale) => ruleFor(route, locale.code)), ruleFor(route, fallback.code, true)];
