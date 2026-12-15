@@ -185,11 +185,10 @@ try {
       assert.doesNotMatch(text, /(?:^|\s)(?:nav|hero|feature|faq|article)\.[a-zA-Z][\w.-]*(?:\s|$)/, `Untranslated key: ${url}`);
       return { ...result, text };
     };
-    const featureCount = catalog.features.length.toLocaleString(locale.code);
-    const home = check("/", [copy.marketing["hero.title"], copy.marketing["hero.accent"], ...copy.extras.homeScenarios.map((group) => group.title), copy.extras.askAi.title, copy.marketing["home.featuresTitle"].replace("{count}", featureCount)]);
+    const home = check("/", [copy.marketing["hero.title"], copy.marketing["hero.accent"], ...copy.extras.homeScenarios.map((group) => group.title), copy.extras.askAi.title, copy.marketing["home.featuresTitle"]]);
     const inviteCopy = ["faq.InviteQ", "faq.InviteA"].map((key) => copy.marketing[key]);
     if (locale.code !== "en") assert.notEqual(inviteCopy[1], packs.en.marketing["faq.InviteA"]);
-    const featureIndex = check("/features", [copy.marketing["features.body"].replace("{count}", featureCount), ...inviteCopy]);
+    const featureIndex = check("/features", [copy.marketing["features.body"], ...inviteCopy]);
     assert.doesNotMatch(home.html.match(/<section\b[^>]*mk-home-hero[\s\S]*?<\/section>/)?.[0] ?? "", /iPhone · iPad|mk-note-divider/, `Removed download caption: ${locale.code}`);
     assert.equal((home.html.match(/data-home-scenario=/g) || []).length, 10, `All everyday scenarios: ${locale.code}`);
     for (const feature of catalog.features) {

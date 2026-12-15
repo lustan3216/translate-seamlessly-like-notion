@@ -247,7 +247,7 @@ export function FAQ({ topics = faqTopics }: {
 }
 export function HomePage() {
   const { m, details, href, currentLanguage, features } = useMarketing();
-  const featureTitle = m("home.featuresTitle").replace("{count}", features.length.toLocaleString(currentLanguage.code));
+  const featureTitle = m("home.featuresTitle");
   const homeScenarioGroups = getHomeScenarioGroups(currentLanguage.code);
   const [selectedDemo, setDemo] = useState<ScreenFeature>("chat");
   const demoIds: ScreenFeature[] = ["chat", "screen-translation", "text", "menu", "document", "voice"];
@@ -427,8 +427,8 @@ export function HomePage() {
   );
 }
 export function FeaturesPage() {
-  const { m, features, currentLanguage } = useMarketing();
-  const body = m("features.body").replace("{count}", features.length.toLocaleString(currentLanguage.code));
+  const { m } = useMarketing();
+  const body = m("features.body");
   return (
     <MarketingShell>
       <Head title={m("nav.features")} description={body} />
