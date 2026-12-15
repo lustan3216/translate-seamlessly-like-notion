@@ -60,6 +60,7 @@ function renderShell({
     "@/components/AppStoreLink": { default: ({ source }) => react.createElement("a", { "data-source": source }) },
     "./LanguagePicker": { default: () => null },
     "./ThemeToggle": { default: () => null },
+    "./AndroidSoon": { default: () => null },
     "./FooterMediaCredits": { default: () => null },
     ...marketingPacks,
     "@/translations/marketing/creem-preview.json": { default: creemCopy },
