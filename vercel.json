@@ -293,6 +293,62 @@
       "status": 308
     },
     {
+      "src": "^/invite/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:iPhone|iPad|iPod).*MicroMessenger.*"
+        }
+      ],
+      "dest": "/wechat-open/index.html",
+      "headers": {
+        "Cache-Control": "private, no-store"
+      }
+    },
+    {
+      "src": "^/invite/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:iPhone|iPad|iPod).*"
+        }
+      ],
+      "headers": {
+        "Location": "https://apps.apple.com/app/id6738693321",
+        "Cache-Control": "private, no-store"
+      },
+      "status": 302
+    },
+    {
+      "src": "^/invite/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*Android.*"
+        }
+      ],
+      "headers": {
+        "Location": "/android-soon/",
+        "Cache-Control": "private, no-store"
+      },
+      "status": 302
+    },
+    {
+      "src": "^/invite/?$",
+      "headers": {
+        "Location": "/download",
+        "Cache-Control": "private, no-store"
+      },
+      "status": 302
+    },
+    {
+      "src": "^/android-soon/?$",
+      "dest": "/android-soon/index.html"
+    },
+    {
       "src": "^//?$",
       "has": [
         {

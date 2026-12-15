@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Open in your browser</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --mk-bg: #fff;
+      --mk-ink: #202020;
+      --mk-muted: #686865;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        color-scheme: dark;
+        --mk-bg: #19191b;
+        --mk-ink: #f1f1ed;
+        --mk-muted: #b0b0ab;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      display: grid;
+      place-items: center;
+      min-height: 100vh;
+      min-height: 100dvh;
+      margin: 0;
+      padding: 64px 24px;
+      background: var(--mk-bg);
+      color: var(--mk-ink);
+      font: 16px/1.6 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    main {
+      width: min(100%, 32rem);
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    img {
+      display: block;
+      margin: 0 auto 24px;
+      border-radius: 9px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5.7vw, 46px);
+      font-weight: 500;
+      line-height: 1.17;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
+    }
+
+    h1:is(:lang(zh), :lang(ko)) { word-break: keep-all; }
+    h1:lang(ja) { word-break: auto-phrase; }
+
+    p {
+      margin: 16px 0 24px;
+      color: var(--mk-muted);
+      line-height: 1.75;
+    }
+
+    .menu-arrow {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 40px;
+      height: 40px;
+      transform: rotate(-45deg);
+      pointer-events: none;
+    }
+
+    .menu-arrow path { stroke: currentColor; }
+  </style>
+</head>
+<body>
+  <!-- Hugeicons Stroke Rounded: arrow-right-02-round.svg -->
+  <svg aria-hidden="true" class="menu-arrow" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M20 12L4 12M20 12L15.0001 17M20 12L15 7" stroke="#141B34" stroke-width="1.5"/>
+  </svg>
+  <main>
+    <img src="/app-preview/logo.png" alt="AnyTranslator" width="64" height="64">
+    <h1>Open in your browser</h1>
+    <p>Tap ··· in the top right, then choose “Open in Browser” to go to the App Store. You can also search for AnyTranslator in the App Store.</p>
+  </main>
+  <script type="application/json" id="wechat-copy">
+    {
+      "ko": [
+        "브라우저에서 열기",
+        "오른쪽 위의 ‘···’를 누른 다음 ‘브라우저에서 열기’를 선택하면 App Store로 이동합니다. App Store에서 AnyTranslator를 직접 검색할 수도 있습니다."
+      ],
+      "ja": [
+        "ブラウザで開く",
+        "右上の「···」をタップし、「ブラウザで開く」を選ぶと App Store に移動します。App Store で AnyTranslator を直接検索することもできます。"
+      ],
+      "fr": [
+        "Ouvrir dans votre navigateur",
+        "Touchez les ··· en haut à droite, puis choisissez « Ouvrir dans le navigateur » pour accéder à l’App Store. Vous pouvez aussi rechercher AnyTranslator directement dans l’App Store."
+      ],
+      "de": [
+        "Im Browser öffnen",
+        "Tippe oben rechts auf ··· und wähle dann „Im Browser öffnen“, um zum App Store zu gelangen. Du kannst AnyTranslator auch direkt im App Store suchen."
+      ],
+      "es": [
+        "Abre la página en tu navegador",
+        "Toca ··· en la esquina superior derecha y elige «Abrir en el navegador» para ir a la App Store. También puedes buscar AnyTranslator directamente en la App Store."
+      ],
+      "it": [
+        "Apri nel browser",
+        "Tocca ··· in alto a destra, poi scegli «Apri nel browser» per andare all’App Store. Puoi anche cercare AnyTranslator direttamente nell’App Store."
+      ],
+      "pt-br": [
+        "Abra no navegador",
+        "Toque em ··· no canto superior direito e selecione “Abrir no navegador” para ir à App Store. Você também pode buscar por AnyTranslator diretamente na App Store."
+      ],
+      "fi": [
+        "Avaa selaimessa",
+        "Napauta oikeassa yläkulmassa olevaa ···-kuvaketta ja valitse sitten ”Avaa selaimessa”, niin pääset App Storeen. Voit myös etsiä AnyTranslatoria suoraan App Storesta."
+      ],
+      "da": [
+        "Åbn i din browser",
+        "Tryk på ··· øverst til højre, og vælg derefter “Åbn i browser” for at gå til App Store. Du kan også søge efter AnyTranslator direkte i App Store."
+      ],
+      "nl": [
+        "Open in je browser",
+        "Tik rechtsboven op ··· en kies vervolgens ‘Openen in browser’ om naar de App Store te gaan. Je kunt ook rechtstreeks in de App Store naar AnyTranslator zoeken."
+      ],
+      "no": [
+        "Åpne i nettleseren",
+        "Trykk på ··· øverst til høyre, og velg deretter «Åpne i nettleseren» for å gå til App Store. Du kan også søke etter AnyTranslator direkte i App Store."
+      ],
+      "sv": [
+        "Öppna i webbläsaren",
+        "Tryck på ··· uppe till höger och välj sedan ”Öppna i webbläsaren” för att komma till App Store. Du kan också söka efter AnyTranslator direkt i App Store."
+      ],
+      "zh-cn": [
+        "请在浏览器打开",
+        "点右上角“···”，再选“在浏览器打开”，就会前往 App Store。也可以直接在 App Store 搜索 AnyTranslator。"
+      ],
+      "zh-tw": [
+        "請用瀏覽器打開",
+        "點右上角「···」，再選「在瀏覽器打開」，就會前往 App Store。也可以直接在 App Store 搜尋 AnyTranslator。"
+      ],
+      "id": [
+        "Buka di browser",
+        "Ketuk ··· di pojok kanan atas, lalu pilih “Buka di browser” untuk membuka App Store. Kamu juga bisa langsung mencari AnyTranslator di App Store."
+      ],
+      "vi": [
+        "Mở trong trình duyệt",
+        "Chạm vào ··· ở góc trên bên phải, rồi chọn “Mở trong trình duyệt” để đến App Store. Bạn cũng có thể tìm AnyTranslator trực tiếp trong App Store."
+      ],
+      "th": [
+        "เปิดในเบราว์เซอร์",
+        "แตะ ··· ที่มุมขวาบน แล้วเลือก “เปิดในเบราว์เซอร์” เพื่อไปยัง App Store หรือค้นหา AnyTranslator ใน App Store ได้โดยตรง"
+      ],
+      "ru": [
+        "Откройте в браузере",
+        "Нажмите ··· в правом верхнем углу, затем выберите «Открыть в браузере», чтобы перейти в App Store. Вы также можете найти AnyTranslator через поиск в App Store."
+      ],
+      "uk": [
+        "Відкрийте в браузері",
+        "Торкніться ··· у верхньому правому куті й виберіть «Відкрити в браузері», щоб перейти до App Store. Ви також можете знайти AnyTranslator через пошук в App Store."
+      ]
+    }
+  </script>
+  <script>
+    const copy = JSON.parse(document.getElementById("wechat-copy").textContent);
+
+    function siteLocale(language) {
+      const tag = language.toLowerCase();
+      const base = tag.split("-")[0];
+      if (base === "zh") return /^zh-(?:hant|tw|hk|mo)(?:-|$)/.test(tag) ? "zh-tw" : "zh-cn";
+      if (base === "pt") return "pt-br";
+      if (base === "nb" || base === "nn") return "no";
+      return base;
+    }
+
+    const supportsLocale = (code) => code === "en" || Object.hasOwn(copy, code);
+    const requestedLocale = new URLSearchParams(location.search).get("lang");
+    const locale = supportsLocale(requestedLocale)
+      ? requestedLocale
+      : navigator.languages.map(siteLocale).find(supportsLocale) || "en";
+    if (locale !== "en") {
+      const [title, description] = copy[locale];
+      document.documentElement.lang = Intl.getCanonicalLocales(locale)[0];
+      document.title = title;
+      document.querySelector("main h1").textContent = title;
+      document.querySelector("main p").textContent = description;
+    }
+  </script>
+</body>
+</html>

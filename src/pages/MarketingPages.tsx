@@ -4,6 +4,7 @@ import { Helmet } from "react-helmet-async";
 import MarketingShell, {
   useMarketing,
   Arrow,
+  AndroidSoonLink,
   DownloadButtons,
 } from "@/components/marketing/MarketingShell";
 import FaqDetails from "@/components/FaqDetails";
@@ -656,6 +657,7 @@ export function DownloadPage() {
               {m(`download.${platform}`)}
               {platform === "mac" && <Arrow />}
             </AppStoreLink>
+            {platform === "ios" && <AndroidSoonLink />}
           </article>
         ))}
       </section>

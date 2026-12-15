@@ -50,10 +50,22 @@ export function useMarketing() {
 export const Arrow = () => (
   <HugeIcon name="arrow-right-01-round" className="mk-arrow" />
 );
+export function AndroidSoonLink() {
+  const { currentLanguage, m } = useMarketing();
+  return (
+    <a
+      href={`/android-soon/?lang=${currentLanguage.code}`}
+      className="mk-button mk-button-secondary mk-button-android"
+    >
+      <span>{m("download.android")}</span>
+      <small>2027/1</small>
+    </a>
+  );
+}
 export function DownloadButtons({ source = "marketing" }: { source?: string }) {
   const { m } = useMarketing();
   return (
-    <div className="mk-actions">
+    <div className="mk-actions mk-download-actions">
       <AppStoreLink source={`${source}-macos`} className="mk-button">
         {m("download.mac")}
         <Arrow />
@@ -64,6 +76,7 @@ export function DownloadButtons({ source = "marketing" }: { source?: string }) {
       >
         {m("download.ios")}
       </AppStoreLink>
+      <AndroidSoonLink />
     </div>
   );
 }

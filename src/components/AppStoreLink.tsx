@@ -13,7 +13,14 @@ const AppStoreLink = ({ children, source, className = "" }: {
 
   return (
     <a href={APP_STORE_URL} target="_blank" rel="noopener noreferrer"
-      data-download-source={source} onClick={() => track("app_store_click", { source, language: currentLanguage.code })} className={className}>
+      data-download-source={source} className={className}
+      onClick={(event) => {
+        track("app_store_click", { source, language: currentLanguage.code });
+        if (/(?:iPhone|iPad|iPod).*MicroMessenger/.test(navigator.userAgent)) {
+          event.preventDefault();
+          window.location.assign(`/invite?lang=${currentLanguage.code}`);
+        }
+      }}>
       {children}
     </a>
   );
