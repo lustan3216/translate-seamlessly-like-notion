@@ -277,7 +277,16 @@ assert.deepEqual(
   retiredAgentRedirects,
   "Localized retired Agent redirects must precede canonical routes and the fallback redirect.",
 );
-const filesystemIndex = expectedPageCount + retiredAgentRedirects.length;
+const inviteRules = routeRules.slice(retiredAgentRedirects.length).filter((rule) => rule.src === "^/invite/?$");
+assert.deepEqual(
+  inviteRules.map((rule) => [rule.has?.[0].key, rule.headers.Location, rule.headers["Cache-Control"], rule.status]),
+  [
+    ["user-agent", "https://apps.apple.com/app/id6738693321", "private, no-store", 302],
+    [undefined, "/download", "private, no-store", 302],
+  ],
+  "The invite link must send iPhone to the App Store, everyone else to the download page, and never be cached.",
+);
+const filesystemIndex = expectedPageCount + retiredAgentRedirects.length + inviteRules.length;
 assert.equal(
   routeRules.findIndex((rule) => rule.handle === "filesystem"),
   filesystemIndex,

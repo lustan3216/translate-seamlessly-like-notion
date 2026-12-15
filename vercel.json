@@ -293,6 +293,29 @@
       "status": 308
     },
     {
+      "src": "^/invite/?$",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(?:iPhone|iPad|iPod).*"
+        }
+      ],
+      "headers": {
+        "Location": "https://apps.apple.com/app/id6738693321",
+        "Cache-Control": "private, no-store"
+      },
+      "status": 302
+    },
+    {
+      "src": "^/invite/?$",
+      "headers": {
+        "Location": "/download",
+        "Cache-Control": "private, no-store"
+      },
+      "status": 302
+    },
+    {
       "src": "^//?$",
       "has": [
         {

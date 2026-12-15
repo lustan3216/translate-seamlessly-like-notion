@@ -53,6 +53,10 @@ const ruleFor = (route, code, fallback = false) => ({
 vercel.routes = [
   ...SITE_LOCALES.map(({ code }) => ({ src: "^/features/agent/?$", has: [{ type: "query", key: "lang", value: `^${code}$` }], headers: { Location: code === "en" ? "/features/chat" : `/features/chat?lang=${code}` }, status: 308 })),
   { src: "^/features/agent/?$", headers: { Location: "/features/chat" }, status: 308 },
+  // Shared invite link. Google Play is not public yet: once it is, add an Android rule that goes to
+  // https://play.google.com/store/apps/details?id=com.gpt.langpt
+  { src: "^/invite/?$", has: [{ type: "header", key: "user-agent", value: ".*(?:iPhone|iPad|iPod).*" }], headers: { Location: "https://apps.apple.com/app/id6738693321", "Cache-Control": "private, no-store" }, status: 302 },
+  { src: "^/invite/?$", headers: { Location: "/download", "Cache-Control": "private, no-store" }, status: 302 },
   ...SITE_ROUTES.flatMap((route) => {
     const [fallback, ...alternates] = localesForPath(route);
     return [...alternates.map((locale) => ruleFor(route, locale.code)), ruleFor(route, fallback.code, true)];
