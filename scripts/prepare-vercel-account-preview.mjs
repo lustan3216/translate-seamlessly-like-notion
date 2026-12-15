@@ -27,8 +27,6 @@ const proxy = path.join(output, "functions", "api", `${mode}.func`);
 const quotaFunction = "functions/api/plan-quotas.func";
 const presentationAssets = live ? ["app-preview/icons"] : [
   "app-preview/backgrounds/abstract-mist-v3.webp",
-  "app-preview/examples/screen-translation-safari.webp",
-  "app-preview/examples/screen-translation-safari-768.webp",
   "app-preview/icons",
   "app-preview/native",
   "app-preview/localized-ui",

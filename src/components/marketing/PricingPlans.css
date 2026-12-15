@@ -120,6 +120,7 @@
 
 .mk-price-comparison-table th:first-child {
   text-align: start;
+  hyphens: auto;
   padding-inline-start: clamp(10px, 2vw, 24px);
 }
 

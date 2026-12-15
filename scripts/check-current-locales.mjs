@@ -87,7 +87,7 @@ const legalPacks = Object.fromEntries(SITE_LOCALES.map(({ code }) => {
 const server = await createPrerenderServer();
 const visible = (html) => html.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>/gi, " ").replace(/<[^>]*>/g, " ")
   .replace(/&(?:amp|lt|gt|quot|#x27|#39|nbsp);/g, (s) => ({ "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#x27;": "'", "&#39;": "'", "&nbsp;": " " })[s]).replace(/\s+/g, " ").trim();
-function checkPricing(html, locale, selected, marketing) {
+function checkPricing(html, locale, selected, marketing, freeHtml) {
   const app = comparison[locale], p = pricingCopy[locale];
   const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
   const label = locale + "/" + selected;
@@ -99,7 +99,7 @@ function checkPricing(html, locale, selected, marketing) {
   const grid = html.match(/<section class="mk-wrap mk-pricing-grid"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(grid, "Price grid: " + label);
   const cards = [...grid.matchAll(/<article class="mk-price-card[^"]*">([\s\S]*?)<\/article>/g)];
-  assert.equal(cards.length, 4, "Three paid cards and one free card: " + label);
+  assert.equal(cards.length, 3, "Three paid cards: " + label);
   for (const [index, period] of ["week", "month", "year"].entries()) {
     const [card, content] = cards[index];
     const quota = product(selectedProduct, period);
@@ -118,13 +118,15 @@ function checkPricing(html, locale, selected, marketing) {
     }
   }
 
-  assert.match(cards[3][0], /mk-price-free/, "Free card: " + label);
-  assert.match(cards[3][1], /data-download-source="pricing-free-month"/, "Free iOS download: " + label);
+  const freeCards = [...freeHtml.matchAll(/<article class="mk-price-card[^"]*">([\s\S]*?)<\/article>/g)];
+  assert.ok(freeCards.length === 1 && freeCards[0][0].includes("mk-price-free"), "Only the free card in the Free view: " + label);
+  assert.ok(freeHtml.includes('aria-pressed="true" class="is-active">' + marketing["pricing.free"] + '</button>'), "Selected Free view: " + label);
+  assert.match(freeCards[0][1], /data-download-source="pricing-free-month"/, "Free iOS download: " + label);
   const free = planData.free;
   const period = p[({ 1: "freeQuotaDay", 7: "freeQuotaWeek", 30: "freeQuotaMonth" })[free.periodDays] ?? "freeQuotaDays"];
   const category = new Intl.PluralRules(locale).select(free.translateCount);
   const translations = p[category === "one" ? "translationCountOne" : category === "few" ? "translationCountFew" : "translationCountOther"];
-  const freeText = visible(cards[3][1]);
+  const freeText = visible(freeCards[0][1]);
   for (const [value, amount] of [
     [free.translateCount, translations.replace("{count}", number.format(free.translateCount))],
     [free.audioMinutes, number.format(free.audioMinutes) + " " + p.minutes],
@@ -250,10 +252,13 @@ try {
     const privacy = check("/privacy-policy", Object.values(legal.privacy.nodes));
     assert.match(privacy.html, /id="web-subscription-data"/, `Web account data section: ${locale.code}`);
     assert.match(privacy.html, /href="https:\/\/www\.creem\.io\/privacy"/, `Creem privacy notice: ${locale.code}`);
-    const pricing = check("/pricing", [copy.pricing.freeAllowance, copy.pricing.quotaNote, copy.pricing.annualQuotaNote]);
-    const proPricing = render(localizedPath("/pricing", locale.code) + (locale.code === "en" ? "?" : "&") + "plan=pro");
-    checkPricing(pricing.html, locale.code, "plus", marketingCopy[locale.code]);
-    checkPricing(proPricing.html, locale.code, "pro", marketingCopy[locale.code]);
+    const pricing = check("/pricing", [copy.pricing.quotaNote, copy.pricing.annualQuotaNote]);
+    const pricingView = (plan) => render(localizedPath("/pricing", locale.code) + (locale.code === "en" ? "?" : "&") + "plan=" + plan);
+    const proPricing = pricingView("pro");
+    const freeHtml = pricingView("free").html;
+    assert.ok(visible(freeHtml).includes(visible(copy.pricing.freeAllowance)), `Free plan introduction: ${locale.code}`);
+    checkPricing(pricing.html, locale.code, "plus", marketingCopy[locale.code], freeHtml);
+    checkPricing(proPricing.html, locale.code, "pro", marketingCopy[locale.code], freeHtml);
     for (const route of SITE_ROUTES.filter((route) => localesForPath(route).some(({ code }) => code === locale.code))) {
       const { html } = check(route);
       const marketing = marketingCopy[locale.code];

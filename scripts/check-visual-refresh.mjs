@@ -69,23 +69,6 @@ unique(
   "Localized social cards should have distinct copy.",
 );
 const pages = source("src/pages/MarketingPages.tsx");
-const context = json("src/data/screen-translation-example.json");
-assert.deepEqual(Object.keys(context.copy).sort(), localeCodes, "Safari example locale coverage");
-for (const [locale, copy] of Object.entries(context.copy)) {
-  assert.match(copy.label, /^Safari · .+/, `Missing Safari context label: ${locale}`);
-  assert.match(copy.alt, /AnyTranslator/u, `Missing localized translation context: ${locale}`);
-}
-assert.match(pages, /mk-card-translation-context/);
-assert.doesNotMatch(pages, /screen-translation-driving|mk-example-source/);
-const contextSrcSet = context.image.srcSet.split(", ");
-for (const source of contextSrcSet) {
-  const [src, width] = source.split(" ");
-  const image = await sharp(read(`public${src}`)).metadata();
-  assert.equal(image.width, Number.parseInt(width, 10), `Safari srcset width: ${src}`);
-  assert.equal(image.height, Math.round(image.width * context.image.height / context.image.width),
-    `Safari screenshot must retain the complete capture: ${src}`);
-}
-assert.ok(contextSrcSet.includes(`${context.image.src} ${context.image.width}w`));
 const screen = source("src/components/AppScreen.tsx");
 const seo = source("src/components/SEO.tsx");
 const schema = source("src/components/JsonLd.tsx");

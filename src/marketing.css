@@ -279,6 +279,40 @@ html:has(.marketing-site) {
   gap: 0;
   padding-block: 6px;
 }
+.mk-android-dialog {
+  justify-items: center;
+  width: min(calc(100% - 32px), 420px);
+  padding: 40px 28px 32px;
+  border-color: var(--mk-line);
+  background: var(--mk-bg);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.marketing-site.mk-android-dialog {
+  border-radius: var(--mk-radius-panel);
+}
+.mk-android-dialog img {
+  border-radius: 9px;
+}
+.marketing-site.mk-android-dialog h2 {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+.mk-android-dialog p {
+  color: var(--mk-muted);
+  font-size: 16px;
+  line-height: 1.7;
+}
+.mk-android-dialog > button {
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
 .mk-button-android small {
   color: var(--mk-muted);
   font-size: 12px;
@@ -403,10 +437,25 @@ html:has(.marketing-site) {
   border-radius: var(--mk-radius-card);
   min-height: 572px;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
   padding: 64px 64px 48px;
+}
+.mk-demo-stage::before {
+  transition: background-position 0.45s ease, filter 0.45s ease;
+}
+.mk-demo-panel {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
+  transition: opacity 0.35s ease 0.1s, transform 0.35s ease 0.1s;
+}
+.mk-demo-panel[data-active="false"] {
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.15s ease, visibility 0s 0.15s, transform 0s 0.15s;
 }
 .mk-demo-copy {
   padding-top: 35px;
@@ -442,7 +491,7 @@ html:has(.marketing-site) {
   --demo-screen-height: 520px;
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   gap: 16px;
   align-self: end;
@@ -451,9 +500,6 @@ html:has(.marketing-site) {
 .mk-demo-back {
   width: calc(50% - 8px);
   flex-shrink: 0;
-}
-.mk-demo-product:not(:has(.mk-demo-back > .native-app-screen)) .mk-demo-front {
-  width: 100%;
 }
 .marketing-site :is(.mk-demo-front, .mk-demo-back) > .native-app-screen {
   max-height: var(--demo-screen-height);
@@ -1038,8 +1084,18 @@ html:has(.marketing-site) {
 .mk-device-card > .mk-button {
   margin-top: 28px;
 }
-.mk-device-card > .mk-button-android {
+.mk-device-card-android {
+  grid-column: 1 / -1;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+.mk-device-card-android h2 {
   margin-top: 12px;
+}
+.mk-device-card-android > .mk-button {
+  margin-top: 0;
 }
 .mk-laptop {
   margin: 48px auto 0;
@@ -1604,9 +1660,11 @@ html:has(.marketing-site) {
     margin-top: 28px;
   }
   .mk-demo-stage {
-    grid-template-columns: minmax(0, 1fr);
     padding: 32px 28px;
     min-height: 0;
+  }
+  .mk-demo-panel {
+    grid-template-columns: minmax(0, 1fr);
   }
   .mk-demo-product {
     --demo-screen-height: 640px;
@@ -2433,12 +2491,10 @@ html:has(.marketing-site) {
 .mk-platform-art:has([data-native-capture-pending]) {
   display: none;
 }
-.mk-demo-stage:has(.mk-demo-front > [data-native-capture-pending]) {
+.mk-demo-panel:has(.mk-demo-front > [data-native-capture-pending]) {
   grid-template-columns: 1fr;
-  min-height: 0;
-  padding-bottom: 56px;
 }
-.mk-demo-stage:has(.mk-demo-front > [data-native-capture-pending]) .mk-demo-copy {
+.mk-demo-panel:has(.mk-demo-front > [data-native-capture-pending]) .mk-demo-copy {
   padding-top: 0;
   max-width: 650px;
 }

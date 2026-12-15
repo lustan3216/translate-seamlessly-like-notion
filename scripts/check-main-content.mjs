@@ -271,11 +271,11 @@ export async function checkMainContent() {
       checkRendered(`/blog/${article.slug}?lang=zh-tw`, ["intro", "tip", "limit"].map((suffix) => article.id === "document" ? copy.documentArticle[suffix] : copy.articles[`${article.id}.${suffix}`]));
     for (const url of ["/", "/features/text"])
       assert.doesNotMatch(render(url).html, /data-developer-accuracy|98\.3%/, `Removed unverified accuracy panel: ${url}`);
-    for (const plan of ["plus", "pro"]) {
-      const url = `/pricing?lang=zh-tw${plan === "pro" ? "&plan=pro" : ""}`;
-      const html = checkRendered(url, [copy.pricing.freeAllowance, copy.pricing.quotaNote, copy.pricing.annualQuotaNote]);
+    for (const plan of ["free", "plus", "pro"]) {
+      const url = `/pricing?lang=zh-tw${plan === "plus" ? "" : `&plan=${plan}`}`;
+      const html = checkRendered(url, [copy.pricing.quotaNote, copy.pricing[plan === "free" ? "freeAllowance" : "annualQuotaNote"]]);
       assert.match(html, new RegExp(`<table[^>]*data-selected="${plan}"`), `Selected comparison column: ${plan}`);
-      assert.match(html, /mk-price-free/, `Visible free card: ${plan}`);
+      assert.equal(/mk-price-free/.test(html), plan === "free", `Free card only in the Free view: ${plan}`);
     }
     const currentRoutes = SITE_ROUTES.filter((route) => localesForPath(route).some(({ code }) => code === "zh-tw"));
     for (const route of currentRoutes) {

@@ -43,39 +43,8 @@
   margin-inline: -12px;
   padding-top: 24px;
 }
-.marketing-site .mk-card-screen.mk-card-translation-context {
-  display: grid;
-  justify-items: center;
-  align-content: start;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
-  flex: 0 0 auto;
-  height: auto;
-  margin-inline: -12px;
-  padding: 16px 12px 20px;
-  border-radius: var(--mk-radius-panel) var(--mk-radius-panel) 0 0;
-}
-.mk-card-translation-context figcaption {
-  padding: 4px 8px;
-  border-radius: var(--mk-radius-pill);
-  background: var(--mk-bg);
-  color: var(--mk-ink);
-  font-size: 13px;
-  font-weight: 600;
-  text-align: center;
-  overflow-wrap: anywhere;
-}
-.marketing-site .mk-card-screen.mk-card-translation-context img {
-  display: block;
-  width: min(100%, 240px);
-  max-width: none;
-  height: auto;
-  border: 0;
-  border-radius: var(--mk-radius-panel);
-  transform: none;
-}
 @media (min-width: 701px) {
-  .marketing-site .mk-feature-grid:has(.mk-card-translation-context) .mk-card-artwork {
+  .marketing-site .mk-feature-grid .mk-card-artwork {
     flex-grow: 1;
   }
 }
