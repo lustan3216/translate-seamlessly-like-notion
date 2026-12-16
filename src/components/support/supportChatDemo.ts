@@ -4,8 +4,8 @@ export type DraftImage = { key: number } & ({ source: Blob; data: string } | { s
 export type ChatMessage = SupportMessage & { previewSources?: DraftImage["source"][] };
 export type ChatDemo = "1" | "empty" | null;
 
-const menu = "/app-preview/videos/20261124/zh-tw/menu-step-2.webp";
-const order = "/app-preview/videos/20261124/zh-tw/menu-step-4.webp";
+const menu = "/app-preview/videos/20261216/zh-tw/menu-step-2.webp";
+const order = "/app-preview/videos/20261216/zh-tw/menu-step-4.webp";
 
 export function demoDraftImages(): DraftImage[] {
   return [{ key: -1, source: menu }, { key: -2, source: order }];
