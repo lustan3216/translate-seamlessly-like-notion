@@ -323,7 +323,7 @@ export default function PricingPlans() {
                       ? <><bdi>{price.label}</bdi> <span className="mk-price-period">{p(pricePeriods[billing])}</span></>
                       : <span className="mk-price-period">{p("priceUnavailable")}</span>}
                 </p>
-                {offer && <p className="mk-small">{messages.taxAtCheckout}</p>}
+                {offer?.taxMode === "exclusive" && <p className="mk-small">{messages.taxAtCheckout}</p>}
               </div>
               <ul className="mk-price-allowances">
                 <li>{quota.audioMinutes < 0 ? app.PlanQuotaUnlimitedAudio
