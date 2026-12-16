@@ -172,6 +172,9 @@ function checkPricing(html, locale, selected, marketing, freeHtml) {
     const allowance = value < 0 ? p.unlimited : period.replace("{amount}", amount).replace("{days}", number.format(free.periodDays));
     assert.ok(freeText.includes(visible(allowance)), "Free allowance: " + label + "/" + allowance);
   }
+  for (const key of ["inviteTitle", "inviteBody", "inviteLimit"]) {
+    assert.ok(p[key] && freeText.includes(visible(p[key])), "Invite reward: " + label + "/" + key);
+  }
   assert.ok(freeText.includes(visible(marketing["download.ios"])), "Localized download CTA: " + label);
 
   const table = html.match(/<table class="mk-price-comparison-table"[^>]*>([\s\S]*?)<\/table>/);

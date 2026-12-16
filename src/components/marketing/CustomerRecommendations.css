@@ -12,19 +12,27 @@
   color: var(--mk-muted);
 }
 
-.mk-recommendation-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+.mk-recommendation-carousel {
+  --mk-reviews-shown: 4;
+  --mk-reviews-gap: 20px;
+  overflow: hidden;
   margin-block-start: var(--mk-heading-gap);
+}
+
+.mk-recommendation-track {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
 }
 
 .mk-recommendation-card {
   display: flex;
   flex-direction: column;
+  flex: 0 0 calc((100% + var(--mk-reviews-gap)) / var(--mk-reviews-shown) - var(--mk-reviews-gap));
   gap: 24px;
   min-width: 0;
+  /* Embla counts the slide margin, not a flex gap, so the loop seam keeps its spacing. */
   margin: 0;
+  margin-inline-end: var(--mk-reviews-gap);
   padding: 28px 24px;
   border: 1px solid var(--mk-line);
   border-radius: var(--mk-radius-card);
@@ -158,8 +166,8 @@
 }
 
 @media (max-width: 1100px) {
-  .mk-recommendation-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .mk-recommendation-carousel {
+    --mk-reviews-shown: 2;
   }
 
   .mk-recommendation-card blockquote {
@@ -168,9 +176,9 @@
 }
 
 @media (max-width: 600px) {
-  .mk-recommendation-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
+  .mk-recommendation-carousel {
+    --mk-reviews-shown: 1;
+    --mk-reviews-gap: 16px;
   }
 
   .mk-recommendation-card {

@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import HugeIcon from "@/components/HugeIcon";
 import customerReviews from "@/data/customer-reviews.json";
 import { canonicalUrl } from "@/lib/site-config.mjs";
@@ -7,6 +9,17 @@ import "./CustomerRecommendations.css";
 export function CustomerRecommendations() {
   const { currentLanguage, copy } = useMarketing();
   const reviewCopy = copy.extras.reviews;
+  const [viewport, carousel] = useEmblaCarousel({ loop: true, align: "start" });
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const paused = hovered || focused;
+
+  useEffect(() => {
+    if (!carousel || paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => carousel.scrollNext(), 4_000);
+    return () => window.clearInterval(timer);
+  }, [carousel, paused]);
+
   return (
     <section className="mk-recommendations mk-section mk-wrap" aria-labelledby="customer-recommendations-title" lang={currentLanguage.code}>
       <div className="mk-recommendations-heading">
@@ -14,24 +27,33 @@ export function CustomerRecommendations() {
         <h2 id="customer-recommendations-title" style={{ whiteSpace: "pre-line" }}>{reviewCopy.title}</h2>
         <p>{reviewCopy.body}</p>
       </div>
-      <div className="mk-recommendation-grid">
-        {customerReviews.reviews.map((review) => (
-          <figure className="mk-recommendation-card" key={review.id}>
-            <div className="mk-recommendation-rating" aria-label={reviewCopy.ratingAriaTemplate.replace("{rating}", String(review.rating))}>
-              <HugeIcon name="bubble-chat-question" className="mk-recommendation-icon" />
-              <span>{review.rating} / 5</span>
-            </div>
-            <blockquote>{currentLanguage.code === review.language ? review.quote : reviewCopy.quotesById[review.id]}</blockquote>
-            {currentLanguage.code !== review.language && <p className="mk-small">{reviewCopy.translatedLabels[review.language]}</p>}
-            <figcaption>
-              <span className="mk-recommendation-name">{review.name}</span>
-              <a className="mk-text-link" href={review.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={reviewCopy.sourceAriaTemplate.replace("{name}", review.name)}>
-                App Store・{reviewCopy.storefrontLabels[review.storefront]}
-                <Arrow />
-              </a>
-            </figcaption>
-          </figure>
-        ))}
+      <div
+        className="mk-recommendation-carousel"
+        ref={viewport}
+        onPointerEnter={() => setHovered(true)}
+        onPointerLeave={() => setHovered(false)}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
+      >
+        <div className="mk-recommendation-track">
+          {customerReviews.reviews.map((review) => (
+            <figure className="mk-recommendation-card" key={review.id}>
+              <div className="mk-recommendation-rating" aria-label={reviewCopy.ratingAriaTemplate.replace("{rating}", String(review.rating))}>
+                <HugeIcon name="bubble-chat-question" className="mk-recommendation-icon" />
+                <span>{review.rating} / 5</span>
+              </div>
+              <blockquote>{currentLanguage.code === review.language ? review.quote : reviewCopy.quotesById[review.id]}</blockquote>
+              {currentLanguage.code !== review.language && <p className="mk-small">{reviewCopy.translatedLabels[review.language]}</p>}
+              <figcaption>
+                <span className="mk-recommendation-name">{review.name}</span>
+                <a className="mk-text-link" href={review.sourceUrl} target="_blank" rel="noopener noreferrer" aria-label={reviewCopy.sourceAriaTemplate.replace("{name}", review.name)}>
+                  App Store・{reviewCopy.storefrontLabels[review.storefront]}
+                  <Arrow />
+                </a>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -362,6 +362,11 @@ export default function PricingPlans() {
               <li>{mainCopy.voiceLabel} · {freeAllowance(free.audioMinutes, `${number.format(free.audioMinutes)} ${p("minutes")}`)}</li>
               <li>{mainCopy.chatVoiceLabel} · {freeAllowance(free.voiceAgentMinutes, `${number.format(free.voiceAgentMinutes)} ${p("minutes")}`)}</li>
             </ul>
+            <div className="mk-price-invite">
+              <h3>{p("inviteTitle")}</h3>
+              <p>{p("inviteBody")}</p>
+              <p className="mk-small">{p("inviteLimit")}</p>
+            </div>
             <div className="mk-price-action">
               <AppStoreLink source="pricing-free-month" className="mk-button mk-button-secondary">
                 {m("download.ios")}

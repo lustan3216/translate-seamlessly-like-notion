@@ -71,6 +71,19 @@
   grid-column: 1 / -1;
 }
 
+.mk-price-invite {
+  max-inline-size: 60ch;
+  margin-block-start: 28px;
+  color: var(--mk-muted);
+  font-size: 15px;
+}
+
+.mk-pricing-grid .mk-price-invite h3 {
+  margin-block: 0 8px;
+  color: var(--mk-ink);
+  font-size: 18px;
+}
+
 .mk-price-free .mk-price-action {
   inline-size: auto;
   max-inline-size: 100%;

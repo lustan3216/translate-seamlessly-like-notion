@@ -21,7 +21,10 @@
     "freeQuotaDay": "{amount} / day",
     "freeQuotaWeek": "{amount} / week",
     "freeQuotaMonth": "{amount} / month",
-    "freeQuotaDays": "{amount} every {days} days"
+    "freeQuotaDays": "{amount} every {days} days",
+    "inviteTitle": "Invite friends",
+    "inviteBody": "When a friend enters your invite code and claims it in the App Store, you each get 7 days of Plus for free.",
+    "inviteLimit": "No reward limit"
   },
   "zh-tw": {
     "billing": "付款週期",
@@ -45,7 +48,10 @@
     "freeQuotaDay": "每天 {amount}",
     "freeQuotaWeek": "每週 {amount}",
     "freeQuotaMonth": "每月 {amount}",
-    "freeQuotaDays": "每 {days} 天 {amount}"
+    "freeQuotaDays": "每 {days} 天 {amount}",
+    "inviteTitle": "邀請朋友",
+    "inviteBody": "朋友輸入你的邀請碼並在 App Store 領取後，你們各得 7 天 Plus（免費）。",
+    "inviteLimit": "次數無上限"
   },
   "ko": {
     "billing": "결제 주기",
@@ -69,7 +75,10 @@
     "freeQuotaDay": "{amount} /일",
     "freeQuotaWeek": "{amount} /주",
     "freeQuotaMonth": "{amount} /월",
-    "freeQuotaDays": "{days}일마다 {amount}"
+    "freeQuotaDays": "{days}일마다 {amount}",
+    "inviteTitle": "친구 초대",
+    "inviteBody": "친구가 내 초대 코드를 입력하고 App Store에서 혜택을 받으면 적용돼요. 두 사람 모두 Plus 7일 (무료).",
+    "inviteLimit": "혜택 횟수 제한 없음"
   },
   "ja": {
     "billing": "請求期間",
@@ -93,7 +102,10 @@
     "freeQuotaDay": "{amount} ／日",
     "freeQuotaWeek": "{amount} ／週",
     "freeQuotaMonth": "{amount} ／月",
-    "freeQuotaDays": "{days}日ごとに {amount}"
+    "freeQuotaDays": "{days}日ごとに {amount}",
+    "inviteTitle": "友だちを招待",
+    "inviteBody": "友だちがあなたの招待コードを入力し、App Storeで特典を受け取ると、お互いにPlusを7日間無料で利用できます。",
+    "inviteLimit": "特典の回数に上限なし"
   },
   "fr": {
     "billing": "Période de facturation",
@@ -117,7 +129,10 @@
     "freeQuotaDay": "{amount} / jour",
     "freeQuotaWeek": "{amount} / semaine",
     "freeQuotaMonth": "{amount} / mois",
-    "freeQuotaDays": "{amount} tous les {days} jours"
+    "freeQuotaDays": "{amount} tous les {days} jours",
+    "inviteTitle": "Inviter des amis",
+    "inviteBody": "La récompense s’active quand votre ami saisit votre code d’invitation et active l’offre dans l’App Store. 7 jours avec l’offre Plus (gratuit) chacun.",
+    "inviteLimit": "Récompenses sans limite"
   },
   "de": {
     "billing": "Abrechnungszeitraum",
@@ -141,7 +156,10 @@
     "freeQuotaDay": "{amount} / Tag",
     "freeQuotaWeek": "{amount} / Woche",
     "freeQuotaMonth": "{amount} / Monat",
-    "freeQuotaDays": "{amount} alle {days} Tage"
+    "freeQuotaDays": "{amount} alle {days} Tage",
+    "inviteTitle": "Freunde einladen",
+    "inviteBody": "Wenn dein Freund deinen Einladungscode eingibt und das Angebot im App Store einlöst, bekommt ihr beide je 7 Tage im Tarif Plus (kostenlos).",
+    "inviteLimit": "Belohnungen ohne Limit"
   },
   "es": {
     "billing": "Periodo de facturación",
@@ -165,7 +183,10 @@
     "freeQuotaDay": "{amount} / día",
     "freeQuotaWeek": "{amount} / semana",
     "freeQuotaMonth": "{amount} / mes",
-    "freeQuotaDays": "{amount} cada {days} días"
+    "freeQuotaDays": "{amount} cada {days} días",
+    "inviteTitle": "Invitar a amigos",
+    "inviteBody": "La recompensa se activa cuando tu amigo introduce tu código de invitación y canjea la oferta en el App Store. 7 días del plan Plus (gratis) para cada uno.",
+    "inviteLimit": "Sin límite de recompensas"
   },
   "it": {
     "billing": "Periodo di fatturazione",
@@ -189,7 +210,10 @@
     "freeQuotaDay": "{amount} / giorno",
     "freeQuotaWeek": "{amount} / settimana",
     "freeQuotaMonth": "{amount} / mese",
-    "freeQuotaDays": "{amount} ogni {days} giorni"
+    "freeQuotaDays": "{amount} ogni {days} giorni",
+    "inviteTitle": "Invita gli amici",
+    "inviteBody": "Il premio si attiva quando il tuo amico inserisce il tuo codice di invito e riscatta l’offerta su App Store. 7 giorni con il piano Plus (gratis) a testa.",
+    "inviteLimit": "Nessun limite ai premi"
   },
   "pt-br": {
     "billing": "Período de cobrança",
@@ -213,7 +237,10 @@
     "freeQuotaDay": "{amount} / dia",
     "freeQuotaWeek": "{amount} / semana",
     "freeQuotaMonth": "{amount} / mês",
-    "freeQuotaDays": "{amount} a cada {days} dias"
+    "freeQuotaDays": "{amount} a cada {days} dias",
+    "inviteTitle": "Convidar amigos",
+    "inviteBody": "A recompensa vale depois que seu amigo insere seu código de convite e resgata a oferta na App Store. 7 dias no plano Plus (grátis) para cada um.",
+    "inviteLimit": "Recompensas sem limite"
   },
   "fi": {
     "billing": "Laskutusjakso",
@@ -237,7 +264,10 @@
     "freeQuotaDay": "{amount} / päivä",
     "freeQuotaWeek": "{amount} / viikko",
     "freeQuotaMonth": "{amount} / kuukausi",
-    "freeQuotaDays": "{amount} / {days} päivää"
+    "freeQuotaDays": "{amount} / {days} päivää",
+    "inviteTitle": "Kutsu ystäviä",
+    "inviteBody": "Palkkio tulee voimaan, kun ystäväsi syöttää kutsukoodisi ja lunastaa tarjouksen App Storessa. Kumpikin saa: 7 päivää tilauksella Plus (maksutta).",
+    "inviteLimit": "Palkintojen määrää ei ole rajoitettu"
   },
   "da": {
     "billing": "Betalingsperiode",
@@ -261,7 +291,10 @@
     "freeQuotaDay": "{amount} / dag",
     "freeQuotaWeek": "{amount} / uge",
     "freeQuotaMonth": "{amount} / måned",
-    "freeQuotaDays": "{amount} hver {days}. dag"
+    "freeQuotaDays": "{amount} hver {days}. dag",
+    "inviteTitle": "Inviter venner",
+    "inviteBody": "Belønningen træder i kraft, når din ven indtaster din invitationskode og indløser tilbuddet i App Store. 7 dage med abonnementet Plus (gratis) til hver.",
+    "inviteLimit": "Ingen grænse for antal belønninger"
   },
   "nl": {
     "billing": "Factureringsperiode",
@@ -285,7 +318,10 @@
     "freeQuotaDay": "{amount} / dag",
     "freeQuotaWeek": "{amount} per week",
     "freeQuotaMonth": "{amount} / maand",
-    "freeQuotaDays": "{amount} per {days} dagen"
+    "freeQuotaDays": "{amount} per {days} dagen",
+    "inviteTitle": "Nodig vrienden uit",
+    "inviteBody": "De beloning gaat in nadat je vriend je uitnodigingscode heeft ingevoerd en de aanbieding in de App Store heeft ingewisseld. Jullie krijgen allebei 7 dagen met het Plus-abonnement (gratis).",
+    "inviteLimit": "Onbeperkt beloningen"
   },
   "no": {
     "billing": "Betalingsperiode",
@@ -309,7 +345,10 @@
     "freeQuotaDay": "{amount} / dag",
     "freeQuotaWeek": "{amount} / uke",
     "freeQuotaMonth": "{amount} / måned",
-    "freeQuotaDays": "{amount} hver {days}. dag"
+    "freeQuotaDays": "{amount} hver {days}. dag",
+    "inviteTitle": "Inviter venner",
+    "inviteBody": "Belønningen gjelder når vennen din skriver inn invitasjonskoden din og løser inn tilbudet i App Store. 7 dager med abonnementet Plus (gratis) til hver.",
+    "inviteLimit": "Ingen grense for antall belønninger"
   },
   "sv": {
     "billing": "Betalningsperiod",
@@ -333,7 +372,10 @@
     "freeQuotaDay": "{amount} / dag",
     "freeQuotaWeek": "{amount} / vecka",
     "freeQuotaMonth": "{amount} / månad",
-    "freeQuotaDays": "{amount} per {days} dagar"
+    "freeQuotaDays": "{amount} per {days} dagar",
+    "inviteTitle": "Bjud in vänner",
+    "inviteBody": "Belöningen börjar gälla när din vän anger din inbjudningskod och löser in erbjudandet i App Store. 7 dagar med abonnemanget Plus (gratis) var.",
+    "inviteLimit": "Ingen gräns för antal belöningar"
   },
   "zh-cn": {
     "billing": "付款周期",
@@ -357,7 +399,10 @@
     "freeQuotaDay": "每天 {amount}",
     "freeQuotaWeek": "每周 {amount}",
     "freeQuotaMonth": "每月 {amount}",
-    "freeQuotaDays": "每 {days} 天 {amount}"
+    "freeQuotaDays": "每 {days} 天 {amount}",
+    "inviteTitle": "邀请好友",
+    "inviteBody": "好友输入你的邀请码并在 App Store 领取后生效。双方各得 7 天 Plus（免费）。",
+    "inviteLimit": "次数不限"
   },
   "id": {
     "billing": "Periode pembayaran",
@@ -381,7 +426,10 @@
     "freeQuotaDay": "{amount} / hari",
     "freeQuotaWeek": "{amount} / minggu",
     "freeQuotaMonth": "{amount} / bulan",
-    "freeQuotaDays": "{amount} setiap {days} hari"
+    "freeQuotaDays": "{amount} setiap {days} hari",
+    "inviteTitle": "Undang teman",
+    "inviteBody": "Hadiah berlaku setelah teman memasukkan kode undangan Anda dan mengklaim penawaran di App Store. Masing-masing mendapat paket Plus selama 7 hari (gratis).",
+    "inviteLimit": "Jumlah hadiah tidak terbatas"
   },
   "vi": {
     "billing": "Chu kỳ thanh toán",
@@ -405,7 +453,10 @@
     "freeQuotaDay": "{amount} / ngày",
     "freeQuotaWeek": "{amount} / tuần",
     "freeQuotaMonth": "{amount} / tháng",
-    "freeQuotaDays": "{amount} mỗi {days} ngày"
+    "freeQuotaDays": "{amount} mỗi {days} ngày",
+    "inviteTitle": "Mời bạn bè",
+    "inviteBody": "Phần thưởng có hiệu lực sau khi bạn bè nhập mã mời của bạn và nhận ưu đãi trên App Store. Mỗi người nhận 7 ngày dùng gói Plus (miễn phí).",
+    "inviteLimit": "Không giới hạn số phần thưởng"
   },
   "th": {
     "billing": "รอบการเรียกเก็บเงิน",
@@ -429,7 +480,10 @@
     "freeQuotaDay": "{amount} / วัน",
     "freeQuotaWeek": "{amount} / สัปดาห์",
     "freeQuotaMonth": "{amount} / เดือน",
-    "freeQuotaDays": "{amount} ทุก {days} วัน"
+    "freeQuotaDays": "{amount} ทุก {days} วัน",
+    "inviteTitle": "ชวนเพื่อน",
+    "inviteBody": "รางวัลเริ่มมีผลเมื่อเพื่อนกรอกรหัสเชิญของคุณและรับข้อเสนอใน App Store ทั้งคู่ได้รับแพ็กเกจ Plus 7 วัน (ฟรี) คนละหนึ่งสิทธิ์",
+    "inviteLimit": "รับรางวัลได้ไม่จำกัด"
   },
   "ru": {
     "billing": "Период оплаты",
@@ -453,7 +507,10 @@
     "freeQuotaDay": "{amount} / день",
     "freeQuotaWeek": "{amount} / неделю",
     "freeQuotaMonth": "{amount} / месяц",
-    "freeQuotaDays": "{amount} / {days} дн."
+    "freeQuotaDays": "{amount} / {days} дн.",
+    "inviteTitle": "Пригласить друзей",
+    "inviteBody": "Когда друг введёт ваш код приглашения и воспользуется предложением в App Store, вы оба получите тариф Plus на 7 дн. (бесплатно).",
+    "inviteLimit": "Без ограничений по числу наград"
   },
   "uk": {
     "billing": "Період оплати",
@@ -477,6 +534,9 @@
     "freeQuotaDay": "{amount} на день",
     "freeQuotaWeek": "{amount} на тиждень",
     "freeQuotaMonth": "{amount} на місяць",
-    "freeQuotaDays": "{amount} на {days} дн."
+    "freeQuotaDays": "{amount} на {days} дн.",
+    "inviteTitle": "Запросити друзів",
+    "inviteBody": "Винагорода активується, коли друг введе ваш код запрошення та скористається пропозицією в App Store. Кожному — тариф Plus на 7 дн. (безкоштовно).",
+    "inviteLimit": "Кількість винагород не обмежена"
   }
 }
