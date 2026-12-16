@@ -296,7 +296,6 @@ try {
     const pricingView = (plan) => render(localizedPath("/pricing", locale.code) + (locale.code === "en" ? "?" : "&") + "plan=" + plan);
     const proPricing = pricingView("pro");
     const freeHtml = pricingView("free").html;
-    assert.ok(visible(freeHtml).includes(visible(copy.pricing.freeAllowance)), `Free plan introduction: ${locale.code}`);
     checkPricing(pricing.html, locale.code, "plus", marketingCopy[locale.code], freeHtml);
     checkPricing(proPricing.html, locale.code, "pro", marketingCopy[locale.code], freeHtml);
     for (const route of SITE_ROUTES.filter((route) => localesForPath(route).some(({ code }) => code === locale.code))) {

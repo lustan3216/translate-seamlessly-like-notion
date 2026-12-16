@@ -87,8 +87,8 @@
       "alt": "AnyTranslator's built-in browser translates the Japanese Wikipedia page 京都市 into English, turns the Japanese captions on an ANN News YouTube video into English, and changes \"Kiyomizu Temple\" in the Wikipedia search box to 清水寺."
     },
     "text": {
-      "src": "/app-preview/videos/20261215/en/text.mp4",
-      "poster": "/app-preview/videos/20261215/en/text-poster.webp",
+      "src": "/app-preview/videos/20261216/en/text.mp4",
+      "poster": "/app-preview/videos/20261216/en/text-poster.webp",
       "width": 720,
       "height": 1560,
       "alt": "A late check-in message translated into Japanese, then switched from a casual to a polite tone"
@@ -129,8 +129,8 @@
       "alt": "Custom Knowledge explains the grammar of a Russian sentence in English."
     },
     "chat": {
-      "src": "/app-preview/videos/20261215/en/chat.mp4",
-      "poster": "/app-preview/videos/20261215/en/chat-poster.webp",
+      "src": "/app-preview/videos/20261216/en/chat.mp4",
+      "poster": "/app-preview/videos/20261216/en/chat-poster.webp",
       "width": 720,
       "height": 1560,
       "alt": "Asking the AI assistant for izakaya phrases, which dishes on a menu photo have no raw fish, then a line to read to staff"

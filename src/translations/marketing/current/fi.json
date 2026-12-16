@@ -981,7 +981,6 @@
   },
   "pricing": {
     "standardTitle": "Plus",
-    "freeAllowance": "Lataa ilmaiseksi ja kokeile käännöksiä, tekoälyavustajaa ja puhetta. Kiintiöt näkyvät apissa.",
     "freeScan": "Enintään 10 kuvaa erässä kaikilla tilauksilla.",
     "freeHelper": "Lisää valmiit vaihtoehdot yhdellä napautuksella ja luo niitä niin monta kuin haluat (Ilmaisessa versiossa jokainen käyttökerta lasketaan käännökseksi).",
     "unlimitedTranslations": "Maksullisissa paketeissa rajattomasti käännöksiä: teksti, kuvat, tekoälyavustajan kirjoitetut kysymykset ja näytön teksti.",

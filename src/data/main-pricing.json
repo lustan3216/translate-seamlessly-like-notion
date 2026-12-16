@@ -1,6 +1,6 @@
 {
-  "sourceCommit": "a404f94be5c0a2839b9756b1f2f630c2d0e9b97c",
-  "publicConfigSHA256": "801afe3cbdfe7174b65df37c7af912811f33f8feb5cf06d1c49ce5e4a8e65ffb",
+  "sourceCommit": "e9a8111cb689588f663a5dacde71467d30d4ecd8",
+  "publicConfigSHA256": "29a5f37a12e4e26862e4d8d15f187ae4f96377ba63d0aabfafa4353271f14460",
   "affiliate": {
     "commissionPercent": 25,
     "commissionMonths": 12,
@@ -12,7 +12,7 @@
       "visible": false,
       "translateCount": 30,
       "audioMinutes": 5,
-      "voiceAgentMinutes": 3,
+      "voiceAgentMinutes": 5,
       "quotaPeriod": "month",
       "periodDays": 30,
       "helperCount": 1

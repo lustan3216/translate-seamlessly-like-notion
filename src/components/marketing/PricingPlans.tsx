@@ -355,8 +355,6 @@ export default function PricingPlans() {
         {selected === "free" && (
           <article className="mk-price-card mk-price-free">
             <h2>{m("pricing.free")}</h2>
-            <p>{mainCopy.freeAllowance}</p>
-            <p className="mk-price-amount">{m("pricing.freePrice")}</p>
             <ul className="mk-price-allowances">
               <li>{m("feature.text")} · {freeAllowance(free.translateCount, translations.replace("{count}", number.format(free.translateCount)))}</li>
               <li>{mainCopy.voiceLabel} · {freeAllowance(free.audioMinutes, `${number.format(free.audioMinutes)} ${p("minutes")}`)}</li>

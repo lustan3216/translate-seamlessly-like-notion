@@ -223,7 +223,6 @@ export async function checkMainContent() {
       assert.ok(copy.features.helper.body.includes(label), `Helper correction/explanation route: ${label}`);
     for (const key of ["title", "body"]) nonempty(copy.scan[key], `scan.${key}`);
     for (const [key, value] of Object.entries(copy.pricing)) nonempty(value, `pricing.${key}`);
-    assert.doesNotMatch(copy.pricing.freeAllowance, /每週|每月|每日|每天/, "Do not fix one reset policy for every Free user");
     const numbers = (value) => (value.match(/\d[\d,]*/g) ?? []).map((n) => Number(n.replaceAll(",", "")));
     assert.deepEqual(numbers(copy.pricing.freeScan), [scanLimit]);
     assert.deepEqual(numbers(copy.pricing.scanAllowance), [scanLimit]);
@@ -273,7 +272,7 @@ export async function checkMainContent() {
       assert.doesNotMatch(render(url).html, /data-developer-accuracy|98\.3%/, `Removed unverified accuracy panel: ${url}`);
     for (const plan of ["free", "plus", "pro"]) {
       const url = `/pricing?lang=zh-tw${plan === "plus" ? "" : `&plan=${plan}`}`;
-      const html = checkRendered(url, [copy.pricing.quotaNote, copy.pricing[plan === "free" ? "freeAllowance" : "annualQuotaNote"]]);
+      const html = checkRendered(url, plan === "free" ? [copy.pricing.quotaNote] : [copy.pricing.quotaNote, copy.pricing.annualQuotaNote]);
       assert.match(html, new RegExp(`<table[^>]*data-selected="${plan}"`), `Selected comparison column: ${plan}`);
       assert.equal(/mk-price-free/.test(html), plan === "free", `Free card only in the Free view: ${plan}`);
     }
