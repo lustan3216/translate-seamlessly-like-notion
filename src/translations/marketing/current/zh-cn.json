@@ -1360,8 +1360,8 @@
       "document.primary": "文档翻译：将公开园区交通简介整理成简体中文段落，对照自行车与驾车信息。",
       "document.original": "文档原图对照：Getting Around 三栏公开原文，显示同份文档第 1／1 页。",
       "menu.primary": "菜单翻译：整理咖啡饮品与价格，显示已选拿铁 2 份及合计 7.80。",
-      "chat.primary": "AI 助手餐厅场景：初级英文服务生开场，搭配对话任务与关键句。",
-      "chat.chat-entry": "AI 助手对话模式：智能对话、目标练习与场景练习，选好语言与难度后开始。",
+      "chat.primary": "AI 助手的 Blue Olive 餐厅英文对话，包含服务生的开场白和四句点餐用语。",
+      "chat.chat-entry": "AI 助手的聊天起始画面，提供点餐、旅行和会议等话题建议。",
       "keyboard.primary": "iOS 原生键位与 AnyTranslator 翻译工具栏，保留输入中的简体中文工作消息草稿。",
       "widget.primary": "原生学习 Widget 预览：咖啡例句卡显示中英例句、拼音与简体中文用法提示，以及复习按钮。",
       "screen-translation.primary": "屏幕文字翻译：Preview 的园区驾车原文与简体中文画中画结果。"
