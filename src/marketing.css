@@ -2629,6 +2629,10 @@ html:has(.marketing-site) {
   object-position: top;
   justify-self: center;
 }
+/* The 2.3 start screen keeps its suggested topics at the bottom. */
+.mk-feature-guide-card > img[src*="/localized-ui/"][src*="chat-chat-entry"] {
+  object-position: bottom;
+}
 @media (min-width: 768px) {
   .mk-feature-guide-copy .mk-feature-guide-card:has(> img.native-app-screen) {
     max-width: calc((100% - 24px) / 2);

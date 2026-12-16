@@ -514,96 +514,122 @@
   ],
   "de": [
     {
-      "src": "/app-preview/localized-ui/20261118/de/voice.webp",
+      "src": "/app-preview/localized-ui/20261216/de/voice.webp",
       "width": 852,
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/voice.webp",
-      "kind": "gpt-image-ui-edit"
+      "kind": "native-app-screenshot",
+      "sha256": "d59ce6e50851f4aa87d0b33fbde5f91fc4a5df3e437aba67dbbc5de901615a87",
+      "captureSource": "design/media-refresh-233/website/de/voice.webp"
     },
     {
-      "src": "/app-preview/localized-ui/20261118/de/text.webp",
+      "src": "/app-preview/localized-ui/20261216/de/text.webp",
       "width": 852,
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/text.webp",
-      "kind": "gpt-image-ui-edit"
+      "kind": "native-app-screenshot",
+      "sha256": "814e3101d7b967ff9d13268c3ed65a1264e5ac3bc44ad47f928f9bc2938a9c33",
+      "captureSource": "design/media-refresh-233/website/de/text.webp"
     },
     {
-      "src": "/app-preview/localized-ui/20261118/de/helper.webp",
+      "src": "/app-preview/localized-ui/20261216/de/helper.webp",
       "width": 852,
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/helper.webp",
-      "kind": "gpt-image-ui-edit"
+      "kind": "native-app-screenshot",
+      "sha256": "63d71c61f70e907156b79cec864d92cef98023ff2ac9dcc44b3bfa4dc28bdf00",
+      "captureSource": "design/media-refresh-233/website/de/helper.webp"
     },
     {
-      "src": "/app-preview/localized-ui/20261118/de/photos.webp",
+      "src": "/app-preview/localized-ui/20261216/de/photos.webp",
       "width": 852,
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/photos.webp",
-      "kind": "gpt-image-ui-edit"
+      "kind": "native-app-screenshot",
+      "sha256": "4ef5284a0b107bfa92c479fec847241e399f9d8dda924ce37cf59e7913016be7",
+      "captureSource": "design/media-refresh-233/website/de/photos.webp"
     },
     {
-      "src": "/app-preview/localized-ui/20261118/de/menu.webp",
+      "src": "/app-preview/localized-ui/20261216/de/menu.webp",
       "width": 852,
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/menu.webp",
-      "kind": "gpt-image-ui-edit"
+      "kind": "native-app-screenshot",
+      "sha256": "4a2b314264c761d803c057c9867261e2755b821ed432516faf66c4ab7b004ea0",
+      "captureSource": "design/media-refresh-233/website/de/menu.webp"
     },
     {
-      "src": "/app-preview/localized-ui/20261118/de/widget.webp",
+      "src": "/app-preview/localized-ui/20261216/de/widget.webp",
       "width": 852,
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/widget.webp",
-      "kind": "gpt-image-ui-edit"
+      "kind": "native-app-screenshot",
+      "sha256": "fe83770ef287bd16a4d7bf5c5194c700f6f5b46f7dfd865ae9c77431a8548553",
+      "captureSource": "design/media-refresh-233/website/de/widget.webp"
     },
     {
-      "src": "/app-preview/localized-ui/20261118/de/table.webp",
+      "src": "/app-preview/localized-ui/20261216/de/table.webp",
       "width": 852,
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/table.webp",
-      "kind": "gpt-image-ui-edit"
+      "kind": "native-app-screenshot",
+      "sha256": "e706e16d45c9955f1b68dfc64434bbe218413fbb1afa0c3e55c91d0445199244",
+      "captureSource": "design/media-refresh-233/website/de/table.webp"
     },
     {
-      "src": "/app-preview/localized-ui/20261118/de/document.webp",
+      "src": "/app-preview/localized-ui/20261216/de/document.webp",
       "width": 852,
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/document.webp",
-      "kind": "gpt-image-ui-edit"
+      "kind": "native-app-screenshot",
+      "sha256": "54fd0d97d4d4a704c71f92b2f3efb3a5e265dad8ecad1b68262e881a9eddde5b",
+      "captureSource": "design/media-refresh-233/website/de/document.webp"
     },
     {
-      "src": "/app-preview/localized-ui/20261118/de/document-original.webp",
+      "src": "/app-preview/localized-ui/20261216/de/document-original.webp",
       "width": 852,
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/document-original.webp",
-      "kind": "gpt-image-ui-edit"
+      "kind": "native-app-screenshot",
+      "sha256": "1f867a6765ee2ae879c7be20807fc7e6b795967471c8973514fab256b8fe26e6",
+      "captureSource": "design/media-refresh-233/website/de/document-original.webp"
     },
     {
-      "src": "/app-preview/localized-ui/20261118/de/chat-chat-scenario.webp",
+      "src": "/app-preview/localized-ui/20261216/de/chat-chat-scenario.webp",
       "width": 852,
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/chat-chat-scenario.webp",
-      "kind": "gpt-image-ui-edit"
+      "kind": "native-app-screenshot",
+      "sha256": "665c0293157889e994d28c90078b9dbff7e28af4a20e170289f6a00bf07b16db",
+      "captureSource": "design/media-refresh-233/website/de/chat-chat-scenario.webp"
     },
     {
-      "src": "/app-preview/localized-ui/20261118/de/chat-chat-entry.webp",
+      "src": "/app-preview/localized-ui/20261216/de/chat-chat-entry.webp",
       "width": 852,
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/chat-chat-entry.webp",
-      "kind": "gpt-image-ui-edit"
+      "kind": "native-app-screenshot",
+      "sha256": "5dcbeea15e23c70c959fb7c6359f212ac42c44a95a2e55cd65e65dd7db2715be",
+      "captureSource": "design/media-refresh-233/website/de/chat-chat-entry.webp"
     },
     {
-      "src": "/app-preview/localized-ui/20261118/de/keyboard.webp",
+      "src": "/app-preview/localized-ui/20261216/de/keyboard.webp",
       "width": 759,
       "height": 2071,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/keyboard.webp",
-      "kind": "gpt-image-ui-edit",
-      "displayCropBottom": 385
+      "kind": "native-app-screenshot",
+      "displayCropBottom": 385,
+      "sha256": "87987f6b42403d0a56d9bfc246f1334dd84ae40c311931f7e1a92d620b3c501b",
+      "captureSource": "design/media-refresh-233/website/de/keyboard.webp"
     },
     {
-      "src": "/app-preview/localized-ui/20261118/de/screen-translation-screen-text.webp",
+      "src": "/app-preview/localized-ui/20261216/de/screen-translation-screen-text.webp",
       "width": 852,
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/screen-translation-screen-text.webp",
-      "kind": "gpt-image-ui-edit"
+      "kind": "native-app-screenshot",
+      "sha256": "45d28b27fe6d4fed98b266103ae7bc5a39da3078ba963ddedf298fd6b0c00586",
+      "captureSource": "design/media-refresh-233/website/de/screen-translation-screen-text.webp"
     }
   ],
   "da": [
