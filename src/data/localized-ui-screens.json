@@ -33,7 +33,7 @@
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/photos.webp",
       "kind": "native-app-screenshot",
-      "sha256": "d1423910f0eaa380d6e4957dd7ae11cf4af20721c71554edd86f8f01423a4c0f",
+      "sha256": "bceab558f7dac63a1f87f63f9c29410cf21e738210337df807f2c36aee431f3d",
       "captureSource": "design/media-refresh-233/website/zh-tw/photos.webp"
     },
     {
@@ -660,7 +660,7 @@
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/table.webp",
       "kind": "native-app-screenshot",
-      "sha256": "3df295f9b11971cc06062ed6a24550e729c13d4fbc971b69c481362b66206b59",
+      "sha256": "8d671aafd9265de07710df76bb5bcaddcd05b3a44b7706ce5897b6cf80061d83",
       "captureSource": "design/media-refresh-233/website/ja/table.webp"
     },
     {
@@ -1140,7 +1140,7 @@
       "height": 1846,
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/table.webp",
       "kind": "native-app-screenshot",
-      "sha256": "6560baf81914cb05151e313c83d92d9fa8887d7ca64fb68d09b47822414dd739",
+      "sha256": "659fda1631cc18aa8cca3a7e1533fddcfe0ba63e01c1b8c59f0a35a6d9317cdd",
       "captureSource": "design/media-refresh-233/website/es/table.webp"
     },
     {
@@ -1195,7 +1195,7 @@
       "sourceNative": "/app-preview/native/20261117-zh-tw-main25040-r5/zh-tw/keyboard.webp",
       "kind": "native-app-screenshot",
       "displayCropBottom": 385,
-      "sha256": "3bca06b88b6272b40f0eb3dea6643bc551a2c95eeab59c60ba0595ec4126226d",
+      "sha256": "404687a00824471a5e4002c2dd36536df822edf72fb0825ea3b7c677b633fd2c",
       "captureSource": "design/media-refresh-233/website/es/keyboard.webp"
     }
   ],
