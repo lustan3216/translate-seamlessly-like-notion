@@ -25,7 +25,7 @@ const PrivacyPolicy = () => {
         url="/privacy-policy"
         type="article"
         publishedTime="2026-09-02T00:00:00Z"
-        modifiedTime="2026-12-10T00:00:00Z"
+        modifiedTime="2026-12-17T00:00:00Z"
       />
       <JsonLd data={createBreadcrumbSchema(breadcrumbItems)} />
 
@@ -54,6 +54,9 @@ const PrivacyPolicy = () => {
             <li>{" "}{l("t012")}{" "}</li>
             <li>{" "}{l("t013")}{" "}</li>
             <li>{" "}{l("t014")}{" "}</li>
+            <li>{" "}{l("keyboardContent")}{" "}</li>
+            <li>{" "}{l("browserContent")}{" "}</li>
+            <li>{" "}{l("screenContent")}{" "}</li>
             <li>{" "}{l("t015")}{" "}</li>
             <li>{" "}{l("t016")}{" "}</li>
           </ul>
@@ -61,10 +64,12 @@ const PrivacyPolicy = () => {
 
           <h3>{" "}{l("t018")}{" "}</h3>
           <p>{" "}{l("t019")}{" "}</p>
+          <p>{" "}{l("androidSecurity")}{" "}</p>
 
           <h3>{" "}{l("t020")}{" "}</h3>
           <p>{" "}{l("t021")}{" "}</p>
           <p>{" "}{l("t022")}{" "}</p>
+          <p>{" "}{l("googlePlayPurchases")}{" "}</p>
           <h4 id="web-subscription-data">{l("webAccountTitle")}</h4>
           <p>{l("webAccountData")}</p>
           <p>{l("webSubscriptionData")}</p>
@@ -95,6 +100,8 @@ const PrivacyPolicy = () => {
           <p>{" "}{l("t036")}{" "}</p>
           <ul>
             <li><strong>{" "}{l("t037")}{" "}</strong>{" "}{l("t038")}{" "}</li>
+            <li><strong>{" "}{l("googlePlayName")}{" "}</strong>{" "}{l("googlePlayUse")}{" "}</li>
+            <li><strong>{" "}{l("revenueCatName")}{" "}</strong>{" "}{l("revenueCatUse")}{" "}</li>
             <li><strong>{" "}{l("t039")}{" "}</strong>{" "}{l("t040")}{" "}</li>
             <li><strong>{" "}{l("t041")}{" "}</strong>{" "}{l("t042")}{" "}</li>
             <li><strong>{" "}{l("t043")}{" "}</strong>{" "}{l("t044")}{" "}</li>
@@ -108,6 +115,7 @@ const PrivacyPolicy = () => {
           <h2>{" "}{l("t050")}{" "}</h2>
           <p>{" "}{l("t051")}{" "}</p>
           <p>{" "}{l("t052")}{" "}<strong>{" "}{l("t053")}{" "}</strong>{" "}{l("t054")}{" "}</p>
+          <p>{" "}{l("invitationRetention")}{" "}</p>
         </section>
 
         <section>
