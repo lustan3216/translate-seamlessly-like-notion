@@ -25,7 +25,7 @@ const PrivacyPolicy = () => {
         url="/privacy-policy"
         type="article"
         publishedTime="2026-09-02T00:00:00Z"
-        modifiedTime="2026-12-17T00:00:00Z"
+        modifiedTime="2026-12-18T00:00:00Z"
       />
       <JsonLd data={createBreadcrumbSchema(breadcrumbItems)} />
 
@@ -65,6 +65,7 @@ const PrivacyPolicy = () => {
           <h3>{" "}{l("t018")}{" "}</h3>
           <p>{" "}{l("t019")}{" "}</p>
           <p>{" "}{l("androidSecurity")}{" "}</p>
+          <p>{" "}{l("iosInvitation")}{" "}</p>
 
           <h3>{" "}{l("t020")}{" "}</h3>
           <p>{" "}{l("t021")}{" "}</p>
@@ -105,9 +106,11 @@ const PrivacyPolicy = () => {
             <li><strong>{" "}{l("t039")}{" "}</strong>{" "}{l("t040")}{" "}</li>
             <li><strong>{" "}{l("t041")}{" "}</strong>{" "}{l("t042")}{" "}</li>
             <li><strong>{" "}{l("t043")}{" "}</strong>{" "}{l("t044")}{" "}</li>
+            <li><strong>{" "}{l("alibabaName")}{" "}</strong>{" "}{l("alibabaUse")}{" "}</li>
             <li><strong>{" "}{l("t045")}{" "}</strong>{" "}{l("t046")}{" "}</li>
             <li><strong>{" "}{l("t047")}{" "}</strong>{" "}{l("t048")}{" "}</li>
           </ul>
+          <p>{" "}{l("shareLinks")}{" "}</p>
           <p>{" "}{l("t049")}{" "}</p>
         </section>
 

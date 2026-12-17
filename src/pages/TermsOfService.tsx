@@ -26,7 +26,7 @@ const TermsOfService = () => {
         url="/terms-of-service"
         type="article"
         publishedTime="2026-09-02T00:00:00Z"
-        modifiedTime="2026-12-10T00:00:00Z"
+        modifiedTime="2026-12-18T00:00:00Z"
       />
       <JsonLd data={createBreadcrumbSchema(breadcrumbItems)} />
 
