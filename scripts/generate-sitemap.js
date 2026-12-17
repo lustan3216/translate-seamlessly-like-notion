@@ -60,6 +60,8 @@ vercel.routes = [
   // Replace AndroidSoonButton with a Play Store link at the same time.
   { src: "^/invite/?$", has: [{ type: "header", key: "user-agent", value: ".*Android.*" }], headers: { Location: "/download#android", "Cache-Control": "private, no-store" }, status: 302 },
   { src: "^/invite/?$", headers: { Location: "/download", "Cache-Control": "private, no-store" }, status: 302 },
+  // Store reviewers open unlisted videos here. They live in a dedicated R2 bucket so this public repository never reveals a link.
+  { src: "^/review/([a-f0-9]{24}/[a-z0-9-]+\\.mp4)$", dest: "https://pub-9ce80045f7da4269bcf6a5b75cb9d049.r2.dev/$1", headers: { "X-Robots-Tag": "noindex" } },
   ...SITE_ROUTES.flatMap((route) => {
     const [fallback, ...alternates] = localesForPath(route);
     return [...alternates.map((locale) => ruleFor(route, locale.code)), ruleFor(route, fallback.code, true)];

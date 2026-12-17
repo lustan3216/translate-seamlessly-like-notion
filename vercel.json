@@ -345,6 +345,13 @@
       "status": 302
     },
     {
+      "src": "^/review/([a-f0-9]{24}/[a-z0-9-]+\\.mp4)$",
+      "dest": "https://pub-9ce80045f7da4269bcf6a5b75cb9d049.r2.dev/$1",
+      "headers": {
+        "X-Robots-Tag": "noindex"
+      }
+    },
+    {
       "src": "^//?$",
       "has": [
         {

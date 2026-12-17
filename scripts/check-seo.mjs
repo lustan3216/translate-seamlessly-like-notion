@@ -289,7 +289,11 @@ assert.deepEqual(
   ],
   "The invite link must serve the WeChat notice before the existing redirects, with no caching.",
 );
-const leadingRules = retiredAgentRedirects.length + inviteRules.length;
+const reviewRules = routeRules.filter((rule) => rule.src?.startsWith("^/review/"));
+assert.deepEqual(reviewRules.map((rule) => [rule.src, new URL(rule.dest).pathname, rule.headers]), [
+  ["^/review/([a-f0-9]{24}/[a-z0-9-]+\\.mp4)$", "/$1", { "X-Robots-Tag": "noindex" }],
+], "Review videos must stay unlisted and resolve only inside their own bucket.");
+const leadingRules = retiredAgentRedirects.length + inviteRules.length + reviewRules.length;
 for (const [page, copyId, copyTags] of [
   ["wechat-open", "wechat-copy", ["h1", "p"]],
 ]) {
