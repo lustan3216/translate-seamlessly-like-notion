@@ -50,7 +50,7 @@ class AccountRequestError extends Error {
 }
 
 function mountSubscription(appPage, { currentId = "voice-yearly", levels = {}, storage = new Map(), respond,
-  catalogOffers = offers, locale = "en",
+  catalogOffers = offers, locale = "en", platform,
 } = {}) {
   const current = catalogOffers.find(({ id }) => id === currentId);
   const target = catalogOffers.find(({ id }) => id === "voice-monthly");
@@ -147,7 +147,8 @@ function mountSubscription(appPage, { currentId = "voice-yearly", levels = {}, s
     },
     "@/lib/shared-account-preview": { formatCreemPrice: () => "USD 10.00" },
     "@/translations/marketing/shared-account": {
-      sharedAccountCopy: () => ({ cancel: "Cancel", retry: "Retry", error: "Something went wrong", paidUntil: "Paid until {date}" }),
+      sharedAccountCopy: () => ({ cancel: "Cancel", retry: "Retry", choosePlan: "Choose a plan",
+        error: "Something went wrong", paidUntil: "Paid until {date}" }),
     },
     "@/translations/marketing/shared-account-subscription": { subscriptionCopy },
     "@/translations/marketing/pricing.json": { default: { [locale]: {} } },
@@ -174,7 +175,7 @@ function mountSubscription(appPage, { currentId = "voice-yearly", levels = {}, s
       commit = [];
       quotaQuery = quotas;
       const tree = exports.default({
-        appPage, billing: currentBilling, accountId: "test-account", catalog: { offers: catalogOffers }, runningAction, allowActions: true, allowCheckout: true,
+        appPage, platform, billing: currentBilling, accountId: "test-account", catalog: { offers: catalogOffers }, runningAction, allowActions: true, allowCheckout: true,
         run: (action, request) => {
           runningAction = action;
           operation = request().finally(() => { runningAction = undefined; });
@@ -297,6 +298,59 @@ const primary = (tree) => find(tree, (node) => node.props.className === "mk-subs
 const changeDialog = (tree) => find(primary(tree), (node) => node.type === "AlertDialogContent");
 const changeAction = (tree) => find(changeDialog(tree), (node) => node.type === "AlertDialogAction");
 const withSubscription = (billing, fields) => ({ ...billing, subscription: { ...billing.subscription, ...fields } });
+
+test("Android App entries hide plan changes, checkout and payment retries but keep cancellation", async () => {
+  const offer = offers.find(({ id }) => id === "voice-monthly");
+  const storage = new Map([[attemptScope, { action: "change-plan", offer, timing: "deferred", key: crypto.randomUUID() }]]);
+  const portalUrl = "https://billing.example/portal";
+  const cancellation = Promise.withResolvers();
+  const fixture = mountSubscription(true, { platform: "android", storage, respond: ({ path }) =>
+    path === "/billing/portal" ? { portalUrl } : cancellation.promise });
+  const periodEndsAt = "2099-12-20T12:00:00Z";
+  for (const state of ["active", "scheduled_cancel", "grace", "expired"]) {
+    const billing = withSubscription(fixture.billing, { state, periodEndsAt, expiresAt: periodEndsAt });
+    const tree = fixture.render({ ...billing, enabled: true, entitlement: state === "expired" ? null : billing.entitlement });
+    assert.ok(find(tree, (node) => node.props.className?.includes("mk-subscription-summary")));
+    assert.ok(billingButton(tree));
+    assert.equal(find(tree, (node) => node.props.name === "account-offer"), undefined);
+    assert.equal(find(tree, (node) => node.props.children === "Choose a plan"), undefined);
+    assert.equal(primary(tree), undefined);
+    assert.equal(namedButton(tree, "Retry"), undefined);
+    if (state === "active") {
+      assert.ok(find(tree, (node) => typeof node.props.children === "string" && node.props.children.startsWith("Renews on ")));
+    }
+  }
+  assert.deepEqual(fixture.requests, []);
+  assert.equal(fixture.timers.size, 0);
+
+  const scheduled = withSubscription(fixture.billing, { pendingChange: { offerId: offer.id, effectiveAt: periodEndsAt } });
+  const tree = fixture.render(scheduled);
+  assert.ok(find(tree, (node) => node.props.role === "status" && node.props.children.includes(copy.names.monthly)));
+  namedButton(tree, copy.cancelChange).props.onClick();
+  const waiting = fixture.render(scheduled);
+  assert.equal(find(waiting, (node) => node.props.name === "account-offer"), undefined);
+  assert.ok(find(waiting, (node) => node.type === "button" && node.props["aria-busy"]));
+  cancellation.resolve(withSubscription(fixture.billing, { pendingChange: null }));
+  await fixture.operation();
+  billingButton(fixture.render()).props.onClick();
+  await fixture.operation();
+  assert.deepEqual(fixture.requests.map(({ path }) => path), ["/billing/cancel-pending-change", "/billing/portal"]);
+  assert.deepEqual(fixture.navigations, [portalUrl]);
+});
+
+test("App entries without a platform keep plan changes and their existing retry, with checkout off", () => {
+  const fixture = mountSubscription(true, { currentId: "standard-monthly" });
+  assertChangeCopy(chooseOffer(fixture.render, "standard-yearly"), copy.switchNow, copy.proration);
+  assertChangeCopy(chooseOffer(fixture.render, "standard-weekly"), copy.switchAtRenewal, copy.afterRenewal);
+  const expired = withSubscription(fixture.billing, { state: "expired" });
+  assert.equal(primary(fixture.render({ ...expired, enabled: true, entitlement: null })), undefined);
+
+  const offer = offers.find(({ id }) => id === "voice-monthly");
+  const storage = new Map([[attemptScope, { action: "change-plan", offer, timing: "deferred", key: crypto.randomUUID() }]]);
+  const pending = mountSubscription(true, { storage }).render();
+  assert.ok(namedButton(pending, "Retry"));
+  assert.ok(billingButton(pending));
+});
 
 function chooseOffer(render, id) {
   let tree = render();

@@ -8,6 +8,7 @@ import {
   AlertDialogDescription, AlertDialogTitle, AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { track } from "@/lib/analytics";
+import type { AccountAppLaunch } from "@/lib/account-app-entry";
 import { trackBeginCheckout, trackCreemOfferList } from "@/lib/checkout-analytics";
 import {
   accountRequest, AccountRequestError, readAccountPlanQuotas, visitCreem,
@@ -44,6 +45,7 @@ type Props = {
   allowCheckout: boolean;
   allowActions: boolean;
   appPage?: boolean;
+  platform?: AccountAppLaunch["platform"];
   secondaryActions?: ReactNode;
   run: RunAccountAction;
   onBillingChange: (status: AccountBilling) => void;
@@ -112,9 +114,10 @@ function billingShowsCompletion(attempt: BillingAttempt, { subscription }: Accou
 }
 
 export default function AccountSubscription({
-  accountId, billing, catalog, runningAction, allowCheckout, allowActions, appPage = false, secondaryActions, run, onBillingChange,
+  accountId, billing, catalog, runningAction, allowCheckout, allowActions, appPage = false, platform, secondaryActions, run, onBillingChange,
 }: Props) {
   const busy = runningAction !== undefined;
+  const allowPlanChanges = !appPage || appAllowsPlanAction("change-plan", platform);
   const { currentLanguage, copy: marketing, m } = useMarketing();
   const locale = currentLanguage.code;
   const copy = subscriptionCopy[locale];
@@ -136,10 +139,9 @@ export default function AccountSubscription({
   const trackedOfferList = useRef(false);
   const stopStatusPoll = useRef<() => void>();
   const attemptScope = appPage ? `app.${accountId}` : accountId;
-  const [savedAttempt, setPending] = useState(() => {
-    const attempt = readBillingAttempt(attemptScope);
-    return appPage && attempt?.action === "change-plan" && !appAllowsPlanAction(attempt.timing) ? undefined : attempt;
-  });
+  const [storedAttempt, setPending] = useState(() => readBillingAttempt(attemptScope));
+  const savedAttempt = appPage && storedAttempt?.action === "change-plan" && !appAllowsPlanAction(storedAttempt.timing, platform)
+    ? undefined : storedAttempt;
   const completedAttempt = savedAttempt && billingShowsCompletion(savedAttempt, billing)
     ? savedAttempt : undefined;
   const pending = completedAttempt ? undefined : savedAttempt;
@@ -223,7 +225,7 @@ export default function AccountSubscription({
   const canManage = allowActions && !pending && isCreem && subscription != null;
   const canChangeActive = canManage && (state === "inUse" || state === "grace");
   const canChangeCanceled = canManage && state === "scheduledCancel";
-  const canChoosePlan = canChangeActive || canChangeCanceled;
+  const canChoosePlan = allowPlanChanges && (canChangeActive || canChangeCanceled);
   function timingFor(offer: CreemOffer, status = billing, crossPeriodAtRenewal = status.subscription?.crossPeriodAtRenewal) {
     const fromOfferId = status.subscription?.offerId;
     if (!fromOfferId || offer.id === fromOfferId) return;
@@ -238,10 +240,11 @@ export default function AccountSubscription({
   const confirmedChange = subscription?.pendingChange;
   const canCancelChange = canChangeActive && !!confirmedChange;
   const cancelingChange = runningAction === "cancel-pending-change";
-  const switching = runningAction === "switchNow" || runningAction === "switchAtRenewal";
+  const switching = allowPlanChanges && (runningAction === "switchNow" || runningAction === "switchAtRenewal");
   const canCheckout = allowActions && allowCheckout && !pending && !hasPlan && billing.enabled === true
-    && (!appPage || appAllowsPlanAction("checkout"));
-  const visibleOffers = !appPage || canCheckout || canChoosePlan || switching || cancelingChange ? offers : [];
+    && (!appPage || appAllowsPlanAction("checkout", platform));
+  const showOffers = !appPage || canCheckout || canChoosePlan || switching || (allowPlanChanges && cancelingChange);
+  const visibleOffers = showOffers ? offers : [];
   const selectableOffers = appPage && canChoosePlan
     ? appPlanOffers(visibleOffers, timingFor, subscription) : visibleOffers;
   const blockedByScheduledChange = appPage && canChoosePlan && confirmedChange
@@ -313,6 +316,7 @@ export default function AccountSubscription({
       : copy.changeAfterPayment.replace("{plan}", nextPlan));
 
   function submitPlanChange(button: AccountAction, action: SubscriptionAction, offer?: CreemOffer) {
+    if (action === "change-plan" && !allowPlanChanges) return;
     return run(button, async () => {
       stopStatusPoll.current?.();
       setUpdated(undefined);
@@ -506,8 +510,9 @@ export default function AccountSubscription({
   const quotaProblem = appPage ? quotaQuery.isError && !quotaQuery.data
     : quotaQuery.isError || (!quotaQuery.isPending && changesCurrent && !timing);
   const catalogUnavailable = !catalog.loading && !catalog.offers;
+  const showOfferLoading = allowPlanChanges && catalog.loading;
   const showAppSubscriptionHeading = appPage && (entitlement || subscription || updated || pending || quotaProblem
-    || catalog.loading || catalogUnavailable || visibleOffers.length > 0);
+    || showOfferLoading || catalogUnavailable || visibleOffers.length > 0);
   const SummaryTitle = appPage ? "h2" : "h3";
   return (
     <div className={appPage ? "mk-subscription" : "mk-subscription mk-subscription-web"}>
@@ -554,7 +559,7 @@ export default function AccountSubscription({
         </div>
       )}
 
-      {catalog.loading ? <div aria-hidden="true" className="mk-account-skeleton" />
+      {showOfferLoading ? <div aria-hidden="true" className="mk-account-skeleton" />
         : visibleOffers.length > 0 && (
           <>
             {appPage && <div className="mk-section-heading"><h2>{messages.choosePlan}</h2></div>}

@@ -44,6 +44,20 @@ test("scrubs the initial App fragment and persists presentation without the sing
   }
 });
 
+test("persists the Android App platform on refresh and clears it on a new platform-less launch", () => {
+  const { launch, saved } = launchAt(`${accountAppPath}#access=${token}&theme=dark&lang=zh-TW&platform=android`);
+  const presentation = { theme: "dark", locale: "zh-tw", platform: "android" };
+  assert.deepEqual(launch, { access: token, ...presentation });
+  assert.deepEqual([...saved.values()].map(JSON.parse), [presentation]);
+  assert.deepEqual(launchAt(accountAppPath, saved).launch, { access: undefined, ...presentation });
+
+  for (const fragment of [`access=${token}`, `access=${token}&platform=ios`]) {
+    assert.equal(launchAt(`${accountAppPath}#${fragment}`, new Map(saved)).launch.platform, undefined);
+  }
+  launchAt(`${accountAppPath}#access=${token}`, saved);
+  assert.equal(launchAt(accountAppPath, saved).launch.platform, undefined);
+});
+
 test("matches every App interface locale across case and separators, with an English fallback", () => {
   // App interface locale codes are defined in lib/langs.dart in the App repository.
   const mapped = {
@@ -149,6 +163,9 @@ test("the standalone page keeps expired sessions on the page and offers email su
   assert.match(page, /load\.phase === "expired" \? subscriptionCopy\[locale\]\.appLinkExpired/);
   assert.match(page, /onSessionExpired=\{\(\) => setLoad\(\{ phase: "expired" \}\)\}/);
   assert.doesNotMatch(page, /\b(?:useNavigate|Navigate|MarketingNavigation|MarketingFooter)\b|<MarketingShell/);
+  assert.match(page, /platform=\{launch\.platform\}/);
+  assert.match(page, /<AccountSubscription[\s\S]*?appPage platform=\{platform\}/);
+  assert.doesNotMatch(page, /retry-payment|<SharedAccountPage\b/);
   assert.match(page, /<div className="mk-brand"><img src="\/app-preview\/logo\.png"/);
   assert.deepEqual([...page.matchAll(/href="([^"]*)"/g)].map(([, href]) => href), ["mailto:support@anytranslator.app"]);
 });

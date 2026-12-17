@@ -60,7 +60,7 @@ function AccountAppContent({ launch }: { launch: AccountAppLaunch }) {
           <div className="mk-page-intro"><h1 id="account-management-title">{title}</h1></div>
         </header>
         {load.phase === "ready" ? <AppBilling key={load.account.id} account={load.account} initialBilling={load.billing}
-          support={support}
+          platform={launch.platform} support={support}
           onSessionExpired={() => setLoad({ phase: "expired" })} /> : load.phase === "loading" ? (
           <div className="mk-price-card mk-price-pro mk-account-management-loading" aria-hidden="true">
             <span /><span /><span /><span />
@@ -80,9 +80,10 @@ function AccountAppContent({ launch }: { launch: AccountAppLaunch }) {
   );
 }
 
-function AppBilling({ account, initialBilling, support, onSessionExpired }: {
+function AppBilling({ account, initialBilling, platform, support, onSessionExpired }: {
   account: SharedAccount;
   initialBilling: AccountBilling;
+  platform: AccountAppLaunch["platform"];
   support: ReactElement;
   onSessionExpired: () => void;
 }) {
@@ -118,7 +119,7 @@ function AppBilling({ account, initialBilling, support, onSessionExpired }: {
     <div className="mk-subscription">
       {error && <p className="mk-account-notice" role="alert">{error}</p>}
       <AccountSubscription accountId={account.id} billing={billing} catalog={catalog} runningAction={runningAction} allowActions allowCheckout
-        appPage secondaryActions={support} run={run} onBillingChange={setBilling} />
+        appPage platform={platform} secondaryActions={support} run={run} onBillingChange={setBilling} />
     </div>
   );
 }

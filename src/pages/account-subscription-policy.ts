@@ -1,3 +1,4 @@
+import type { AccountAppLaunch } from "@/lib/account-app-entry";
 import type { AccountBilling } from "@/lib/shared-account-client";
 import type { BillingPeriod, CreemOffer } from "@/lib/shared-account-preview";
 
@@ -6,9 +7,11 @@ export type PlanChangeTiming = "deferred" | "immediate";
 
 const APP_PAGE_ALLOW_PURCHASE = false;
 
-export function appAllowsPlanAction(timing?: PlanChangeTiming | "checkout") {
-  // owner 2026-12-03: existing subscribers may upgrade (charged now) from the App page; new checkout stays off.
-  return timing === "deferred" || timing === "immediate" || (timing === "checkout" && APP_PAGE_ALLOW_PURCHASE);
+export function appAllowsPlanAction(action?: PlanChangeTiming | "change-plan" | "checkout", platform?: AccountAppLaunch["platform"]) {
+  if (platform === "android") return false;
+  // Existing subscribers may change plans from other App entries. New checkout stays off.
+  return action === "change-plan" || action === "deferred" || action === "immediate"
+    || (action === "checkout" && APP_PAGE_ALLOW_PURCHASE);
 }
 
 export function appPlanChangeTiming(subscription: AccountBilling["subscription"], offerId: CreemOffer["id"], timing: PlanChangeTiming | undefined) {

@@ -5,6 +5,7 @@ export type AccountAppLaunch = {
   access?: string | null;
   theme?: "light" | "dark";
   locale: string;
+  platform?: "android";
 };
 
 const preferenceKey = "anytranslator.account-app.presentation";
@@ -32,17 +33,18 @@ export function takeAccountAppLaunch(
   const accessValues = params.getAll("access");
   const access = accessValues.length === 0 ? undefined
     : accessValues.length === 1 && /^[A-Za-z0-9_-]{43}$/.test(accessValues[0]) ? accessValues[0] : null;
-  const readPreferences = (theme?: string | null, lang?: string | null): Omit<AccountAppLaunch, "access"> => ({
+  const readPreferences = (theme?: string | null, lang?: string | null, platform?: string | null): Omit<AccountAppLaunch, "access"> => ({
     theme: theme === "light" || theme === "dark" ? theme : undefined,
     locale: appLocale(lang),
+    ...(platform === "android" && { platform }),
   });
-  let presentation = readPreferences(params.get("theme"), params.get("lang"));
+  let presentation = readPreferences(params.get("theme"), params.get("lang"), params.get("platform"));
   try {
     const storage = getStorage();
     if (hash) storage.setItem(preferenceKey, JSON.stringify(presentation));
     else {
       const saved = JSON.parse(storage.getItem(preferenceKey) ?? "null");
-      presentation = readPreferences(saved?.theme, typeof saved?.locale === "string" ? saved.locale : undefined);
+      presentation = readPreferences(saved?.theme, typeof saved?.locale === "string" ? saved.locale : undefined, saved?.platform);
     }
   } catch { /* The current page still uses its launch preferences without storage. */ }
   return { access, ...presentation };
